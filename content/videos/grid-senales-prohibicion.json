@@ -1,0 +1,100 @@
+{
+  "id": "grid-senales-prohibicion",
+  "title": "¿Cuántas sabes? 24 señales de prohibición",
+  "format": "grid",
+  "theme": "light",
+  "scenes": [
+    {
+      "type": "grid",
+      "title": "¿Cuántas sabes? ==24 señales==",
+      "subtitle": "De prohibición · di el nombre antes del ✓",
+      "quiz": true,
+      "columns": 4,
+      "per_item": 2.4,
+      "items": [
+        "R-100",
+        "R-101",
+        {
+          "sign": "R-102",
+          "label": "Prohibida a vehículos de motor"
+        },
+        {
+          "sign": "R-104",
+          "label": "Prohibida a motocicletas"
+        },
+        {
+          "sign": "R-105",
+          "label": "Prohibida a ciclomotores"
+        },
+        {
+          "sign": "R-106",
+          "label": "Prohibida a mercancías"
+        },
+        {
+          "sign": "R-114",
+          "label": "Prohibida a ciclos"
+        },
+        {
+          "sign": "R-116",
+          "label": "Prohibida a peatones"
+        },
+        {
+          "sign": "R-118",
+          "label": "Prohibida a VMP"
+        },
+        {
+          "sign": "R-120",
+          "label": "Prohibida según distintivo ambiental"
+        },
+        "R-200",
+        "R-201",
+        "R-204",
+        "R-205",
+        "R-300",
+        "R-301",
+        "R-302",
+        "R-303",
+        "R-304",
+        "R-305",
+        {
+          "sign": "R-306",
+          "label": "Adelantar prohibido a camiones"
+        },
+        "R-307",
+        "R-308",
+        "R-310"
+      ],
+      "source": "Catálogo oficial de señales · RD 465/2025"
+    },
+    {
+      "type": "cta",
+      "duration": 4,
+      "text": "==Guárdalo== y repásalo antes del examen",
+      "next": "Próxima: **señales de obligación**"
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Códigos, nombres y significado de las 24 señales de prohibición y restricción mostradas (R-100 a R-310)",
+      "ref": "Catálogo de señales verticales de circulación, tomo I, apdos. 3.3–3.5 (RD 465/2025, anexo; págs. 48–59 del PDF)",
+      "url": "https://www.boe.es/boe/dias/2025/06/17/pdfs/BOE-A-2025-12199.pdf",
+      "checked": "2026-11-28"
+    }
+  ],
+  "kit": {
+    "caption": "¿Cuántas señales de prohibición te sabes? 🚫 Di el nombre antes de que salga el ✓ y comenta tu nota /24 👇 Guárdalo para repasar antes del teórico.",
+    "hashtags": [
+      "señalesdetrafico",
+      "teoricodgt",
+      "carnetdeconducir",
+      "autoescuela",
+      "examenteorico",
+      "dgt",
+      "permisob",
+      "aprenderaconducir"
+    ],
+    "pinned_comment": "Las dos que más se confunden 👀 R-100 «Circulación prohibida» (círculo blanco): ningún vehículo, en ningún sentido. R-101 «Entrada prohibida» (barra blanca): no puedes entrar por ahí. Y la R-308 prohíbe estacionar pero NO parar. Sígueme: la próxima son las de obligación 🔵",
+    "post_time": "domingo 18:00",
+    "sound": "Sonido tranquilo en tendencia (lo-fi) al 10 %; los ✓ ya marcan el ritmo."
+  }
+}

@@ -30,6 +30,9 @@ Add a line each time you verify something, so future runs know where to look. St
 | Date | Fact | Reference |
 |---|---|---|
 | 2026-11-28 | P-4 is officially «Glorieta»; P-20a «Paso para peatones», P-24a «Paso de animales en libertad (jabalíes)», P-35 «Trenzado» exist; S-28 is «Zona de estancia y juego». Don't claim any of them is "new" without checking the previous catalog | RD 465/2025 catálogo, tomo I |
+| 2026-11-28 | Where overtaking is prohibited, you may overtake cyclists (and mopeds, VMP, pedestrians, animals…) using the opposite lane if it's safe and their speed allows; this is one of the RGC exceptions to "never cross the solid line" | RGC art. 88.2 (text since 01/10/2026) + anexo I apdo. 4 M-2 |
+| 2026-11-28 | Overtaking cyclists: ≥ 1.5 m lateral distance; outside built-up areas, at least 20 km/h below the limit; a group of cyclists = one unit | RGC art. 85.4 (text since 01/10/2026) |
+| 2026-11-28 | R-308 prohibits parking but NOT stopping; R-307 prohibits both. R-100 = no vehicles in either direction; R-101 = no entry | Catálogo de señales, RD 465/2025 |
 | 2026-11-28 | A fixed red light prohibits passing; vehicles must not pass the light or the stop line | RGC anexo I 4.2.a |
 | 2026-11-28 | Green arrow: you may go that way whatever the other light, with caution, letting others pass | RGC anexo I 4.2.g |
 | 2026-11-28 | Black arrow on red/amber: limits that light's meaning to the arrow's movement | RGC anexo I 4.2.f |

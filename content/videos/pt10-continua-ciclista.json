@@ -1,0 +1,115 @@
+{
+  "id": "pt10-continua-ciclista",
+  "title": "Pregunta trampa #10 · ¿Cruzar la continua para adelantar a una bici?",
+  "format": "pregunta-trampa",
+  "theme": "light",
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3,
+      "tag": "Pregunta trampa #10 · DGT",
+      "lines": [
+        {
+          "text": "¿Cruzar la continua"
+        },
+        {
+          "text": "para adelantar",
+          "hl": true
+        },
+        {
+          "text": "…a un ciclista?",
+          "size": "s"
+        }
+      ],
+      "icon": "ciclista",
+      "stamp": "¿LEGAL?",
+      "footer": "Ojo: tiene trampa"
+    },
+    {
+      "type": "question",
+      "duration": 9,
+      "countdown": 5,
+      "text": "Carretera con **línea continua**. Delante, un ciclista muy lento. No viene nadie de frente. ¿Puedes adelantarle?",
+      "icon": "ciclista",
+      "options": [
+        "No: la continua no se cruza nunca",
+        "Sí, si es seguro y le dejas 1,5 m",
+        "Solo si el ciclista te hace una seña"
+      ]
+    },
+    {
+      "type": "reveal",
+      "duration": 7,
+      "correct": 1,
+      "verdict": "¡Sí puedes!",
+      "explain": "Donde está **prohibido adelantar**, puedes adelantar a ciclistas ocupando el carril contrario, si su velocidad lo permite y **sin ningún riesgo**.",
+      "source": "Art. 88.2 Reglamento General de Circulación"
+    },
+    {
+      "type": "explain",
+      "duration": 10,
+      "tag": "Cómo hacerlo bien",
+      "title": "Las ==4 condiciones==",
+      "items": [
+        {
+          "text": "Deja **al menos 1,5 m** de separación lateral",
+          "mark": "ok"
+        },
+        {
+          "text": "Fuera de poblado: **20 km/h menos** que el límite de la vía",
+          "mark": "ok"
+        },
+        {
+          "text": "Un **grupo de ciclistas** cuenta como uno solo",
+          "mark": "ok"
+        },
+        {
+          "text": "Si viene alguien de frente: **ni lo intentes**",
+          "mark": "x"
+        }
+      ],
+      "source": "Art. 85.4 y 88.2 RGC"
+    },
+    {
+      "type": "cta",
+      "duration": 4,
+      "text": "1 pregunta trampa al día y ==apruebas a la primera==",
+      "next": "Mañana: **Pregunta trampa #11**"
+    }
+  ],
+  "sources": [
+    {
+      "claim": "En un tramo con adelantamiento prohibido se puede adelantar a ciclistas ocupando el sentido contrario, tras cerciorarse de que no hay peligro y si su velocidad permite adelantarlos sin riesgo",
+      "ref": "RGC (RD 1428/2003), art. 88.2 — redacción vigente desde 01/10/2026 (RD 518/2026)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a88",
+      "checked": "2026-11-28"
+    },
+    {
+      "claim": "La marca longitudinal continua no se puede atravesar, excepto en los casos establecidos en el Reglamento General de Circulación",
+      "ref": "RGC, anexo I, apdo. 4 (marcas viales), marcas longitudinales continuas M-2.1 a M-2.3 — redacción RD 465/2025",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "checked": "2026-11-28"
+    },
+    {
+      "claim": "Separación lateral mínima de 1,5 m; fuera de poblado, reducir al menos 20 km/h respecto al límite; un grupo de ciclistas es una única unidad; prohibido adelantar poniendo en peligro a quien circula en sentido contrario",
+      "ref": "RGC, art. 85.4 — redacción vigente desde 01/10/2026 (RD 518/2026)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a85",
+      "checked": "2026-11-28"
+    }
+  ],
+  "kit": {
+    "caption": "¿Puedes cruzar la línea continua para adelantar a un ciclista? 🚴 Comenta A, B o C ANTES de ver la respuesta 👇 La respuesta te va a sorprender.",
+    "hashtags": [
+      "teoricodgt",
+      "carnetdeconducir",
+      "autoescuela",
+      "examenteorico",
+      "dgt",
+      "permisob",
+      "ciclistas",
+      "aprenderaconducir"
+    ],
+    "pinned_comment": "La respuesta es la B ✅ (art. 88.2 RGC). Pero solo si es seguro: 1,5 m de separación y, fuera de poblado, 20 km/h menos que el límite. Sígueme: mañana la #11 🚗",
+    "post_time": "martes o miércoles, 19:30"
+  }
+}
