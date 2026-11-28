@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Marchas render</title>
+<style>
+@font-face { font-family: "Lexend"; src: url("fonts/Lexend.ttf") format("truetype"); font-weight: 100 900; }
+@font-face { font-family: "Brush"; src: url("fonts/CaveatBrush.ttf") format("truetype"); }
+
+:root {
+  --bg: #F4F2EE; --paper: #FFFFFF; --ink: #1A2233; --muted: #6B7280;
+  --orange: #F28A30; --yellow: #FCE7A6; --pink: #F9C9D6; --pink-shadow: #F2A7BA;
+  --red: #E0394B; --mint: #CDEFD9; --blue: #CFE3FA; --green: #1F9D55; --green-soft: #D3F2DF;
+  --title-ink: #1A2233; --title-stroke: transparent;
+}
+.theme-sunset {
+  --bg: linear-gradient(180deg, #F6B26B 0%, #EE8350 38%, #C85A4E 70%, #6E3F5C 100%);
+  --title-ink: #FFFFFF; --title-stroke: #1A2233;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+body { font-family: "Lexend", "Inter", sans-serif; color: var(--ink); background: #F4F2EE; }
+#stage { position: absolute; inset: 0; background: var(--bg); overflow: hidden; }
+.theme-light #stage::after { /* soft paper vignette like the published covers */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0) 70%, rgba(26,34,51,.06) 100%);
+}
+
+/* persistent header (same on every scene, like the published series) */
+#header { position: absolute; top: 70px; left: 70px; right: 150px; display: flex; justify-content: space-between; align-items: flex-start; z-index: 5; }
+#header .brand { font-weight: 700; font-size: 30px; }
+#header .brand::after { content: ""; display: block; width: 150px; height: 7px; border-radius: 4px; background: var(--orange); margin-top: 12px; }
+#header .claim { font-size: 26px; color: var(--muted); font-weight: 500; }
+#header .claim::before { content: "●"; color: var(--ink); margin-right: 10px; font-size: 18px; vertical-align: 3px; }
+.theme-sunset #header .brand, .theme-sunset #header .claim, .theme-sunset #header .claim::before { color: #fff; }
+
+.scene { position: absolute; inset: 0; padding: 200px 90px 420px; display: flex; flex-direction: column; align-items: center; opacity: 0; }
+
+.tag { display: inline-block; background: #fff; border: 4px solid var(--ink); border-radius: 18px; padding: 12px 26px;
+  font-weight: 700; font-size: 30px; letter-spacing: .5px; text-transform: uppercase; box-shadow: 0 8px 0 var(--pink-shadow); transform: rotate(-2deg); }
+
+.lines { margin-top: 70px; text-align: center; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.line { font-weight: 600; font-size: 72px; line-height: 1.12; color: var(--title-ink);
+  -webkit-text-stroke: 3px var(--title-stroke); paint-order: stroke fill; }
+.line.s { font-size: 54px; font-weight: 500; }
+.line.xs { font-size: 34px; font-weight: 400; color: var(--muted); -webkit-text-stroke: 0; }
+.line.l { font-size: 96px; font-weight: 700; }
+.line.hl { position: relative; padding: 4px 22px; font-weight: 700; font-size: 96px; color: var(--ink); -webkit-text-stroke: 0; }
+.line.hl .mark { position: absolute; left: 0; top: 10%; height: 84%; background: var(--yellow); z-index: -1; border-radius: 6px; transform-origin: left center; width: 100%; }
+.line.hl { isolation: isolate; }
+
+.visual { position: relative; margin-top: 110px; width: 560px; height: 440px; display: flex; align-items: center; justify-content: center; }
+.visual svg.icon { width: 340px; height: 340px; }
+.stamp { position: absolute; right: -190px; top: -30px; font-family: "Brush", "Lexend", sans-serif; font-size: 78px; color: var(--red); background: var(--pink);
+  border: 5px solid var(--red); border-radius: 18px; padding: 2px 26px 6px; transform: rotate(9deg); white-space: nowrap; box-shadow: 0 6px 0 rgba(224,57,75,.25); }
+.footer { position: absolute; bottom: 330px; left: 0; right: 0; text-align: center; color: var(--red); font-weight: 700; font-size: 40px; }
+.theme-sunset .footer { color: #fff; -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+
+/* question / reveal */
+.qcard { margin-top: 40px; width: 100%; background: var(--paper); border: 4px solid var(--ink); border-radius: 34px; padding: 44px 46px; box-shadow: 0 12px 0 var(--ink); }
+.qtext { font-size: 52px; font-weight: 600; line-height: 1.22; text-align: left; }
+.qicon { float: right; width: 190px; height: 190px; margin: 0 0 10px 20px; }
+.options { margin-top: 44px; width: 100%; display: flex; flex-direction: column; gap: 26px; }
+.opt { display: flex; align-items: center; gap: 26px; background: var(--paper); border: 4px solid var(--ink); border-radius: 26px; padding: 22px 28px; box-shadow: 0 8px 0 var(--ink); font-size: 44px; font-weight: 500; line-height: 1.18; }
+.opt .k { flex: 0 0 86px; height: 86px; border: 4px solid var(--ink); border-radius: 18px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 50px; }
+.opt:nth-child(1) .k { background: var(--yellow); } .opt:nth-child(2) .k { background: var(--mint); }
+.opt:nth-child(3) .k { background: var(--pink); } .opt:nth-child(4) .k { background: var(--blue); }
+.opt.ok { background: var(--green-soft); border-color: var(--green); box-shadow: 0 8px 0 var(--green); }
+.opt.ok .k { background: var(--green); color: #fff; border-color: var(--green); }
+.opt.ko { opacity: .35; }
+.timer { margin-top: 46px; width: 100%; display: flex; align-items: center; gap: 24px; }
+.timer .bar { flex: 1; height: 26px; border: 4px solid var(--ink); border-radius: 20px; background: #fff; overflow: hidden; }
+.timer .fill { height: 100%; width: 100%; background: var(--orange); transform-origin: left center; }
+.timer .num { width: 96px; height: 96px; border-radius: 50%; border: 4px solid var(--ink); background: var(--yellow); font-weight: 800; font-size: 52px; display: flex; align-items: center; justify-content: center; }
+.prompt { margin-top: 26px; font-size: 36px; font-weight: 600; color: var(--muted); }
+.theme-sunset .prompt { color: #fff; }
+.explain { margin-top: 40px; width: 100%; background: var(--yellow); border: 4px solid var(--ink); border-radius: 26px; padding: 30px 36px; font-size: 42px; line-height: 1.28; font-weight: 500; }
+.explain b { font-weight: 700; }
+.source { margin-top: 22px; font-size: 28px; color: var(--muted); font-weight: 500; text-align: center; }
+.theme-sunset .source { color: #fff; }
+.verdict { margin-top: 60px; font-family: "Brush", sans-serif; font-size: 110px; color: var(--green); transform: rotate(-3deg); }
+.verdict.bad { color: var(--red); }
+
+/* explain / list */
+.h2 { margin-top: 70px; font-size: 76px; font-weight: 700; text-align: center; line-height: 1.12; color: var(--title-ink); -webkit-text-stroke: 3px var(--title-stroke); paint-order: stroke fill; }
+.h2 .hlw, .cta-big .hlw { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.h2 .hlw { background: var(--yellow); padding: 0 16px; border-radius: 6px; color: var(--ink); -webkit-text-stroke: 0; }
+.items { margin-top: 56px; width: 100%; display: flex; flex-direction: column; gap: 24px; }
+.item { display: flex; gap: 26px; align-items: flex-start; background: var(--paper); border: 4px solid var(--ink); border-radius: 24px; padding: 24px 30px; box-shadow: 0 8px 0 var(--ink); font-size: 42px; line-height: 1.24; font-weight: 500; }
+.item .n { flex: 0 0 72px; height: 72px; border-radius: 50%; border: 4px solid var(--ink); background: var(--yellow); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 38px; }
+.item .n.x { background: var(--pink); color: var(--red); }
+.item .n.ok { background: var(--green-soft); color: var(--green); }
+.item .n.lie { background: var(--pink); color: var(--red); }
+.item b { font-weight: 700; }
+
+/* cta */
+.cta-big { margin-top: 120px; font-size: 84px; font-weight: 700; text-align: center; line-height: 1.12; color: var(--title-ink); -webkit-text-stroke: 3px var(--title-stroke); paint-order: stroke fill; }
+.cta-big .hlw { background: var(--yellow); padding: 0 16px; border-radius: 6px; color: var(--ink); -webkit-text-stroke: 0; }
+.logo { margin-top: 80px; width: 260px; height: 260px; }
+.follow { margin-top: 60px; background: var(--red); color: #fff; font-weight: 700; font-size: 52px; border-radius: 22px; padding: 26px 70px; border: 4px solid var(--ink); box-shadow: 0 10px 0 var(--ink); }
+.next { margin-top: 56px; font-size: 40px; font-weight: 600; text-align: center; background: #fff; border: 4px dashed var(--ink); border-radius: 20px; padding: 18px 30px; }
+.handle { margin-top: 36px; font-size: 36px; font-weight: 600; color: var(--muted); }
+.theme-sunset .handle { color: #fff; }
+.hidden-measure { visibility: hidden; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="header"><div class="brand"></div><div class="claim"></div></div></div>
+<script src="icons.js"></script>
+<script>
+/* ---------- tiny deterministic animation engine ---------- */
+const anims = []; const sceneSpans = []; const sfx = []; const tickers = [];
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = {
+  out: t => 1 - Math.pow(1 - t, 3),
+  back: t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
+  lin: t => t,
+};
+const KINDS = {
+  rise:  (el, p, base) => { const e = ease.out(p); el.style.opacity = e; el.style.transform = `${base} translateY(${(1 - e) * 60}px)`; },
+  pop:   (el, p, base) => { const e = ease.back(p); el.style.opacity = clamp(p * 2); el.style.transform = `${base} scale(${0.55 + 0.45 * e})`; },
+  stamp: (el, p, base) => { const e = ease.out(p); el.style.opacity = clamp(p * 3); el.style.transform = `${base} scale(${1.9 - 0.9 * e})`; },
+  fade:  (el, p, base) => { el.style.opacity = ease.out(p); },
+  wipe:  (el, p, base) => { el.style.transform = `scaleX(${ease.out(p)})`; },
+  left:  (el, p, base) => { const e = ease.out(p); el.style.opacity = e; el.style.transform = `${base} translateX(${(1 - e) * -80}px)`; },
+};
+function anim(el, kind, start, dur = 0.45, sound) {
+  const ct = getComputedStyle(el).transform;
+  const base = (el.style.transform || (ct && ct !== 'none' ? ct : '')).trim();
+  anims.push({ el, kind, start, dur, base });
+  KINDS[kind](el, 0, base);
+  if (sound) sfx.push({ t: start, kind: sound });
+}
+function seek(t) {
+  for (const s of sceneSpans) {
+    const fin = clamp((t - s.start) / 0.18), fout = s.last ? 1 : clamp((s.end - t) / 0.18);
+    s.el.style.opacity = Math.min(fin, fout);
+    s.el.style.visibility = (t >= s.start - 0.01 && t <= s.end + 0.01) ? 'visible' : 'hidden';
+  }
+  for (const a of anims) KINDS[a.kind](a.el, clamp((t - a.start) / a.dur), a.base);
+  for (const f of tickers) f(t);
+}
+
+/* ---------- helpers ---------- */
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// **bold** and ==highlight== inline markup
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/==(.+?)==/g, '<span class="hlw">$1</span>');
+function icon(name, cls = 'icon') {
+  if (/^speed:/.test(name)) { const w = h('div'); w.innerHTML = speedIcon(name.slice(6)); const s = w.firstElementChild; s.classList.add(...cls.split(' ')); return s; }
+  const fn = ICONS[name] || null;
+  if (fn) { const w = h('div'); w.innerHTML = typeof fn === 'function' ? fn() : fn; const s = w.firstElementChild; s.classList.add(...cls.split(' ')); return s; }
+  // fallback: any emoji / short text
+  const d = h('div', cls); d.style.cssText = 'font-size:260px;line-height:1;display:flex;align-items:center;justify-content:center'; d.textContent = name; return d;
+}
+function speedIcon(n) { return `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#E0394B" stroke-width="22"/><text x="100" y="${String(n).length > 2 ? 124 : 128}" text-anchor="middle" font-family="Lexend" font-weight="800" font-size="${String(n).length > 2 ? 66 : 82}" fill="#1A2233">${n}</text></svg>`; }
+function fit(el, maxH, minPx = 26) { // shrink font until it fits
+  let fs = parseFloat(getComputedStyle(el).fontSize);
+  while (el.scrollHeight > maxH && fs > minPx) { fs -= 2; el.style.fontSize = fs + 'px'; }
+}
+
+/* ---------- scene builders ---------- */
+let lastQuestion = null;
+const B = {
+  hook(sc, s, t0) {
+    if (s.tag) { const tg = h('div', 'tag', esc(s.tag)); sc.append(tg); anim(tg, 'pop', t0 + 0.05, 0.45, 'pop'); }
+    const L = h('div', 'lines'); sc.append(L);
+    (s.lines || []).forEach((ln, i) => {
+      const o = typeof ln === 'string' ? { text: ln } : ln;
+      const e = h('div', 'line' + (o.hl ? ' hl' : '') + (o.size ? ' ' + o.size : ''), esc(o.text));
+      L.append(e);
+      const at = t0 + 0.25 + i * 0.28;
+      if (o.hl) { const m = h('span', 'mark'); e.prepend(m); anim(e, 'pop', at, 0.4); anim(m, 'wipe', at + 0.15, 0.35); }
+      else anim(e, 'rise', at, 0.4);
+    });
+    const V = h('div', 'visual'); sc.append(V);
+    if (s.icon) { const ic = icon(s.icon); V.append(ic); anim(ic, 'pop', t0 + 0.9, 0.5); }
+    if (s.stamp) { const st = h('div', 'stamp', esc(s.stamp)); V.append(st); anim(st, 'stamp', t0 + 1.35, 0.3, 'stamp'); }
+    if (s.footer) { const f = h('div', 'footer', esc(s.footer)); sc.append(f); anim(f, 'fade', t0 + 1.6, 0.4); }
+  },
+  question(sc, s, t0, dur) {
+    lastQuestion = s;
+    if (s.tag) { const tg = h('div', 'tag', esc(s.tag)); sc.append(tg); anim(tg, 'fade', t0, 0.3); }
+    const card = h('div', 'qcard'); sc.append(card);
+    if (s.icon) card.append(icon(s.icon, 'qicon'));
+    const q = h('div', 'qtext', md(s.text)); card.append(q); anim(card, 'rise', t0 + 0.1, 0.4, 'whoosh');
+    const O = h('div', 'options'); sc.append(O);
+    (s.options || []).forEach((txt, i) => {
+      const o = h('div', 'opt', `<div class="k">${'ABCD'[i]}</div><div>${md(txt)}</div>`); O.append(o);
+      anim(o, 'left', t0 + 0.6 + i * 0.22, 0.35, 'pop');
+    });
+    const cd = s.countdown ?? 5;
+    if (cd > 0) {
+      const T = h('div', 'timer', '<div class="num"></div><div class="bar"><div class="fill"></div></div>'); sc.append(T);
+      const num = T.querySelector('.num'), fill = T.querySelector('.fill');
+      const cs = t0 + dur - cd - 0.15; anim(T, 'fade', cs - 0.3, 0.3);
+      for (let k = 0; k < cd; k++) sfx.push({ t: cs + k, kind: 'tick' });
+      tickers.push(t => { const left = clamp(cd - (t - cs), 0, cd); num.textContent = Math.ceil(left) || 0; fill.style.transform = `scaleX(${left / cd})`; });
+    }
+    if (s.prompt !== '') { const p = h('div', 'prompt', esc(s.prompt || '💬 Comenta tu respuesta')); sc.append(p); anim(p, 'fade', t0 + 1.4, 0.4); }
+    // keep the card readable: shrink long questions
+    requestAnimationFrame(() => fit(q, s.icon ? 520 : 470));
+  },
+  reveal(sc, s, t0) {
+    const src = s.options ? s : (lastQuestion || {});
+    const O = h('div', 'options'); O.style.marginTop = '20px'; sc.append(O);
+    (src.options || []).forEach((txt, i) => {
+      const o = h('div', 'opt', `<div class="k">${'ABCD'[i]}</div><div>${md(txt)}</div>`); O.append(o);
+      const ok = i === s.correct;
+      tickers.push(t => { o.classList.toggle('ok', ok && t >= t0 + 0.5); o.classList.toggle('ko', !ok && t >= t0 + 0.5); });
+    });
+    sfx.push({ t: t0 + 0.5, kind: 'ding' });
+    if (s.verdict) { const v = h('div', 'verdict' + (s.verdictBad ? ' bad' : ''), esc(s.verdict)); sc.append(v); anim(v, 'stamp', t0 + 0.55, 0.3); }
+    if (s.explain) { const e = h('div', 'explain', md(s.explain)); sc.append(e); anim(e, 'rise', t0 + 1.0, 0.45, 'whoosh'); requestAnimationFrame(() => fit(e, 520)); }
+    if (s.source) { const so = h('div', 'source', '📘 ' + esc(s.source)); sc.append(so); anim(so, 'fade', t0 + 1.5, 0.4); }
+  },
+  explain(sc, s, t0, dur) { // title + bullets that appear one by one
+    if (s.tag) { const tg = h('div', 'tag', esc(s.tag)); sc.append(tg); anim(tg, 'pop', t0, 0.4); }
+    const t = h('div', 'h2', md(s.title || '')); sc.append(t); anim(t, 'rise', t0 + 0.15, 0.4);
+    const I = h('div', 'items'); sc.append(I);
+    const items = s.items || s.bullets || [];
+    const gap = s.stagger ?? Math.min(1.6, Math.max(0.5, (dur - 1.5) / Math.max(1, items.length)));
+    items.forEach((it, i) => {
+      const o = typeof it === 'string' ? { text: it } : it;
+      const mark = o.mark === 'x' ? '✕' : o.mark === 'ok' ? '✓' : o.mark === 'lie' ? '✕' : (o.mark ?? (s.numbered === false ? '•' : i + 1));
+      const cls = o.mark === 'x' || o.mark === 'lie' ? 'n x' : o.mark === 'ok' ? 'n ok' : 'n';
+      const e = h('div', 'item', `<div class="${cls}">${esc(mark)}</div><div>${md(o.text)}</div>`); I.append(e);
+      anim(e, 'left', t0 + 0.7 + i * gap, 0.4, 'pop');
+    });
+    if (s.icon) { const V = h('div', 'visual'); V.style.height = '300px'; const ic = icon(s.icon); ic.style.width = ic.style.height = '260px'; V.append(ic); sc.append(V); anim(ic, 'pop', t0 + 0.5, 0.5); }
+    if (s.source) { const so = h('div', 'source', '📘 ' + esc(s.source)); sc.append(so); anim(so, 'fade', t0 + 0.8, 0.4); }
+    requestAnimationFrame(() => fit(I, s.icon ? 760 : 1060));
+  },
+  cta(sc, s, t0) {
+    const b = h('div', 'cta-big', md(s.text || 'Sígueme y ==apruebas== el teórico a la primera')); sc.append(b); anim(b, 'rise', t0 + 0.1, 0.45);
+    const lg = icon('logo', 'logo'); sc.append(lg); anim(lg, 'pop', t0 + 0.45, 0.5, 'pop');
+    const f = h('div', 'follow', esc(s.button || '+ Seguir')); sc.append(f); anim(f, 'pop', t0 + 0.8, 0.45, 'ding');
+    if (s.next) { const n = h('div', 'next', md(s.next)); sc.append(n); anim(n, 'rise', t0 + 1.2, 0.45); }
+    const hd = h('div', 'handle', '@' + esc(window.__BRAND__.handle)); sc.append(hd); anim(hd, 'fade', t0 + 1.4, 0.4);
+  },
+};
+
+/* ---------- build ---------- */
+async function build(spec, brand) {
+  window.__BRAND__ = brand;
+  document.body.className = 'theme-' + (spec.theme || 'light');
+  document.querySelector('#header .brand').textContent = spec.header?.left ?? brand.headerLeft;
+  document.querySelector('#header .claim').textContent = spec.header?.right ?? brand.headerRight;
+  const stage = document.getElementById('stage');
+  let t = 0;
+  spec.scenes.forEach((s, i) => {
+    const dur = s.duration ?? { hook: 3, question: 8, reveal: 6, explain: 7, cta: 4 }[s.type] ?? 5;
+    const sc = h('div', 'scene'); stage.append(sc);
+    if (!B[s.type]) throw new Error('Unknown scene type: ' + s.type);
+    B[s.type](sc, s, t, dur);
+    sceneSpans.push({ el: sc, start: t, end: t + dur, last: i === spec.scenes.length - 1, type: s.type });
+    t += dur;
+  });
+  await document.fonts.ready;
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  seek(0);
+  return { duration: t, scenes: sceneSpans.map(s => ({ type: s.type, start: s.start, end: s.end })), sfx };
+}
+window.build = build; window.seek = seek;
+</script>
+</body>
+</html>

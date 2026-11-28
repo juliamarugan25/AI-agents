@@ -1,0 +1,59 @@
+---
+name: marchas-tiktok
+description: Creates TikTok videos for the @marchasteorico channel (Spanish driving-theory exam, permiso B). It picks topics, checks every rule against the BOE/DGT, writes video specs, renders 1080x1920 MP4s with the channel's look and writes a publishing kit. Use it when asked for new Marchas/TikTok videos, a week of content, a video about a traffic rule, or to update the channel's view stats. Triggers: "marchas", "vídeo tiktok", "pregunta trampa", "teórico", "contenido para la semana".
+---
+
+# Marchas TikTok content
+
+Goal: get people preparing the Spanish theory exam (teórico, permiso B) to **watch to the end, comment and follow**. The bio promise is *"Sácate el teórico en solo 1 semana practicando con nosotros"*. Every video has to deliver on that promise and give viewers a reason to come back tomorrow.
+
+Accuracy comes before reach. A wrong rule costs a learner their exam and the channel its credibility. **Never** render a rule you have not verified in the current consolidated BOE text or on an official DGT page during this run.
+
+## Commands
+
+The request can be free text. Map it to one of these:
+
+| Request | What to do |
+|---|---|
+| `generate [N]` (default 3) / "haz vídeos" | Full pipeline below, N new videos |
+| `video sobre <tema>` | Full pipeline, 1 video on that topic |
+| `week` / "plan de la semana" | Write `content/plan-YYYY-WW.md` with 7 ideas (format, hook, rule, source to check), no rendering |
+| `stats` + pasted numbers or screenshot | Update `views` in `content/catalog.csv`, then rewrite the "What is working" section of [references/growth.md](references/growth.md) |
+| `render <id>` | `node renderer/render.mjs content/videos/<id>.json` |
+
+## Pipeline (generate)
+
+1. **Read the state.** Read `content/catalog.csv` (what is published, views, next series numbers) and [references/growth.md](references/growth.md) (what performs). Never repeat a topic+format pair that is already in the catalog.
+2. **Pick the mix.** For N videos, follow the format weights in growth.md. Default for 3: two `pregunta-trampa`, plus one of `reto` / `lista` / `explicacion`. Prefer everyday situations where most people's intuition is wrong.
+3. **Verify the rule** (mandatory, see [references/legal.md](references/legal.md)):
+   - Fetch the consolidated text (`https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514` for the RGC, `id=BOE-A-2015-11722` for the LSV). Use the DGT site for fines, points and procedures.
+   - Find the exact article or annex section. **Articles were renumbered by RD 465/2025**: traffic-light meanings, for example, are now in anexo I, apdo. 4, not art. 146. Check for later changes too (RD 518/2026 took effect on 01/10/2026).
+   - Write each claim shown on screen into `sources[]` with `ref`, `url` and `checked` (today's date).
+   - If you cannot reach or confirm the source, **drop the topic**. Do not render from memory.
+   - Never invent statistics ("el 80 % falla"). Only use numbers from an official source, and cite it.
+4. **Write the spec** in `content/videos/<id>.json`, following [references/spec.md](references/spec.md) and the format templates in [references/formats.md](references/formats.md). Ids follow the catalog convention: `pt10-…`, `reto-…`, `lista-…`, `exp-…`.
+5. **Validate and preview.** Run `node renderer/validate.mjs content/videos/<id>.json`, then `node renderer/render.mjs content/videos/<id>.json --preview`. **Look at** `out/<id>/contact.jpg` and `out/<id>/cover.jpg` with the Read tool. Check that:
+   - the cover reads in under 1 second, with a big hook and the highlighted key phrase, because the profile grid shows it;
+   - no text is clipped and nothing overlaps the stamp or icon;
+   - the correct option is the one the source supports.
+   Fix the spec and preview again until it is clean.
+6. **Render** the MP4: `node renderer/render.mjs content/videos/<id>.json`. This takes about 50 s per 30 s of video.
+7. **Log it.** Append a row to `content/catalog.csv` with `status=draft` and empty views, and bump the series number.
+8. **Report.** For each video, give the hook, the correct answer, the sources checked and the path to `out/<id>/`. Say plainly if anything was dropped and why.
+
+## Copy rules (Spanish, España)
+
+- Tú form, short sentences, ≤ 12 words per line on screen, ≤ 3 lines in the hook.
+- Hook = a challenge or a doubt, never a statement: *"¿La aciertas a la primera?"*, *"¿Girar a la derecha en rojo?"*, *"3 preguntas, 3 segundos"*.
+- The highlighted (`hl`) line holds the 2–4 words that carry the doubt.
+- Stamp: one short emotional word in caps with question marks (*¿SEGURO?*, *¿PARAS?*, *¿LEGAL?*).
+- Wrong options must be **plausible**: the common mistake, the one that "sounds legal". No joke options, except at most one per video.
+- Always reveal, and always explain *why*, citing the norm on screen (`source`).
+- End with the CTA scene: the follow reason plus a concrete next episode (*"Mañana: Pregunta trampa #10"*).
+- Neutral Spanish that also works for the Latin American audience. Where it helps, add one line comparing Spain with LatAm or the US: that segment converts well.
+
+## Things not to do
+
+- Do not copy other creators' videos, sounds or exact phrasing. Do not use DGT logos or present the channel as official.
+- No fear-mongering or gore in the awareness videos. Use real statistics with their source.
+- Do not publish to TikTok automatically. Julia reviews the PR, downloads the MP4 and posts it with a trending sound (see the kit).

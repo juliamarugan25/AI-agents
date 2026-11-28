@@ -1,0 +1,119 @@
+{
+  "id": "pt09-derecha-en-rojo",
+  "format": "pregunta-trampa",
+  "theme": "light",
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3,
+      "tag": "Pregunta trampa #9 · DGT",
+      "lines": [
+        {
+          "text": "¿Girar a la derecha"
+        },
+        {
+          "text": "en rojo?",
+          "hl": true
+        },
+        {
+          "text": "…si no viene nadie",
+          "size": "s"
+        }
+      ],
+      "icon": "semaforo",
+      "stamp": "¿SEGURO?",
+      "footer": "Ojo: tiene trampa"
+    },
+    {
+      "type": "question",
+      "duration": 8,
+      "countdown": 5,
+      "text": "Semáforo en **rojo fijo**. Quieres girar a la derecha y no viene nadie. ¿Qué haces?",
+      "icon": "semaforo",
+      "options": [
+        "Giro: si no hay peatones, se puede",
+        "Paro y espero a que se ponga verde",
+        "Giro, pero tocando el claxon"
+      ]
+    },
+    {
+      "type": "reveal",
+      "duration": 6,
+      "correct": 1,
+      "verdict": "¡Esperas!",
+      "explain": "El rojo fijo **prohíbe pasar**, también para girar a la derecha. En España no existe el «giro en rojo» de EE. UU.",
+      "source": "RGC, anexo I, apdo. 4.2.a (texto vigente BOE)"
+    },
+    {
+      "type": "explain",
+      "duration": 9,
+      "tag": "La trampa",
+      "title": "¿Cuándo ==SÍ== puedes girar?",
+      "items": [
+        {
+          "text": "**Flecha verde** encendida: giras aunque haya rojo, con precaución",
+          "mark": "ok"
+        },
+        {
+          "text": "**Ámbar intermitente**: pasas extremando la precaución y cediendo el paso",
+          "mark": "ok"
+        },
+        {
+          "text": "**Flecha negra sobre rojo**: ese giro está prohibido",
+          "mark": "x"
+        },
+        {
+          "text": "¿Vienes de EE. UU. o Latinoamérica? Aquí el rojo es rojo 🚦"
+        }
+      ],
+      "source": "RGC, anexo I, apdo. 4.2 d), f) y g)"
+    },
+    {
+      "type": "cta",
+      "duration": 4,
+      "text": "1 pregunta trampa al día y ==apruebas a la primera==",
+      "next": "Mañana: **Pregunta trampa #10**"
+    }
+  ],
+  "sources": [
+    {
+      "claim": "La luz roja no intermitente prohíbe el paso: no se puede rebasar el semáforo ni la línea de detención",
+      "ref": "RD 1428/2003 (RGC), anexo I, apdo. 4.2.a — redacción RD 465/2025",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "checked": "2026-11-28"
+    },
+    {
+      "claim": "Flecha verde: se puede tomar esa dirección cualquiera que sea la otra luz encendida, con precaución y dejando pasar",
+      "ref": "RGC, anexo I, apdo. 4.2.g",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "checked": "2026-11-28"
+    },
+    {
+      "claim": "Flecha negra sobre luz roja: limita el rojo al movimiento de la flecha",
+      "ref": "RGC, anexo I, apdo. 4.2.f",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "checked": "2026-11-28"
+    },
+    {
+      "claim": "Ámbar intermitente: extremar la precaución y, en su caso, ceder el paso",
+      "ref": "RGC, anexo I, apdo. 4.2.d (redacción vigente desde 01/10/2026, RD 518/2026)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "checked": "2026-11-28"
+    }
+  ],
+  "kit": {
+    "caption": "¿Girarías a la derecha en rojo si no viene nadie? 🚦 Mucha gente falla esta en el teórico. Comenta A, B o C ANTES de ver la respuesta 👇",
+    "hashtags": [
+      "teoricodgt",
+      "carnetdeconducir",
+      "autoescuela",
+      "examenteorico",
+      "dgt",
+      "permisob",
+      "aprenderaconducir",
+      "fyp"
+    ],
+    "pinned_comment": "La respuesta es la B ✅ Sígueme: cada día una pregunta trampa nueva y en 1 semana te sabes el teórico 🚗",
+    "post_time": "martes o miércoles, 19:30"
+  }
+}

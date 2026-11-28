@@ -1,0 +1,54 @@
+# Renders every new or changed video spec and attaches the MP4s, covers and
+# publishing kits to the run (Actions tab → run → Artifacts).
+name: Render videos
+
+on:
+  pull_request:
+    paths: ["content/videos/**", "renderer/**"]
+  push:
+    branches: [main]
+    paths: ["content/videos/**"]
+  workflow_dispatch:
+    inputs:
+      specs:
+        description: "Specs to render, space-separated (empty = all)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup-renderer
+      - name: Pick specs
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            SPECS="${{ inputs.specs }}"; [ -z "$SPECS" ] && SPECS=$(ls content/videos/*.json | tr '\n' ' ')
+          elif [ "${{ github.event_name }}" = "pull_request" ]; then
+            SPECS=$(scripts/changed-specs.sh "origin/${{ github.base_ref }}" | tr '\n' ' ')
+            # renderer-only change: render the newest spec as a smoke test
+            [ -z "$SPECS" ] && SPECS=$(ls -t content/videos/*.json | head -1)
+          else
+            SPECS=$(git diff --name-only --diff-filter=AM "${{ github.event.before }}" HEAD -- 'content/videos/*.json' 2>/dev/null | tr '\n' ' ' || true)
+          fi
+          echo "specs=$SPECS" >> "$GITHUB_OUTPUT"
+          echo "Rendering: $SPECS"
+      - name: Validate
+        if: steps.pick.outputs.specs != ''
+        run: node renderer/validate.mjs ${{ steps.pick.outputs.specs }}
+      - name: Render
+        if: steps.pick.outputs.specs != ''
+        run: node renderer/render.mjs ${{ steps.pick.outputs.specs }} --out out
+      - uses: actions/upload-artifact@v4
+        if: steps.pick.outputs.specs != ''
+        with:
+          name: marchas-videos-${{ github.run_number }}
+          path: out/
+          retention-days: 30

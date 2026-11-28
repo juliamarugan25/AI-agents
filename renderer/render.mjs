@@ -1,0 +1,135 @@
+#!/usr/bin/env node
+// Renders Marchas video specs (content/videos/*.json) to vertical 1080x1920 MP4s.
+//
+//   node renderer/render.mjs content/videos/pt09.json [more.json ...] [options]
+//
+// Options:
+//   --out DIR      output folder (default: out)
+//   --fps N        frames per second (default: 30)
+//   --preview      only export stills + contact sheet (fast QA, no MP4)
+//   --no-sfx       silent video (add a trending sound inside TikTok instead)
+//
+// Output per spec, in OUT/<id>/: <id>.mp4, cover.jpg, contact.jpg, kit.md
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { dirname, join, resolve, basename } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { validate } from './validate.mjs';
+import { synthSfx } from './sfx.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const args = process.argv.slice(2);
+const opt = (name, def) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : def; };
+const flag = name => args.includes(name);
+const files = args.filter((a, i) => a.endsWith('.json') && !['--out', '--fps'].includes(args[i - 1]));
+const OUT = resolve(opt('--out', 'out'));
+const FPS = Number(opt('--fps', 30));
+const PREVIEW = flag('--preview');
+const SFX = !flag('--no-sfx');
+const brand = JSON.parse(readFileSync(join(HERE, 'brand.json'), 'utf8'));
+
+if (!files.length) { console.error('Usage: node renderer/render.mjs <spec.json>... [--out out] [--preview] [--no-sfx]'); process.exit(1); }
+
+function run(cmd, argv, input) {
+  return new Promise((res, rej) => {
+    const p = spawn(cmd, argv, { stdio: [input ? 'pipe' : 'ignore', 'ignore', 'pipe'] });
+    let err = ''; p.stderr.on('data', d => { err += d; });
+    p.on('close', c => (c === 0 ? res() : rej(new Error(`${cmd} exited ${c}\n${err.slice(-2000)}`))));
+    if (input) input(p.stdin);
+  });
+}
+
+async function renderOne(browser, file) {
+  const spec = JSON.parse(readFileSync(file, 'utf8'));
+  const problems = validate(spec);
+  if (problems.length) throw new Error(`${file} is not valid:\n - ${problems.join('\n - ')}`);
+  const dir = join(OUT, spec.id); mkdirSync(dir, { recursive: true });
+
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  page.on('pageerror', e => console.error('  page error:', e.message));
+  await page.goto(pathToFileURL(join(HERE, 'template.html')).href);
+  const info = await page.evaluate(([s, b]) => window.build(s, b), [spec, brand]);
+  const total = info.duration;
+  const shot = async (t, path, type = 'jpeg') => {
+    await page.evaluate(x => window.seek(x), t);
+    return page.screenshot(path ? { path, type, ...(type === 'jpeg' ? { quality: 92 } : {}) } : { type: 'jpeg', quality: 92 });
+  };
+
+  // Cover = the hook fully built (TikTok profile grid shows this frame).
+  const hook = info.scenes.find(s => s.type === 'hook') || info.scenes[0];
+  await shot(Math.min(hook.end - 0.2, hook.start + 2.4), join(dir, 'cover.jpg'));
+
+  // Contact sheet: last settled frame of every scene, for visual QA.
+  const stills = [];
+  for (const [i, s] of info.scenes.entries()) {
+    const p = join(dir, `still-${i + 1}.jpg`); await shot(Math.max(s.start, s.end - 0.25), p); stills.push(p);
+  }
+  await run('ffmpeg', ['-y', '-loglevel', 'error', ...stills.flatMap(p => ['-i', p]),
+    '-filter_complex', `${stills.map((_, i) => `[${i}]scale=360:640[s${i}]`).join(';')};${stills.map((_, i) => `[s${i}]`).join('')}hstack=inputs=${stills.length}`,
+    '-q:v', '3', join(dir, 'contact.jpg')]);
+  stills.forEach(p => rmSync(p));
+
+  writeFileSync(join(dir, 'kit.md'), kit(spec, total));
+
+  if (!PREVIEW) {
+    const frames = Math.round(total * FPS);
+    const audio = join(dir, 'sfx.wav');
+    if (SFX) writeFileSync(audio, synthSfx(info.sfx, total));
+    const mp4 = join(dir, `${spec.id}.mp4`);
+    const t0 = Date.now();
+    await run('ffmpeg', ['-y', '-loglevel', 'error',
+      '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
+      ...(SFX ? ['-i', audio, '-c:a', 'aac', '-b:a', '160k'] : []),
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(FPS),
+      '-movflags', '+faststart', '-t', total.toFixed(3), mp4],
+    async stdin => {
+      for (let f = 0; f < frames; f++) {
+        const buf = await shot(f / FPS);
+        if (!stdin.write(buf)) await new Promise(r => stdin.once('drain', r));
+        if (f % (FPS * 5) === 0) process.stdout.write(`  ${spec.id}: ${Math.round((f / frames) * 100)}%\r`);
+      }
+      stdin.end();
+    });
+    if (SFX) rmSync(audio);
+    console.log(`  ${spec.id}: ${total.toFixed(1)}s video in ${((Date.now() - t0) / 1000).toFixed(0)}s → ${mp4}`);
+  } else {
+    console.log(`  ${spec.id}: preview (${total.toFixed(1)}s) → ${join(dir, 'contact.jpg')}`);
+  }
+  await page.close();
+}
+
+function kit(spec, total) {
+  const k = spec.kit || {};
+  const tags = (k.hashtags || []).map(t => (t.startsWith('#') ? t : '#' + t)).join(' ');
+  return `# ${spec.id} — kit de publicación
+
+**Formato:** ${spec.format} · **Duración:** ${total.toFixed(1)} s · **Publicar:** ${k.post_time || 'mar–jue 19:00–21:00 o domingo tarde'}
+
+## Descripción (copiar y pegar)
+${k.caption || ''}
+
+${tags}
+
+## Comentario fijado
+${k.pinned_comment || ''}
+
+## Texto de portada
+${k.cover_text || '(la portada es el primer gancho: cover.jpg)'}
+
+## Sonido
+${k.sound || 'Añade un sonido en tendencia desde TikTok al 5–10 % de volumen; los efectos del vídeo ya marcan el ritmo.'}
+
+## Fuentes verificadas
+${(spec.sources || []).map(s => `- ${s.claim} → ${s.ref}${s.url ? ` (${s.url})` : ''}${s.checked ? ` · comprobado ${s.checked}` : ''}`).join('\n')}
+`;
+}
+
+const browser = await chromium.launch();
+let failed = 0;
+for (const f of files) {
+  try { console.log(`Rendering ${basename(f)}`); await renderOne(browser, f); }
+  catch (e) { failed++; console.error(`✗ ${f}\n${e.message}`); }
+}
+await browser.close();
+process.exit(failed ? 1 : 0);

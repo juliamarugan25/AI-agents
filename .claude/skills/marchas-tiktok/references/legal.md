@@ -1,0 +1,34 @@
+# Legal verification protocol
+
+Every rule, number, fine or point value that appears **on screen or in the caption** must be checked in this run against an official source, and recorded in the spec's `sources[]`.
+
+## Official sources (in order of authority)
+| What | Where |
+|---|---|
+| Driving rules, signs, traffic lights, priority, overtaking, speed | Reglamento General de Circulación (RD 1428/2003), consolidated text: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514 |
+| Infractions, fines, points, alcohol sanctions | Ley sobre Tráfico y Seguridad Vial (RDL 6/2015): https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722 (points: anexo II) |
+| Licences, exam, canje | Reglamento General de Conductores (RD 818/2009): https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481 and https://sede.dgt.gob.es |
+| Official explanations, statistics, campaigns | https://www.dgt.es and https://revista.dgt.es |
+
+Blogs, autoescuela sites and other TikTokers are **not** sources. Use them for ideas only.
+
+## How to check
+1. Fetch the consolidated BOE text. It is a large HTML page. Extract the relevant block (for example, search for "luz roja no intermitente"), not the whole page.
+2. Read the **current wording** ("Última actualización…") and the change notes under the article. Take into account amendments that take effect at a later date.
+3. Quote the exact reference in `ref` (article and apartado, or anexo and apdo.) and set `checked` to today's date.
+4. If the screen copy simplifies the rule, make sure the simplification is still true in every exam scenario. If it is not, add the exception to the explain scene.
+
+## Known traps (from past checks; still re-verify every time)
+- **RD 465/2025 (in force 01/07/2025) renumbered and rewrote parts of the RGC.** Traffic-light meanings are in **anexo I, apdo. 4** (4.2: circular lights for vehicles); art. 143 only lists the types. Art. 146 is now "Señales de indicación". Old citations from autoescuela material are often wrong.
+- **RD 518/2026** amended the RGC with effect from **01/10/2026**, including anexo I 4.2.d (flashing amber) and the rules for emergency lanes in traffic jams, passing immobilised vehicles and cyclist distance. Covered in VIDEO-16.
+- The **20 km/h reduction when overtaking cyclists only applies outside built-up areas** (fuera de poblado). VIDEO-6 and VIDEO-11 had to be corrected for this.
+- There is no "right turn on red" in Spain. The green arrow (4.2.g) and flashing amber (4.2.d) are what allow you to proceed. A black arrow on red (4.2.f) restricts that movement.
+
+## Verified facts log
+Add a line each time you verify something, so future runs know where to look. Still re-check before reuse.
+| Date | Fact | Reference |
+|---|---|---|
+| 2026-11-28 | A fixed red light prohibits passing; vehicles must not pass the light or the stop line | RGC anexo I 4.2.a |
+| 2026-11-28 | Green arrow: you may go that way whatever the other light, with caution, letting others pass | RGC anexo I 4.2.g |
+| 2026-11-28 | Black arrow on red/amber: limits that light's meaning to the arrow's movement | RGC anexo I 4.2.f |
+| 2026-11-28 | Flashing amber: take extra care and, where applicable, give way | RGC anexo I 4.2.d (text in force since 01/10/2026) |

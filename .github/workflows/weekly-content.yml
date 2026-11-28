@@ -1,0 +1,98 @@
+# Every Sunday, Claude uses the marchas-tiktok skill to create new videos
+# (verifying each rule in the BOE/DGT), renders them and opens a pull request
+# for review. Nothing is published to TikTok automatically.
+#
+# Setup (once): add the repository secret ANTHROPIC_API_KEY *or*
+# CLAUDE_CODE_OAUTH_TOKEN (run `claude setup-token` locally), and enable
+# Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+name: Weekly TikTok content
+
+on:
+  schedule:
+    - cron: "17 8 * * 0" # Sundays 08:17 UTC
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "How many videos"
+        default: "3"
+      topic:
+        description: "Optional topic or instructions (e.g. 'rotondas', 'una por cada día del plan')"
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+concurrency:
+  group: weekly-content
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-renderer
+
+      - name: Claude writes and verifies the video specs
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Use the marchas-tiktok skill (.claude/skills/marchas-tiktok/SKILL.md) to run
+            `generate ${{ inputs.count || '3' }}`.
+            ${{ inputs.topic && format('Extra instructions from Julia: {0}', inputs.topic) || '' }}
+            Verify every rule in the official BOE/DGT text before writing it; drop any topic you cannot verify.
+            Preview each spec and inspect contact.jpg and cover.jpg before finishing.
+            Do NOT render the final MP4s (the workflow does that) and do NOT commit or push.
+            Finish by writing a short Spanish summary for Julia to out/SUMMARY.md: for each video, the hook,
+            the correct answer, the sources checked, and anything you dropped and why.
+          claude_args: >-
+            --max-turns 120
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Skill,Bash(node renderer/render.mjs:*),Bash(node renderer/validate.mjs:*),Bash(ls:*),Bash(cat:*),Bash(curl -sSL https://www.boe.es/*),Bash(python3:*)"
+
+      - name: Render new videos
+        id: render
+        run: |
+          SPECS=$(scripts/changed-specs.sh | tr '\n' ' ')
+          echo "specs=$SPECS" >> "$GITHUB_OUTPUT"
+          if [ -n "$SPECS" ]; then
+            node renderer/validate.mjs $SPECS
+            node renderer/render.mjs $SPECS --out out
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: steps.render.outputs.specs != ''
+        with:
+          name: marchas-videos-week-${{ github.run_number }}
+          path: out/
+          retention-days: 30
+
+      - name: Pull request body
+        if: steps.render.outputs.specs != ''
+        run: |
+          {
+            echo "Vídeos nuevos generados por la skill **marchas-tiktok**."
+            echo
+            echo "📥 **Descarga los MP4, portadas y kits:** ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} → *Artifacts*"
+            echo
+            [ -f out/SUMMARY.md ] && cat out/SUMMARY.md
+            echo
+            echo "### Antes de publicar"
+            echo "- [ ] He visto cada vídeo entero"
+            echo "- [ ] La respuesta correcta coincide con la fuente citada"
+            echo "- [ ] Merge = vídeos aprobados (el catálogo queda actualizado)"
+          } > pr-body.md
+
+      - uses: peter-evans/create-pull-request@v7
+        if: steps.render.outputs.specs != ''
+        with:
+          branch: content/week-${{ github.run_number }}
+          title: "Vídeos TikTok — semana ${{ github.run_number }}"
+          body-path: pr-body.md
+          commit-message: "Add new Marchas video specs"
+          add-paths: |
+            content/**
+            .claude/skills/marchas-tiktok/references/**

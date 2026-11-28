@@ -1,0 +1,39 @@
+# Growth playbook: from views to followers
+
+## Where the channel stands (snapshot 2026-11-28)
+81 followers · 517 likes · ~10,700 views across the 18 videos on the profile. That is roughly **1 follower per 130 views**, so the content gets watched but doesn't give people a reason to follow. The levers below target that.
+
+## What is working (rewrite this section after every `stats` update)
+| Rank | Video | Views | Why it worked |
+|---|---|---|---|
+| 1 | ¿La aciertas a la primera? (pinned) | 2,440 | Direct personal challenge plus a single concrete situation |
+| 2 | Límites en ciudad (pinned) | 1,471 | Rule people use every day, and recently changed (20/30/50) |
+| 3 | 3 preguntas, 3 segundos (pinned) | 1,083 | Game format with a score to comment |
+| 4 | ¿Conducir sin cinturón… y que sea legal? | 728 | Counter-intuitive exception ("¿legal?") |
+| 5 | ¿Adelantar por la derecha? ¿nunca? | 653 | Everyone *thinks* they know the answer |
+| — | Middle (400–550): test del teórico, plan 7 días, 4 niveles, hombres o mujeres | | |
+| — | Bottom (< 280): V16 (#3), ordena la prioridad, 2 verdades, ¿cuándo enciendes esta luz?, "mándaselo a quien" | | Cover without a big readable hook, abstract topic, or a format with no personal stake |
+
+**Lessons:**
+1. The cover is the hook: big text, one highlighted phrase, readable at thumbnail size. Videos whose cover showed mostly an icon (V16, ordena la prioridad) are at the bottom.
+2. A personal challenge ("¿la aciertas?", "¿aprobarías?") beats an informative title.
+3. Everyday situations with a trap beat novelties and meta formats.
+
+## Format weights for a normal week (7 videos)
+- 4 × pregunta-trampa (numbered series)
+- 1 × reto (3 preguntas / niveles)
+- 1 × lista (saves) **or** explicacion (sunset tutorial)
+- 1 × wild card: dos-verdades, dato, or a rule that changed recently
+
+## Turning views into followers
+1. **Series with a number and a "next episode".** Every CTA says what comes tomorrow ("Mañana: Pregunta trampa #10"), and the series numbering never skips. People follow so they don't miss the next one.
+2. **Deliver the bio promise.** Run the *7 días* track: each day's videos match the plan (day 1 señales, day 2 velocidades, day 3 prioridad y adelantar, day 4 alcohol y puntos, day 5 seguridad, day 6 normas 2026, day 7 tests y repaso). Tag them in the caption ("Día 3/7 del plan").
+3. **Pinned comment = answer + reason to follow.** "La respuesta es la B ✅ Cada día una pregunta trampa: sígueme y en 1 semana te lo sabes."
+4. **Reply to comments with a video** when someone argues a wrong answer. Turn it into the next pregunta trampa.
+5. **Pin 3 videos**: the best performer, the "plan 7 días" (start here) and the newest series episode.
+6. **Use TikTok playlists** ("Preguntas trampa", "Retos", "Normas 2026") so new visitors can binge.
+7. **Ask for a comment the viewer can make in 1 second**: A/B/C, "3/3", "lo sabía".
+8. Post **Tuesday–Thursday 19:00–21:00** or **Sunday afternoon**. Space videos at least 4 h apart on days with 2 posts.
+
+## Sound
+The videos ship with synthesised ticks, pops and dings. In the TikTok app, add a **trending sound at 5–10 % volume**, since it gives a distribution boost. Never use copyrighted music outside TikTok's own library.

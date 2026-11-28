@@ -1,0 +1,13 @@
+{
+  "name": "marchas-renderer",
+  "private": true,
+  "type": "module",
+  "description": "Renders Marchas TikTok video specs to 1080x1920 MP4",
+  "scripts": {
+    "render": "node render.mjs",
+    "validate": "node validate.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

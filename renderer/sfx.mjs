@@ -1,0 +1,34 @@
+// Synthesises the sound-effect track (ticks, pops, dings…) as a 16-bit mono WAV.
+// Everything is generated in code, so there are no audio licensing issues.
+const SR = 44100;
+
+const VOICES = {
+  tick:   { dur: 0.04, amp: 0.22, fn: (t) => Math.sin(2 * Math.PI * 1900 * t) * Math.exp(-t * 90) },
+  pop:    { dur: 0.09, amp: 0.20, fn: (t) => Math.sin(2 * Math.PI * (380 + 5200 * t) * t) * Math.exp(-t * 40) },
+  ding:   { dur: 0.80, amp: 0.26, fn: (t) => (Math.sin(2 * Math.PI * 1047 * t) + 0.6 * Math.sin(2 * Math.PI * 1568 * t)) * Math.exp(-t * 5) },
+  stamp:  { dur: 0.16, amp: 0.45, fn: (t, r) => (Math.sin(2 * Math.PI * 110 * t) + 0.5 * r()) * Math.exp(-t * 28) },
+  whoosh: { dur: 0.30, amp: 0.10, noise: true, fn: (t, r) => r() * Math.sin(Math.PI * (t / 0.30)) },
+};
+
+export function synthSfx(events, total) {
+  const n = Math.ceil((total + 1) * SR);
+  const buf = new Float32Array(n);
+  let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x3fffffff) - 1;
+  for (const ev of events) {
+    const v = VOICES[ev.kind]; if (!v) continue;
+    const start = Math.round(ev.t * SR), len = Math.round(v.dur * SR);
+    let lp = 0;
+    for (let i = 0; i < len && start + i < n; i++) {
+      let s = v.fn(i / SR, rnd);
+      if (v.noise) { lp += 0.08 * (s - lp); s = lp * 4; } // soft low-pass for the whoosh
+      buf[start + i] += s * v.amp;
+    }
+  }
+  const out = Buffer.alloc(44 + n * 2);
+  out.write('RIFF', 0); out.writeUInt32LE(36 + n * 2, 4); out.write('WAVE', 8);
+  out.write('fmt ', 12); out.writeUInt32LE(16, 16); out.writeUInt16LE(1, 20); out.writeUInt16LE(1, 22);
+  out.writeUInt32LE(SR, 24); out.writeUInt32LE(SR * 2, 28); out.writeUInt16LE(2, 32); out.writeUInt16LE(16, 34);
+  out.write('data', 36); out.writeUInt32LE(n * 2, 40);
+  for (let i = 0; i < n; i++) out.writeInt16LE(Math.round(Math.max(-1, Math.min(1, buf[i])) * 32767), 44 + i * 2);
+  return out;
+}

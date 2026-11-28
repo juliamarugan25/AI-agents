@@ -1,0 +1,13 @@
+name: Idea de vídeo
+description: Pide a Claude un vídeo nuevo para @marchasteorico
+title: "Vídeo: "
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: ¿Qué vídeo quieres?
+      description: Tema, formato o duda de un seguidor. Deja la primera línea con @claude para que se genere solo.
+      value: |
+        @claude usa la skill marchas-tiktok para hacer un vídeo sobre: 
+    validations:
+      required: true

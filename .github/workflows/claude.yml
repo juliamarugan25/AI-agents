@@ -1,0 +1,35 @@
+# Mention @claude in an issue or PR comment (e.g. "@claude haz una pregunta trampa
+# sobre rotondas") and Claude will do it with the marchas-tiktok skill and open a PR.
+# Requires the Claude GitHub app (run `/install-github-app` in Claude Code) and the
+# ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN secret.
+name: Claude
+
+on:
+  issue_comment:
+    types: [created]
+  issues:
+    types: [opened]
+  pull_request_review_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+
+jobs:
+  claude:
+    if: contains(github.event.comment.body || github.event.issue.body, '@claude')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-renderer
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: >-
+            --max-turns 100
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Skill,Bash(node renderer/render.mjs:*),Bash(node renderer/validate.mjs:*),Bash(ls:*),Bash(cat:*),Bash(git:*),Bash(python3:*)"
