@@ -20,6 +20,13 @@
 3. Everyday situations with a trap beat novelties and meta formats.
 
 ## Format weights for a normal week (7 videos)
+Updated 2026-11-28 after Julia's feedback ("not addicting enough"): **historia is now the main format.**
+- 3 × **historia** (voice + road animation + humour)
+- 2 × pregunta-trampa (numbered series)
+- 1 × grid (weekend, for saves)
+- 1 × reto / lista / wild card
+
+(Previous mix, kept for reference:)
 - 4 × pregunta-trampa (numbered series)
 - 1 × reto (3 preguntas / niveles)
 - 1 × lista (saves) **or** explicacion (sunset tutorial)

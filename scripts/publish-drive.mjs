@@ -42,7 +42,10 @@ for (const id of ids) {
 
   try {
     // Apps Script answers POST with a redirect to the result; fetch follows it.
-    const res = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ token: TOKEN, id, title: titleOf(spec), files }), redirect: 'follow' });
+    const k = spec.kit || {};
+    const hashtags = (k.hashtags || []).map(t => (t.startsWith('#') ? t : '#' + t)).join(' ');
+    const meta = { caption: k.title || k.caption || '', hashtags, pinned: k.pinned_comment || '', post_time: k.post_time || '' };
+    const res = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ token: TOKEN, id, title: titleOf(spec), ...meta, files }), redirect: 'follow' });
     const text = await res.text();
     let r; try { r = JSON.parse(text); } catch { throw new Error(`HTTP ${res.status}: ${text.slice(0, 200)}`); }
     if (!r.ok) throw new Error(r.error);

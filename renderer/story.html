@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Marchas story render</title>
+<style>
+@font-face { font-family: "Lexend"; src: url("fonts/Lexend.ttf") format("truetype"); font-weight: 100 900; }
+@font-face { font-family: "Brush"; src: url("fonts/CaveatBrush.ttf") format("truetype"); }
+:root { --ink: #1A2233; --orange: #F28A30; --hl: #FFB020; --red: #E0394B; --green: #22C55E; --paper: #fff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #15181d; font-family: "Lexend", sans-serif; }
+canvas { position: absolute; inset: 0; }
+#handle { position: absolute; top: 168px; width: 100%; text-align: center; color: rgba(255,255,255,.55); font-size: 26px; font-weight: 600; letter-spacing: .5px; }
+
+/* word-by-word captions */
+#cap { position: absolute; top: 230px; left: 70px; right: 70px; min-height: 200px; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 4px 22px; }
+#cap .w { font-size: 82px; font-weight: 800; line-height: 1.08; color: #fff; opacity: .32; text-shadow: 0 4px 0 rgba(0,0,0,.55), 0 0 18px rgba(0,0,0,.6); position: relative; }
+#cap .w.on { opacity: 1; }
+#cap .w.hl { color: var(--hl); }
+#cap .w.hl.solo.on::after { content: ""; position: absolute; left: -14px; right: -14px; top: -4px; bottom: -8px; border: 6px solid var(--red); border-radius: 50%; transform: rotate(-3deg); }
+
+/* overlay cards */
+#cards { position: absolute; inset: 0; pointer-events: none; }
+.card { position: absolute; left: 50%; top: 820px; transform: translate(-50%, -50%); opacity: 0; }
+.paper { background: #fff; border-radius: 26px; box-shadow: 0 18px 40px rgba(0,0,0,.45); padding: 34px 40px; color: var(--ink); }
+.multa { width: 620px; font-family: Georgia, "Times New Roman", serif; }
+.multa .h { font-size: 30px; font-weight: 700; letter-spacing: .5px; }
+.multa .s { font-size: 22px; color: #555; margin-top: 4px; }
+.multa .amt { font-family: "Lexend"; font-size: 150px; font-weight: 800; color: var(--red); text-align: center; margin: 14px 0 0; }
+.multa .stamp { position: absolute; right: -30px; bottom: -26px; font-family: "Brush"; font-size: 86px; color: var(--red); border: 6px solid var(--red); border-radius: 16px; padding: 0 22px 4px; background: #fff; transform: rotate(-8deg); }
+.ley { width: 760px; border-top: 16px solid #8B1E2D; }
+.ley .h { font-family: Georgia, serif; font-size: 30px; font-weight: 700; color: #8B1E2D; letter-spacing: .5px; }
+.ley .r { font-size: 26px; color: #555; margin-top: 2px; font-weight: 600; }
+.ley .q { font-family: Georgia, serif; font-size: 40px; line-height: 1.3; margin-top: 18px; }
+.ley .q b { background: #FCE7A6; }
+.meter { width: 760px; }
+.meter .lbl { font-size: 40px; font-weight: 700; display: flex; justify-content: space-between; }
+.meter .bar { height: 46px; border-radius: 24px; background: #e7e7ea; margin-top: 18px; overflow: hidden; border: 4px solid var(--ink); }
+.meter .fill { height: 100%; width: 0; background: linear-gradient(90deg, #22C55E, #FACC15, #E0394B); }
+.gauge { width: 520px; text-align: center; }
+.gauge svg { width: 440px; height: 260px; }
+.gauge .v { font-size: 92px; font-weight: 800; margin-top: -40px; }
+.gauge .u { font-size: 30px; color: #666; font-weight: 600; }
+.sign { width: 400px; height: 400px; display: flex; align-items: center; justify-content: center; }
+.sign img { width: 330px; height: 330px; object-fit: contain; }
+.emoji { font-size: 260px; line-height: 1; filter: drop-shadow(0 14px 20px rgba(0,0,0,.5)); }
+.stampbig { font-family: "Brush"; font-size: 150px; color: var(--red); border: 10px solid var(--red); border-radius: 26px; padding: 0 44px 10px; background: rgba(255,255,255,.95); white-space: nowrap; }
+.textcard { font-size: 58px; font-weight: 800; max-width: 860px; text-align: center; line-height: 1.15; }
+.textcard b { color: var(--orange); }
+.flag { font-size: 64px; margin-right: 14px; }
+#dim { position: absolute; inset: 0; background: rgba(0,0,0,.55); opacity: 0; }
+.pause { display: flex; flex-direction: column; align-items: center; gap: 60px; }
+.pause .bars { display: flex; gap: 46px; } .pause .bars i { width: 70px; height: 220px; background: #fff; border-radius: 16px; display: block; }
+.follow { background: var(--red); color: #fff; font-size: 54px; font-weight: 800; border-radius: 20px; padding: 22px 66px; position: relative; white-space: nowrap; }
+.follow.done { background: #3a3d45; }
+.heart { position: absolute; right: -120px; top: -30px; font-size: 110px; opacity: 0; }
+.tap { position: absolute; width: 90px; height: 90px; border-radius: 50%; border: 8px solid #fff; left: 60%; top: 60%; opacity: 0; }
+.share { position: absolute; left: 0; right: 0; bottom: 0; height: 900px; background: #fff; border-radius: 40px 40px 0 0; padding: 50px 60px; transform: translateY(100%); color: var(--ink); }
+.share .t { font-size: 40px; font-weight: 700; text-align: center; }
+.share .search { margin: 30px 0 36px; background: #f0f1f3; border-radius: 18px; padding: 20px 28px; font-size: 32px; color: #888; }
+.share .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 20px; }
+.share .p { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 30px; font-weight: 600; position: relative; }
+.share .av { width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 60px; font-weight: 800; color: #fff; }
+.share .ck { position: absolute; top: 0; right: 40px; width: 54px; height: 54px; border-radius: 50%; background: #1D9BF0; color: #fff; font-size: 34px; display: flex; align-items: center; justify-content: center; border: 4px solid #fff; opacity: 0; }
+.share .send { margin-top: 44px; background: #1D9BF0; color: #fff; text-align: center; font-size: 42px; font-weight: 800; border-radius: 20px; padding: 26px; }
+#cover { position: absolute; left: 50px; right: 50px; top: 520px; display: none; text-align: center; background: rgba(12,14,18,.78); border-radius: 36px; padding: 50px 30px 60px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+#cover .c1 { font-size: 104px; font-weight: 800; color: #fff; line-height: 1.05; text-shadow: 0 6px 0 rgba(0,0,0,.6); }
+#cover .c1 span { color: var(--hl); }
+#cover .tag { display: inline-block; margin-bottom: 30px; background: var(--orange); color: #fff; font-size: 40px; font-weight: 800; border-radius: 16px; padding: 10px 30px; transform: rotate(-2deg); }
+</style>
+</head>
+<body>
+<canvas id="road" width="1080" height="1920"></canvas>
+<div id="handle"></div>
+<div id="dim"></div>
+<div id="cards"></div>
+<div id="cap"></div>
+<div id="cover"></div>
+<script>
+/* ============ helpers ============ */
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const back = t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+function rng(seed) { return () => ((seed = (seed * 16807) % 2147483647) / 2147483647); }
+const COLORS = ['#E5484D', '#F5C542', '#3DBE6B', '#8E6BE8', '#3B82F6', '#F28A30', '#F2F2F2', '#9AA1AC', '#E05FA4', '#2CC4C4'];
+const sfx = [], tickers = [];
+
+/* ============ road ============ */
+const cv = document.getElementById('road'), ctx = cv.getContext('2d');
+const K = 7;            // px per second per km/h of speed difference
+const LANE_W = 200, HERO_Y = 1330;
+let BEATS = [], STATE = [];
+
+function laneX(lanes, l) { const w = lanes * LANE_W; return 540 - w / 2 + LANE_W * (l + .5); }
+
+function rr(x, y, w, h_, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h_, r); }
+function car(x, y, col, o = {}) {
+  const kind = o.kind || 'car', a = o.alpha ?? 1; if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y);
+  const W = kind === 'truck' ? 118 : kind === 'moto' ? 44 : 100, H = kind === 'truck' ? 300 : kind === 'moto' ? 110 : 178;
+  ctx.fillStyle = 'rgba(0,0,0,.35)'; rr(-W / 2 + 6, -H / 2 + 10, W, H, 24); ctx.fill();
+  if (kind === 'truck') {
+    ctx.fillStyle = col; rr(-W / 2, -H / 2, W, 86, 18); ctx.fill();
+    ctx.fillStyle = '#dfe3e8'; rr(-W / 2, -H / 2 + 92, W, H - 92, 10); ctx.fill();
+    ctx.fillStyle = '#9fb4c8'; rr(-W / 2 + 12, -H / 2 + 14, W - 24, 26, 8); ctx.fill();
+  } else if (kind === 'moto') {
+    ctx.fillStyle = '#222'; rr(-10, -H / 2, 20, H, 10); ctx.fill();
+    ctx.fillStyle = col; rr(-W / 2, -20, W, 50, 16); ctx.fill();
+    ctx.fillStyle = '#333'; ctx.beginPath(); ctx.arc(0, -4, 18, 0, 7); ctx.fill();
+  } else {
+    ctx.fillStyle = col; rr(-W / 2, -H / 2, W, H, 26); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; rr(-W / 2 + 12, -H / 2 + 52, W - 24, 82, 14); ctx.fill();   // roof
+    ctx.fillStyle = '#26303d'; rr(-W / 2 + 12, -H / 2 + 34, W - 24, 30, 10); ctx.fill();          // windscreen
+    ctx.fillStyle = '#26303d'; rr(-W / 2 + 14, H / 2 - 44, W - 28, 22, 8); ctx.fill();            // rear window
+    if (kind === 'ambulance' || kind === 'police') {
+      const on = Math.floor(o.t * 6) % 2 === 0;
+      ctx.fillStyle = on ? '#3B82F6' : '#E5484D'; rr(-W / 2 + 18, -H / 2 + 72, W - 36, 18, 6); ctx.fill();
+      if (kind === 'ambulance') { ctx.fillStyle = '#E5484D'; ctx.fillRect(-9, -10, 18, 56); ctx.fillRect(-28, 9, 56, 18); }
+      else { ctx.fillStyle = '#1E3A8A'; ctx.fillRect(-W / 2, -4, W, 26); }
+    }
+  }
+  // lights
+  ctx.fillStyle = '#FFF4C2'; ctx.fillRect(-W / 2 + 10, -H / 2 + 2, 20, 8); ctx.fillRect(W / 2 - 30, -H / 2 + 2, 20, 8);
+  ctx.fillStyle = '#ff3b3b'; ctx.fillRect(-W / 2 + 10, H / 2 - 9, 20, 7); ctx.fillRect(W / 2 - 30, H / 2 - 9, 20, 7);
+  if (o.flash) {  // flashing high beams
+    const g = ctx.createRadialGradient(0, -H / 2, 10, 0, -H / 2 - 60, 160); g.addColorStop(0, 'rgba(255,250,210,.9)'); g.addColorStop(1, 'rgba(255,250,210,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-W / 2, -H / 2); ctx.lineTo(-W, -H / 2 - 220); ctx.lineTo(W, -H / 2 - 220); ctx.lineTo(W / 2, -H / 2); ctx.fill();
+  }
+  if (o.hazard) {
+    ctx.fillStyle = '#FFB020'; ctx.shadowColor = '#FFB020'; ctx.shadowBlur = 30;
+    [[-W / 2 + 4, -H / 2 + 4], [W / 2 - 22, -H / 2 + 4], [-W / 2 + 4, H / 2 - 14], [W / 2 - 22, H / 2 - 14]].forEach(([a_, b_]) => ctx.fillRect(a_, b_, 18, 12));
+    ctx.shadowBlur = 0;
+  }
+  if (o.ring) { ctx.strokeStyle = '#FFB020'; ctx.lineWidth = 8; ctx.setLineDash([22, 14]); rr(-W / 2 - 18, -H / 2 - 18, W + 36, H + 36, 34); ctx.stroke(); ctx.setLineDash([]); }
+  ctx.restore();
+  if (o.label) {
+    ctx.save(); ctx.font = '800 40px Lexend'; const tw = ctx.measureText(o.label).width + 40;
+    ctx.fillStyle = '#F28A30'; rr(x - tw / 2, y - H / 2 - 96, tw, 66, 18); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x - 14, y - H / 2 - 31); ctx.lineTo(x + 14, y - H / 2 - 31); ctx.lineTo(x, y - H / 2 - 12); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(o.label, x, y - H / 2 - 49); ctx.restore();
+  }
+}
+
+// state of the road at beat b (each beat inherits from the previous one)
+function buildStates(spec) {
+  let cur = { lanes: 3, hero: { lane: 2, speed: 100, label: '', color: '#F28A30', hazard: false }, flow: [120, 110, 100], density: [.5, .5, .5], queue: 0, flashQueue: false, specials: [] };
+  return spec.beats.map(b => {
+    const r = b.road || {};
+    cur = { ...cur, ...r, hero: { ...cur.hero, ...(r.hero || {}) }, specials: r.specials || [] };
+    if (r.lanes && !r.flow) cur.flow = Array.from({ length: r.lanes }, (_, i) => cur.flow[i] ?? 100);
+    if (r.lanes && !r.density) cur.density = Array.from({ length: r.lanes }, (_, i) => cur.density[i] ?? .5);
+    return JSON.parse(JSON.stringify(cur));
+  });
+}
+function beatAt(t) { let i = 0; while (i < BEATS.length - 1 && t >= BEATS[i + 1].start) i++; return i; }
+function heroLaneAt(t) {
+  const i = beatAt(t), b = BEATS[i], st = STATE[i], f = (t - b.start) / Math.max(.01, b.end - b.start);
+  const path = Array.isArray(st.hero.lane) ? st.hero.lane : [[0, st.hero.lane]];
+  const prevLane = i > 0 ? (Array.isArray(STATE[i - 1].hero.lane) ? STATE[i - 1].hero.lane.at(-1)[1] : STATE[i - 1].hero.lane) : path[0][1];
+  let lane = prevLane, from = prevLane, start = b.start;
+  for (const [sec, l] of path) { const tk = b.start + sec; if (t >= tk) { from = lane; lane = l; start = tk; } }   // [seconds into the beat, lane]
+  const p = ease(clamp((t - start) / .7));
+  return from + (lane - from) * p;
+}
+// integrate lane offsets (relative to the hero) frame by frame; cached for sequential seeks
+const integ = { t: 0, off: [0, 0, 0, 0, 0] };
+function offsets(t) {
+  if (t < integ.t) { integ.t = 0; integ.off = [0, 0, 0, 0, 0]; }
+  const dt = 1 / 60;
+  while (integ.t < t) {
+    const st = STATE[beatAt(integ.t)], step = Math.min(dt, t - integ.t);
+    for (let l = 0; l < 5; l++) integ.off[l] += ((st.flow[l] ?? 100) - st.hero.speed) * K * step;
+    integ.off[4] += st.hero.speed * K * step * 0; // (unused)
+    integ.t += step;
+  }
+  return integ.off;
+}
+let markOff = 0, markT = 0;
+function markings(t) {
+  if (t < markT) { markOff = 0; markT = 0; }
+  while (markT < t) { const st = STATE[beatAt(markT)], s = Math.min(1 / 60, t - markT); markOff += st.hero.speed * K * .55 * s; markT += s; }
+  return markOff;
+}
+const LOOP = 2800;
+const TRAFFIC = Array.from({ length: 5 }, (_, l) => { const r = rng(97 + l * 31); let y = r() * 300; return Array.from({ length: 9 }, () => { y += 300 + r() * 260; return { y, col: COLORS[Math.floor(r() * COLORS.length)], truck: r() < .12 }; }); });
+
+function drawRoad(t) {
+  const i = beatAt(t), st = STATE[i], lanes = st.lanes, W = lanes * LANE_W;
+  ctx.fillStyle = '#1b2222'; ctx.fillRect(0, 0, 1080, 1920);
+  // verge texture
+  ctx.fillStyle = 'rgba(255,255,255,.025)'; for (let k = 0; k < 40; k++) ctx.fillRect((k * 137) % 1080, (k * 263 + markings(t) * .3) % 1920, 6, 6);
+  const x0 = 540 - W / 2;
+  ctx.fillStyle = '#2f333b'; ctx.fillRect(x0 - 40, 0, W + 80, 1920);       // road + shoulders
+  ctx.fillStyle = '#3a3f48'; ctx.fillRect(x0, 0, W, 1920);
+  ctx.fillStyle = '#e9e9e9'; ctx.fillRect(x0 - 6, 0, 8, 1920); ctx.fillRect(x0 + W - 2, 0, 8, 1920);
+  const m = markings(t) % 140;
+  for (let l = 1; l < lanes; l++) for (let y = -140 + m; y < 1920; y += 140) ctx.fillRect(x0 + l * LANE_W - 4, y, 8, 70);
+  // traffic
+  const off = offsets(t), hx = laneX(lanes, heroLaneAt(t));
+  for (let l = 0; l < lanes; l++) {
+    const dens = st.density[l] ?? .5, n = Math.round(dens * 9);
+    TRAFFIC[l].forEach((c, k) => {
+      if (k >= n) return;
+      let y = HERO_Y - (((c.y + off[l]) % LOOP + LOOP) % LOOP) + 700;
+      const x = laneX(lanes, l);
+      if (Math.abs(x - hx) < LANE_W * .8 && Math.abs(y - HERO_Y) < 330) return;            // never overlap the hero
+      if (st.queue && Math.abs(x - hx) < LANE_W * .8 && y > HERO_Y) return;                  // queue lane is reserved
+      car(x, y, c.col, { kind: c.truck ? 'truck' : 'car', t });
+    });
+  }
+  // specials: {kind, lane, rel (km/h vs hero), y (start screen y), color, label, ring, hazard}
+  const b = BEATS[i];
+  for (const s of st.specials) {
+    const y = (s.y ?? 300) - ((s.rel ?? 0) * K) * (t - b.start);
+    car(laneX(lanes, s.lane), y, s.color || '#F2F2F2', { kind: s.kind || 'car', t, label: s.label, ring: s.ring, hazard: s.hazard && Math.floor(t * 2.5) % 2 === 0 });
+  }
+  // queue behind the hero
+  const qIn = ease(clamp((t - b.start) / 1.1));
+  for (let q = 0; q < (st.queue || 0); q++) {
+    const y = HERO_Y + 260 + q * 230 + (1 - qIn) * 900;
+    car(hx, y, COLORS[(q * 3 + 1) % COLORS.length], { t, flash: st.flashQueue && Math.floor(t * 3 + q) % 2 === 0 });
+  }
+  car(hx, HERO_Y, st.hero.color, { t, label: st.hero.label, hazard: st.hero.hazard && Math.floor(t * 2.5) % 2 === 0, ring: st.hero.ring });
+}
+
+/* ============ captions ============ */
+const cap = document.getElementById('cap');
+let GROUPS = [];
+function buildGroups(timings) {
+  const words = timings.beats.flatMap(b => b.words);
+  let g = [];
+  words.forEach((w, i) => {
+    g.push(w);
+    const end = /[,.;:?!…]$/.test(w.w) || g.length >= 3 || (words[i + 1] && words[i + 1].hl !== w.hl && g.length >= 2);
+    if (end || i === words.length - 1) { GROUPS.push(g); g = []; }
+  });
+}
+let lastG = -1;
+function drawCaptions(t) {
+  let gi = GROUPS.findIndex(g => t >= g[0].start - .02 && t < (g.at(-1).end + .25));
+  if (gi < 0) { gi = GROUPS.findLastIndex(g => g[0].start <= t); if (gi >= 0 && t > GROUPS[gi].at(-1).end + .6) gi = -1; }
+  if (gi !== lastG) {
+    const g = gi < 0 ? [] : GROUPS[gi], solo = g.filter(w => w.hl).length === 1;   // circle only a lone highlighted word
+    cap.innerHTML = g.map(w => `<span class="w${w.hl ? ' hl' + (solo ? ' solo' : '') : ''}">${esc(w.w)}</span>`).join(''); lastG = gi;
+  }
+  if (gi >= 0) [...cap.children].forEach((el, k) => el.classList.toggle('on', t >= GROUPS[gi][k].start - .03));
+}
+
+/* ============ overlay cards ============ */
+const cards = document.getElementById('cards'), dim = document.getElementById('dim');
+const OV = [];  // {el, start, end, kind, update(t)}
+function overlay(o, b, idx) {
+  const start = b.start + (o.at ?? .12) * (b.end - b.start);
+  const end = o.until_beat != null ? BEATS[o.until_beat].end : (o.hold ? BEATS[Math.min(BEATS.length - 1, idx + o.hold)].end : b.end);
+  let el, upd = () => {};
+  switch (o.type) {
+    case 'multa': {
+      el = h('div', 'card paper multa', `<div class="h">BOLETÍN DE DENUNCIA</div><div class="s">${esc(o.law || '')}</div><div class="amt">0 €</div><div class="stamp">${esc(o.stamp || 'GRAVE')}</div>`);
+      const amt = el.querySelector('.amt'), st = el.querySelector('.stamp'), to = o.amount ?? 200;
+      upd = t => { const p = ease(clamp((t - start - .3) / .9)); amt.textContent = Math.round(to * p) + ' €'; const q = clamp((t - start - 1.3) / .25); st.style.opacity = q; st.style.transform = `rotate(-8deg) scale(${2 - q})`; };
+      sfx.push({ t: start + 1.3, kind: 'stamp' }); sfx.push({ t: start + 1.25, kind: 'ding' }); break; }
+    case 'ley': el = h('div', 'card paper ley', `<div class="h">${esc(o.title || 'Reglamento General de Circulación')}</div><div class="r">${esc(o.ref || '')}</div><div class="q">${md(o.quote || '')}</div>`); break;
+    case 'meter': {
+      el = h('div', 'card paper meter', `<div class="lbl"><span>${esc(o.label)}</span><span class="pc">0%</span></div><div class="bar"><div class="fill"></div></div>`);
+      const f = el.querySelector('.fill'), pc = el.querySelector('.pc'), a = o.from ?? 0, z = o.to ?? 100;
+      upd = t => { const v = a + (z - a) * ease(clamp((t - start - .25) / 1.4)); f.style.width = v + '%'; pc.textContent = Math.round(v) + '%'; }; break; }
+    case 'gauge': {
+      el = h('div', 'card paper gauge', `<svg viewBox="0 0 440 260"><path d="M40 230 A180 180 0 0 1 400 230" fill="none" stroke="#e7e7ea" stroke-width="34" stroke-linecap="round"/><path class="arc" d="M40 230 A180 180 0 0 1 400 230" fill="none" stroke="${o.color || '#F28A30'}" stroke-width="34" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/><line class="nd" x1="220" y1="230" x2="220" y2="80" stroke="#1A2233" stroke-width="12" stroke-linecap="round"/><circle cx="220" cy="230" r="18" fill="#1A2233"/></svg><div class="v">0</div><div class="u">${esc(o.unit || 'km/h')}</div>`);
+      const arc = el.querySelector('.arc'), nd = el.querySelector('.nd'), v = el.querySelector('.v'), max = o.max ?? 140, val = o.value;
+      upd = t => { const x = val * ease(clamp((t - start - .2) / 1.1)); const p = x / max; arc.setAttribute('stroke-dasharray', `${p * 100} 100`); nd.setAttribute('transform', `rotate(${-90 + 180 * p} 220 230)`); v.textContent = Math.round(x); }; break; }
+    case 'sign': el = h('div', 'card paper sign', `<img src="signs/es/${esc(o.sign)}.png">`); break;
+    case 'emoji': el = h('div', 'card emoji', esc(o.text)); break;
+    case 'stamp': el = h('div', 'card stampbig', esc(o.text)); el.style.top = (o.y ?? 820) + 'px'; break;
+    case 'text': el = h('div', 'card paper textcard', (o.flag ? `<span class="flag">${o.flag}</span>` : '') + md(o.text)); break;
+    case 'pause': {
+      el = h('div', 'card pause', `<div class="bars"><i></i><i></i></div><div class="follow">+ Seguir<div class="heart">❤️</div><div class="tap"></div></div>`);
+      const fb = el.querySelector('.follow'), heart = el.querySelector('.heart'), tap = el.querySelector('.tap'), tt = start + (end - start) * .55;
+      upd = t => { fb.classList.toggle('done', t >= tt); fb.firstChild.textContent = t >= tt ? 'Siguiendo ✓' : '+ Seguir';
+        const q = clamp((t - tt + .25) / .5); tap.style.opacity = q > 0 && q < 1 ? 1 - q : 0; tap.style.transform = `scale(${.6 + q})`;
+        const hq = clamp((t - tt) / .4); heart.style.opacity = hq; heart.style.transform = `translateY(${-40 * hq}px) scale(${.5 + .5 * back(hq)})`;
+        dim.style.opacity = t >= start && t < end ? .7 : dim.style.opacity; };
+      sfx.push({ t: start, kind: 'pop' }); sfx.push({ t: tt, kind: 'check' }); break; }
+    case 'share': {
+      const ppl = o.people || [['Alex', '#F28A30'], ['Carla', '#8E6BE8'], ['Mario', '#3B82F6'], ['Nerea', '#E05FA4'], ['Hugo', '#3DBE6B'], ['Inés', '#E5484D']];
+      el = h('div', 'share', `<div class="t">Enviar a</div><div class="search">🔍 Buscar</div><div class="grid">${ppl.map(([n, c], k) => `<div class="p"><div class="av" style="background:${c}">${n[0]}</div>${n}<div class="ck">✓</div></div>`).join('')}</div><div class="send">Enviar</div>`);
+      const pick = el.querySelectorAll('.ck')[o.pick ?? 2], send = el.querySelector('.send'), tp = start + (end - start) * .45, ts = start + (end - start) * .7;
+      upd = t => { const p = ease(clamp((t - start) / .5)); el.style.transform = `translateY(${(1 - p) * 100}%)`; el.style.opacity = 1;
+        pick.style.opacity = t >= tp ? 1 : 0; send.style.transform = t >= ts && t < ts + .2 ? 'scale(.94)' : 'none'; send.style.background = t >= ts ? '#1580c7' : '#1D9BF0'; };
+      sfx.push({ t: tp, kind: 'check' }); sfx.push({ t: ts, kind: 'pop' }); break; }
+    default: throw new Error('Unknown overlay ' + o.type);
+  }
+  if (o.y != null && o.type !== 'stamp') el.style.top = o.y + 'px';
+  cards.append(el);
+  const isShare = o.type === 'share';
+  if (!isShare && !['multa', 'pause'].includes(o.type)) sfx.push({ t: start, kind: o.type === 'stamp' ? 'stamp' : 'whoosh' });
+  OV.push({ el, start, end, kind: o.type, rot: o.rot ?? (o.type === 'stamp' ? -7 : 0), update: upd, isShare });
+}
+function drawOverlays(t) {
+  let dimOn = false;
+  for (const o of OV) {
+    const vis = t >= o.start && t < o.end;
+    if (o.isShare) { if (!vis) { o.el.style.opacity = 0; continue; } o.update(t); dimOn = true; continue; }
+    if (!vis) { o.el.style.opacity = 0; continue; }
+    const p = clamp((t - o.start) / .35), out = clamp((o.end - t) / .2);
+    o.el.style.opacity = Math.min(1, p * 2) * out;
+    o.el.style.transform = `translate(-50%, -50%) rotate(${o.rot}deg) scale(${(o.kind === 'stamp' ? 1.8 - .8 * ease(p) : .6 + .4 * back(p))})`;
+    if (o.kind === 'pause') dimOn = true;
+    o.update(t);
+  }
+  dim.style.opacity = dimOn ? .6 : 0;
+}
+
+/* ============ cover ============ */
+function showCover(on) { const c = document.getElementById('cover'); c.style.display = on ? 'block' : 'none'; cap.style.display = on ? 'none' : 'flex'; cards.style.display = on ? 'none' : 'block'; }
+
+/* ============ build / seek ============ */
+function seek(t) { drawRoad(t); drawCaptions(t); drawOverlays(t); }
+async function build(spec, brand, signs, timings) {
+  document.getElementById('handle').textContent = '@' + brand.handle;
+  BEATS = timings.beats.map((b, i) => ({ ...b, end: i === timings.beats.length - 1 ? b.end + (spec.tail ?? 1.2) : b.end }));
+  STATE = buildStates(spec);
+  buildGroups(timings);
+  spec.beats.forEach((b, i) => (b.overlays || []).forEach(o => overlay(o, BEATS[i], i)));
+  const cv_ = spec.cover || {};
+  document.getElementById('cover').innerHTML = (cv_.tag ? `<div class="tag">${esc(cv_.tag)}</div>` : '') + `<div class="c1">${esc(cv_.text || '').replace(/==(.+?)==/g, '<span>$1</span>')}</div>`;
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+  const broken = [...document.images].filter(im => !im.naturalWidth).map(im => im.getAttribute('src'));
+  if (broken.length) throw new Error('Missing images: ' + broken.join(', '));
+  seek(0);
+  return { duration: BEATS.at(-1).end, scenes: BEATS.map((b, i) => ({ type: 'beat', start: b.start, end: b.end })), sfx };
+}
+window.build = build; window.seek = seek; window.showCover = showCover;
+</script>
+</body>
+</html>

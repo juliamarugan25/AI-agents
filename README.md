@@ -31,7 +31,7 @@ Review the PR, download the artifact, post on TikTok with the caption, hashtags 
 3. For `@claude` in issues, install the Claude GitHub app: run `/install-github-app` in Claude Code, or go to https://github.com/apps/claude. Only users with write access to the repo can trigger it.
 
 ## Google Drive y Sheet (where every video ends up)
-Every video the pipeline renders is uploaded to your Drive folder **Marchas · Vídeos TikTok** and logged in the sheet [Tiktok AI Agent](https://docs.google.com/spreadsheets/d/17pogmzezuOHl37TnrGPgSK_9Te_RF9vqHTtaPqYktpg): **Tiktok Video** gets the title and **Link** the MP4 in Drive. Covers and publishing kits go in the subfolder *Portadas y kits*. Re-rendering a video updates its row instead of adding a new one.
+Every video the pipeline renders is uploaded to your Drive folder **Marchas · Vídeos TikTok** and logged in the sheet [Tiktok AI Agent](https://docs.google.com/spreadsheets/d/17pogmzezuOHl37TnrGPgSK_9Te_RF9vqHTtaPqYktpg). Columns are filled by header name: **Tiktok Video**, **Link** (MP4 in Drive), **Title** (TikTok description), **Hashtags**, and optionally **Comentario fijado** and **Publicar** if you add those headers. Covers and publishing kits go in the subfolder *Portadas y kits*. Re-rendering a video updates its row instead of adding a new one.
 
 One-time setup (5 minutes):
 1. Open the sheet → **Extensiones → Apps Script**. Replace the code with [`integrations/google-sheet/Code.gs`](integrations/google-sheet/Code.gs) and save.
@@ -49,4 +49,5 @@ node renderer/render.mjs content/videos/pt09-derecha-en-rojo.json            # f
 node renderer/render.mjs content/videos/pt09-derecha-en-rojo.json --preview  # fast stills
 MARCHAS_DRIVE_WEBHOOK=… MARCHAS_DRIVE_TOKEN=… node scripts/publish-drive.mjs pt09-derecha-en-rojo  # → Drive + sheet
 ```
+Voice (historia videos): [Piper](https://github.com/OHF-Voice/piper1-gpl) with the CC0 Spanish voice *davefx*, installed with `pip install piper-tts`.
 Fonts: Lexend and Caveat Brush (SIL Open Font License, see `renderer/fonts/`). Sign images come from the official catalog in the BOE (RD 465/2025); official texts and their annexes are not subject to copyright (art. 13 LPI). To rebuild them: `python3 scripts/extract-signs.py rd465.pdf` (needs poppler-utils and Pillow).

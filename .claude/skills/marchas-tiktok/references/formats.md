@@ -2,7 +2,19 @@
 
 Each format is a sequence of scenes. Copy the skeleton and fill it in. `content/videos/pt09-derecha-en-rojo.json` is a complete, rendered example.
 
-## pregunta-trampa (the channel's backbone)
+## historia (the addictive format: AI voice + road animation + humour) ← top priority
+Julia's favourite references: @CariosityLab ("inmunidad diplomática" for hazard lights, 3D AI characters) and @lodicelaleyyy (top-down motorway, the 1 Oct 2026 emergency-lane rule). What makes them addictive, and what every `historia` must have:
+1. **A voice talks from the first frame.** No silent intro. The first line is a provocation aimed at the viewer: *"Si vas siempre por el carril izquierdo, tenemos que hablar."*
+2. **Word-by-word captions** (automatic) with 1–3 **==highlighted==** key words per beat.
+3. **Something moves or changes every 2–4 s.** One beat = one short sentence (6–16 words) + a change on the road or a card. Never two beats in a row without a visual change.
+4. **A character and a joke.** Give the offender a label ("OKUPA", "EL CARACOL") and add a gag card (a `meter` like "Paciencia de los de atrás 100 % → 4 %", an emoji 🦗, a stamp "¿PRUDENTE?").
+5. **The rule, quoted.** A `ley` card with the exact article text, then the consequence as a `multa` card (amount counting up, GRAVE stamp).
+6. **Two follow and share triggers.** A `pause` overlay near the end ("Si te está gustando, sígueme…"), then a `share` overlay ("Mándaselo a ese amigo que…"). The share line is what gets tags and sends.
+7. 30–45 s, 9–11 beats, ~90–130 words. Example: `content/videos/hist-okupa-carril-izquierdo.json`.
+- Script tone: colloquial Spain Spanish, "tú", ironic and never insulting. Write numbers the way they're said ("a ciento veinte", "doscientos euros") so the voice reads them naturally.
+- Good topics: everyday conflicts on the road that viewers can tag a friend in (left-lane hogging, slow drivers, merging, roundabout lanes, indicators, distance, double parking…). Don't remake those creators' exact topics or jokes.
+
+## pregunta-trampa (exam-style quiz)
 One everyday situation where intuition fails. Series numbering creates the follow habit.
 `hook (3) → question (8) → reveal (6) → explain "La trampa" (7–9) → cta (4)` ≈ 30 s
 - Hook: `tag "Pregunta trampa #N · DGT"`, lines `["¿La aciertas", {hl:"a la primera?"}, {s:"<situación corta>"}]` or the situation itself as a question. Stamp `¿SEGURO?` / `¿PARAS?` / `¿LEGAL?`. Footer `"Ojo: tiene trampa"`.

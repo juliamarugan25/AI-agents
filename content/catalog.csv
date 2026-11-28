@@ -21,3 +21,5 @@ pt09-derecha-en-rojo,¿Girar a la derecha en rojo?,pregunta-trampa,9,semáforo r
 grid-senales-peligro,¿Cuántas sabes? 24 señales de peligro,grid,,señales de peligro (P),,draft,
 pt10-continua-ciclista,¿Cruzar la continua para adelantar a un ciclista?,pregunta-trampa,10,adelantar ciclistas con línea continua,,draft,
 grid-senales-prohibicion,¿Cuántas sabes? 24 señales de prohibición,grid,,señales de prohibición y restricción (R-100 a R-310),,draft,
+hist-okupa-carril-izquierdo,El okupa del carril izquierdo,historia,,uso de carriles fuera de poblado (art. 31.1),,draft,
+hist-caracol-autovia,El caracol de la autovía,historia,,velocidad mínima en autovía (art. 49),,draft,

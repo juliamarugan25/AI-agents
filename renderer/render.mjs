@@ -47,10 +47,21 @@ async function renderOne(browser, file) {
   if (problems.length) throw new Error(`${file} is not valid:\n - ${problems.join('\n - ')}`);
   const dir = join(OUT, spec.id); mkdirSync(dir, { recursive: true });
 
+  // "historia" videos: AI voice-over first; its timings drive the captions and every beat.
+  const story = spec.format === 'historia';
+  let timings = null;
+  if (story) {
+    const ttsDir = join(dir, 'tts'); mkdirSync(ttsDir, { recursive: true });
+    const job = join(ttsDir, 'job.json');
+    writeFileSync(job, JSON.stringify({ voice: spec.voice?.model || 'es_ES-davefx-medium', speed: spec.voice?.speed ?? 1.1, beats: spec.beats.map(b => ({ say: b.say })) }));
+    await run('python3', [join(HERE, 'tts.py'), job, ttsDir]);
+    timings = JSON.parse(readFileSync(join(ttsDir, 'timings.json'), 'utf8'));
+  }
+
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   page.on('pageerror', e => console.error('  page error:', e.message));
-  await page.goto(pathToFileURL(join(HERE, 'template.html')).href);
-  const info = await page.evaluate(([s, b, g]) => window.build(s, b, g), [spec, brand, signs]);
+  await page.goto(pathToFileURL(join(HERE, story ? 'story.html' : 'template.html')).href);
+  const info = await page.evaluate(([s, b, g, tm]) => window.build(s, b, g, tm), [spec, brand, signs, timings]);
   const total = info.duration;
   const shot = async (t, path, type = 'jpeg') => {
     await page.evaluate(x => window.seek(x), t);
@@ -60,8 +71,14 @@ async function renderOne(browser, file) {
   // Cover = the hook fully built (TikTok profile grid shows this frame).
   // (for a video that opens on a grid, the cover is the full sheet before any tick)
   const first = info.scenes[0];
-  const coverT = first.type === 'grid' ? first.start + 0.9 : Math.min(first.end - 0.2, first.start + 2.4);
-  await shot(coverT, join(dir, 'cover.jpg'));
+  if (story) {   // story covers: the road scene with a big hook title on top
+    await page.evaluate(() => window.showCover(true));
+    await shot(Math.min(first.end - 0.1, first.start + 1.2), join(dir, 'cover.jpg'));
+    await page.evaluate(() => window.showCover(false));
+  } else {
+    const coverT = first.type === 'grid' ? first.start + 0.9 : Math.min(first.end - 0.2, first.start + 2.4);
+    await shot(coverT, join(dir, 'cover.jpg'));
+  }
 
   // Contact sheet: last settled frame of every scene, for visual QA.
   const stills = [];
@@ -79,11 +96,18 @@ async function renderOne(browser, file) {
     const frames = Math.round(total * FPS);
     const audio = join(dir, 'sfx.wav');
     if (SFX) writeFileSync(audio, synthSfx(info.sfx, total));
+    if (story) {   // voice + effects (effects lower, so the voice always leads)
+      const fx = join(dir, 'fx.wav'); writeFileSync(fx, synthSfx(SFX ? info.sfx : [], total));
+      await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(dir, 'tts', 'voice.wav'), '-i', fx, '-filter_complex',
+        '[0]aresample=44100,volume=1.6,highpass=f=70[v];[1]volume=0.45[f];[v][f]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=0.95', '-ar', '44100', audio]);
+      rmSync(fx);
+    }
+    const withAudio = SFX || story;
     const mp4 = join(dir, `${spec.id}.mp4`);
     const t0 = Date.now();
     await run('ffmpeg', ['-y', '-loglevel', 'error',
       '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-      ...(SFX ? ['-i', audio, '-c:a', 'aac', '-b:a', '160k'] : []),
+      ...(withAudio ? ['-i', audio, '-c:a', 'aac', '-b:a', '160k'] : []),
       '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(FPS),
       '-movflags', '+faststart', '-t', total.toFixed(3), mp4],
     async stdin => {
@@ -94,7 +118,7 @@ async function renderOne(browser, file) {
       }
       stdin.end();
     });
-    if (SFX) rmSync(audio);
+    if (withAudio) rmSync(audio);
     console.log(`  ${spec.id}: ${total.toFixed(1)}s video in ${((Date.now() - t0) / 1000).toFixed(0)}s → ${mp4}`);
   } else {
     console.log(`  ${spec.id}: preview (${total.toFixed(1)}s) → ${join(dir, 'contact.jpg')}`);
@@ -110,7 +134,7 @@ function kit(spec, total) {
 **Formato:** ${spec.format} · **Duración:** ${total.toFixed(1)} s · **Publicar:** ${k.post_time || 'mar–jue 19:00–21:00 o domingo tarde'}
 
 ## Descripción (copiar y pegar)
-${k.caption || ''}
+${[k.title, k.caption].filter(Boolean).join('\n\n')}
 
 ${tags}
 

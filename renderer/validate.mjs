@@ -9,7 +9,32 @@ const loadSigns = () => Object.fromEntries(JSON.parse(readFileSync(join(HERE, 's
 
 const TYPES = ['hook', 'question', 'reveal', 'explain', 'grid', 'cta'];
 
+function validateStory(s, signs) {
+  const p = [];
+  if (!/^[a-z0-9-]+$/.test(s.id || '')) p.push('id must be lowercase-kebab-case');
+  if (!Array.isArray(s.beats) || s.beats.length < 4) return [...p, 'beats: at least 4'];
+  const OV = ['multa', 'ley', 'meter', 'gauge', 'sign', 'emoji', 'stamp', 'text', 'pause', 'share'];
+  s.beats.forEach((b, i) => {
+    const at = `beat ${i + 1}`;
+    if (!b.say || b.say.length < 3) p.push(`${at}: needs "say" (the voice line)`);
+    if (b.say && b.say.split(/\s+/).length > 32) p.push(`${at}: say ≤ 32 words; split into two beats`);
+    (b.overlays || []).forEach(o => {
+      if (!OV.includes(o.type)) p.push(`${at}: unknown overlay ${o.type}; use ${OV.join(', ')}`);
+      if (o.type === 'sign' && !signs[o.sign]) p.push(`${at}: unknown sign ${o.sign}`);
+    });
+  });
+  const words = s.beats.reduce((n, b) => n + (b.say || '').split(/\s+/).length, 0);
+  if (words < 40 || words > 200) p.push(`total ${words} words; aim for 60–170 (≈ 20–60 s of voice)`);
+  if (!s.cover?.text) p.push('cover.text is required (big hook on the profile grid)');
+  if (!s.beats.some(b => (b.overlays || []).some(o => o.type === 'pause' || o.type === 'share'))) p.push('add a "pause" (follow) or "share" overlay: that is where followers come from');
+  if (!Array.isArray(s.sources) || !s.sources.length) p.push('sources: list at least one official source (BOE/DGT)');
+  if (!s.kit?.title) p.push('kit.title is required (TikTok description, also goes to the sheet)');
+  if (!s.kit?.hashtags?.length) p.push('kit.hashtags is required');
+  return p;
+}
+
 export function validate(s, signs = loadSigns()) {
+  if (s.format === 'historia') return validateStory(s, signs);
   const p = [];
   if (!/^[a-z0-9-]+$/.test(s.id || '')) p.push('id must be lowercase-kebab-case');
   if (!s.format) p.push('format is required');

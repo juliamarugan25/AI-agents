@@ -7,7 +7,8 @@
  * Every time the pipeline creates a video, it POSTs the MP4 (plus cover and kit) here:
  *   - the MP4 is saved in the folder "Marchas · Vídeos TikTok" (all videos together),
  *   - the cover and publishing kit go in its subfolder "Portadas y kits",
- *   - the sheet gets a row:  Tiktok Video | Link (to the MP4 in Drive).
+ *   - the sheet gets a row. Columns are matched by their header (any order, extra columns are left alone):
+ *       Tiktok Video | Link (MP4 in Drive) | Title (TikTok description) | Hashtags | Comentario fijado | Publicar
  * Re-rendering a video replaces its files and updates its row instead of duplicating it.
  *
  * Setup: run setup() once, then Implementar → Nueva implementación → Aplicación web
@@ -15,7 +16,9 @@
  */
 
 const SHEET_NAME = 'Sheet1';
-const HEADERS = ['Tiktok Video', 'Link'];
+const HEADERS = ['Tiktok Video', 'Link', 'Title', 'Hashtags'];
+// header text (lower case) → field sent by the pipeline
+const FIELDS = { 'tiktok video': 'name', 'link': 'link', 'title': 'caption', 'hashtags': 'hashtags', 'comentario fijado': 'pinned', 'publicar': 'post_time' };
 const FOLDER_NAME = 'Marchas · Vídeos TikTok';
 const EXTRAS_NAME = 'Portadas y kits';
 
@@ -52,7 +55,7 @@ function doPost(e) {
       urls[f.role] = file.getUrl();
     });
     const link = urls.video || folder.getUrl();
-    upsertRow_(body.id, body.title, link);
+    upsertRow_(body.id, { name: body.title, link: link, caption: body.caption || '', hashtags: body.hashtags || '', pinned: body.pinned || '', post_time: body.post_time || '' });
     return json_({ ok: true, link: link, folder: folder.getUrl() });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
@@ -81,19 +84,26 @@ function child_(parent, name) {
   return it.hasNext() ? it.next() : parent.createFolder(name);
 }
 
-// The video id is kept as a note on the title cell, so re-renders update the same row.
-function upsertRow_(id, title, link) {
+// Fills each column whose header is known (see FIELDS). The video id is kept as a note on
+// the "Tiktok Video" cell, so re-renders update the same row instead of adding a new one.
+function upsertRow_(id, values) {
   const sheet = getSheet_();
   if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
+  const width = sheet.getLastColumn();
+  const headers = sheet.getRange(1, 1, 1, width).getValues()[0].map(function (h) { return String(h).trim().toLowerCase(); });
+  const nameCol = Math.max(0, headers.indexOf('tiktok video')) + 1;
   const last = sheet.getLastRow();
+  let row = 0;
   if (last >= 2) {
-    const notes = sheet.getRange(2, 1, last - 1, 1).getNotes();
-    for (let i = 0; i < notes.length; i++) {
-      if (notes[i][0] === id) { sheet.getRange(i + 2, 1, 1, 2).setValues([[title, link]]); return; }
-    }
+    const notes = sheet.getRange(2, nameCol, last - 1, 1).getNotes();
+    for (let i = 0; i < notes.length; i++) if (notes[i][0] === id) { row = i + 2; break; }
   }
-  sheet.appendRow([title, link]);
-  sheet.getRange(sheet.getLastRow(), 1).setNote(id);
+  if (!row) { row = last + 1; }
+  headers.forEach(function (h, c) {
+    const field = FIELDS[h];
+    if (field && values[field] !== undefined && values[field] !== '') sheet.getRange(row, c + 1).setValue(values[field]);
+  });
+  sheet.getRange(row, nameCol).setNote(id);
 }
 
 function json_(o) {

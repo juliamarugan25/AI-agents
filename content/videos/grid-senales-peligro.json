@@ -60,17 +60,18 @@
   "kit": {
     "caption": "¿Cuántas señales de peligro te sabes? 🚸 Di el nombre antes de que salga el ✓ y comenta tu nota /24 👇 Guárdalo para repasar antes del teórico.",
     "hashtags": [
-      "señalesdetrafico",
-      "teoricodgt",
       "carnetdeconducir",
-      "autoescuela",
+      "teoricoalaprimera",
       "examenteorico",
-      "dgt",
-      "permisob",
-      "aprenderaconducir"
+      "testteorico",
+      "carnet",
+      "autoescuela",
+      "señalesdetrafico",
+      "dgt"
     ],
     "pinned_comment": "¿Cuántas sacaste? 🤔 Dato: la del círculo de flechas se llama oficialmente «Glorieta» (P-4). Sígueme: la próxima son las de prohibición 🚫",
     "post_time": "domingo 18:00 (los vídeos para guardar funcionan mejor en fin de semana)",
-    "sound": "Sonido tranquilo en tendencia (lo-fi) al 10 %; los ✓ ya marcan el ritmo."
+    "sound": "Sonido tranquilo en tendencia (lo-fi) al 10 %; los ✓ ya marcan el ritmo.",
+    "title": "¿Cuántas señales de peligro te sabes? Comenta tu nota /24 👇"
   }
 }

@@ -1,0 +1,296 @@
+{
+  "id": "hist-okupa-carril-izquierdo",
+  "title": "El okupa del carril izquierdo",
+  "format": "historia",
+  "voice": {
+    "model": "es_ES-davefx-medium",
+    "speed": 1.1
+  },
+  "cover": {
+    "tag": "¿ERES TÚ?",
+    "text": "El ==okupa== del carril izquierdo"
+  },
+  "beats": [
+    {
+      "say": "Si vas siempre por el carril izquierdo, ==tenemos que hablar==.",
+      "road": {
+        "lanes": 3,
+        "hero": {
+          "lane": 0,
+          "speed": 120,
+          "label": "TÚ"
+        },
+        "flow": [
+          120,
+          112,
+          105
+        ],
+        "density": [
+          0,
+          0.35,
+          0.3
+        ]
+      },
+      "overlays": [
+        {
+          "type": "emoji",
+          "text": "👀",
+          "at": 0.55,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "say": "Autovía de tres carriles. Tú, a ciento veinte, ==tan tranquilo==.",
+      "overlays": [
+        {
+          "type": "gauge",
+          "value": 120,
+          "max": 140,
+          "at": 0.3,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "say": "Pero detrás de ti… ==la cola==.",
+      "road": {
+        "queue": 5,
+        "flashQueue": true
+      },
+      "overlays": [
+        {
+          "type": "meter",
+          "label": "Paciencia de los de atrás",
+          "from": 100,
+          "to": 4,
+          "at": 0.25,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "say": "Y a tu derecha, ==dos carriles vacíos==.",
+      "road": {
+        "queue": 5,
+        "flashQueue": true,
+        "density": [
+          0,
+          0,
+          0
+        ]
+      },
+      "overlays": [
+        {
+          "type": "emoji",
+          "text": "🦗",
+          "at": 0.45,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "say": "Pues fuera de poblado, la norma dice que circules ==por el de la derecha==.",
+      "road": {
+        "queue": 0,
+        "flashQueue": false,
+        "hero": {
+          "lane": [
+            [
+              0,
+              0
+            ],
+            [
+              1.2,
+              2
+            ]
+          ],
+          "label": "TÚ"
+        },
+        "flow": [
+          135,
+          128,
+          120
+        ],
+        "density": [
+          0.55,
+          0.15,
+          0
+        ]
+      },
+      "overlays": [
+        {
+          "type": "ley",
+          "ref": "Art. 31.1 · fuera de poblado",
+          "quote": "«…circulará normalmente por el situado **más a su derecha**…»",
+          "at": 0.3,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "say": "Los otros, solo cuando el tráfico lo aconseje, como para ==adelantar==, y sin estorbar al que viene detrás.",
+      "road": {
+        "hero": {
+          "lane": [
+            [
+              0,
+              2
+            ],
+            [
+              0.3,
+              1
+            ],
+            [
+              4.6,
+              2
+            ]
+          ],
+          "label": "TÚ"
+        },
+        "flow": [
+          135,
+          120,
+          120
+        ],
+        "density": [
+          0.45,
+          0,
+          0
+        ],
+        "specials": [
+          {
+            "kind": "truck",
+            "lane": 2,
+            "rel": -40,
+            "y": 340,
+            "color": "#3B82F6"
+          }
+        ]
+      }
+    },
+    {
+      "say": "¿Y si te pillan haciendo de ==okupa==?",
+      "road": {
+        "hero": {
+          "lane": 0,
+          "label": "OKUPA",
+          "ring": true
+        },
+        "queue": 4,
+        "flashQueue": true,
+        "flow": [
+          120,
+          110,
+          105
+        ],
+        "density": [
+          0,
+          0.1,
+          0.1
+        ],
+        "specials": []
+      },
+      "overlays": [
+        {
+          "type": "stamp",
+          "text": "¿OKUPA?",
+          "at": 0.35,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "say": "==Doscientos euros==. Infracción grave.",
+      "road": {
+        "hero": {
+          "label": "OKUPA",
+          "ring": false
+        }
+      },
+      "overlays": [
+        {
+          "type": "multa",
+          "amount": 200,
+          "law": "Ley de Tráfico, arts. 76.c y 80.1",
+          "stamp": "GRAVE",
+          "at": 0.02,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "say": "Si te está gustando, ==sígueme==, que cada día te cuento una de estas.",
+      "road": {
+        "hero": {
+          "lane": 2,
+          "label": "TÚ"
+        },
+        "queue": 0,
+        "flashQueue": false,
+        "flow": [
+          130,
+          122,
+          120
+        ],
+        "density": [
+          0.4,
+          0.3,
+          0
+        ]
+      },
+      "overlays": [
+        {
+          "type": "pause",
+          "at": 0.05,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "say": "Y mándaselo a ese amigo que ==vive== en el carril izquierdo.",
+      "overlays": [
+        {
+          "type": "share",
+          "at": 0.1
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Fuera de poblado, con más de un carril por sentido, se circula normalmente por el de más a la derecha; los demás, cuando el tráfico o la vía lo aconsejen y sin entorpecer al que sigue",
+      "ref": "RGC (RD 1428/2003), art. 31.1 — redacción vigente desde 01/10/2026 (RD 518/2026)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a31",
+      "checked": "2026-11-28"
+    },
+    {
+      "claim": "Incumplir las normas de utilización de carriles es infracción grave",
+      "ref": "RDL 6/2015 (Ley de Tráfico), art. 76.c",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a76",
+      "checked": "2026-11-28"
+    },
+    {
+      "claim": "Las infracciones graves se sancionan con multa de 200 euros",
+      "ref": "RDL 6/2015 (Ley de Tráfico), art. 80.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a80",
+      "checked": "2026-11-28"
+    }
+  ],
+  "kit": {
+    "title": "¿Conoces a algún okupa del carril izquierdo? 👀🚗",
+    "hashtags": [
+      "carnetdeconducir",
+      "teoricoalaprimera",
+      "examenteorico",
+      "testteorico",
+      "carnet",
+      "autoescuela",
+      "autovia",
+      "humor"
+    ],
+    "pinned_comment": "Fuera de poblado se va por la derecha; el resto de carriles, para adelantar (art. 31.1 RGC). Etiqueta a tu okupa favorito 👇",
+    "post_time": "jueves 20:00",
+    "sound": "La voz ya va en el vídeo: si añades un sonido en tendencia, déjalo al 5 % para que no tape la narración."
+  }
+}

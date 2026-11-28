@@ -1,0 +1,249 @@
+{
+  "id": "hist-caracol-autovia",
+  "title": "El caracol de la autovía",
+  "format": "historia",
+  "voice": {
+    "model": "es_ES-davefx-medium",
+    "speed": 1.1
+  },
+  "cover": {
+    "tag": "AUTOVÍA",
+    "text": "¿Despacio = ==más seguro==?"
+  },
+  "beats": [
+    {
+      "say": "¿Ir ==muy despacio== por la autovía es más seguro?",
+      "road": {
+        "lanes": 2,
+        "hero": {
+          "lane": 1,
+          "speed": 40,
+          "label": "TÚ"
+        },
+        "flow": [
+          118,
+          40
+        ],
+        "density": [
+          0.45,
+          0
+        ],
+        "queue": 0
+      },
+      "overlays": [
+        {
+          "type": "emoji",
+          "text": "🐌",
+          "at": 0.5,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "say": "Mira este coche. Autovía. ==A cuarenta por hora==.",
+      "overlays": [
+        {
+          "type": "gauge",
+          "value": 40,
+          "max": 140,
+          "color": "#E0394B",
+          "at": 0.35,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "say": "Parece prudente, ¿verdad? Pues ==no==.",
+      "road": {
+        "queue": 3,
+        "flashQueue": true
+      },
+      "overlays": [
+        {
+          "type": "stamp",
+          "text": "¿PRUDENTE?",
+          "at": 0.3,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "say": "En autopistas y autovías está prohibido circular a ==menos de sesenta== kilómetros por hora, sin causa justificada.",
+      "overlays": [
+        {
+          "type": "ley",
+          "ref": "Art. 49.1 · velocidades mínimas",
+          "quote": "«…se prohíbe la circulación en autopistas y autovías (…) a una velocidad **inferior a 60 kilómetros por hora**…»",
+          "at": 0.15,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "say": "==Aunque no haya nadie== más en la carretera.",
+      "road": {
+        "queue": 0,
+        "flashQueue": false,
+        "density": [
+          0,
+          0
+        ]
+      },
+      "overlays": [
+        {
+          "type": "sign",
+          "sign": "S-1a",
+          "at": 0.3,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "say": "¿Excepciones? Si el tráfico, la vía o tu coche ==no te dejan== ir más rápido sin riesgo.",
+      "road": {
+        "flow": [
+          42,
+          40
+        ],
+        "density": [
+          0.9,
+          0.9
+        ],
+        "hero": {
+          "speed": 40
+        }
+      },
+      "overlays": [
+        {
+          "type": "text",
+          "text": "**Atasco** → sí puedes ir más despacio",
+          "at": 0.45,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "say": "Y si tu coche no llega a sesenta y hay peligro de alcance, ==pon los warnings==.",
+      "road": {
+        "flow": [
+          118,
+          40
+        ],
+        "density": [
+          0.4,
+          0
+        ],
+        "hero": {
+          "hazard": true,
+          "label": "⚠️ TÚ"
+        }
+      },
+      "overlays": [
+        {
+          "type": "text",
+          "text": "**Warnings** encendidos ⚠️",
+          "at": 0.6,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "say": "Si no, ==doscientos euros==. Infracción grave.",
+      "road": {
+        "hero": {
+          "hazard": false,
+          "label": "TÚ"
+        },
+        "queue": 3,
+        "flashQueue": true
+      },
+      "overlays": [
+        {
+          "type": "multa",
+          "amount": 200,
+          "law": "Reglamento, art. 49.4 · Ley de Tráfico, art. 80.1",
+          "stamp": "GRAVE",
+          "at": 0.02,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "say": "Si te está gustando, ==sígueme==. Mañana, otra de estas.",
+      "road": {
+        "queue": 0,
+        "flashQueue": false,
+        "hero": {
+          "speed": 100
+        },
+        "flow": [
+          120,
+          100
+        ],
+        "density": [
+          0.4,
+          0
+        ]
+      },
+      "overlays": [
+        {
+          "type": "pause",
+          "at": 0.05,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "say": "Y mándaselo a ese amigo que va a ==cuarenta== por la autovía.",
+      "overlays": [
+        {
+          "type": "share",
+          "at": 0.1,
+          "pick": 4
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Se prohíbe circular en autopistas y autovías a menos de 60 km/h sin causa justificada, aunque no circulen otros vehículos",
+      "ref": "RGC (RD 1428/2003), art. 49.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a49",
+      "checked": "2026-11-28"
+    },
+    {
+      "claim": "Excepción cuando las circunstancias del tráfico, del vehículo o de la vía impiden ir más rápido sin riesgo",
+      "ref": "RGC, art. 49.2 — redacción RD 465/2025",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a49",
+      "checked": "2026-11-28"
+    },
+    {
+      "claim": "Si el vehículo no puede alcanzar la velocidad mínima y hay peligro de alcance, se usan las luces de emergencia",
+      "ref": "RGC, art. 49.3",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a49",
+      "checked": "2026-11-28"
+    },
+    {
+      "claim": "Es infracción grave, multa de 200 euros",
+      "ref": "RGC art. 49.4; RDL 6/2015 (Ley de Tráfico), art. 80.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a80",
+      "checked": "2026-11-28"
+    }
+  ],
+  "kit": {
+    "title": "¿Ir despacio por la autovía es más seguro? 🐌",
+    "hashtags": [
+      "carnetdeconducir",
+      "teoricoalaprimera",
+      "examenteorico",
+      "testteorico",
+      "carnet",
+      "autoescuela",
+      "autovia",
+      "conducir"
+    ],
+    "pinned_comment": "Mínimo 60 km/h en autopistas y autovías (art. 49.1 RGC), salvo atasco o causa justificada. ¿A quién se lo mandas? 🐌",
+    "post_time": "martes 19:30",
+    "sound": "La voz ya va en el vídeo: si añades un sonido en tendencia, déjalo al 5 % para que no tape la narración."
+  }
+}
