@@ -49,5 +49,5 @@ node renderer/render.mjs content/videos/pt09-derecha-en-rojo.json            # f
 node renderer/render.mjs content/videos/pt09-derecha-en-rojo.json --preview  # fast stills
 MARCHAS_DRIVE_WEBHOOK=… MARCHAS_DRIVE_TOKEN=… node scripts/publish-drive.mjs pt09-derecha-en-rojo  # → Drive + sheet
 ```
-Voice (historia videos): [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0) through `kokoro-onnx`, voice *em_alex*; needs `pip install kokoro-onnx soundfile` and `espeak-ng`. Piper (CC0 *davefx*) is kept as an alternative.
+Voice (historia videos): **Microsoft Azure neural TTS**, Castilian voice *es-ES-AlvaroNeural* (free tier: 500,000 characters/month). Needs the secrets `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION` (e.g. `westeurope`). If Azure fails, the renderer falls back to Piper (*es_ES-davefx*) and warns. Kokoro is also supported (`kokoro:em_alex`) but its Spanish isn't a native Spain accent.
 Fonts: Lexend and Caveat Brush (SIL Open Font License, see `renderer/fonts/`). Sign images come from the official catalog in the BOE (RD 465/2025); official texts and their annexes are not subject to copyright (art. 13 LPI). To rebuild them: `python3 scripts/extract-signs.py rd465.pdf` (needs poppler-utils and Pillow).

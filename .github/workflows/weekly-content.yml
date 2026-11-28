@@ -37,6 +37,9 @@ jobs:
 
       - name: Claude writes and verifies the video specs
         uses: anthropics/claude-code-action@v1
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -55,6 +58,9 @@ jobs:
 
       - name: Render new videos
         id: render
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
         run: |
           SPECS=$(scripts/changed-specs.sh | tr '\n' ' ')
           echo "specs=$SPECS" >> "$GITHUB_OUTPUT"

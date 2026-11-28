@@ -12,7 +12,7 @@
 // Output per spec, in OUT/<id>/: <id>.mp4, cover.jpg, contact.jpg, kit.md
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { dirname, join, resolve, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { validate } from './validate.mjs';
@@ -53,9 +53,10 @@ async function renderOne(browser, file) {
   if (story) {
     const ttsDir = join(dir, 'tts'); mkdirSync(ttsDir, { recursive: true });
     const job = join(ttsDir, 'job.json');
-    writeFileSync(job, JSON.stringify({ voice: spec.voice?.model || 'kokoro:em_alex', speed: spec.voice?.speed ?? 1.25, beats: spec.beats.map(b => ({ say: b.say })) }));
+    writeFileSync(job, JSON.stringify({ voice: spec.voice?.model || 'azure:es-ES-AlvaroNeural', speed: spec.voice?.speed ?? 1.1, beats: spec.beats.map(b => ({ say: b.say })) }));
     await run('python3', [join(HERE, 'tts.py'), job, ttsDir]);
     timings = JSON.parse(readFileSync(join(ttsDir, 'timings.json'), 'utf8'));
+    if (existsSync(join(ttsDir, 'VOICE_FALLBACK.txt'))) console.warn(`  ⚠ ${spec.id}: Azure voice unavailable, used Piper instead (see ${join(ttsDir, 'VOICE_FALLBACK.txt')})`);
   }
 
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });

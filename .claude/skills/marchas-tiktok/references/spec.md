@@ -25,7 +25,7 @@ One JSON file per video in `content/videos/<id>.json`. The renderer builds the v
 ```jsonc
 {
   "id": "hist-…", "title": "…", "format": "historia",
-  "voice": { "model": "kokoro:em_alex", "speed": 1.25 },   // Kokoro (Apache-2.0): em_alex, ef_dora, em_santa; or a Piper voice like es_ES-davefx-medium
+  "voice": { "model": "azure:es-ES-AlvaroNeural", "speed": 1.1 },   // native Castilian (Azure). Also azure:es-ES-ElviraNeural (female)
   "cover": { "tag": "¿ERES TÚ?", "text": "El ==okupa== del carril izquierdo" },  // big hook on the profile grid
   "beats": [ { "say": "voice line with ==highlight==", "road": { … }, "overlays": [ … ] } ],
   "sources": [ … ], "kit": { "title": "…", "hashtags": [ … ], "pinned_comment": "…" }
@@ -38,7 +38,7 @@ To change lanes, set `hero.lane` to keyframes in **seconds** from the beat start
 
 **overlays** (`at` = fraction of the beat when it appears, `y` = vertical centre, `hold` = extra beats to stay on screen):
 `multa {amount, law, stamp}` · `ley {ref, quote (**bold** = yellow marker)}` · `meter {label, from, to}` · `gauge {value, max, color}` · `sign {sign: "S-1a"}` · `emoji {text}` · `stamp {text}` · `text {text, flag}` · `pause` (fake pause + follow tap) · `share {pick}` (share sheet) · `logro {icon, text, sub}` (game achievement) · `notif {app, icon, color, from, text}` (phone notification sliding in).
-Voice: Kokoro em_alex at speed 1.25 gives ~3 words/s, TikTok pace. Piper was the first voice; Julia found it robotic with echo, so don't go back to it unless she asks.
+Voice: **Azure es-ES-AlvaroNeural** (native accent from Spain) is the default and Julia's choice. Don't use Kokoro (Julia rejected it: not a Spanish accent) or Piper (robotic, with echo); Piper is only the automatic fallback when Azure fails, and the renderer warns when that happens. Tell Julia if a video fell back.
 
 ## Scene types
 

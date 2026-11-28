@@ -8,6 +8,11 @@ Writes out_dir/voice.wav and out_dir/timings.json:
     {"beats": [{"start", "end", "words": [{"w", "hl", "start", "end"}]}]}
 
 Engines (chosen by the "voice" prefix):
+  azure:<voice>   Microsoft Azure neural TTS, native Castilian, e.g. azure:es-ES-AlvaroNeural (default)
+                  or azure:es-ES-ElviraNeural. Needs AZURE_SPEECH_KEY (or a proxy that injects it)
+                  and AZURE_SPEECH_REGION (default westeurope). The whole script goes in ONE request
+                  (the free tier allows ~20 requests/min) with long breaks between clauses; the audio
+                  is then cut at those breaks.
   kokoro:<voice>  Kokoro-82M (Apache-2.0) via kokoro-onnx. Default kokoro:em_alex (male);
                   also ef_dora (female), em_santa. Drier and more natural than Piper.
   <piper voice>   Piper, e.g. es_ES-davefx-medium (CC0). Older default; more room echo.
@@ -57,6 +62,73 @@ class KokoroEngine:
         return array("h", (int(max(-1.0, min(1.0, float(x))) * 32767) for x in audio))
 
 
+class AzureEngine:
+    BREAK_MS = 700
+
+    def __init__(self, voice, speed, region=None):
+        import os
+        self.voice, self.rate = voice, 24000
+        self.region = region or os.environ.get("AZURE_SPEECH_REGION", "westeurope")
+        self.key = os.environ.get("AZURE_SPEECH_KEY", "injected-by-proxy")
+        self.pct = f"{round((speed - 1) * 100):+d}%"
+
+    def _request(self, ssml):
+        import time, urllib.error
+        url = f"https://{self.region}.tts.speech.microsoft.com/cognitiveservices/v1"
+        req = urllib.request.Request(url, data=ssml.encode("utf-8"), method="POST", headers={
+            "Ocp-Apim-Subscription-Key": self.key, "Content-Type": "application/ssml+xml",
+            "X-Microsoft-OutputFormat": "riff-24khz-16bit-mono-pcm", "User-Agent": "marchas-renderer"})
+        for attempt in range(5):
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    data = r.read()
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 429 and attempt < 4:
+                    time.sleep(15 * (attempt + 1)); continue
+                raise RuntimeError(f"Azure TTS HTTP {e.code}: {e.read()[:300]!r}") from None
+        import io
+        with wave.open(io.BytesIO(data), "rb") as w:
+            self.rate = w.getframerate()
+            return array("h", w.readframes(w.getnframes()))
+
+    def _ssml(self, clauses):
+        from xml.sax.saxutils import escape
+        body = f'<break time="{self.BREAK_MS}ms"/>'.join(escape(c) for c in clauses)
+        return (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="es-ES">'
+                f'<voice name="{self.voice}"><prosody rate="{self.pct}">{body}</prosody></voice></speak>')
+
+    def pcm(self, text):
+        return self._request(self._ssml([text]))
+
+    def batch(self, clauses):
+        """One request for the whole script, cut at the inserted breaks."""
+        audio = self._request(self._ssml(clauses))
+        win = int(self.rate * 0.01)
+        frames = [max(abs(x) for x in audio[i:i + win]) if audio[i:i + win] else 0 for i in range(0, len(audio), win)]
+        loud = max(frames) or 1
+        silent = [f < loud * 0.02 for f in frames]
+        runs, i = [], 0
+        while i < len(silent):
+            if silent[i]:
+                j = i
+                while j < len(silent) and silent[j]: j += 1
+                if (j - i) * 10 >= 250 and i > 0 and j < len(silent): runs.append((j - i, i, j))
+                i = j
+            else:
+                i += 1
+        need = len(clauses) - 1
+        if len(runs) < need:
+            raise RuntimeError(f"could only find {len(runs)} of {need} clause breaks")
+        cuts = sorted(sorted(runs, reverse=True)[:need], key=lambda r: r[1])
+        out, prev = [], 0
+        for _, a, b in cuts:
+            mid = (a + b) // 2 * win
+            out.append(audio[prev:mid]); prev = mid
+        out.append(audio[prev:])
+        return out
+
+
 class PiperEngine:
     def __init__(self, voice, speed, tmp):
         from piper import PiperVoice, SynthesisConfig
@@ -88,23 +160,38 @@ def trim(samples, rate, thr=350):
 def main(job_path, out_dir):
     job = json.loads(Path(job_path).read_text())
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
-    name, speed = job.get("voice") or "kokoro:em_alex", float(job.get("speed", 1.05))
-    eng = KokoroEngine(name.split(":", 1)[1], speed) if name.startswith("kokoro:") else PiperEngine(name, speed, out / "_clause.wav")
-    eng.pcm("Hola.")   # warm-up, also fixes the sample rate
+    name, speed = job.get("voice") or "azure:es-ES-AlvaroNeural", float(job.get("speed", 1.1))
+    if name.startswith("azure:"):
+        eng = AzureEngine(name.split(":", 1)[1], speed, job.get("region"))
+    elif name.startswith("kokoro:"):
+        eng = KokoroEngine(name.split(":", 1)[1], speed)
+    else:
+        eng = PiperEngine(name, speed, out / "_clause.wav")
+
+    # every clause of every beat, in order
+    plan = [[c for c in re.findall(r"[^,;:.?!…]+[,;:.?!…]*", b["say"]) if c.strip()] for b in job["beats"]]
+    flat = [c.replace("==", "").strip() for cl in plan for c in cl]
+    try:
+        audio = eng.batch(flat) if hasattr(eng, "batch") else [eng.pcm(c) for c in flat]
+    except Exception as e:
+        if not name.startswith("azure:"):
+            raise
+        # never block a render: fall back to the native-Spanish Piper voice, loudly
+        print(f"WARNING: Azure voice failed ({e}); falling back to Piper es_ES-davefx-medium", file=sys.stderr)
+        (out / "VOICE_FALLBACK.txt").write_text(f"Azure failed: {e}\nUsed Piper es_ES-davefx-medium instead.\n")
+        eng = PiperEngine("es_ES-davefx-medium", speed, out / "_clause.wav")
+        audio = [eng.pcm(c) for c in flat]
     rate = eng.rate
+    audio_iter = iter(audio)
 
     track = array("h")
     t = 0.0
     beats = []
-    for beat in job["beats"]:
+    for clauses in plan:
         start = t
         words_out = []
-        # clauses: text up to and including punctuation
-        for clause in re.findall(r"[^,;:.?!…]+[,;:.?!…]*", beat["say"]):
-            if not clause.strip():
-                continue
-            plain = clause.replace("==", "")
-            pcm = trim(eng.pcm(plain.strip()), rate)
+        for clause in clauses:
+            pcm = trim(next(audio_iter), rate)
             dur = len(pcm) / rate
             # words with their highlight flag (==word== or ==several words==)
             toks, hl = [], False

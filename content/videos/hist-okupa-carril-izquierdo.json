@@ -3,8 +3,8 @@
   "title": "El okupa del carril izquierdo",
   "format": "historia",
   "voice": {
-    "model": "kokoro:em_alex",
-    "speed": 1.25
+    "model": "azure:es-ES-AlvaroNeural",
+    "speed": 1.1
   },
   "cover": {
     "tag": "TODOS TENEMOS UNO",

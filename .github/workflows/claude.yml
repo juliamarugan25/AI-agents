@@ -30,6 +30,8 @@ jobs:
         env:
           MARCHAS_DRIVE_WEBHOOK: ${{ secrets.MARCHAS_DRIVE_WEBHOOK }}
           MARCHAS_DRIVE_TOKEN: ${{ secrets.MARCHAS_DRIVE_TOKEN }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
