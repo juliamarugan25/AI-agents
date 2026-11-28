@@ -13,7 +13,7 @@ function validateStory(s, signs) {
   const p = [];
   if (!/^[a-z0-9-]+$/.test(s.id || '')) p.push('id must be lowercase-kebab-case');
   if (!Array.isArray(s.beats) || s.beats.length < 4) return [...p, 'beats: at least 4'];
-  const OV = ['multa', 'ley', 'meter', 'gauge', 'sign', 'emoji', 'stamp', 'text', 'pause', 'share', 'logro', 'notif'];
+  const OV = ['multa', 'ley', 'meter', 'gauge', 'sign', 'emoji', 'stamp', 'text', 'pause', 'share', 'logro', 'notif', 'quiz', 'answer', 'streak'];
   s.beats.forEach((b, i) => {
     const at = `beat ${i + 1}`;
     if (!b.say || b.say.length < 3) p.push(`${at}: needs "say" (the voice line)`);
@@ -21,6 +21,9 @@ function validateStory(s, signs) {
     (b.overlays || []).forEach(o => {
       if (!OV.includes(o.type)) p.push(`${at}: unknown overlay ${o.type}; use ${OV.join(', ')}`);
       if (o.type === 'sign' && !signs[o.sign]) p.push(`${at}: unknown sign ${o.sign}`);
+      if ((o.type === 'quiz' || o.type === 'answer') && (!Array.isArray(o.options) || o.options.length < 2 || o.options.length > 3)) p.push(`${at}: ${o.type} needs 2–3 options`);
+      if (o.type === 'answer' && !Number.isInteger(o.correct)) p.push(`${at}: answer needs "correct" (0-based)`);
+      if (o.type === 'quiz' && (b.pad ?? 0) < (o.countdown ?? 3)) p.push(`${at}: give the quiz beat "pad" ≥ countdown so the countdown runs in silence`);
     });
   });
   const words = s.beats.reduce((n, b) => n + (b.say || '').split(/\s+/).length, 0);

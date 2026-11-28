@@ -1,0 +1,64 @@
+{
+  "id": "dia01-movil-soporte",
+  "title": "1 pregunta al día #1 · ¿Puedes tocar el móvil en el soporte?",
+  "format": "historia",
+  "series": { "name": "1 PREGUNTA AL DÍA", "ep": 1 },
+  "voice": { "model": "azure:es-ES-ElviraNeural", "speed": 1.12, "fallback": "es_ES-sharvard-medium#1" },
+  "cover": { "tag": "PREGUNTA #1", "text": "¿Puedes ==tocar el móvil== en el soporte?" },
+  "beats": [
+    {
+      "say": "Vas conduciendo y te llega un mensaje. ==El móvil está en el soporte==.",
+      "road": { "lanes": 2, "hero": { "lane": 1, "speed": 100, "label": "TÚ" }, "flow": [118, 96], "density": [0.4, 0.2] },
+      "overlays": [{ "type": "notif", "app": "Mensajes", "icon": "💬", "from": "Carla", "text": "¿Vienes o qué? 😂 Contesta YA", "at": 0.15 }]
+    },
+    {
+      "say": "Pregunta del día: ¿puedes contestar tocando la pantalla? ==Tienes tres segundos==.",
+      "pad": 3.2,
+      "overlays": [{ "type": "quiz", "question": "Móvil en el soporte. ¿Puedes contestar **tocando la pantalla**?", "options": ["Sí, si está en el soporte", "No: solo sin usar las manos", "Sí, si vas a menos de 30"], "countdown": 3, "at": 0.08, "y": 930 }]
+    },
+    {
+      "say": "Respuesta… ==la B==.",
+      "overlays": [{ "type": "answer", "options": ["Sí, si está en el soporte", "No: solo sin usar las manos", "Sí, si vas a menos de 30"], "correct": 1, "delay": 0.55, "at": 0.02, "y": 900 }]
+    },
+    {
+      "say": "Usar el móvil conduciendo está prohibido. Solo vale ==sin usar las manos==: con la voz o con el manos libres.",
+      "overlays": [{ "type": "ley", "ref": "Art. 18.2 · Reglamento General de Circulación", "quote": "«Se prohíbe la utilización durante la conducción de dispositivos de telefonía móvil…» Salvo que sea **sin emplear las manos**.", "at": 0.12, "y": 780 }]
+    },
+    {
+      "say": "Ni para poner un emoji. ==Ni uno==. Carla puede esperar.",
+      "overlays": [{ "type": "emoji", "text": "🙅‍♀️", "at": 0.3, "y": 800 }]
+    },
+    {
+      "say": "Y ojo, que aquí viene lo bueno: tocarlo en el soporte son ==doscientos euros y tres puntos==.",
+      "overlays": [{ "type": "multa", "amount": 200, "law": "Ley de Tráfico, art. 76.g y anexo II", "stamp": "−3 PUNTOS", "at": 0.3, "y": 820 }]
+    },
+    {
+      "say": "¿Y con el móvil en la mano? Doscientos euros y ==seis puntos==. Por un audio. ==No compensa==.",
+      "overlays": [{ "type": "stamp", "text": "−6 PUNTOS", "at": 0.35, "y": 800 }]
+    },
+    {
+      "say": "¿Has acertado? ==Comenta un fuego== y empieza tu racha.",
+      "overlays": [{ "type": "streak", "day": 1, "at": 0.08, "y": 860 }]
+    },
+    {
+      "say": "Sígueme: cada día, una pregunta para ==aprobar el teórico==.",
+      "overlays": [{ "type": "pause", "at": 0.05, "y": 900 }]
+    },
+    {
+      "say": "Mañana: una ambulancia, un semáforo en rojo… y ==tú en medio==.",
+      "overlays": [{ "type": "text", "text": "Mañana: 🚑 + 🔴 = **¿qué haces?**", "at": 0.15, "y": 820 }]
+    }
+  ],
+  "sources": [
+    { "claim": "Se prohíbe usar el móvil durante la conducción; excepción: comunicación sin emplear las manos ni usar cascos o auriculares", "ref": "RGC (RD 1428/2003), art. 18.2 — redacción vigente desde 01/10/2026 (RD 518/2026)", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a18", "checked": "2026-11-28" },
+    { "claim": "Usar el móvil sujetándolo con la mano o manualmente en otras condiciones es infracción grave (200 €)", "ref": "RDL 6/2015 (Ley de Tráfico), art. 76.g y art. 80.1", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a76", "checked": "2026-11-28" },
+    { "claim": "Móvil sujeto con la mano: 6 puntos (ordinal 8). Uso manual en otras condiciones, p. ej. en el soporte: 3 puntos (ordinal 20)", "ref": "RDL 6/2015 (Ley de Tráfico), anexo II, ordinales 8 y 20", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722", "checked": "2026-11-28" }
+  ],
+  "kit": {
+    "title": "1 pregunta al día #1 📱 ¿Se puede tocar el móvil si está en el soporte? Comenta A, B o C 👇",
+    "hashtags": ["carnetdeconducir", "teoricoalaprimera", "examenteorico", "testteorico", "carnet", "autoescuela", "dgt", "unapreguntaaldia"],
+    "pinned_comment": "Respuesta: B ✅ Solo sin usar las manos (art. 18.2 RGC). En el soporte tocándolo: 200 € y 3 puntos; en la mano: 200 € y 6 puntos. Comenta 🔥 si acertaste y vuelve mañana para la #2",
+    "post_time": "todos los días a la misma hora: 19:30",
+    "sound": "La voz ya va en el vídeo; si añades un sonido en tendencia, déjalo al 5 %."
+  }
+}

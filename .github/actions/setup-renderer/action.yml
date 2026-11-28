@@ -22,7 +22,7 @@ runs:
         path: |
           ~/.cache/marchas/voices
           ~/.cache/marchas/kokoro
-        key: voices-kokoro-v1.0-int8-piper-davefx
+        key: voices-kokoro-v1.0-int8-piper-davefx-sharvard
     - name: Install renderer
       shell: bash
       working-directory: renderer

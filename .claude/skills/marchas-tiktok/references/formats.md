@@ -21,6 +21,13 @@ Julia's favourite references: @CariosityLab ("inmunidad diplomática" for hazard
 - Script tone: colloquial Spain Spanish, "tú", ironic and never insulting. Write numbers the way they're said ("a ciento veinte", "doscientos euros") so the voice reads them naturally.
 - Good topics: everyday conflicts on the road that viewers can tag a friend in (left-lane hogging, slow drivers, merging, roundabout lanes, indicators, distance, double parking…). Don't remake those creators' exact topics or jokes.
 
+## serie «1 PREGUNTA AL DÍA» (daily historia episodes, Julia's main series)
+The plan, structure and episode list are in `content/series/una-pregunta-al-dia.md`. Read it first.
+- `historia` spec + `"series": { "name": "1 PREGUNTA AL DÍA", "ep": N }`; id `diaNN-…`; cover tag `PREGUNTA #N`.
+- Overlays: `quiz` (beat with `"pad": 3.2` so the 3 s countdown runs in silence), then `answer {options, correct}` in the next beat, then `streak {day: N}`.
+- The end teaser must be the next episode in the plan, and after producing episode N, mark it ✅ in the plan file.
+- Example: `content/videos/dia01-movil-soporte.json`.
+
 ## pregunta-trampa (exam-style quiz)
 One everyday situation where intuition fails. Series numbering creates the follow habit.
 `hook (3) → question (8) → reveal (6) → explain "La trampa" (7–9) → cta (4)` ≈ 30 s

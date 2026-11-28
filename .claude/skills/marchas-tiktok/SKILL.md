@@ -16,6 +16,7 @@ The request can be free text. Map it to one of these:
 | Request | What to do |
 |---|---|
 | `generate [N]` (default 3) / "haz vídeos" | Full pipeline below, N new videos |
+| `pregunta del día` / "siguiente episodio" | Next episode of the daily series (see `content/series/una-pregunta-al-dia.md`) |
 | `video sobre <tema>` | Full pipeline, 1 video on that topic |
 | `week` / "plan de la semana" | Write `content/plan-YYYY-WW.md` with 7 ideas (format, hook, rule, source to check), no rendering |
 | `stats` + pasted numbers or screenshot | Update `views` in `content/catalog.csv`, then rewrite the "What is working" section of [references/growth.md](references/growth.md) |

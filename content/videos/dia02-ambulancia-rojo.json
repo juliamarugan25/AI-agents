@@ -1,0 +1,70 @@
+{
+  "id": "dia02-ambulancia-rojo",
+  "title": "1 pregunta al día #2 · Ambulancia detrás y semáforo en rojo",
+  "format": "historia",
+  "series": { "name": "1 PREGUNTA AL DÍA", "ep": 2 },
+  "voice": { "model": "azure:es-ES-ElviraNeural", "speed": 1.12, "fallback": "es_ES-sharvard-medium#1" },
+  "cover": { "tag": "PREGUNTA #2", "text": "Ambulancia detrás y ==semáforo en rojo==" },
+  "beats": [
+    {
+      "say": "Estás parado en un ==semáforo en rojo==.",
+      "road": { "lanes": 2, "hero": { "lane": 1, "speed": 0, "label": "TÚ" }, "flow": [0, 0], "density": [0.3, 0] },
+      "overlays": [{ "type": "emoji", "text": "🚦", "at": 0.2, "y": 760 }]
+    },
+    {
+      "say": "Y de repente, detrás de ti… ==una ambulancia con la sirena==.",
+      "road": { "specials": [{ "kind": "ambulance", "lane": 1, "rel": 14, "y": 1990 }] },
+      "overlays": [{ "type": "emoji", "text": "🚑💨", "at": 0.6, "y": 800 }]
+    },
+    {
+      "say": "Pregunta del día: ¿qué haces? ==Tres segundos==.",
+      "pad": 3.2,
+      "road": { "specials": [{ "kind": "ambulance", "lane": 1, "rel": 0, "y": 1640 }] },
+      "overlays": [{ "type": "quiz", "question": "Rojo delante, ambulancia detrás. **¿Qué haces?**", "options": ["Me salto el rojo para dejarla pasar", "Me aparto a la derecha o me quedo parado", "Acelero y huyo de la escena"], "countdown": 3, "at": 0.05, "y": 930 }]
+    },
+    {
+      "say": "Respuesta… ==la B==.",
+      "road": { "specials": [{ "kind": "ambulance", "lane": 1, "rel": 0, "y": 1640 }] },
+      "overlays": [{ "type": "answer", "options": ["Me salto el rojo para dejarla pasar", "Me aparto a la derecha o me quedo parado", "Acelero y huyo de la escena"], "correct": 1, "delay": 0.55, "at": 0.02, "y": 900 }]
+    },
+    {
+      "say": "La norma te pide facilitarle el paso: ==apartarte a la derecha==, o detenerte si hace falta.",
+      "road": { "specials": [{ "kind": "ambulance", "lane": 1, "rel": 0, "y": 1640 }] },
+      "overlays": [{ "type": "ley", "ref": "Art. 69 · vehículos prioritarios", "quote": "«…apartándose normalmente a su derecha o **deteniéndose si fuera preciso**…»", "at": 0.15, "y": 780 }]
+    },
+    {
+      "say": "Pero el rojo ==sigue prohibiendo pasar==. Apartarte, sí. Saltártelo, no.",
+      "road": { "specials": [{ "kind": "ambulance", "lane": 1, "rel": 0, "y": 1640 }] },
+      "overlays": [{ "type": "stamp", "text": "ROJO = ROJO", "at": 0.3, "y": 800 }]
+    },
+    {
+      "say": "Tranquilidad: la ambulancia es profesional, ==ya encuentra su hueco==. Tú no hagas de superhéroe.",
+      "road": { "flow": [30, 0], "density": [0, 0], "specials": [{ "kind": "ambulance", "lane": 0, "rel": 55, "y": 1500 }] },
+      "overlays": [{ "type": "emoji", "text": "🦸‍♀️❌", "at": 0.6, "y": 780 }]
+    },
+    {
+      "say": "¿Acertaste? ==Dos días de racha==. Comenta un fuego.",
+      "overlays": [{ "type": "streak", "day": 2, "at": 0.08, "y": 860 }]
+    },
+    {
+      "say": "Sígueme y ==no pierdas la racha==.",
+      "overlays": [{ "type": "pause", "at": 0.05, "y": 900 }]
+    },
+    {
+      "say": "Mañana: entras en la autovía y viene un coche. ==¿Quién pasa primero?==",
+      "road": { "hero": { "speed": 100 }, "flow": [118, 100], "density": [0.4, 0.2], "specials": [] },
+      "overlays": [{ "type": "text", "text": "Mañana: 🛣️ **¿quién pasa primero?**", "at": 0.15, "y": 820 }]
+    }
+  ],
+  "sources": [
+    { "claim": "Ante un vehículo prioritario hay que facilitarle el paso, apartándose normalmente a la derecha o deteniéndose si fuera preciso", "ref": "RGC (RD 1428/2003), art. 69 — redacción vigente desde 01/10/2026 (RD 518/2026)", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a69", "checked": "2026-11-28" },
+    { "claim": "La luz roja no intermitente prohíbe el paso", "ref": "RGC, anexo I, apdo. 4.2.a", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514", "checked": "2026-11-28" }
+  ],
+  "kit": {
+    "title": "1 pregunta al día #2 🚑🔴 Ambulancia detrás y semáforo en rojo: ¿qué haces? Comenta A, B o C 👇",
+    "hashtags": ["carnetdeconducir", "teoricoalaprimera", "examenteorico", "testteorico", "carnet", "autoescuela", "dgt", "unapreguntaaldia"],
+    "pinned_comment": "Respuesta: B ✅ Facilitarle el paso apartándote o deteniéndote (art. 69 RGC), pero el rojo sigue prohibiendo pasar. Comenta 🔥 si acertaste y vuelve mañana para la #3",
+    "post_time": "todos los días a la misma hora: 19:30",
+    "sound": "La voz ya va en el vídeo; si añades un sonido en tendencia, déjalo al 5 %."
+  }
+}

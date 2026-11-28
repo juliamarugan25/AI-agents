@@ -132,9 +132,10 @@ class AzureEngine:
 class PiperEngine:
     def __init__(self, voice, speed, tmp):
         from piper import PiperVoice, SynthesisConfig
+        voice, _, spk = voice.partition("#")            # es_ES-sharvard-medium#1 = speaker 1 (female)
         self.v = PiperVoice.load(str(voice_path(voice)))
         self.rate = self.v.config.sample_rate
-        self.cfg = SynthesisConfig(length_scale=1 / speed, noise_scale=0.5, noise_w_scale=0.333)
+        self.cfg = SynthesisConfig(speaker_id=int(spk) if spk else None, length_scale=1 / speed, noise_scale=0.5, noise_w_scale=0.333)
         self.tmp = tmp
 
     def pcm(self, text):
@@ -169,7 +170,16 @@ def main(job_path, out_dir):
         eng = PiperEngine(name, speed, out / "_clause.wav")
 
     # every clause of every beat, in order
-    plan = [[c for c in re.findall(r"[^,;:.?!…]+[,;:.?!…]*", b["say"]) if c.strip()] for b in job["beats"]]
+    # (a clause made only of "==" markers, e.g. after "?==", is merged into the previous one)
+    plan = []
+    for b in job["beats"]:
+        cl = []
+        for c in re.findall(r"[^,;:.?!…]+[,;:.?!…]*", b["say"]):
+            if not re.search(r"\w", c.replace("==", "")):
+                if cl: cl[-1] += c
+                continue
+            cl.append(c)
+        plan.append(cl)
     flat = [c.replace("==", "").strip() for cl in plan for c in cl]
     try:
         audio = eng.batch(flat) if hasattr(eng, "batch") else [eng.pcm(c) for c in flat]
@@ -177,9 +187,10 @@ def main(job_path, out_dir):
         if not name.startswith("azure:"):
             raise
         # never block a render: fall back to the native-Spanish Piper voice, loudly
-        print(f"WARNING: Azure voice failed ({e}); falling back to Piper es_ES-davefx-medium", file=sys.stderr)
-        (out / "VOICE_FALLBACK.txt").write_text(f"Azure failed: {e}\nUsed Piper es_ES-davefx-medium instead.\n")
-        eng = PiperEngine("es_ES-davefx-medium", speed, out / "_clause.wav")
+        fb = job.get("fallback") or "es_ES-sharvard-medium#1"
+        print(f"WARNING: Azure voice failed ({e}); falling back to Piper {fb}", file=sys.stderr)
+        (out / "VOICE_FALLBACK.txt").write_text(f"Azure failed: {e}\nUsed Piper {fb} instead.\n")
+        eng = PiperEngine(fb, speed, out / "_clause.wav")
         audio = [eng.pcm(c) for c in flat]
     rate = eng.rate
     audio_iter = iter(audio)
@@ -190,11 +201,12 @@ def main(job_path, out_dir):
     for clauses in plan:
         start = t
         words_out = []
+        hl = False                      # a highlight can span several clauses
         for clause in clauses:
             pcm = trim(next(audio_iter), rate)
             dur = len(pcm) / rate
             # words with their highlight flag (==word== or ==several words==)
-            toks, hl = [], False
+            toks = []
             for part in re.split(r"(==)", clause):
                 if part == "==":
                     hl = not hl
@@ -216,14 +228,16 @@ def main(job_path, out_dir):
             p = PAUSE.get(clause.strip()[-1:], 0.06)
             track.extend(array("h", [0]) * int(rate * p))
             t += p
-        track.extend(array("h", [0]) * int(rate * GAP_BETWEEN_BEATS))
-        t += GAP_BETWEEN_BEATS
+        gap = GAP_BETWEEN_BEATS + float(job["beats"][len(beats)].get("pad", 0))   # pad = silent seconds (countdowns)
+        track.extend(array("h", [0]) * int(rate * gap))
+        t += gap
         beats.append({"start": round(start, 3), "end": round(t, 3), "words": words_out})
     (out / "_clause.wav").unlink(missing_ok=True)
     with wave.open(str(out / "voice.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
         w.writeframes(track.tobytes())
-    (out / "timings.json").write_text(json.dumps({"duration": round(t, 3), "beats": beats}, ensure_ascii=False))
+    engine = "azure" if isinstance(eng, AzureEngine) else "kokoro" if isinstance(eng, KokoroEngine) else "piper"
+    (out / "timings.json").write_text(json.dumps({"duration": round(t, 3), "engine": engine, "beats": beats}, ensure_ascii=False))
     print(f"voice: {t:.1f}s, {len(beats)} beats", file=sys.stderr)
 
 

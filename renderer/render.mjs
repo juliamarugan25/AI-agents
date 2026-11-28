@@ -53,7 +53,7 @@ async function renderOne(browser, file) {
   if (story) {
     const ttsDir = join(dir, 'tts'); mkdirSync(ttsDir, { recursive: true });
     const job = join(ttsDir, 'job.json');
-    writeFileSync(job, JSON.stringify({ voice: spec.voice?.model || 'azure:es-ES-AlvaroNeural', speed: spec.voice?.speed ?? 1.1, beats: spec.beats.map(b => ({ say: b.say })) }));
+    writeFileSync(job, JSON.stringify({ voice: spec.voice?.model || 'azure:es-ES-AlvaroNeural', speed: spec.voice?.speed ?? 1.1, beats: spec.beats.map(b => ({ say: b.say, pad: b.pad || 0 })), fallback: spec.voice?.fallback }));
     await run('python3', [join(HERE, 'tts.py'), job, ttsDir]);
     timings = JSON.parse(readFileSync(join(ttsDir, 'timings.json'), 'utf8'));
     if (existsSync(join(ttsDir, 'VOICE_FALLBACK.txt'))) console.warn(`  ⚠ ${spec.id}: Azure voice unavailable, used Piper instead (see ${join(ttsDir, 'VOICE_FALLBACK.txt')})`);
@@ -101,7 +101,7 @@ async function renderOne(browser, file) {
       const fx = join(dir, 'fx.wav'); writeFileSync(fx, synthSfx(SFX ? info.sfx : [], total));
       await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(dir, 'tts', 'voice.wav'), '-i', fx, '-filter_complex',
         // voice chain: cut rumble and boxiness, add presence, even out the level
-        '[0]highpass=f=80,equalizer=f=300:t=q:w=1.2:g=-3,equalizer=f=4500:t=q:w=1.5:g=2.5,acompressor=threshold=0.08:ratio=3:attack=8:release=80:makeup=2,aresample=44100,volume=1.3[v];[1]volume=0.4[f];[v][f]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89', '-ar', '44100', audio]);
+        `[0]highpass=f=80,${timings.engine === 'piper' ? 'agate=threshold=0.04:ratio=6:attack=1:release=25:range=0.05,' : ''}`+'equalizer=f=300:t=q:w=1.2:g=-3,equalizer=f=4500:t=q:w=1.5:g=2.5,acompressor=threshold=0.08:ratio=3:attack=8:release=80:makeup=2,aresample=44100,volume=1.3[v];[1]volume=0.4[f];[v][f]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89', '-ar', '44100', audio]);
       rmSync(fx);
     }
     const withAudio = SFX || story;

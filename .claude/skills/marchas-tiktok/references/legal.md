@@ -36,6 +36,9 @@ Add a line each time you verify something, so future runs know where to look. St
 | 2026-11-28 | Outside built-up areas with 2+ lanes per direction: drive normally in the rightmost lane; others only when traffic/road advise it and without hindering the vehicle behind | RGC art. 31.1 (text since 01/10/2026) |
 | 2026-11-28 | Breaking lane-use rules = infracción grave; graves = 200 € | LSV (RDL 6/2015) art. 76.c and art. 80.1 |
 | 2026-11-28 | Motorways: minimum 60 km/h without justified cause, even with no other traffic; exceptions for traffic/vehicle/road; if you can't reach it and there's rear-end risk, use hazard lights; grave | RGC art. 49.1–49.4 |
+| 2026-11-28 | Phone while driving prohibited; only hands-free (no hands, no earphones). Holding it: grave 200 € + 6 points (annex II ord. 8); other manual use, e.g. touching it in a holder: 200 € + 3 points (ord. 20) | RGC 18.2; LSV 76.g, 80.1, annex II |
+| 2026-11-28 | Priority vehicles: facilitate passage by moving right or stopping if needed; police behind with flashing red light ahead → stop on the right in front of it and stay inside | RGC art. 69 (text since 01/10/2026) |
+| 2026-11-28 | Joining a road: yield; on an acceleration lane check at its start (even stopping) and reach adequate speed by its end; not yielding = grave | RGC art. 72.1, 72.4, 72.5 |
 | 2026-11-28 | A fixed red light prohibits passing; vehicles must not pass the light or the stop line | RGC anexo I 4.2.a |
 | 2026-11-28 | Green arrow: you may go that way whatever the other light, with caution, letting others pass | RGC anexo I 4.2.g |
 | 2026-11-28 | Black arrow on red/amber: limits that light's meaning to the arrow's movement | RGC anexo I 4.2.f |

@@ -75,6 +75,29 @@ canvas { position: absolute; inset: 0; }
 .notif .top { display: flex; justify-content: space-between; font-size: 28px; color: #777; font-weight: 600; }
 .notif .from { font-size: 38px; font-weight: 800; margin-top: 4px; }
 .notif .msg { font-size: 38px; line-height: 1.22; margin-top: 4px; }
+/* series badge (always on screen) */
+#series { position: absolute; top: 206px; left: 50%; transform: translateX(-50%) rotate(-1.5deg); background: var(--orange); color: #fff; font-size: 30px; font-weight: 800; letter-spacing: 1px; border-radius: 14px; padding: 8px 22px; white-space: nowrap; box-shadow: 0 6px 0 rgba(0,0,0,.35); display: none; }
+body.has-series #cap { top: 290px; }
+/* quiz card */
+.quiz { width: 920px; }
+.quiz .q { font-size: 50px; font-weight: 800; line-height: 1.18; text-align: center; }
+.quiz .opts { margin-top: 30px; display: flex; flex-direction: column; gap: 18px; }
+.quiz .o { display: flex; align-items: center; gap: 22px; border: 4px solid var(--ink); border-radius: 22px; padding: 16px 22px; font-size: 40px; font-weight: 600; line-height: 1.15; background: #fff; box-shadow: 0 7px 0 var(--ink); }
+.quiz .k { flex: 0 0 74px; height: 74px; border-radius: 16px; border: 4px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 800; }
+.quiz .o:nth-child(1) .k { background: #FCE7A6; } .quiz .o:nth-child(2) .k { background: #CDEFD9; } .quiz .o:nth-child(3) .k { background: #F9C9D6; }
+.quiz .o.ok { background: #D3F2DF; border-color: #1F9D55; box-shadow: 0 7px 0 #1F9D55; } .quiz .o.ok .k { background: #1F9D55; color: #fff; border-color: #1F9D55; }
+.quiz .o.ko { opacity: .3; }
+.quiz .cd { margin: 26px auto 0; width: 130px; height: 130px; border-radius: 50%; background: conic-gradient(var(--red) var(--p, 100%), #e7e7ea 0); display: flex; align-items: center; justify-content: center; }
+.quiz .cd span { width: 100px; height: 100px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 60px; font-weight: 800; }
+.quiz .hint { text-align: center; margin-top: 14px; font-size: 30px; font-weight: 700; color: #777; }
+/* streak */
+.streak { width: 760px; text-align: center; color: #fff; background: linear-gradient(160deg, #FF7A1A, #E0394B); border-radius: 36px; padding: 36px 30px 40px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+.streak .f { font-size: 170px; line-height: 1; }
+.streak .n { font-size: 96px; font-weight: 800; line-height: 1; margin-top: 6px; }
+.streak .l { font-size: 40px; font-weight: 700; margin-top: 12px; }
+.streak .days { display: flex; justify-content: center; gap: 14px; margin-top: 26px; }
+.streak .days i { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 34px; font-weight: 800; }
+.streak .days i.on { background: #fff; color: #E0394B; }
 #cover { position: absolute; left: 50px; right: 50px; top: 520px; display: none; text-align: center; background: rgba(12,14,18,.78); border-radius: 36px; padding: 50px 30px 60px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
 #cover .c1 { font-size: 104px; font-weight: 800; color: #fff; line-height: 1.05; text-shadow: 0 6px 0 rgba(0,0,0,.6); }
 #cover .c1 span { color: var(--hl); }
@@ -84,6 +107,7 @@ canvas { position: absolute; inset: 0; }
 <body>
 <canvas id="road" width="1080" height="1920"></canvas>
 <div id="handle"></div>
+<div id="series"></div>
 <div id="dim"></div>
 <div id="cards"></div>
 <div id="cap"></div>
@@ -289,6 +313,28 @@ function overlay(o, b, idx) {
     case 'notif':
       el = h('div', 'card notif', `<div class="ic" style="background:${o.color || '#3DBE6B'}">${esc(o.icon || '💬')}</div><div style="flex:1"><div class="top"><span>${esc(o.app || 'Mensajes')}</span><span>ahora</span></div><div class="from">${esc(o.from || '')}</div><div class="msg">${md(o.text)}</div></div>`);
       el.style.top = (o.y ?? 560) + 'px'; sfx.push({ t: start, kind: 'check' }); break;
+    case 'quiz': case 'answer': {
+      const L = 'ABC';
+      el = h('div', 'card paper quiz', `${o.question ? `<div class="q">${md(o.question)}</div>` : ''}<div class="opts">${o.options.map((x, k) => `<div class="o"><div class="k">${L[k]}</div><div>${md(x)}</div></div>`).join('')}</div>` +
+        (o.type === 'quiz' ? `<div class="cd"><span>${o.countdown ?? 3}</span></div><div class="hint">${esc(o.hint || '💬 Comenta A, B o C')}</div>` : ''));
+      const opts = [...el.querySelectorAll('.o')];
+      if (o.type === 'quiz') {
+        const cd = o.countdown ?? 3, cs = end - cd - .1, ring = el.querySelector('.cd'), num = ring.querySelector('span');
+        opts.forEach((x, k) => sfx.push({ t: start + .35 + k * .25, kind: 'pop' }));
+        for (let k = 0; k < cd; k++) sfx.push({ t: cs + k, kind: 'tick' });
+        upd = t => { opts.forEach((x, k) => { x.style.opacity = t >= start + .35 + k * .25 ? 1 : 0; });
+          const left = clamp(cd - (t - cs), 0, cd); num.textContent = Math.max(0, Math.ceil(left)); ring.style.setProperty('--p', (left / cd * 100) + '%'); };
+      } else {
+        const tr = start + (o.delay ?? .6);
+        sfx.push({ t: tr, kind: 'ding' });
+        upd = t => opts.forEach((x, k) => { x.classList.toggle('ok', t >= tr && k === o.correct); x.classList.toggle('ko', t >= tr && k !== o.correct); });
+      }
+      break; }
+    case 'streak': {
+      const d = o.day ?? 1, total = Math.max(5, d + 2);
+      el = h('div', 'card streak', `<div class="f">🔥</div><div class="n">${d}</div><div class="l">${esc(o.label || (d === 1 ? 'día de racha' : 'días de racha'))}</div><div class="days">${Array.from({ length: total }, (_, k) => `<i class="${k < d ? 'on' : ''}">${k < d ? '✓' : k + 1}</i>`).join('')}</div>`);
+      const fl = el.querySelector('.f'); sfx.push({ t: start + .3, kind: 'ding' });
+      upd = t => { fl.style.transform = `scale(${1 + .08 * Math.sin((t - start) * 9)})`; }; break; }
     case 'sign': el = h('div', 'card paper sign', `<img src="signs/es/${esc(o.sign)}.png">`); break;
     case 'emoji': el = h('div', 'card emoji', esc(o.text)); break;
     case 'stamp': el = h('div', 'card stampbig', esc(o.text)); el.style.top = (o.y ?? 820) + 'px'; break;
@@ -313,7 +359,7 @@ function overlay(o, b, idx) {
   if (o.y != null && o.type !== 'stamp') el.style.top = o.y + 'px';
   cards.append(el);
   const isShare = o.type === 'share';
-  if (!isShare && !['multa', 'pause', 'logro', 'notif'].includes(o.type)) sfx.push({ t: start, kind: o.type === 'stamp' ? 'stamp' : 'whoosh' });
+  if (!isShare && !['multa', 'pause', 'logro', 'notif', 'quiz', 'answer', 'streak'].includes(o.type)) sfx.push({ t: start, kind: o.type === 'stamp' ? 'stamp' : 'whoosh' });
   OV.push({ el, start, end, kind: o.type, rot: o.rot ?? (o.type === 'stamp' ? -7 : 0), update: upd, isShare });
 }
 function drawOverlays(t) {
@@ -339,6 +385,7 @@ function showCover(on) { const c = document.getElementById('cover'); c.style.dis
 function seek(t) { drawRoad(t); drawCaptions(t); drawOverlays(t); }
 async function build(spec, brand, signs, timings) {
   document.getElementById('handle').textContent = '@' + brand.handle;
+  if (spec.series) { const s_ = document.getElementById('series'); s_.textContent = `🔥 ${spec.series.name}${spec.series.ep ? ' · #' + spec.series.ep : ''}`; s_.style.display = 'block'; document.body.classList.add('has-series'); }
   BEATS = timings.beats.map((b, i) => ({ ...b, end: i === timings.beats.length - 1 ? b.end + (spec.tail ?? 1.2) : b.end }));
   STATE = buildStates(spec);
   buildGroups(timings);
