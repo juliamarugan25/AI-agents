@@ -53,7 +53,7 @@ async function renderOne(browser, file) {
   if (story) {
     const ttsDir = join(dir, 'tts'); mkdirSync(ttsDir, { recursive: true });
     const job = join(ttsDir, 'job.json');
-    writeFileSync(job, JSON.stringify({ voice: spec.voice?.model || 'es_ES-davefx-medium', speed: spec.voice?.speed ?? 1.1, beats: spec.beats.map(b => ({ say: b.say })) }));
+    writeFileSync(job, JSON.stringify({ voice: spec.voice?.model || 'kokoro:em_alex', speed: spec.voice?.speed ?? 1.25, beats: spec.beats.map(b => ({ say: b.say })) }));
     await run('python3', [join(HERE, 'tts.py'), job, ttsDir]);
     timings = JSON.parse(readFileSync(join(ttsDir, 'timings.json'), 'utf8'));
   }
@@ -99,7 +99,8 @@ async function renderOne(browser, file) {
     if (story) {   // voice + effects (effects lower, so the voice always leads)
       const fx = join(dir, 'fx.wav'); writeFileSync(fx, synthSfx(SFX ? info.sfx : [], total));
       await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(dir, 'tts', 'voice.wav'), '-i', fx, '-filter_complex',
-        '[0]aresample=44100,volume=1.6,highpass=f=70[v];[1]volume=0.45[f];[v][f]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=0.95', '-ar', '44100', audio]);
+        // voice chain: cut rumble and boxiness, add presence, even out the level
+        '[0]highpass=f=80,equalizer=f=300:t=q:w=1.2:g=-3,equalizer=f=4500:t=q:w=1.5:g=2.5,acompressor=threshold=0.08:ratio=3:attack=8:release=80:makeup=2,aresample=44100,volume=1.3[v];[1]volume=0.4[f];[v][f]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89', '-ar', '44100', audio]);
       rmSync(fx);
     }
     const withAudio = SFX || story;

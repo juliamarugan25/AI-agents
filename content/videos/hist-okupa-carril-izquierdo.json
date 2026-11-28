@@ -3,11 +3,11 @@
   "title": "El okupa del carril izquierdo",
   "format": "historia",
   "voice": {
-    "model": "es_ES-davefx-medium",
-    "speed": 1.1
+    "model": "kokoro:em_alex",
+    "speed": 1.25
   },
   "cover": {
-    "tag": "¿ERES TÚ?",
+    "tag": "TODOS TENEMOS UNO",
     "text": "El ==okupa== del carril izquierdo"
   },
   "beats": [
@@ -41,19 +41,35 @@
       ]
     },
     {
-      "say": "Autovía de tres carriles. Tú, a ciento veinte, ==tan tranquilo==.",
+      "say": "Este es Paco. Paco se ha comprado el carril izquierdo. ==Con hipoteca y todo==.",
+      "road": {
+        "hero": {
+          "label": "PACO"
+        }
+      },
+      "overlays": [
+        {
+          "type": "stamp",
+          "text": "VENDIDO",
+          "at": 0.55,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "say": "Va a ciento veinte, ==tan tranquilo==, cantando en el coche.",
       "overlays": [
         {
           "type": "gauge",
           "value": 120,
           "max": 140,
-          "at": 0.3,
+          "at": 0.25,
           "y": 860
         }
       ]
     },
     {
-      "say": "Pero detrás de ti… ==la cola==.",
+      "say": "Detrás de Paco… ==media España==.",
       "road": {
         "queue": 5,
         "flashQueue": true
@@ -63,14 +79,14 @@
           "type": "meter",
           "label": "Paciencia de los de atrás",
           "from": 100,
-          "to": 4,
-          "at": 0.25,
+          "to": 3,
+          "at": 0.2,
           "y": 820
         }
       ]
     },
     {
-      "say": "Y a tu derecha, ==dos carriles vacíos==.",
+      "say": "¿Y a su derecha? ==Dos carriles vacíos==. Se oyen hasta los grillos.",
       "road": {
         "queue": 5,
         "flashQueue": true,
@@ -84,13 +100,30 @@
         {
           "type": "emoji",
           "text": "🦗",
-          "at": 0.45,
+          "at": 0.55,
           "y": 800
         }
       ]
     },
     {
-      "say": "Pues fuera de poblado, la norma dice que circules ==por el de la derecha==.",
+      "say": "A Paco ya le escribe ==hasta su madre==.",
+      "road": {
+        "queue": 5,
+        "flashQueue": true
+      },
+      "overlays": [
+        {
+          "type": "notif",
+          "app": "Mensajes",
+          "icon": "💬",
+          "from": "Mamá ❤️",
+          "text": "Cariño, ¿por qué te pitan tanto? 😟",
+          "at": 0.35
+        }
+      ]
+    },
+    {
+      "say": "Pues mira, Paco: fuera de poblado se circula ==por el de la derecha==.",
       "road": {
         "queue": 0,
         "flashQueue": false,
@@ -101,11 +134,11 @@
               0
             ],
             [
-              1.2,
+              1.4,
               2
             ]
           ],
-          "label": "TÚ"
+          "label": "PACO"
         },
         "flow": [
           135,
@@ -129,7 +162,7 @@
       ]
     },
     {
-      "say": "Los otros, solo cuando el tráfico lo aconseje, como para ==adelantar==, y sin estorbar al que viene detrás.",
+      "say": "Los otros, cuando el tráfico lo pida, como para ==adelantar==. Entras, adelantas y vuelves. ==Como al baño en una boda==.",
       "road": {
         "hero": {
           "lane": [
@@ -146,7 +179,7 @@
               2
             ]
           ],
-          "label": "TÚ"
+          "label": "PACO"
         },
         "flow": [
           135,
@@ -167,14 +200,22 @@
             "color": "#3B82F6"
           }
         ]
-      }
+      },
+      "overlays": [
+        {
+          "type": "emoji",
+          "text": "🚽",
+          "at": 0.78,
+          "y": 800
+        }
+      ]
     },
     {
-      "say": "¿Y si te pillan haciendo de ==okupa==?",
+      "say": "Y si te pillan haciendo de Paco…",
       "road": {
         "hero": {
           "lane": 0,
-          "label": "OKUPA",
+          "label": "PACO",
           "ring": true
         },
         "queue": 4,
@@ -193,18 +234,20 @@
       },
       "overlays": [
         {
-          "type": "stamp",
-          "text": "¿OKUPA?",
-          "at": 0.35,
-          "y": 800
+          "type": "logro",
+          "icon": "🏆",
+          "text": "Tapón del año",
+          "sub": "Has frenado a 37 coches sin tocar el freno",
+          "at": 0.15,
+          "y": 820
         }
       ]
     },
     {
-      "say": "==Doscientos euros==. Infracción grave.",
+      "say": "==Doscientos euros==. Infracción grave. Paco, ==devuelve el carril==.",
       "road": {
         "hero": {
-          "label": "OKUPA",
+          "label": "PACO",
           "ring": false
         }
       },
@@ -220,7 +263,7 @@
       ]
     },
     {
-      "say": "Si te está gustando, ==sígueme==, que cada día te cuento una de estas.",
+      "say": "Si te ha hecho gracia, ==sígueme==. Mañana te presento a otro.",
       "road": {
         "hero": {
           "lane": 2,
@@ -248,7 +291,7 @@
       ]
     },
     {
-      "say": "Y mándaselo a ese amigo que ==vive== en el carril izquierdo.",
+      "say": "Y mándaselo a tu Paco. ==Todos tenemos uno==.",
       "overlays": [
         {
           "type": "share",
@@ -278,7 +321,7 @@
     }
   ],
   "kit": {
-    "title": "¿Conoces a algún okupa del carril izquierdo? 👀🚗",
+    "title": "Todos tenemos un Paco en el carril izquierdo 👀🚗 ¿Quién es el tuyo?",
     "hashtags": [
       "carnetdeconducir",
       "teoricoalaprimera",
@@ -289,7 +332,7 @@
       "autovia",
       "humor"
     ],
-    "pinned_comment": "Fuera de poblado se va por la derecha; el resto de carriles, para adelantar (art. 31.1 RGC). Etiqueta a tu okupa favorito 👇",
+    "pinned_comment": "Fuera de poblado se va por la derecha; el resto de carriles, cuando el tráfico lo aconseje, como para adelantar (art. 31.1 RGC). Etiqueta a tu Paco 👇",
     "post_time": "jueves 20:00",
     "sound": "La voz ya va en el vídeo: si añades un sonido en tendencia, déjalo al 5 % para que no tape la narración."
   }

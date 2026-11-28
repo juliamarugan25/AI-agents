@@ -3,8 +3,8 @@
   "title": "El caracol de la autovía",
   "format": "historia",
   "voice": {
-    "model": "es_ES-davefx-medium",
-    "speed": 1.1
+    "model": "kokoro:em_alex",
+    "speed": 1.25
   },
   "cover": {
     "tag": "AUTOVÍA",
@@ -18,7 +18,7 @@
         "hero": {
           "lane": 1,
           "speed": 40,
-          "label": "TÚ"
+          "label": "EL CARACOL"
         },
         "flow": [
           118,
@@ -40,15 +40,56 @@
       ]
     },
     {
-      "say": "Mira este coche. Autovía. ==A cuarenta por hora==.",
+      "say": "Te presento al Caracol. Va por la autovía ==a cuarenta por hora==.",
       "overlays": [
         {
           "type": "gauge",
           "value": 40,
           "max": 140,
           "color": "#E0394B",
-          "at": 0.35,
+          "at": 0.4,
           "y": 860
+        }
+      ]
+    },
+    {
+      "say": "Le adelantan coches, camiones… y yo juraría que ==una tortuga con turbo==.",
+      "road": {
+        "specials": [
+          {
+            "kind": "truck",
+            "lane": 0,
+            "rel": 75,
+            "y": 1900,
+            "color": "#8E6BE8"
+          }
+        ]
+      },
+      "overlays": [
+        {
+          "type": "emoji",
+          "text": "🐢💨",
+          "at": 0.7,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "say": "Hasta el GPS ==ha perdido la esperanza==.",
+      "road": {
+        "queue": 3,
+        "flashQueue": true,
+        "specials": []
+      },
+      "overlays": [
+        {
+          "type": "notif",
+          "app": "Navegador",
+          "icon": "🧭",
+          "color": "#3B82F6",
+          "from": "Llegada estimada",
+          "text": "El jueves que viene 🙃",
+          "at": 0.3
         }
       ]
     },
@@ -68,7 +109,7 @@
       ]
     },
     {
-      "say": "En autopistas y autovías está prohibido circular a ==menos de sesenta== kilómetros por hora, sin causa justificada.",
+      "say": "En autopistas y autovías está prohibido ir a ==menos de sesenta==, sin causa justificada.",
       "overlays": [
         {
           "type": "ley",
@@ -80,7 +121,7 @@
       ]
     },
     {
-      "say": "==Aunque no haya nadie== más en la carretera.",
+      "say": "Aunque no haya nadie más. ==Aunque vayas solo con tus pensamientos==.",
       "road": {
         "queue": 0,
         "flashQueue": false,
@@ -93,13 +134,13 @@
         {
           "type": "sign",
           "sign": "S-1a",
-          "at": 0.3,
+          "at": 0.25,
           "y": 780
         }
       ]
     },
     {
-      "say": "¿Excepciones? Si el tráfico, la vía o tu coche ==no te dejan== ir más rápido sin riesgo.",
+      "say": "¿Excepciones? Un atasco, la vía, o un coche que ==ya no da más de sí==.",
       "road": {
         "flow": [
           42,
@@ -108,22 +149,19 @@
         "density": [
           0.9,
           0.9
-        ],
-        "hero": {
-          "speed": 40
-        }
+        ]
       },
       "overlays": [
         {
           "type": "text",
           "text": "**Atasco** → sí puedes ir más despacio",
-          "at": 0.45,
+          "at": 0.4,
           "y": 800
         }
       ]
     },
     {
-      "say": "Y si tu coche no llega a sesenta y hay peligro de alcance, ==pon los warnings==.",
+      "say": "Y si tu coche no llega a sesenta y hay peligro de alcance, ==warnings puestos==.",
       "road": {
         "flow": [
           118,
@@ -135,7 +173,7 @@
         ],
         "hero": {
           "hazard": true,
-          "label": "⚠️ TÚ"
+          "label": "⚠️ EL CARACOL"
         }
       },
       "overlays": [
@@ -148,15 +186,28 @@
       ]
     },
     {
-      "say": "Si no, ==doscientos euros==. Infracción grave.",
+      "say": "Si no, enhorabuena…",
       "road": {
         "hero": {
           "hazard": false,
-          "label": "TÚ"
+          "label": "EL CARACOL"
         },
         "queue": 3,
         "flashQueue": true
       },
+      "overlays": [
+        {
+          "type": "logro",
+          "icon": "🐌",
+          "text": "Caracol de oro",
+          "sub": "Cien kilómetros en dos horas y media",
+          "at": 0.05,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "say": "==Doscientos euros==. Infracción grave.",
       "overlays": [
         {
           "type": "multa",
@@ -169,12 +220,13 @@
       ]
     },
     {
-      "say": "Si te está gustando, ==sígueme==. Mañana, otra de estas.",
+      "say": "Si te ha hecho gracia, ==sígueme==. Mañana, otro personaje.",
       "road": {
         "queue": 0,
         "flashQueue": false,
         "hero": {
-          "speed": 100
+          "speed": 100,
+          "label": "TÚ"
         },
         "flow": [
           120,
@@ -194,7 +246,7 @@
       ]
     },
     {
-      "say": "Y mándaselo a ese amigo que va a ==cuarenta== por la autovía.",
+      "say": "Y mándaselo a ese amigo que tarda ==dos horas y media== en hacer cien kilómetros.",
       "overlays": [
         {
           "type": "share",
@@ -231,7 +283,7 @@
     }
   ],
   "kit": {
-    "title": "¿Ir despacio por la autovía es más seguro? 🐌",
+    "title": "¿Ir despacio por la autovía es más seguro? 🐌 Mándaselo a tu caracol",
     "hashtags": [
       "carnetdeconducir",
       "teoricoalaprimera",

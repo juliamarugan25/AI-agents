@@ -43,7 +43,7 @@ canvas { position: absolute; inset: 0; }
 .gauge .u { font-size: 30px; color: #666; font-weight: 600; }
 .sign { width: 400px; height: 400px; display: flex; align-items: center; justify-content: center; }
 .sign img { width: 330px; height: 330px; object-fit: contain; }
-.emoji { font-size: 260px; line-height: 1; filter: drop-shadow(0 14px 20px rgba(0,0,0,.5)); }
+.emoji { font-size: 260px; line-height: 1; white-space: nowrap; filter: drop-shadow(0 14px 20px rgba(0,0,0,.5)); }
 .stampbig { font-family: "Brush"; font-size: 150px; color: var(--red); border: 10px solid var(--red); border-radius: 26px; padding: 0 44px 10px; background: rgba(255,255,255,.95); white-space: nowrap; }
 .textcard { font-size: 58px; font-weight: 800; max-width: 860px; text-align: center; line-height: 1.15; }
 .textcard b { color: var(--orange); }
@@ -63,6 +63,18 @@ canvas { position: absolute; inset: 0; }
 .share .av { width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 60px; font-weight: 800; color: #fff; }
 .share .ck { position: absolute; top: 0; right: 40px; width: 54px; height: 54px; border-radius: 50%; background: #1D9BF0; color: #fff; font-size: 34px; display: flex; align-items: center; justify-content: center; border: 4px solid #fff; opacity: 0; }
 .share .send { margin-top: 44px; background: #1D9BF0; color: #fff; text-align: center; font-size: 42px; font-weight: 800; border-radius: 20px; padding: 26px; }
+/* game-style achievement */
+.logro { width: 860px; display: flex; align-items: center; gap: 30px; background: linear-gradient(135deg, #1b1f2a, #2b2140); border: 6px solid #F5C542; border-radius: 30px; padding: 30px 38px; box-shadow: 0 0 40px rgba(245,197,66,.45), 0 18px 40px rgba(0,0,0,.5); color: #fff; }
+.logro .ic { font-size: 120px; line-height: 1; filter: drop-shadow(0 0 16px rgba(245,197,66,.8)); }
+.logro .k { font-size: 30px; font-weight: 800; letter-spacing: 2px; color: #F5C542; }
+.logro .t { font-size: 54px; font-weight: 800; line-height: 1.1; margin-top: 6px; }
+.logro .d { font-size: 30px; color: #c9c3e0; margin-top: 8px; font-weight: 500; }
+/* phone notification */
+.notif { width: 900px; background: rgba(245,246,248,.97); border-radius: 36px; padding: 28px 34px; box-shadow: 0 18px 40px rgba(0,0,0,.45); color: #111; display: flex; gap: 26px; align-items: flex-start; }
+.notif .ic { width: 96px; height: 96px; border-radius: 22px; display: flex; align-items: center; justify-content: center; font-size: 58px; flex: 0 0 96px; }
+.notif .top { display: flex; justify-content: space-between; font-size: 28px; color: #777; font-weight: 600; }
+.notif .from { font-size: 38px; font-weight: 800; margin-top: 4px; }
+.notif .msg { font-size: 38px; line-height: 1.22; margin-top: 4px; }
 #cover { position: absolute; left: 50px; right: 50px; top: 520px; display: none; text-align: center; background: rgba(12,14,18,.78); border-radius: 36px; padding: 50px 30px 60px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
 #cover .c1 { font-size: 104px; font-weight: 800; color: #fff; line-height: 1.05; text-shadow: 0 6px 0 rgba(0,0,0,.6); }
 #cover .c1 span { color: var(--hl); }
@@ -271,6 +283,12 @@ function overlay(o, b, idx) {
       el = h('div', 'card paper gauge', `<svg viewBox="0 0 440 260"><path d="M40 230 A180 180 0 0 1 400 230" fill="none" stroke="#e7e7ea" stroke-width="34" stroke-linecap="round"/><path class="arc" d="M40 230 A180 180 0 0 1 400 230" fill="none" stroke="${o.color || '#F28A30'}" stroke-width="34" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/><line class="nd" x1="220" y1="230" x2="220" y2="80" stroke="#1A2233" stroke-width="12" stroke-linecap="round"/><circle cx="220" cy="230" r="18" fill="#1A2233"/></svg><div class="v">0</div><div class="u">${esc(o.unit || 'km/h')}</div>`);
       const arc = el.querySelector('.arc'), nd = el.querySelector('.nd'), v = el.querySelector('.v'), max = o.max ?? 140, val = o.value;
       upd = t => { const x = val * ease(clamp((t - start - .2) / 1.1)); const p = x / max; arc.setAttribute('stroke-dasharray', `${p * 100} 100`); nd.setAttribute('transform', `rotate(${-90 + 180 * p} 220 230)`); v.textContent = Math.round(x); }; break; }
+    case 'logro':
+      el = h('div', 'card logro', `<div class="ic">${esc(o.icon || '🏆')}</div><div><div class="k">LOGRO DESBLOQUEADO</div><div class="t">${md(o.text)}</div>${o.sub ? `<div class="d">${md(o.sub)}</div>` : ''}</div>`);
+      sfx.push({ t: start + .05, kind: 'ding' }); break;
+    case 'notif':
+      el = h('div', 'card notif', `<div class="ic" style="background:${o.color || '#3DBE6B'}">${esc(o.icon || '💬')}</div><div style="flex:1"><div class="top"><span>${esc(o.app || 'Mensajes')}</span><span>ahora</span></div><div class="from">${esc(o.from || '')}</div><div class="msg">${md(o.text)}</div></div>`);
+      el.style.top = (o.y ?? 560) + 'px'; sfx.push({ t: start, kind: 'check' }); break;
     case 'sign': el = h('div', 'card paper sign', `<img src="signs/es/${esc(o.sign)}.png">`); break;
     case 'emoji': el = h('div', 'card emoji', esc(o.text)); break;
     case 'stamp': el = h('div', 'card stampbig', esc(o.text)); el.style.top = (o.y ?? 820) + 'px'; break;
@@ -295,7 +313,7 @@ function overlay(o, b, idx) {
   if (o.y != null && o.type !== 'stamp') el.style.top = o.y + 'px';
   cards.append(el);
   const isShare = o.type === 'share';
-  if (!isShare && !['multa', 'pause'].includes(o.type)) sfx.push({ t: start, kind: o.type === 'stamp' ? 'stamp' : 'whoosh' });
+  if (!isShare && !['multa', 'pause', 'logro', 'notif'].includes(o.type)) sfx.push({ t: start, kind: o.type === 'stamp' ? 'stamp' : 'whoosh' });
   OV.push({ el, start, end, kind: o.type, rot: o.rot ?? (o.type === 'stamp' ? -7 : 0), update: upd, isShare });
 }
 function drawOverlays(t) {
@@ -306,7 +324,8 @@ function drawOverlays(t) {
     if (!vis) { o.el.style.opacity = 0; continue; }
     const p = clamp((t - o.start) / .35), out = clamp((o.end - t) / .2);
     o.el.style.opacity = Math.min(1, p * 2) * out;
-    o.el.style.transform = `translate(-50%, -50%) rotate(${o.rot}deg) scale(${(o.kind === 'stamp' ? 1.8 - .8 * ease(p) : .6 + .4 * back(p))})`;
+    o.el.style.transform = o.kind === 'notif' ? `translate(-50%, ${-50 - 120 * (1 - ease(p))}%)`
+      : `translate(-50%, -50%) rotate(${o.rot}deg) scale(${(o.kind === 'stamp' ? 1.8 - .8 * ease(p) : .6 + .4 * back(p))})`;
     if (o.kind === 'pause') dimOn = true;
     o.update(t);
   }

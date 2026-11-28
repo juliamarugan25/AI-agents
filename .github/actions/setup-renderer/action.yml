@@ -11,16 +11,18 @@ runs:
     - uses: actions/setup-python@v5
       with:
         python-version: "3.12"
-    - name: Install ffmpeg and Piper (AI voice for "historia" videos)
+    - name: Install ffmpeg and the AI voices for "historia" videos (Kokoro default, Piper fallback)
       shell: bash
       run: |
-        sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-        pip install -q piper-tts==1.8.0
+        sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+        pip install -q kokoro-onnx==0.6.1 soundfile piper-tts==1.8.0
     - name: Cache voice models
       uses: actions/cache@v4
       with:
-        path: ~/.cache/marchas/voices
-        key: piper-voices-es_ES-davefx-medium
+        path: |
+          ~/.cache/marchas/voices
+          ~/.cache/marchas/kokoro
+        key: voices-kokoro-v1.0-int8-piper-davefx
     - name: Install renderer
       shell: bash
       working-directory: renderer

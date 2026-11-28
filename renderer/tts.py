@@ -3,23 +3,29 @@
 
     python3 renderer/tts.py job.json out_dir
 
-job.json: {"voice": "es_ES-davefx-medium", "speed": 1.1, "beats": [{"say": "texto con ==énfasis=="}]}
+job.json: {"voice": "kokoro:em_alex", "speed": 1.05, "beats": [{"say": "texto con ==énfasis=="}]}
 Writes out_dir/voice.wav and out_dir/timings.json:
     {"beats": [{"start", "end", "words": [{"w", "hl", "start", "end"}]}]}
 
-Piper does not return word timings for these voices, so each clause (split at punctuation)
-is synthesised separately: the clause edges are exact, and the words inside a clause are
-spread by syllable count. Voices: CC0 "davefx" (es_ES) by default, from rhasspy/piper-voices,
-downloaded on first use to ~/.cache/marchas/voices.
+Engines (chosen by the "voice" prefix):
+  kokoro:<voice>  Kokoro-82M (Apache-2.0) via kokoro-onnx. Default kokoro:em_alex (male);
+                  also ef_dora (female), em_santa. Drier and more natural than Piper.
+  <piper voice>   Piper, e.g. es_ES-davefx-medium (CC0). Older default; more room echo.
+Neither engine returns word timings, so each clause (split at punctuation) is synthesised
+separately: the clause edges are exact, and the words inside a clause are spread by syllable
+count. Models download on first use to ~/.cache/marchas/.
 """
 import json, re, sys, urllib.request, wave
 from array import array
 from pathlib import Path
 
 VOICE_DIR = Path.home() / ".cache" / "marchas" / "voices"
+KOKORO_DIR = Path.home() / ".cache" / "marchas" / "kokoro"
+KOKORO_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+KOKORO_FILES = ("kokoro-v1.0.int8.onnx", "voices-v1.0.bin")
 HF = "https://huggingface.co/rhasspy/piper-voices/resolve/main/es/{loc}/{name}/{q}/{loc}-{name}-{q}.onnx"
-PAUSE = {",": 0.14, ";": 0.2, ":": 0.2, ".": 0.3, "?": 0.3, "!": 0.3, "…": 0.35}
-GAP_BETWEEN_BEATS = 0.12
+PAUSE = {",": 0.07, ";": 0.12, ":": 0.12, ".": 0.18, "?": 0.2, "!": 0.2, "…": 0.32}   # snappy, TikTok pace
+GAP_BETWEEN_BEATS = 0.06
 
 
 def voice_path(voice):
@@ -32,6 +38,38 @@ def voice_path(voice):
             print(f"downloading {url}{suffix}", file=sys.stderr)
             urllib.request.urlretrieve(url + suffix, str(p) + suffix)
     return p
+
+
+class KokoroEngine:
+    def __init__(self, voice, speed):
+        from kokoro_onnx import Kokoro
+        KOKORO_DIR.mkdir(parents=True, exist_ok=True)
+        for f in KOKORO_FILES:
+            if not (KOKORO_DIR / f).exists():
+                print(f"downloading {KOKORO_URL}{f}", file=sys.stderr)
+                urllib.request.urlretrieve(KOKORO_URL + f, str(KOKORO_DIR / f))
+        self.k = Kokoro(str(KOKORO_DIR / KOKORO_FILES[0]), str(KOKORO_DIR / KOKORO_FILES[1]))
+        self.voice, self.speed, self.rate = voice, speed, 24000
+
+    def pcm(self, text):
+        audio, sr = self.k.create(text, voice=self.voice, speed=self.speed, lang="es")
+        self.rate = sr
+        return array("h", (int(max(-1.0, min(1.0, float(x))) * 32767) for x in audio))
+
+
+class PiperEngine:
+    def __init__(self, voice, speed, tmp):
+        from piper import PiperVoice, SynthesisConfig
+        self.v = PiperVoice.load(str(voice_path(voice)))
+        self.rate = self.v.config.sample_rate
+        self.cfg = SynthesisConfig(length_scale=1 / speed, noise_scale=0.5, noise_w_scale=0.333)
+        self.tmp = tmp
+
+    def pcm(self, text):
+        with wave.open(str(self.tmp), "wb") as w:
+            self.v.synthesize_wav(text, w, syn_config=self.cfg)
+        with wave.open(str(self.tmp), "rb") as r:
+            return array("h", r.readframes(r.getnframes()))
 
 
 def syllables(word):
@@ -48,12 +86,12 @@ def trim(samples, rate, thr=350):
 
 
 def main(job_path, out_dir):
-    from piper import PiperVoice, SynthesisConfig
     job = json.loads(Path(job_path).read_text())
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
-    voice = PiperVoice.load(str(voice_path(job.get("voice", "es_ES-davefx-medium"))))
-    rate = voice.config.sample_rate
-    cfg = SynthesisConfig(length_scale=1 / float(job.get("speed", 1.1)), noise_scale=0.6, noise_w_scale=0.7)
+    name, speed = job.get("voice") or "kokoro:em_alex", float(job.get("speed", 1.05))
+    eng = KokoroEngine(name.split(":", 1)[1], speed) if name.startswith("kokoro:") else PiperEngine(name, speed, out / "_clause.wav")
+    eng.pcm("Hola.")   # warm-up, also fixes the sample rate
+    rate = eng.rate
 
     track = array("h")
     t = 0.0
@@ -66,12 +104,7 @@ def main(job_path, out_dir):
             if not clause.strip():
                 continue
             plain = clause.replace("==", "")
-            tmp = out / "_clause.wav"
-            with wave.open(str(tmp), "wb") as w:
-                voice.synthesize_wav(plain.strip(), w, syn_config=cfg)
-            with wave.open(str(tmp), "rb") as r:
-                pcm = array("h", r.readframes(r.getnframes()))
-            pcm = trim(pcm, rate)
+            pcm = trim(eng.pcm(plain.strip()), rate)
             dur = len(pcm) / rate
             # words with their highlight flag (==word== or ==several words==)
             toks, hl = [], False

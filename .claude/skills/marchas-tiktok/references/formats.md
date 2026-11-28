@@ -11,6 +11,13 @@ Julia's favourite references: @CariosityLab ("inmunidad diplomática" for hazard
 5. **The rule, quoted.** A `ley` card with the exact article text, then the consequence as a `multa` card (amount counting up, GRAVE stamp).
 6. **Two follow and share triggers.** A `pause` overlay near the end ("Si te está gustando, sígueme…"), then a `share` overlay ("Mándaselo a ese amigo que…"). The share line is what gets tags and sends.
 7. 30–45 s, 9–11 beats, ~90–130 words. Example: `content/videos/hist-okupa-carril-izquierdo.json`.
+- **Humour toolkit** (Julia asked for more humour; use at least 4 per video, with a punchline every 2–3 beats):
+  - A **named character** for the offender ("Paco", "El Caracol") who returns all video long (`hero.label`), plus a callback at the end ("mándaselo a tu Paco").
+  - **Absurd exaggeration**: "se ha comprado el carril, con hipoteca y todo", "le adelanta una tortuga con turbo".
+  - **Everyday comparisons**: "entras, adelantas y vuelves, como al baño en una boda".
+  - **Fake UI**: `notif` (a message from Mamá, "GPS: llegada estimada: el jueves"), `logro` ("Logro desbloqueado: Tapón del año"), `meter`, a `stamp` like "VENDIDO".
+  - **Deadpan pauses**: a short beat ending in "…" before the punchline ("Y si te pillan haciendo de Paco…").
+  - Jokes go in the situation, never in the rule. The law card, the fine and the exceptions stay exact. No stereotypes about gender, age, nationality or region.
 - Script tone: colloquial Spain Spanish, "tú", ironic and never insulting. Write numbers the way they're said ("a ciento veinte", "doscientos euros") so the voice reads them naturally.
 - Good topics: everyday conflicts on the road that viewers can tag a friend in (left-lane hogging, slow drivers, merging, roundabout lanes, indicators, distance, double parking…). Don't remake those creators' exact topics or jokes.
 
