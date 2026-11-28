@@ -63,6 +63,12 @@ jobs:
             node renderer/render.mjs $SPECS --out out
           fi
 
+      - name: Upload to Google Drive and log in the sheet
+        if: steps.render.outputs.specs != ''
+        env:
+          MARCHAS_DRIVE_WEBHOOK: ${{ secrets.MARCHAS_DRIVE_WEBHOOK }}
+          MARCHAS_DRIVE_TOKEN: ${{ secrets.MARCHAS_DRIVE_TOKEN }}
+        run: node scripts/publish-drive.mjs ${{ steps.render.outputs.specs }} --out out
       - uses: actions/upload-artifact@v4
         if: steps.render.outputs.specs != ''
         with:
@@ -76,7 +82,8 @@ jobs:
           {
             echo "Vídeos nuevos generados por la skill **marchas-tiktok**."
             echo
-            echo "📥 **Descarga los MP4, portadas y kits:** ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} → *Artifacts*"
+            echo "📥 **Los vídeos ya están en tu Google Drive y en la hoja «Tiktok AI Agent»** (columna Link)."
+            echo "Copia de seguridad: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} → *Artifacts*"
             echo
             [ -f out/SUMMARY.md ] && cat out/SUMMARY.md
             echo

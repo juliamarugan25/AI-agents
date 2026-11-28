@@ -5,6 +5,7 @@ One JSON file per video in `content/videos/<id>.json`. The renderer builds the v
 ```jsonc
 {
   "id": "pt10-ejemplo",            // kebab-case; also the output folder name
+  "title": "Pregunta trampa #10 · ¿…?", // name shown in the Google Sheet (Tiktok Video column); keep the series number
   "format": "pregunta-trampa",     // see formats.md
   "theme": "light",                // "light" (default, current channel look) | "sunset" (3D-sunset palette)
   "header": { "left": "Teórico carnet B", "right": "A tu ritmo. Sin coste." }, // optional override of brand.json

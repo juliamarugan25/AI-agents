@@ -31,7 +31,7 @@ The request can be free text. Map it to one of these:
    - Write each claim shown on screen into `sources[]` with `ref`, `url` and `checked` (today's date).
    - If you cannot reach or confirm the source, **drop the topic**. Do not render from memory.
    - Never invent statistics ("el 80 % falla"). Only use numbers from an official source, and cite it.
-4. **Write the spec** in `content/videos/<id>.json`, following [references/spec.md](references/spec.md) and the format templates in [references/formats.md](references/formats.md). Ids follow the catalog convention: `pt10-…`, `reto-…`, `lista-…`, `exp-…`, `grid-…`, `senal-…`. For anything about signs, use the official images and names in `renderer/signs/es/catalog.json` (extracted from the BOE catalog). The catalog itself is the source: cite *Catálogo de señales, RD 465/2025* and still confirm that the sign hasn't changed since.
+4. **Write the spec** (with a short `title` for the sheet) in `content/videos/<id>.json`, following [references/spec.md](references/spec.md) and the format templates in [references/formats.md](references/formats.md). Ids follow the catalog convention: `pt10-…`, `reto-…`, `lista-…`, `exp-…`, `grid-…`, `senal-…`. For anything about signs, use the official images and names in `renderer/signs/es/catalog.json` (extracted from the BOE catalog). The catalog itself is the source: cite *Catálogo de señales, RD 465/2025* and still confirm that the sign hasn't changed since.
 5. **Validate and preview.** Run `node renderer/validate.mjs content/videos/<id>.json`, then `node renderer/render.mjs content/videos/<id>.json --preview`. **Look at** `out/<id>/contact.jpg` and `out/<id>/cover.jpg` with the Read tool. Check that:
    - the cover reads in under 1 second, with a big hook and the highlighted key phrase, because the profile grid shows it;
    - no text is clipped and nothing overlaps the stamp or icon;
@@ -39,8 +39,9 @@ The request can be free text. Map it to one of these:
    - for grids, the bottom row is visible and every label is readable.
    Fix the spec and preview again until it is clean.
 6. **Render** the MP4: `node renderer/render.mjs content/videos/<id>.json`. This takes about 50 s per 30 s of video.
-7. **Log it.** Append a row to `content/catalog.csv` with `status=draft` and empty views, and bump the series number.
-8. **Report.** For each video, give the hook, the correct answer, the sources checked and the path to `out/<id>/`. Say plainly if anything was dropped and why.
+7. **Send it to Julia's Drive and sheet.** Every time you render a final MP4, run `node scripts/publish-drive.mjs <id>`. It uploads the MP4 to the Drive folder *Marchas · Vídeos TikTok* (with the cover and kit in *Portadas y kits*). It also adds or updates the row in the Google Sheet *Tiktok AI Agent* (https://docs.google.com/spreadsheets/d/17pogmzezuOHl37TnrGPgSK_9Te_RF9vqHTtaPqYktpg), with the spec's `title` in **Tiktok Video** and the Drive link in **Link**. If it says the webhook isn't configured, tell Julia the video is not in the sheet yet. Never skip this silently. (In the GitHub workflows that render for you, the workflow does this step.)
+8. **Log it.** Append a row to `content/catalog.csv` with `status=draft` and empty views, and bump the series number.
+9. **Report.** For each video, give the hook, the correct answer, the sources checked, the Drive link and the path to `out/<id>/`. Say plainly if anything was dropped and why.
 
 ## Copy rules (Spanish, España)
 

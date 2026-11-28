@@ -46,6 +46,12 @@ jobs:
       - name: Render
         if: steps.pick.outputs.specs != ''
         run: node renderer/render.mjs ${{ steps.pick.outputs.specs }} --out out
+      - name: Upload to Google Drive and log in the sheet
+        if: steps.pick.outputs.specs != ''
+        env:
+          MARCHAS_DRIVE_WEBHOOK: ${{ secrets.MARCHAS_DRIVE_WEBHOOK }}
+          MARCHAS_DRIVE_TOKEN: ${{ secrets.MARCHAS_DRIVE_TOKEN }}
+        run: node scripts/publish-drive.mjs ${{ steps.pick.outputs.specs }} --out out
       - uses: actions/upload-artifact@v4
         if: steps.pick.outputs.specs != ''
         with:

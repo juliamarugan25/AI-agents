@@ -1,0 +1,52 @@
+#!/usr/bin/env node
+// Uploads rendered videos to Google Drive and logs them in the "Tiktok AI Agent" sheet,
+// through the Apps Script web app in integrations/google-sheet/Code.gs.
+//
+//   node scripts/publish-drive.mjs <id|out/<id>> [...] [--out out]
+//
+// Needs MARCHAS_DRIVE_WEBHOOK (web app URL) and MARCHAS_DRIVE_TOKEN (from setup()).
+// Without them it prints a notice and exits 0, so rendering never fails because of Drive.
+import { readFileSync, existsSync } from 'node:fs';
+import { basename, join } from 'node:path';
+
+const args = process.argv.slice(2);
+const oi = args.indexOf('--out');
+const OUT = oi >= 0 ? args[oi + 1] : 'out';
+const ids = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--out').map(a => basename(a.replace(/\.json$/, '').replace(/\/$/, '')));
+const URL_ = process.env.MARCHAS_DRIVE_WEBHOOK, TOKEN = process.env.MARCHAS_DRIVE_TOKEN;
+
+if (!URL_ || !TOKEN) {
+  console.log('Drive/Sheet: MARCHAS_DRIVE_WEBHOOK / MARCHAS_DRIVE_TOKEN not set, skipping upload (see README → Google Drive y Sheet).');
+  process.exit(0);
+}
+if (!ids.length) { console.error('Usage: node scripts/publish-drive.mjs <id>... [--out out]'); process.exit(1); }
+
+// Title for the sheet: spec.title, else the hook/grid text without markup.
+function titleOf(spec) {
+  if (spec.title) return spec.title;
+  const s0 = spec.scenes?.[0] || {};
+  const raw = s0.title || (s0.lines || []).map(l => (typeof l === 'string' ? l : l.text)).join(' ') || spec.id;
+  return raw.replace(/==|\*\*/g, '').replace(/\s+/g, ' ').trim();
+}
+
+let failed = 0;
+for (const id of ids) {
+  const dir = join(OUT, id), mp4 = join(dir, `${id}.mp4`);
+  if (!existsSync(mp4)) { console.error(`✗ ${id}: ${mp4} not found (render it first)`); failed++; continue; }
+  const spec = JSON.parse(readFileSync(join('content/videos', `${id}.json`), 'utf8'));
+  const files = [
+    { role: 'video', name: `${id}.mp4`, mimeType: 'video/mp4', path: mp4 },
+    { role: 'cover', name: `${id}-portada.jpg`, mimeType: 'image/jpeg', path: join(dir, 'cover.jpg') },
+    { role: 'kit', name: `${id}-kit.txt`, mimeType: 'text/plain', path: join(dir, 'kit.md') },
+  ].filter(f => existsSync(f.path)).map(({ path, ...f }) => ({ ...f, base64: readFileSync(path).toString('base64') }));
+
+  try {
+    // Apps Script answers POST with a redirect to the result; fetch follows it.
+    const res = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ token: TOKEN, id, title: titleOf(spec), files }), redirect: 'follow' });
+    const text = await res.text();
+    let r; try { r = JSON.parse(text); } catch { throw new Error(`HTTP ${res.status}: ${text.slice(0, 200)}`); }
+    if (!r.ok) throw new Error(r.error);
+    console.log(`✓ ${id} → Drive ${r.link} (logged in the sheet)`);
+  } catch (e) { failed++; console.error(`✗ ${id}: ${e.message}`); }
+}
+process.exit(failed ? 1 : 0);

@@ -27,9 +27,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-renderer
       - uses: anthropics/claude-code-action@v1
+        env:
+          MARCHAS_DRIVE_WEBHOOK: ${{ secrets.MARCHAS_DRIVE_WEBHOOK }}
+          MARCHAS_DRIVE_TOKEN: ${{ secrets.MARCHAS_DRIVE_TOKEN }}
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: >-
             --max-turns 100
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Skill,Bash(node renderer/render.mjs:*),Bash(node renderer/validate.mjs:*),Bash(ls:*),Bash(cat:*),Bash(git:*),Bash(python3:*)"
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Skill,Bash(node renderer/render.mjs:*),Bash(node renderer/validate.mjs:*),Bash(node scripts/publish-drive.mjs:*),Bash(ls:*),Bash(cat:*),Bash(git:*),Bash(python3:*)"

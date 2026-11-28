@@ -30,10 +30,23 @@ Review the PR, download the artifact, post on TikTok with the caption, hashtags 
 2. *Settings → Actions → General* → enable **"Allow GitHub Actions to create and approve pull requests"**.
 3. For `@claude` in issues, install the Claude GitHub app: run `/install-github-app` in Claude Code, or go to https://github.com/apps/claude. Only users with write access to the repo can trigger it.
 
+## Google Drive y Sheet (where every video ends up)
+Every video the pipeline renders is uploaded to your Drive folder **Marchas · Vídeos TikTok** and logged in the sheet [Tiktok AI Agent](https://docs.google.com/spreadsheets/d/17pogmzezuOHl37TnrGPgSK_9Te_RF9vqHTtaPqYktpg): **Tiktok Video** gets the title and **Link** the MP4 in Drive. Covers and publishing kits go in the subfolder *Portadas y kits*. Re-rendering a video updates its row instead of adding a new one.
+
+One-time setup (5 minutes):
+1. Open the sheet → **Extensiones → Apps Script**. Replace the code with [`integrations/google-sheet/Code.gs`](integrations/google-sheet/Code.gs) and save.
+2. Choose the `setup` function → **Ejecutar** → accept the permissions (Drive and Sheets, your own account). Under *Registro de ejecución* it shows the Drive folder link and a **TOKEN**.
+3. **Implementar → Nueva implementación** → type *Aplicación web* · Ejecutar como: **Yo** · Quién tiene acceso: **Cualquier usuario** → Implementar → copy the web-app URL (ends in `/exec`).
+4. In GitHub, *Settings → Secrets and variables → Actions*, add `MARCHAS_DRIVE_WEBHOOK` (the URL) and `MARCHAS_DRIVE_TOKEN` (the token).
+5. To fill the sheet with the videos that already exist: *Actions → Render videos → Run workflow* (leave it empty to render and upload all of them).
+
+"Cualquier usuario" only means the URL can be called. Without the token it refuses everything, and the script only writes to that one folder and sheet. If you change the code later, use *Implementar → Gestionar implementaciones → Editar → Nueva versión* so the URL stays the same.
+
 ## Render locally
 ```bash
 cd renderer && npm ci && npx playwright install chromium && cd ..
 node renderer/render.mjs content/videos/pt09-derecha-en-rojo.json            # full MP4
 node renderer/render.mjs content/videos/pt09-derecha-en-rojo.json --preview  # fast stills
+MARCHAS_DRIVE_WEBHOOK=… MARCHAS_DRIVE_TOKEN=… node scripts/publish-drive.mjs pt09-derecha-en-rojo  # → Drive + sheet
 ```
 Fonts: Lexend and Caveat Brush (SIL Open Font License, see `renderer/fonts/`). Sign images come from the official catalog in the BOE (RD 465/2025); official texts and their annexes are not subject to copyright (art. 13 LPI). To rebuild them: `python3 scripts/extract-signs.py rd465.pdf` (needs poppler-utils and Pillow).
