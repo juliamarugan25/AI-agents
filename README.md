@@ -1,12 +1,13 @@
 # Marchas · TikTok content factory
 
-Generates the videos for [@marchasteorico](https://www.tiktok.com/@marchasteorico) (*Sácate el teórico en solo 1 semana*): pregunta trampa, retos, listas and tutorials in the channel's flat style, with every rule checked against the BOE/DGT.
+Generates the videos for [@marchasteorico](https://www.tiktok.com/@marchasteorico) (*Sácate el teórico en solo 1 semana*): pregunta trampa, retos, listas, tutorials and sign-sheet quizzes in the channel's flat style, with every rule checked against the BOE/DGT.
 
 ```
 .claude/skills/marchas-tiktok/   the AI skill: workflow, formats, growth playbook, legal protocol
 content/videos/*.json            one spec per video (scenes, sources, publishing kit)
 content/catalog.csv              everything published, with views (feeds topic choice)
 renderer/                        HTML + Playwright + ffmpeg renderer → 1080x1920 MP4
+renderer/signs/es/               410 official sign images + names (from the BOE catalog, scripts/extract-signs.py)
 .github/workflows/               automation (see below)
 ```
 
@@ -35,4 +36,4 @@ cd renderer && npm ci && npx playwright install chromium && cd ..
 node renderer/render.mjs content/videos/pt09-derecha-en-rojo.json            # full MP4
 node renderer/render.mjs content/videos/pt09-derecha-en-rojo.json --preview  # fast stills
 ```
-Fonts: Lexend and Caveat Brush (SIL Open Font License, see `renderer/fonts/`).
+Fonts: Lexend and Caveat Brush (SIL Open Font License, see `renderer/fonts/`). Sign images come from the official catalog in the BOE (RD 465/2025); official texts and their annexes are not subject to copyright (art. 13 LPI). To rebuild them: `python3 scripts/extract-signs.py rd465.pdf` (needs poppler-utils and Pillow).

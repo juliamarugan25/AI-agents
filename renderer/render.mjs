@@ -28,6 +28,7 @@ const FPS = Number(opt('--fps', 30));
 const PREVIEW = flag('--preview');
 const SFX = !flag('--no-sfx');
 const brand = JSON.parse(readFileSync(join(HERE, 'brand.json'), 'utf8'));
+const signs = Object.fromEntries(JSON.parse(readFileSync(join(HERE, 'signs/es/catalog.json'), 'utf8')).map(x => [x.code, x]));
 
 if (!files.length) { console.error('Usage: node renderer/render.mjs <spec.json>... [--out out] [--preview] [--no-sfx]'); process.exit(1); }
 
@@ -42,14 +43,14 @@ function run(cmd, argv, input) {
 
 async function renderOne(browser, file) {
   const spec = JSON.parse(readFileSync(file, 'utf8'));
-  const problems = validate(spec);
+  const problems = validate(spec, signs);
   if (problems.length) throw new Error(`${file} is not valid:\n - ${problems.join('\n - ')}`);
   const dir = join(OUT, spec.id); mkdirSync(dir, { recursive: true });
 
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   page.on('pageerror', e => console.error('  page error:', e.message));
   await page.goto(pathToFileURL(join(HERE, 'template.html')).href);
-  const info = await page.evaluate(([s, b]) => window.build(s, b), [spec, brand]);
+  const info = await page.evaluate(([s, b, g]) => window.build(s, b, g), [spec, brand, signs]);
   const total = info.duration;
   const shot = async (t, path, type = 'jpeg') => {
     await page.evaluate(x => window.seek(x), t);
@@ -57,8 +58,10 @@ async function renderOne(browser, file) {
   };
 
   // Cover = the hook fully built (TikTok profile grid shows this frame).
-  const hook = info.scenes.find(s => s.type === 'hook') || info.scenes[0];
-  await shot(Math.min(hook.end - 0.2, hook.start + 2.4), join(dir, 'cover.jpg'));
+  // (for a video that opens on a grid, the cover is the full sheet before any tick)
+  const first = info.scenes[0];
+  const coverT = first.type === 'grid' ? first.start + 0.9 : Math.min(first.end - 0.2, first.start + 2.4);
+  await shot(coverT, join(dir, 'cover.jpg'));
 
   // Contact sheet: last settled frame of every scene, for visual QA.
   const stills = [];

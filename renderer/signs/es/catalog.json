@@ -1,0 +1,2462 @@
+[
+ {
+  "code": "P-1",
+  "name": "Intersección con prioridad",
+  "definition": "Peligro por la proximidad de una intersección con una vía, cuyos usuarios deben ceder el paso.",
+  "page": 35
+ },
+ {
+  "code": "P-1a",
+  "name": "Intersección con prioridad sobre vía a la derecha",
+  "definition": "Peligro por la proximidad de una intersección con una vía a la derecha, cuyos usuarios deben ceder el paso.",
+  "page": 35
+ },
+ {
+  "code": "P-1b",
+  "name": "Intersección con prioridad sobre vía a la izquierda",
+  "definition": "Peligro por la proximidad de una intersección con una vía a la izquierda, cuyos usuarios deben ceder el paso.",
+  "page": 35
+ },
+ {
+  "code": "P-1c",
+  "name": "Intersección con prioridad sobre incorporación por la derecha",
+  "definition": "Peligro por la proximidad de una incorporación por la derecha de una vía, cuyos usuarios deben ceder el paso.",
+  "page": 35
+ },
+ {
+  "code": "P-1d",
+  "name": "Intersección con prioridad sobre incorporación por la izquierda",
+  "definition": "Peligro por la proximidad de una incorporación por la izquierda de una vía, cuyos usuarios deben ceder el paso.",
+  "page": 35
+ },
+ {
+  "code": "P-1e",
+  "name": "Tramo con accesos directos",
+  "definition": "Peligro por la proximidad de un tramo en el que existen varios accesos directos a la vía, debiendo ceder el paso los usuarios de dichos accesos directos.",
+  "page": 35
+ },
+ {
+  "code": "P-2",
+  "name": "Intersección con prioridad de la derecha",
+  "definition": "Peligro por la proximidad de una intersección en la que rige la regla general de prioridad de paso.",
+  "page": 35
+ },
+ {
+  "code": "P-3",
+  "name": "Semáforos",
+  "definition": "Peligro por la proximidad de una intersección aislada o tramo con la circulación regulada por semáforos.",
+  "page": 36
+ },
+ {
+  "code": "P-4",
+  "name": "Glorieta",
+  "definition": "Peligro por la proximidad de una glorieta con circulación en el sentido indicado por las flechas.",
+  "page": 36
+ },
+ {
+  "code": "P-5",
+  "name": "Puente móvil",
+  "definition": "Peligro ante la proximidad de un puente que puede ser levantado o girado, interrumpiéndose así temporalmente la circulación.",
+  "page": 36
+ },
+ {
+  "code": "P-6",
+  "name": "Cruce de tranvía",
+  "definition": "Peligro por la proximidad de cruce con una línea de tranvía, que tiene prioridad de paso.",
+  "page": 36
+ },
+ {
+  "code": "P-7",
+  "name": "Paso a nivel con barreras",
+  "definition": "Peligro por la proximidad de un paso a nivel provisto de barreras o semibarreras.",
+  "page": 36
+ },
+ {
+  "code": "P-8",
+  "name": "Paso a nivel sin barreras",
+  "definition": "Peligro por la proximidad de un paso a nivel no provisto de barreras o semibarreras.",
+  "page": 36
+ },
+ {
+  "code": "P-9a",
+  "name": "Aproximación a un paso a nivel, puente móvil o muelle (200 m, lado derecho)",
+  "definition": "Indica la existencia de un paso a nivel, un puente móvil o un muelle a una distancia de 200 m. Esta baliza se sitúa en el lado derecho de la calzada y va siempre acompañada de la señal P-5, P-7, P-8 o P-27.",
+  "page": 36
+ },
+ {
+  "code": "P-9b",
+  "name": "Aproximación a un paso a nivel, puente móvil o muelle (150 m, lado derecho)",
+  "definition": "Indica la existencia de un paso a nivel, un puente móvil o un muelle a una distancia de 150 m. Esta baliza se sitúa en el lado derecho de la calzada.",
+  "page": 37
+ },
+ {
+  "code": "P-9c",
+  "name": "Aproximación a un paso a nivel, puente móvil o muelle (100 m, lado derecho)",
+  "definition": "Indica la existencia de un paso a nivel, un puente móvil o un muelle a una distancia de 100 m. Esta baliza se sitúa en el lado derecho de la calzada.",
+  "page": 37
+ },
+ {
+  "code": "P-10a",
+  "name": "Aproximación a un paso a nivel, puente móvil o muelle (200 m, lado izquierdo)",
+  "definition": "Indica la existencia de un paso a nivel, un puente móvil o un muelle a una distancia de 200 m. Esta baliza se sitúa en el lado izquierdo de la calzada y va siempre acompañada de la señal P-5, P-7, P-8 o P-27.",
+  "page": 37
+ },
+ {
+  "code": "P-10b",
+  "name": "Aproximación a un paso a nivel, puente móvil o muelle (150 m, lado izquierdo)",
+  "definition": "Indica la existencia de un paso a nivel, un puente móvil o un muelle a una distancia de 150 m. Esta baliza se sitúa en el lado izquierdo de la calzada.",
+  "page": 37
+ },
+ {
+  "code": "P-10c",
+  "name": "Aproximación a un paso a nivel, puente móvil o muelle (100 m, lado izquierdo)",
+  "definition": "Indica la existencia de un paso a nivel, un puente móvil o un muelle a una distancia de 100 m. Esta baliza se sitúa en el lado izquierdo de la calzada.",
+  "page": 37
+ },
+ {
+  "code": "P-11",
+  "name": "Situación de un paso a nivel sin barreras",
+  "definition": "Peligro por la presencia inmediata de un paso a nivel sin barreras",
+  "page": 37
+ },
+ {
+  "code": "P-11a",
+  "name": "Situación de un paso a nivel sin barreras de más de una vía férrea",
+  "definition": "Peligro por la presencia inmediata de un paso a nivel sin barreras con más de una vía férrea.",
+  "page": 38
+ },
+ {
+  "code": "P-12",
+  "name": "Aeropuerto",
+  "definition": "Peligro por la proximidad de un lugar donde frecuentemente vuelan aeronaves a baja altura sobre la vía y que pueden originar ruidos imprevistos.",
+  "page": 38
+ },
+ {
+  "code": "P-13a",
+  "name": "Curva peligrosa hacia la derecha",
+  "definition": "Peligro por la proximidad de una curva peligrosa hacia la derecha.",
+  "page": 38
+ },
+ {
+  "code": "P-13b",
+  "name": "Curva peligrosa hacia la izquierda",
+  "definition": "Peligro por la proximidad de una curva peligrosa hacia la izquierda.",
+  "page": 38
+ },
+ {
+  "code": "P-14a",
+  "name": "Curvas peligrosas hacia la derecha",
+  "definition": "Peligro por la proximidad de una sucesión de curvas peligrosas próximas entre sí, siendo la primera de ellas hacia la derecha.",
+  "page": 38
+ },
+ {
+  "code": "P-14b",
+  "name": "Curvas peligrosas hacia la izquierda",
+  "definition": "Peligro por la proximidad de una sucesión de curvas peligrosas próximas entre sí, siendo la primera de ellas hacia la izquierda.",
+  "page": 38
+ },
+ {
+  "code": "P-15",
+  "name": "Perfil irregular",
+  "definition": "Peligro por la proximidad de un resalte o badén en la vía o pavimento en mal estado.",
+  "page": 38
+ },
+ {
+  "code": "P-15a",
+  "name": "Resalte",
+  "definition": "Peligro por la proximidad de un resalte en la vía.",
+  "page": 39
+ },
+ {
+  "code": "P-15b",
+  "name": "Badén",
+  "definition": "Peligro por la proximidad de un badén en la vía",
+  "page": 39
+ },
+ {
+  "code": "P-16a",
+  "name": "Bajada con fuerte pendiente",
+  "definition": "Peligro por la existencia de un tramo de vía con fuerte pendiente descendente. La cifra indica la inclinación de la pendiente en porcentaje.",
+  "page": 39
+ },
+ {
+  "code": "P-16b",
+  "name": "Subida con fuerte pendiente",
+  "definition": "Peligro por la existencia de un tramo de vía con fuerte pendiente ascendente. La cifra indica la inclinación de la pendiente en porcentaje.",
+  "page": 39
+ },
+ {
+  "code": "P-17",
+  "name": "Estrechamiento de calzada",
+  "definition": "Peligro por la proximidad de una zona de la vía en la que se estrecha la calzada. También puede ser utilizada cuando se reduzca la anchura de los arcenes de la calzada. No se utilizará cuando, tras una reducción del número de carriles de la calzada, la anchura de los carriles restantes y de los arcenes no haya variado.",
+  "page": 39
+ },
+ {
+  "code": "P-17a",
+  "name": "Estrechamiento de calzada por la derecha",
+  "definition": "Peligro por la proximidad de una zona de la vía en la que la calzada se estrecha por el lado de la derecha. También puede ser utilizada cuando se reduzca la anchura del arcén derecho de la calzada. No se utilizará cuando, tras una reducción del número de carriles de la calzada por la derecha, la anchura de los carriles restantes y de los arcenes no haya variado.",
+  "page": 39
+ },
+ {
+  "code": "P-17b",
+  "name": "Estrechamiento de calzada por la izquierda",
+  "definition": "Peligro por la proximidad de una zona de la vía en la que la calzada se estrecha por el lado de la izquierda. También puede ser utilizada cuando se reduzca la anchura del arcén izquierdo de la calzada cuando esta sea de un solo sentido de circulación. No se utilizará cuando, tras una reducción del número de carriles de la calzada por la izquierda, la anchura de los carriles restantes y de los arcenes no haya variado.",
+  "page": 40
+ },
+ {
+  "code": "P-18",
+  "name": "Obras",
+  "definition": "Peligro por la proximidad de un tramo de vía en obras.",
+  "page": 40
+ },
+ {
+  "code": "P-19",
+  "name": "Pavimento deslizante",
+  "definition": "Peligro por la proximidad de una zona de la calzada cuyo pavimento puede resultar deslizante.",
+  "page": 40
+ },
+ {
+  "code": "P-20a",
+  "name": "Paso para peatones",
+  "definition": "Peligro por la proximidad de uno o varios pasos para peatones",
+  "page": 40
+ },
+ {
+  "code": "P-20b",
+  "name": "Peatones",
+  "definition": "Peligro por la proximidad de un lugar o tramo con elevado tránsito de peatones.",
+  "page": 40
+ },
+ {
+  "code": "P-20c",
+  "name": "Pasos para peatones y ciclistas",
+  "definition": "Peligro por la proximidad de un paso para peatones adosado o compartido con un paso para ciclistas.",
+  "page": 40
+ },
+ {
+  "code": "P-21a",
+  "name": "Niños",
+  "definition": "Peligro por la proximidad de un lugar frecuentado por niños, como una escuela, una zona de juegos, etc.",
+  "page": 41
+ },
+ {
+  "code": "P-21b",
+  "name": "Personas con dificultades motrices",
+  "definition": "Peligro por la proximidad de un lugar frecuentado por personas con dificultades motrices o sensoriales.",
+  "page": 41
+ },
+ {
+  "code": "P-22a",
+  "name": "Paso para ciclistas",
+  "definition": "Peligro por la proximidad de uno o varios pasos para ciclistas.",
+  "page": 41
+ },
+ {
+  "code": "P-22b",
+  "name": "Ciclistas",
+  "definition": "Peligro por la proximidad de un tramo con circulación frecuente de ciclistas.",
+  "page": 41
+ },
+ {
+  "code": "P-23",
+  "name": "Paso de animales domésticos o ganado",
+  "definition": "Peligro por la proximidad de un lugar donde frecuentemente la vía puede ser atravesada por animales domésticos o ganado.",
+  "page": 41
+ },
+ {
+  "code": "P-24",
+  "name": "Paso de animales en libertad",
+  "definition": "Peligro por la proximidad de un lugar donde frecuentemente la vía puede ser atravesada por animales en libertad.",
+  "page": 41
+ },
+ {
+  "code": "P-24a",
+  "name": "Paso de animales en libertad (jabalíes)",
+  "definition": "Peligro por la proximidad de un lugar donde frecuentemente la vía puede ser atravesada por animales en libertad, tratándose en una proporción muy significativa de jabalíes.",
+  "page": 41
+ },
+ {
+  "code": "P-25",
+  "name": "Circulación en los dos sentidos",
+  "definition": "Peligro por la proximidad de un tramo con circulación en ambos sentidos.",
+  "page": 42
+ },
+ {
+  "code": "P-26",
+  "name": "Desprendimiento",
+  "definition": "Peligro por la proximidad a una zona con desprendimientos frecuentes y la consiguiente posible presencia de obstáculos en la calzada.",
+  "page": 42
+ },
+ {
+  "code": "P-27",
+  "name": "Muelle",
+  "definition": "Peligro debido a que la vía desemboca en un muelle o en una corriente de agua.",
+  "page": 42
+ },
+ {
+  "code": "P-28",
+  "name": "Proyección de gravilla",
+  "definition": "Peligro por la proximidad de un tramo de vía donde existe el riesgo de que se proyecte gravilla al pasar los vehículos.",
+  "page": 42
+ },
+ {
+  "code": "P-29",
+  "name": "Viento transversal",
+  "definition": "Peligro por la proximidad de una zona donde sopla frecuentemente viento fuerte en dirección transversal.",
+  "page": 42
+ },
+ {
+  "code": "P-30",
+  "name": "Escalón lateral",
+  "definition": "Peligro por la existencia de un desnivel a lo largo de la vía en el lado que indique el símbolo.",
+  "page": 42
+ },
+ {
+  "code": "P-31",
+  "name": "Congestión",
+  "definition": "Peligro por la proximidad de un tramo en el que frecuentemente la circulación se encuentra detenida o dificultada por congestión del tráfico.",
+  "page": 42
+ },
+ {
+  "code": "P-32",
+  "name": "Obstrucción en la calzada",
+  "definition": "Peligro por la proximidad de un lugar en que hay vehículos que obstruyen la calzada debido a avería, accidente u otras causas.",
+  "page": 43
+ },
+ {
+  "code": "P-33",
+  "name": "Visibilidad reducida",
+  "definition": "Peligro por la proximidad de un tramo en el que frecuentemente la circulación se ve dificultada por una pérdida notable de visibilidad debida a niebla, lluvia, nieve, humos, etc.",
+  "page": 43
+ },
+ {
+  "code": "P-34",
+  "name": "Presencia de hielo o nieve",
+  "definition": "Peligro por la proximidad de un tramo en el que frecuentemente, durante la época invernal, hay presencia de hielo o nieve y los consiguientes peligros asociados.",
+  "page": 43
+ },
+ {
+  "code": "P-35",
+  "name": "Trenzado",
+  "definition": "Peligro por la proximidad de un tramo comprendido entre una confluencia y una bifurcación donde se producen distintos movimientos de cambio de carril por parte de los vehículos, cruzándose sus trayectorias y aumentando por ello el riesgo de que se produzcan colisiones.",
+  "page": 43
+ },
+ {
+  "code": "P-50",
+  "name": "Otros peligros",
+  "definition": "Indica la proximidad de un peligro distinto de los advertidos por otras señales. Verificable en https://www.boe.es",
+  "page": 43
+ },
+ {
+  "code": "R-1",
+  "name": "Ceda el paso",
+  "definition": "Obligación para todo conductor de ceder el paso en la próxima intersección a los vehículos que circulen por la vía a la que se aproxime o al carril al que pretende incorporarse.",
+  "page": 45
+ },
+ {
+  "code": "R-2",
+  "name": "Detención obligatoria o stop",
+  "definition": "Obligación para todo conductor de detener su vehículo ante la próxima línea de detención o, si no existe, inmediatamente antes de la intersección, y ceder el paso en ella a los vehículos que circulen por la vía a la que se aproxime. Si, por circunstancias excepcionales, desde el lugar donde se ha efectuado la detención no existe visibilidad suficiente, el conductor deberá detenerse de nuevo en el lugar desde donde tenga visibilidad, sin poner en peligro a ningún usuario de la vía.",
+  "page": 45
+ },
+ {
+  "code": "R-3",
+  "name": "Calzada con prioridad",
+  "definition": "Indica a los conductores de los vehículos que circulen por una calzada su prioridad en las intersecciones sobre los vehículos que circulen por otra calzada o procedan de ella.",
+  "page": 45
+ },
+ {
+  "code": "R-4",
+  "name": "Fin de prioridad",
+  "definition": "Indica la proximidad del lugar en que la calzada por la que se circula pierde su prioridad respecto a otra calzada.",
+  "page": 45
+ },
+ {
+  "code": "R-5",
+  "name": "Prioridad del sentido contrario",
+  "definition": "Prohibición de entrada en un paso estrecho mientras no sea posible atravesarlo sin obligar a los vehículos que circulen en sentido contrario a detenerse.",
+  "page": 45
+ },
+ {
+  "code": "R-6",
+  "name": "Prioridad respecto al sentido contrario",
+  "definition": "Indica a los conductores que, en un próximo paso estrecho, tienen prioridad con relación a los vehículos que circulen en sentido contrario.",
+  "page": 46
+ },
+ {
+  "code": "R-100",
+  "name": "Circulación prohibida",
+  "definition": "Prohibición de circulación de toda clase de vehículos en ambos sentidos.",
+  "page": 48
+ },
+ {
+  "code": "R-101",
+  "name": "Entrada prohibida",
+  "definition": "Prohibición de acceso a toda clase de vehículos.",
+  "page": 48
+ },
+ {
+  "code": "R-102",
+  "name": "Entrada prohibida a vehículos de motor",
+  "definition": "Prohibición de acceso a vehículos de motor.",
+  "page": 48
+ },
+ {
+  "code": "R-103",
+  "name": "Entrada prohibida a vehículos de motor, excepto motocicletas de dos ruedas",
+  "definition": "Prohibición de acceso a vehículos de motor. No prohíbe el acceso a motocicletas de dos ruedas ni a vehículos de tres ruedas asimilados a motocicletas.",
+  "page": 48
+ },
+ {
+  "code": "R-104",
+  "name": "Entrada prohibida a motocicletas",
+  "definition": "Prohibición de acceso a motocicletas y a vehículos de tres ruedas asimilados a motocicletas.",
+  "page": 48
+ },
+ {
+  "code": "R-105",
+  "name": "Entrada prohibida a ciclomotores",
+  "definition": "Prohibición de acceso a ciclomotores. Igualmente prohíbe la entrada a vehículos para personas de movilidad reducida.",
+  "page": 48
+ },
+ {
+  "code": "R-106",
+  "name": "Entrada prohibida a vehículos destinados al transporte de mercancías",
+  "definition": "Prohibición de acceso a vehículos destinados al transporte de mercancías, entendiéndose como tales camiones, tractocamiones y furgones o furgonetas, independientemente de su masa.",
+  "page": 49
+ },
+ {
+  "code": "R-107",
+  "name": "Entrada prohibida a vehículos destinados al transporte de mercancías con mayor masa autorizada que la indicada",
+  "definition": "Prohibición de acceso a toda clase de vehículos destinados al transporte de mercancías si su masa máxima autorizada es superior a la indicada en la señal, entendiéndose como tales los camiones, tractocamiones y furgones o furgonetas con mayor masa autorizada que la indicada en la señal. Prohíbe el acceso aunque circulen vacíos.",
+  "page": 49
+ },
+ {
+  "code": "R-108",
+  "name": "Entrada prohibida a vehículos que transporten mercancías peligrosas",
+  "definition": "Prohibición de acceso a toda clase de vehículos que transporten mercancías peligrosas y requieran estar señalizados de acuerdo con su normativa específica.",
+  "page": 49
+ },
+ {
+  "code": "R-109",
+  "name": "Entrada prohibida a vehículos que transporten mercancías explosivas o inflamables",
+  "definition": "Prohibición de acceso a toda clase de vehículos que transporten mercancías explosivas o fácilmente inflamables y requieran estar señalizados de acuerdo con su normativa específica.",
+  "page": 49
+ },
+ {
+  "code": "R-110",
+  "name": "Entrada prohibida a vehículos que transporten productos contaminantes del agua",
+  "definition": "Prohibición de acceso a toda clase de vehículos que transporten más de 1.000 litros de productos capaces de contaminar el agua.",
+  "page": 50
+ },
+ {
+  "code": "R-111",
+  "name": "Entrada prohibida a vehículos agrícolas de motor",
+  "definition": "Prohibición de acceso a tractores y otras máquinas agrícolas autopropulsadas.",
+  "page": 50
+ },
+ {
+  "code": "R-112",
+  "name": "Entrada prohibida a vehículos de motor con remolque exceptuando los de un solo eje",
+  "definition": "Prohibición de acceso a vehículos de motor con remolque exceptuando los de un solo eje. La inscripción de una cifra de tonelaje, sobre la silueta del remolque o en una placa suplementaria, significa que la prohibición de paso solo se aplica cuando la masa máxima autorizada del remolque supere dicha cifra.",
+  "page": 50
+ },
+ {
+  "code": "R-113",
+  "name": "Entrada prohibida a vehículos de tracción animal",
+  "definition": "Prohibición de acceso a vehículos de tracción animal.",
+  "page": 50
+ },
+ {
+  "code": "R-114",
+  "name": "Entrada prohibida a ciclos",
+  "definition": "Prohibición de acceso a ciclos.",
+  "page": 50
+ },
+ {
+  "code": "R-115",
+  "name": "Entrada prohibida a carros de mano",
+  "definition": "Prohibición de acceso a carros de mano.",
+  "page": 50
+ },
+ {
+  "code": "R-116",
+  "name": "Entrada prohibida a peatones",
+  "definition": "Prohibición de acceso a peatones.",
+  "page": 51
+ },
+ {
+  "code": "R-117",
+  "name": "Entrada prohibida a animales de montura",
+  "definition": "Prohibición de acceso a animales de montura.",
+  "page": 51
+ },
+ {
+  "code": "R-118",
+  "name": "Entrada prohibida a vehículos de movilidad personal",
+  "definition": "Prohibición de acceso a vehículos de movilidad personal.",
+  "page": 51
+ },
+ {
+  "code": "R-119",
+  "name": "Entrada prohibida a ciclos y a vehículos de movilidad personal",
+  "definition": "Prohibición de acceso a ciclos y a vehículos de movilidad personal.",
+  "page": 51
+ },
+ {
+  "code": "R-120",
+  "name": "Entrada prohibida a vehículos en función de su distintivo ambiental u otros criterios ambientales",
+  "definition": "Prohibición de acceso a vehículos en función de su distintivo ambiental u otros criterios ambientales que se establezcan. Las condiciones se especificarán en un panel complementario S-860 o en un cartel en el que se incluya la señal, haciendo referencia en su caso a la clasificación de cada vehículo en función de su distintivo ambiental, según lo establecido reglamentariamente.",
+  "page": 51
+ },
+ {
+  "code": "R-200",
+  "name": "Prohibición de pasar sin detenerse",
+  "definition": "Indica el lugar donde es obligatoria la detención por la proximidad, según la inscripción que contenga, de un puesto de aduana, de policía, de peaje u otro, tras los cuales pueden estar instalados medios mecánicos de detención. En todo caso, el conductor así detenido no podrá reanudar su marcha hasta haber cumplido la prescripción que la señal establece.",
+  "page": 53
+ },
+ {
+  "code": "R-201",
+  "name": "Limitación de masa",
+  "definition": "Prohibición de paso a los vehículos cuya masa en carga supere la indicada en toneladas.",
+  "page": 53
+ },
+ {
+  "code": "R-202",
+  "name": "Limitación de masa por eje",
+  "definition": "Prohibición de paso a los vehículos cuya masa por eje transmitida por la totalidad de las ruedas acopladas a algún eje supere a la indicada en la señal.",
+  "page": 53
+ },
+ {
+  "code": "R-203",
+  "name": "Limitación de longitud",
+  "definition": "Prohibición de paso a los vehículos o conjunto de vehículos cuya longitud máxima, incluida la carga, supere la indicada.",
+  "page": 53
+ },
+ {
+  "code": "R-204",
+  "name": "Limitación de anchura",
+  "definition": "Prohibición de paso a los vehículos cuya anchura máxima, incluida la carga, supere la indicada.",
+  "page": 53
+ },
+ {
+  "code": "R-205",
+  "name": "Limitación de altura",
+  "definition": "Prohibición de paso a los vehículos cuya altura máxima, incluida la carga, supere la indicada.",
+  "page": 53
+ },
+ {
+  "code": "R-300",
+  "name": "Separación mínima",
+  "definition": "Prohibición de circular sin mantener con el vehículo precedente una separación igual o mayor a la indicada en la señal, excepto cuando se vaya a efectuar la maniobra de adelantamiento. Si no aparece ninguna cifra recuerda de forma genérica que debe guardare la distancia de seguridad entre vehículos establecida reglamentariamente.",
+  "page": 55
+ },
+ {
+  "code": "R-301",
+  "name": "Velocidad máxima",
+  "definition": "Prohibición de circular a velocidad superior, expresada en kilómetros por hora, a la indicada en la señal. Obliga desde el lugar en que esté situada hasta la próxima señal «Fin de limitación de velocidad», de «Fin de prohibiciones» u otra de «Velocidad máxima», salvo que esté colocada en el mismo poste que una señal de advertencia de peligro o en el mismo panel que esta, en cuyo caso la prohibición finaliza cuando termine el peligro señalado. Situada en una vía sin prioridad, deja de tener vigencia al salir de una intersección con una vía con prioridad. Si el límite indicado por la señal coincide con la velocidad máxima permitida para el tipo de vía, recuerda de forma genérica la prohibición de superarla.",
+  "page": 55
+ },
+ {
+  "code": "R-302",
+  "name": "Giro a la derecha prohibido",
+  "definition": "Prohibición de girar a la derecha",
+  "page": 55
+ },
+ {
+  "code": "R-303",
+  "name": "Giro a la izquierda prohibido",
+  "definition": "Prohibición de girar a la izquierda. Incluye, también, la prohibición del cambio de sentido de marcha.",
+  "page": 55
+ },
+ {
+  "code": "R-304",
+  "name": "Cambio de sentido prohibido",
+  "definition": "Prohibición de efectuar la maniobra de cambio de sentido de la marcha.",
+  "page": 55
+ },
+ {
+  "code": "R-305",
+  "name": "Adelantamiento prohibido",
+  "definition": "Por añadidura a los principios generales sobre adelantamiento, indica la prohibición a todos los vehículos de adelantar a los vehículos a motor que circulen por la calzada cuando dicha maniobra implique invadir la zona reservada al sentido contrario de circulación. La prohibición se aplica desde el lugar en que esté situada la señal hasta la siguiente señal de “Fin de prohibición de adelantamiento” o “Fin de prohibiciones”. Colocada en aquellos lugares donde por norma esté prohibido el adelantamiento, recuerda de forma genérica la prohibición de efectuar esta maniobra.",
+  "page": 56
+ },
+ {
+  "code": "R-306",
+  "name": "Adelantamiento prohibido para camiones",
+  "definition": "Prohibición a los camiones cuya masa máxima autorizada exceda de 3.500 kilogramos de adelantar a los vehículos a motor que circulen por la calzada, incluso cuando dicha maniobra no implique invadir la zona reservada al sentido contrario de circulación. La prohibición se aplica desde el lugar en que esté situada la señal hasta la siguiente señal de “Fin de prohibición de adelantamiento” o “Fin de prohibiciones”.",
+  "page": 56
+ },
+ {
+  "code": "R-307",
+  "name": "Parada y estacionamiento prohibido",
+  "definition": "Prohibición de parada y estacionamiento en el lado de la calzada en que esté situada la señal. Salvo indicación en contrario, la prohibición comienza en la vertical de la señal y termina en la intersección más próxima en el sentido de la marcha.",
+  "page": 56
+ },
+ {
+  "code": "R-307a",
+  "name": "Parada y estacionamiento prohibido hacia ambos lados de la señal",
+  "definition": "Prohibición de parada y estacionamiento en el lado de la calzada en que esté situada la señal, en el tramo comprendido entre las intersecciones o las señales R-307b y R-307c más próximas hacia ambos lados de la señal.",
+  "page": 56
+ },
+ {
+  "code": "R-307b",
+  "name": "Parada y estacionamiento prohibido hacia el lado de la señal indicado por la flecha",
+  "definition": "Prohibición de parada y estacionamiento en el lado de la calzada en que esté situada la señal, en el tramo comprendido entre la señal y la intersección o la señal R-307c más próximas en el sentido que indica la flecha.",
+  "page": 57
+ },
+ {
+  "code": "R-307c",
+  "name": "Parada y estacionamiento prohibido hacia el lado de la señal indicado por la flecha",
+  "definition": "Prohibición de parada y estacionamiento en el lado de la calzada en que esté situada la señal, en el tramo comprendido entre la señal y la intersección o la señal R-307b más próximas en el sentido que indica la flecha.",
+  "page": 57
+ },
+ {
+  "code": "R-308",
+  "name": "Estacionamiento prohibido",
+  "definition": "Prohibición de estacionamiento en el lado de la calzada en que esté situada la señal. Salvo indicación en contrario, la prohibición comienza en la vertical de la señal y termina en la intersección más próxima en el sentido de la marcha. No prohíbe la parada.",
+  "page": 57
+ },
+ {
+  "code": "R-308c",
+  "name": "Estacionamiento prohibido la primera quincena",
+  "definition": "Prohibición de estacionamiento en el lado de la calzada en que esté situada la señal, desde las 9 horas del día 1 hasta las 9 horas del día 16. Salvo indicación en contrario, la prohibición comienza en la vertical de la señal y termina en la intersección más próxima en sentido de la marcha. No prohíbe la parada.",
+  "page": 57
+ },
+ {
+  "code": "R-308d",
+  "name": "Estacionamiento prohibido la segunda quincena",
+  "definition": "Prohibición de estacionamiento en el lado de la calzada en que esté situada la señal, desde las 9 horas del día 16 hasta las 9 horas del día 1. Salvo indicación en contrario, la prohibición comienza en la vertical de la señal y termina en la intersección más próxima en sentido de la marcha. No prohíbe la parada.",
+  "page": 57
+ },
+ {
+  "code": "R-308e",
+  "name": "Estacionamiento prohibido en vado",
+  "definition": "Prohíbe el estacionamiento delante de un vado.",
+  "page": 58
+ },
+ {
+  "code": "R-308f",
+  "name": "Estacionamiento prohibido hacia ambos lados de la señal",
+  "definition": "Prohibición de estacionamiento en el lado de la calzada en que esté situada la señal, en el tramo comprendido entre las intersecciones o las señales R-308g y R-308h más próximas hacia ambos lados de la señal. No prohíbe la parada.",
+  "page": 58
+ },
+ {
+  "code": "R-308g",
+  "name": "Estacionamiento prohibido hacia el lado de la señal indicado por la flecha",
+  "definition": "Prohibición de estacionamiento en el lado de la calzada en que esté situada la señal, en el tramo comprendido entre la señal y la intersección o la señal R-308h más próximas en el sentido que indica la flecha. No prohíbe la parada.",
+  "page": 58
+ },
+ {
+  "code": "R-308h",
+  "name": "Estacionamiento prohibido hacia el lado de la señal indicado por la flecha",
+  "definition": "Prohibición de estacionamiento en el lado de la calzada en que esté situada la señal, en el tramo comprendido entre la señal y la intersección o la señal R-308g más próximas en el sentido que indica la flecha. No prohíbe la parada.",
+  "page": 58
+ },
+ {
+  "code": "R-309",
+  "name": "Zona de estacionamiento limitado",
+  "definition": "Zona de estacionamiento de duración limitada y obligación para el conductor de indicar, de forma reglamentaria, la hora del comienzo del estacionamiento. Se podrá incluir, dentro de la propia señal, en un cartel o en un panel complementario, el tiempo máximo autorizado de estacionamiento y el horario de vigencia de la limitación. También se podrá incluir si el estacionamiento está sujeto a pago.",
+  "page": 58
+ },
+ {
+  "code": "R-310",
+  "name": "Advertencias acústicas prohibidas",
+  "definition": "Recuerda la prohibición general de efectuar señales acústicas, salvo para evitar un accidente.",
+  "page": 59
+ },
+ {
+  "code": "R-400a",
+  "name": "Sentido obligatorio",
+  "definition": "La flecha señala la dirección y sentido que los vehículos tienen la obligación de seguir.",
+  "page": 61
+ },
+ {
+  "code": "R-400b",
+  "name": "Sentido obligatorio",
+  "definition": "La flecha señala la dirección y sentido que los vehículos tienen la obligación de seguir.",
+  "page": 61
+ },
+ {
+  "code": "R-400c",
+  "name": "Sentido obligatorio",
+  "definition": "La flecha señala la dirección y sentido que los vehículos tienen la obligación de seguir.",
+  "page": 61
+ },
+ {
+  "code": "R-400d",
+  "name": "Sentido obligatorio",
+  "definition": "La flecha señala la dirección y sentido que los vehículos tienen la obligación de seguir.",
+  "page": 61
+ },
+ {
+  "code": "R-400e",
+  "name": "Sentido obligatorio",
+  "definition": "La flecha señala la dirección y sentido que los vehículos tienen la obligación de seguir.",
+  "page": 61
+ },
+ {
+  "code": "R-401a",
+  "name": "Paso obligatorio",
+  "definition": "La flecha señala el lado del refugio, de la isleta o del obstáculo por el que los vehículos han de pasar obligatoriamente.",
+  "page": 61
+ },
+ {
+  "code": "R-401b",
+  "name": "Paso obligatorio",
+  "definition": "La flecha señala el lado del refugio, de la isleta o del obstáculo por el que los vehículos han de pasar obligatoriamente.",
+  "page": 61
+ },
+ {
+  "code": "R-401c",
+  "name": "Paso obligatorio",
+  "definition": "Las flechas señalan los lados del refugio, de la isleta o del obstáculo por uno de los cuales los vehículos han de pasar obligatoriamente.",
+  "page": 62
+ },
+ {
+  "code": "R-402",
+  "name": "Sentido obligatorio en glorieta",
+  "definition": "Las flechas señalan la dirección y sentido del movimiento giratorio que los vehículos deben seguir.",
+  "page": 62
+ },
+ {
+  "code": "R-403a",
+  "name": "Únicas direcciones y sentidos permitidos",
+  "definition": "Las flechas señalan las únicas direcciones y sentidos que los vehículos pueden tomar.",
+  "page": 62
+ },
+ {
+  "code": "R-403b",
+  "name": "Únicas direcciones y sentidos permitidos",
+  "definition": "Las flechas señalan las únicas direcciones y sentidos que los vehículos pueden tomar.",
+  "page": 62
+ },
+ {
+  "code": "R-403c",
+  "name": "Única dirección y sentidos permitidos",
+  "definition": "Las flechas señalan la única dirección y sentidos que los vehículos pueden tomar.",
+  "page": 62
+ },
+ {
+  "code": "R-404",
+  "name": "Calzada obligatoria para automóviles, excepto motocicletas de dos ruedas",
+  "definition": "Obligación para los conductores de automóviles, excepto motocicletas de dos ruedas y vehículos de tres ruedas asimilados a motocicletas, de circular por la calzada a cuya entrada esté situada.",
+  "page": 62
+ },
+ {
+  "code": "R-405",
+  "name": "Calzada obligatoria para motocicletas de dos ruedas",
+  "definition": "Obligación para los conductores de motocicletas de dos ruedas y vehículos de tres ruedas asimilados a motocicletas de circular por la calzada a cuya entrada esté situada.",
+  "page": 63
+ },
+ {
+  "code": "R-406",
+  "name": "Calzada obligatoria para camiones, tractocamiones y furgones o furgonetas",
+  "definition": "Obligación para los conductores de toda clase de camiones, tractocamiones y furgones o furgonetas, independientemente de su masa, de circular por la calzada a cuya entrada esté situada. La inscripción de una cifra de tonelaje sobre la silueta del vehículo o en una placa suplementaria, significa que la obligación solo se aplica cuando la masa máxima autorizada del vehículo o del conjunto de vehículos supere la citada cifra.",
+  "page": 63
+ },
+ {
+  "code": "R-407a",
+  "name": "Vía reservada y obligatoria para ciclos",
+  "definition": "Obligación para los conductores de ciclos de circular por la vía a cuya entrada esté situada y prohibición a los demás usuarios de la vía de utilizarla.",
+  "page": 63
+ },
+ {
+  "code": "R-407b",
+  "name": "Vía reservada y obligatoria para ciclomotores",
+  "definition": "Obligación para los conductores de ciclomotores de circular por la vía a cuya entrada esté situada y prohibición a los demás usuarios de la vía de utilizarla.",
+  "page": 63
+ },
+ {
+  "code": "R-408",
+  "name": "Camino obligatorio para vehículos de tracción animal",
+  "definition": "Obligación para los conductores de vehículos de tracción animal de utilizar el camino a cuya entrada esté situada.",
+  "page": 63
+ },
+ {
+  "code": "R-409",
+  "name": "Camino reservado y obligatorio para animales de montura",
+  "definition": "Obligación para los jinetes de utilizar con sus animales de montura el camino a cuya entrada esté situada y prohibición a los demás usuarios de la vía de utilizarlo",
+  "page": 64
+ },
+ {
+  "code": "R-410",
+  "name": "Camino reservado y obligatorio para peatones",
+  "definition": "Obligación para los peatones de transitar por el camino a cuya entrada esté situada y prohibición a los demás usuarios de la vía de utilizarlo.",
+  "page": 64
+ },
+ {
+  "code": "R-411",
+  "name": "Velocidad mínima",
+  "definition": "Obligación para los conductores de vehículos de circular, por lo menos, a la velocidad indicada por la cifra, en kilómetros por hora, que figure en la señal, desde el lugar en que esté situada hasta otra de velocidad mínima diferente, o de fin de velocidad mínima o de velocidad máxima de valor igual o inferior.",
+  "page": 64
+ },
+ {
+  "code": "R-412",
+  "name": "Cadenas para nieve",
+  "definition": "Obligación de no proseguir la marcha sin cadenas para nieve u otros dispositivos antideslizantes autorizados que actúen al menos en una rueda a cada lado del mismo eje motor, o neumáticos especiales de nieve.",
+  "page": 64
+ },
+ {
+  "code": "R-412b",
+  "name": "Neumáticos de invierno",
+  "definition": "Obligación de no proseguir la marcha sin neumáticos especiales de invierno",
+  "page": 64
+ },
+ {
+  "code": "R-413",
+  "name": "Alumbrado de corto alcance",
+  "definition": "Obligación para los conductores de circular con el alumbrado al menos de corto alcance, con independencia de las condiciones de visibilidad e iluminación de la vía, desde el lugar en que esté situada la señal hasta otra de fin de esta obligación.",
+  "page": 65
+ },
+ {
+  "code": "R-414",
+  "name": "Calzada obligatoria para vehículos que transporten mercancías peligrosas",
+  "definition": "Obligación para los conductores de toda clase de vehículos que transporten mercancías peligrosas y requieran estar señalizados de acuerdo con su normativa específica de circular por la calzada a cuya entrada esté situada.",
+  "page": 65
+ },
+ {
+  "code": "R-415",
+  "name": "Calzada obligatoria para vehículos que transporten productos contaminantes del agua",
+  "definition": "Obligación para los conductores de toda clase de vehículos que transporten más de 1.000 litros de productos capaces de contaminar el agua de circular por la calzada a cuya entrada esté situada.",
+  "page": 65
+ },
+ {
+  "code": "R-416",
+  "name": "Calzada obligatoria para vehículos que transporten mercancías explosivas e inflamables",
+  "definition": "Obligación para los conductores de toda clase de vehículos que transporten mercancías explosivas o fácilmente inflamables y requieran estar señalizados de acuerdo con su normativa específica de circular por la calzada a cuya entrada esté situada.",
+  "page": 65
+ },
+ {
+  "code": "R-417",
+  "name": "Uso obligatorio del cinturón de seguridad",
+  "definition": "Recuerda la obligación de utilizar el cinturón de seguridad.",
+  "page": 65
+ },
+ {
+  "code": "R-418",
+  "name": "Vía exclusiva para vehículos dotados de equipo de telepeaje operativo. Telepeaje obligatorio",
+  "definition": "Obligación de efectuar el pago del peaje mediante el sistema de peaje dinámico o telepeaje; el vehículo que circule por el carril o carriles así señalizados deberá estar provisto del medio técnico que posibilite su uso en condiciones operativas de acuerdo con las disposiciones legales en la materia",
+  "page": 66
+ },
+ {
+  "code": "R-419",
+  "name": "Camino obligatorio para tractores",
+  "definition": "Obligación para los conductores de tractores de utilizar el camino a cuya entrada esté situada.",
+  "page": 66
+ },
+ {
+  "code": "R-420",
+  "name": "Vía reservada y obligatoria para vehículos de movilidad personal",
+  "definition": "Obligación para los conductores de vehículos de movilidad personal de circular por la vía a cuya entrada esté situada y prohibición a los demás usuarios de la vía de utilizarla.",
+  "page": 66
+ },
+ {
+  "code": "R-421",
+  "name": "Vía reservada y obligatoria para ciclos y para vehículos de movilidad personal",
+  "definition": "Obligación para los conductores de ciclos y de vehículos de movilidad personal de circular por la vía a cuya entrada esté situada y prohibición a los demás usuarios de la vía de utilizarla",
+  "page": 66
+ },
+ {
+  "code": "R-422",
+  "name": "Desmontar y continuar a pie",
+  "definition": "Obligación para los usuarios de ciclos de continuar a pie. Si dicha obligación se limita a ciertos periodos, se indicará mediante un panel complementario.",
+  "page": 66
+ },
+ {
+  "code": "R-500",
+  "name": "Fin de prohibiciones",
+  "definition": "Señala el lugar desde el que todas las prohibiciones específicas indicadas por señales anteriores de prohibición para vehículos en movimiento dejan de tener aplicación.",
+  "page": 68
+ },
+ {
+  "code": "R-501",
+  "name": "Fin de la limitación de velocidad",
+  "definition": "Señala el lugar desde donde deja de ser aplicable una señal anterior de velocidad máxima.",
+  "page": 68
+ },
+ {
+  "code": "R-502",
+  "name": "Fin de la prohibición de adelantamiento",
+  "definition": "Señala el lugar desde donde deja de ser aplicable una señal anterior de adelantamiento prohibido.",
+  "page": 68
+ },
+ {
+  "code": "R-503",
+  "name": "Fin de la prohibición de adelantamiento para camiones",
+  "definition": "Señala el lugar desde donde deja de ser aplicable una señal anterior de adelantamiento prohibido para camiones.",
+  "page": 68
+ },
+ {
+  "code": "R-504",
+  "name": "Fin de zona de estacionamiento limitado",
+  "definition": "Señala el lugar desde donde deja de ser aplicable una anterior señal de zona de estacionamiento limitado.",
+  "page": 68
+ },
+ {
+  "code": "R-505",
+  "name": "Fin de vía reservada y obligatoria para ciclos",
+  "definition": "Señala el lugar desde donde deja de ser aplicable una señal anterior de vía reservada y obligatoria para ciclos.",
+  "page": 68
+ },
+ {
+  "code": "R-506",
+  "name": "Fin de velocidad mínima",
+  "definition": "Señala el lugar desde donde deja de ser aplicable una señal anterior de velocidad mínima.",
+  "page": 68
+ },
+ {
+  "code": "R-507",
+  "name": "Fin de calzada obligatoria para automóviles, excepto motocicletas de dos ruedas",
+  "definition": "Señala el lugar desde donde deja de ser aplicable una señal anterior de calzada obligatoria para automóviles, excepto motocicletas de dos ruedas y vehículos de tres ruedas asimilados a motocicletas.",
+  "page": 69
+ },
+ {
+  "code": "R-508",
+  "name": "Fin de calzada obligatoria para motocicletas de dos ruedas",
+  "definition": "Señala el lugar desde donde deja de ser aplicable una señal anterior de calzada obligatoria para motocicletas de dos ruedas y vehículos de tres ruedas asimilados a motocicletas.",
+  "page": 69
+ },
+ {
+  "code": "R-509",
+  "name": "Fin de calzada obligatoria para camiones, tractocamiones y furgones o furgonetas",
+  "definition": "Señala el lugar desde donde deja de ser aplicable una señal anterior de calzada obligatoria para camiones, tractocamiones y furgones o furgonetas.",
+  "page": 69
+ },
+ {
+  "code": "R-510",
+  "name": "Fin de vía reservada y obligatoria para ciclomotores",
+  "definition": "Señala el lugar desde donde deja de ser aplicable una señal anterior de vía reservada y obligatoria para ciclomotores",
+  "page": 69
+ },
+ {
+  "code": "R-511",
+  "name": "Fin de camino obligatorio para vehículos de tracción animal",
+  "definition": "Señala el lugar desde donde deja de ser aplicable una señal anterior de camino obligatorio para vehículos de tracción animal.",
+  "page": 69
+ },
+ {
+  "code": "R-512",
+  "name": "Fin de camino reservado y obligatorio para animales de montura",
+  "definition": "Señala el lugar desde donde deja de ser aplicable una señal anterior de camino reservado y obligatorio para animales de montura.",
+  "page": 70
+ },
+ {
+  "code": "R-513",
+  "name": "Fin de camino reservado y obligatorio para peatones",
+  "definition": "Señala el lugar desde donde deja de ser aplicable una señal anterior de camino reservado y obligatorio para peatones.",
+  "page": 70
+ },
+ {
+  "code": "R-514",
+  "name": "Fin de camino obligatorio para tractores",
+  "definition": "Señala el lugar desde donde deja de ser aplicable una señal anterior de camino obligatorio para tractores.",
+  "page": 70
+ },
+ {
+  "code": "R-515",
+  "name": "Fin de vía reservada y obligatoria para vehículos de movilidad personal",
+  "definition": "Señala el lugar desde donde deja de ser aplicable una señal anterior de vía reservada y obligatoria para vehículos de movilidad personal.",
+  "page": 70
+ },
+ {
+  "code": "R-516",
+  "name": "Fin de vía reservada y obligatoria para ciclos y para vehículos de movilidad personal",
+  "definition": "Señala el lugar desde donde deja de ser aplicable una señal anterior de vía reservada y obligatoria para ciclos y vehículos de movilidad personal.",
+  "page": 70
+ },
+ {
+  "code": "S-1",
+  "name": "Autopista",
+  "definition": "Indica el principio de una autopista y, por tanto, el lugar a partir del cual se aplican las reglas especiales de circulación en este tipo de vía. Puede indicar también el ramal de un nudo que conduce a una autopista.",
+  "page": 72
+ },
+ {
+  "code": "S-1a",
+  "name": "Autovía",
+  "definition": "Indica el principio de una autovía y, por tanto, el lugar a partir del cual se aplican las reglas especiales de circulación en este tipo de vía. Puede indicar también el ramal de un nudo que conduce a una autovía.",
+  "page": 72
+ },
+ {
+  "code": "S-1b",
+  "name": "Carretera multicarril",
+  "definition": "Indica el principio de una carretera multicarril y, por tanto, el lugar a partir del cual se aplican las reglas especiales de circulación en este tipo de vía. Esta señal puede indicar el ramal de un nudo que conduce a una carretera multicarril.",
+  "page": 72
+ },
+ {
+  "code": "S-1c",
+  "name": "Carretera 2+1",
+  "definition": "Indica el principio de una carretera 2+1, es decir, aquella que consta de tres carriles de circulación y permite la circulación en ambos sentidos. El carril central se destina a facilitar la maniobra de adelantamiento, estando reservado de manera alterna a uno y otro sentido de circulación. Esta señal pude indicar también el ramal de un nudo que conduce a una carretera 2+1.",
+  "page": 72
+ },
+ {
+  "code": "S-2",
+  "name": "Fin de autopista",
+  "definition": "Indica el final de una autopista.",
+  "page": 72
+ },
+ {
+  "code": "S-2a",
+  "name": "Fin de autovía",
+  "definition": "Indica el final de una autovía.",
+  "page": 73
+ },
+ {
+  "code": "S-2b",
+  "name": "Fin de carretera multicarril",
+  "definition": "Indica el final de una carretera multicarril.",
+  "page": 73
+ },
+ {
+  "code": "S-2c",
+  "name": "Fin de carretera 2+1",
+  "definition": "Indica el final de una carretera 2+1",
+  "page": 73
+ },
+ {
+  "code": "S-3",
+  "name": "Vía reservada para automóviles",
+  "definition": "Indica el principio de una vía reservada a la circulación de automóviles.",
+  "page": 73
+ },
+ {
+  "code": "S-4",
+  "name": "Fin de vía reservada para automóviles",
+  "definition": "Indica el final de una vía reservada para automóviles.",
+  "page": 73
+ },
+ {
+  "code": "S-5",
+  "name": "Túnel",
+  "definition": "Indica el principio y eventualmente el nombre de un túnel, de un paso inferior o de un tramo de vía equiparado a túnel. Podrá llevar en su parte inferior la indicación de la longitud del túnel en metros.",
+  "page": 73
+ },
+ {
+  "code": "S-7",
+  "name": "Velocidad máxima aconsejada",
+  "definition": "Recomienda una velocidad de circulación, en kilómetros por hora, que se aconseja no sobrepasar aunque las condiciones meteorológicas y ambientales de la vía y de la circulación sean favorables. Cuando está colocada bajo una señal de advertencia de peligro, la recomendación se refiere al tramo en que dicho peligro subsista.",
+  "page": 74
+ },
+ {
+  "code": "S-8",
+  "name": "Fin de velocidad máxima aconsejada",
+  "definition": "Indica el final de un tramo en el que se recomienda circular a la velocidad, en kilómetros por hora, indicada en la señal.",
+  "page": 74
+ },
+ {
+  "code": "S-9",
+  "name": "Intervalo aconsejado de velocidades",
+  "definition": "Recomienda mantener la velocidad entre los valores indicados, siempre que las condiciones meteorológicas y ambientales de la vía y de la circulación sean favorables. Cuando está colocada debajo de una señal de advertencia de peligro, la recomendación se refiere al tramo en que dicho peligro subsista.",
+  "page": 74
+ },
+ {
+  "code": "S-10",
+  "name": "Fin de intervalo aconsejado de velocidades",
+  "definition": "Indica el lugar desde donde deja de ser aplicable una señal anterior de intervalo aconsejado de velocidades.",
+  "page": 74
+ },
+ {
+  "code": "S-11",
+  "name": "Calzada de un carril de sentido único",
+  "definition": "Indica que en la calzada de un carril que se prolonga en la dirección de la flecha los vehículos deben circular en el sentido indicado por esta, y que está prohibida la circulación en sentido contrario.",
+  "page": 74
+ },
+ {
+  "code": "S-11a",
+  "name": "Calzada de dos carriles de sentido único",
+  "definition": "Indica que en la calzada de dos carriles que se prolonga en la dirección de las flechas los vehículos deben circular en el sentido indicado por estas, y que está prohibida la circulación en sentido contrario.",
+  "page": 75
+ },
+ {
+  "code": "S-11b",
+  "name": "Calzada de tres carriles de sentido único",
+  "definition": "Indica que en la calzada de tres carriles que se prolonga en la dirección de las flechas los vehículos deben circular en el sentido indicado por estas, y que está prohibida la circulación en sentido contrario. En caso de mayor número de carriles el número de flechas se adaptará a los mismos.",
+  "page": 75
+ },
+ {
+  "code": "S-12a",
+  "name": "Tramo de calzada de sentido único",
+  "definition": "Indica que en el tramo de calzada que se prolonga en la dirección de la flecha, los vehículos deben circular en el sentido indicado por esta, y que está prohibida la circulación en sentido contrario.",
+  "page": 75
+ },
+ {
+  "code": "S-12b",
+  "name": "Tramo de calzada de sentido único",
+  "definition": "Indica que en el tramo de calzada que se prolonga en la dirección de la flecha, los vehículos deben circular en el sentido indicado por esta, y que está prohibida la circulación en sentido contrario.",
+  "page": 75
+ },
+ {
+  "code": "S-13",
+  "name": "Situación de un paso para peatones",
+  "definition": "Indica la situación de un paso para peatones.",
+  "page": 75
+ },
+ {
+  "code": "S-14a",
+  "name": "Paso superior para peatones",
+  "definition": "Indica la situación de un paso superior para peatones.",
+  "page": 75
+ },
+ {
+  "code": "S-14b",
+  "name": "Paso inferior para peatones",
+  "definition": "Indica la situación de un paso inferior para peatones.",
+  "page": 76
+ },
+ {
+  "code": "S-14c",
+  "name": "Paso superior para peatones con rampa",
+  "definition": "Indica la situación de un paso superior para peatones acondicionado con rampa.",
+  "page": 76
+ },
+ {
+  "code": "S-14d",
+  "name": "Paso inferior para peatones con rampa",
+  "definition": "Indica la situación de un paso inferior para peatones acondicionado con rampa.",
+  "page": 76
+ },
+ {
+  "code": "S-14e",
+  "name": "Paso superior para peatones con rail o rampa para ciclos",
+  "definition": "Indica la situación de un paso superior para peatones acondicionado con rail o rampa para ciclos.",
+  "page": 76
+ },
+ {
+  "code": "S-14f",
+  "name": "Paso inferior para peatones con rail o rampa para ciclos",
+  "definition": "Indica la situación de un paso inferior para peatones acondicionado con rail o rampa para ciclos.",
+  "page": 76
+ },
+ {
+  "code": "S-15a",
+  "name": "Calzada sin salida",
+  "definition": "Indica que la calzada que figura en la señal con un recuadro en rojo no tiene salida.",
+  "page": 76
+ },
+ {
+  "code": "S-15b",
+  "name": "Preseñalización de calzada sin salida",
+  "definition": "Indica que la calzada que figura en la señal con un recuadro en rojo no tiene salida. Se podrá utilizar la figura simétrica para adaptarse al trazado real.",
+  "page": 77
+ },
+ {
+  "code": "S-15c",
+  "name": "Preseñalización de calzada sin salida",
+  "definition": "Indica que la calzada que figura en la señal con un recuadro en rojo no tiene salida. Se podrá utilizar la figura simétrica para adaptarse al trazado real.",
+  "page": 77
+ },
+ {
+  "code": "S-15d",
+  "name": "Preseñalización de calzada sin salida",
+  "definition": "Indica que la calzada que figura en la señal con un recuadro en rojo no tiene salida.",
+  "page": 77
+ },
+ {
+  "code": "S-15e",
+  "name": "Calzada sin salida excepto para peatones o ciclos",
+  "definition": "Indica que la calzada que figura en la señal con un recuadro en rojo no tiene salida excepto para peatones o ciclos. Figurarán el o los pictogramas de los usuarios a los que afecte la excepción.",
+  "page": 77
+ },
+ {
+  "code": "S-16",
+  "name": "Zona de frenado de emergencia",
+  "definition": "Indica la situación de una zona de escape de la calzada acondicionada para que un vehículo pueda ser detenido en caso de fallo de su sistema de frenado.",
+  "page": 77
+ },
+ {
+  "code": "S-17",
+  "name": "Estacionamiento",
+  "definition": "Indica el lugar donde está autorizado el estacionamiento de vehículos. Una inscripción o un símbolo representando ciertas clases de vehículos indica que el estacionamiento está reservado a esas clases. Una inscripción con indicaciones de tiempo limita la duración del estacionamiento al señalado.",
+  "page": 77
+ },
+ {
+  "code": "S-22",
+  "name": "Cambio de sentido al mismo nivel",
+  "definition": "Indica la proximidad de un lugar en el que se puede efectuar un cambio de sentido al mismo nivel.",
+  "page": 79
+ },
+ {
+  "code": "S-23",
+  "name": "Hospital",
+  "definition": "Indica la situación de un hospital, así como la conveniencia de tomar las precauciones que requiere la proximidad de centros médicos, especialmente la de evitar la producción de ruido.",
+  "page": 79
+ },
+ {
+  "code": "S-24",
+  "name": "Fin de obligación de alumbrado de corto alcance (cruce)",
+  "definition": "Indica el final de un tramo en el que es obligatorio el alumbrado al menos de cruce o corto alcance y recuerda la posibilidad de prescindir de este, siempre que no venga impuesto por circunstancias de visibilidad, horario o iluminación de la vía.",
+  "page": 79
+ },
+ {
+  "code": "S-25",
+  "name": "Cambio de sentido a distinto nivel",
+  "definition": "Indica la proximidad de una salida a través de la cual se puede efectuar un cambio de sentido a distinto nivel.",
+  "page": 79
+ },
+ {
+  "code": "S-26a",
+  "name": "Panel de aproximación a salida (300 m)",
+  "definition": "Indica, en una autopista o en una autovía, que la próxima salida está situada aproximadamente a 300 m. Si la salida fuera por la izquierda la diagonal sería descendente de izquierda a derecha y la señal se situaría a la izquierda de la calzada.",
+  "page": 79
+ },
+ {
+  "code": "S-26b",
+  "name": "Panel de aproximación a salida (200 m)",
+  "definition": "Indica, en una autopista o en una autovía, que la próxima salida está situada aproximadamente a 200 m. Si la salida fuera por la izquierda la diagonal sería descendente de izquierda a derecha y la señal se situaría a la izquierda de la calzada.",
+  "page": 79
+ },
+ {
+  "code": "S-26c",
+  "name": "Panel de aproximación a salida (100 m)",
+  "definition": "Indica, en una autopista o en una autovía, que la próxima salida está situada aproximadamente a 100 m. Si la salida fuera por la izquierda la diagonal sería descendente de izquierda a derecha y la señal se situaría a la izquierda de la calzada.",
+  "page": 80
+ },
+ {
+  "code": "S-27",
+  "name": "Auxilio en carretera",
+  "definition": "Indica la situación del poste o puesto de socorro más próximo desde el que se puede solicitar auxilio en caso de accidente o avería. La señal puede indicar la distancia a la que este se halla.",
+  "page": 80
+ },
+ {
+  "code": "S-28",
+  "name": "Zona de estancia y juego",
+  "definition": "Indica las zonas de circulación que están destinadas en primer lugar a los peatones y en las que se aplican las normas especiales de circulación siguientes: la velocidad máxima de los vehículos está fijada en 10 kilómetros por hora y los conductores deben conceder prioridad a los peatones; los vehículos pueden estacionarse únicamente en los lugares designados por señales o por marcas; los ciclos y, en su caso, los VMP, pueden circular en ambos sentidos, salvo que la autoridad competente establezca lo contrario; los peatones pueden utilizar toda la zona de circulación y por tanto no se señalizan los pasos peatonales; los juegos y los deportes están autorizados en ella. Irá siempre acompañada de la señal R-301 que limitará la velocidad a 10 km/h.",
+  "page": 80
+ },
+ {
+  "code": "S-29",
+  "name": "Fin de zona de estancia y juego",
+  "definition": "Indica que se aplican de nuevo las normas generales de circulación.",
+  "page": 80
+ },
+ {
+  "code": "S-30a",
+  "name": "Zona peatonal",
+  "definition": "Indica una zona reservada para el uso peatonal.",
+  "page": 80
+ },
+ {
+  "code": "S-31a",
+  "name": "Fin de zona peatonal",
+  "definition": "Indica el fin de una zona reservada para el uso peatonal.",
+  "page": 81
+ },
+ {
+  "code": "S-32",
+  "name": "Telepeaje",
+  "definition": "Indica que el vehículo que circule por el carril o carriles así señalizados, además de por otros medios, puede efectuar el pago del peaje mediante el sistema de peaje dinámico o telepeaje, siempre que esté provisto del medio técnico que posibilite su uso.",
+  "page": 81
+ },
+ {
+  "code": "S-33",
+  "name": "Senda ciclopeatonal",
+  "definition": "Indica la existencia de una vía para peatones, ciclos y, en su caso, VMP, segregada del tráfico motorizado, y que discurre habitualmente por espacios abiertos, parques, jardines o bosques, si bien fuera de poblado puede discurrir también paralela a la carretera. En presencia de personas caminando, los ciclos y, en su caso, los VMP deberán reducir su velocidad para garantizar la seguridad y la convivencia. Asimismo, las personas viandantes facilitarán el paso de los ciclos y, en su caso, los VMP.",
+  "page": 81
+ },
+ {
+  "code": "S-34",
+  "name": "Apartadero",
+  "definition": "Indica la situación de un lugar donde se puede apartar el vehículo en caso de emergencia a fin de dejar libre el paso.",
+  "page": 81
+ },
+ {
+  "code": "S-34a",
+  "name": "Apartadero en túneles con teléfono de emergencia",
+  "definition": "Indica la situación de un lugar donde se puede apartar el vehículo en un túnel en caso de emergencia a fin de dejar libre el paso y que dispone de teléfono de emergencia.",
+  "page": 81
+ },
+ {
+  "code": "S-35",
+  "name": "Vía reservada para ciclos",
+  "definition": "Indica la existencia de una vía destinada a la circulación de ciclos y prohibición a los demás usuarios de la vía de utilizarla.",
+  "page": 82
+ },
+ {
+  "code": "S-36",
+  "name": "Fin de vía reservada para ciclos",
+  "definition": "Indica el final de una vía destinada a la circulación de ciclos.",
+  "page": 82
+ },
+ {
+  "code": "S-37",
+  "name": "Vía reservada para vehículos de movilidad personal",
+  "definition": "Indica la existencia de una vía destinada a la circulación de vehículos de movilidad personal y prohibición a los demás usuarios de la vía de utilizarla.",
+  "page": 82
+ },
+ {
+  "code": "S-38",
+  "name": "Vía reservada para ciclos y vehículos de movilidad personal",
+  "definition": "Indica la existencia de una vía destinada a la circulación de ciclos y vehículos de movilidad personal y prohibición a los demás usuarios de la vía de utilizarla.",
+  "page": 82
+ },
+ {
+  "code": "S-39",
+  "name": "Fin de vía reservada para vehículos de movilidad personal",
+  "definition": "Indica el final de una vía destinada a la circulación de vehículos de movilidad personal y prohibición a los demás usuarios de la vía de utilizarla.",
+  "page": 82
+ },
+ {
+  "code": "S-40",
+  "name": "Fin de vía reservada para ciclos y vehículos de movilidad personal",
+  "definition": "Indica el final de una vía destinada a la circulación de ciclos y vehículos de movilidad personal y prohibición a los demás usuarios de la vía de utilizarla.",
+  "page": 82
+ },
+ {
+  "code": "S-41",
+  "name": "Vía reservada para ciclos y peatones con espacio de circulación diferenciado entre ellos",
+  "definition": "Indica la existencia de una vía destinada a la circulación de ciclos y peatones con espacio diferenciado entre ambos. El diseño de la señal podrá adaptarse a la situación real de los espacios en cada vía.",
+  "page": 83
+ },
+ {
+  "code": "S-42",
+  "name": "Fin de vía reservada para ciclos y peatones con espacio de circulación diferenciado entre ellos",
+  "definition": "Indica el final de una vía destinada a la circulación de ciclos y peatones con espacio diferenciado entre ambos. El diseño de la señal podrá adaptarse a la situación real de los espacios en cada vía.",
+  "page": 83
+ },
+ {
+  "code": "S-43",
+  "name": "Vía reservada para ciclos, vehículos de movilidad personal y peatones, con espacio de circulación diferenciado entre los dos primeros y los terceros",
+  "definition": "Indica la existencia de una vía destinada a la circulación de ciclos, vehículos de movilidad personal y peatones con espacio diferenciado entre los dos primeros y los terceros. El diseño de la señal podrá adaptarse a la situación real de los espacios en cada vía.",
+  "page": 83
+ },
+ {
+  "code": "S-44",
+  "name": "Fin de vía reservada para ciclos, vehículos de movilidad personal y peatones, con espacio de circulación diferenciado entre los dos primeros y los terceros",
+  "definition": "Indica el final de una vía destinada a la circulación de ciclos, vehículos de movilidad personal y peatones con espacio diferenciado entre los dos primeros y los terceros. El diseño de la señal podrá adaptarse a la situación real de los espacios en cada vía.",
+  "page": 83
+ },
+ {
+  "code": "S-45",
+  "name": "Situación de un paso para ciclistas",
+  "definition": "Indica la situación de un paso para ciclistas.",
+  "page": 84
+ },
+ {
+  "code": "S-46",
+  "name": "Situación de un paso para peatones y ciclistas",
+  "definition": "Indica la situación de un paso para peatones adosado o compartido con un paso para ciclistas.",
+  "page": 84
+ },
+ {
+  "code": "S-47",
+  "name": "Zona de coexistencia",
+  "definition": "Indica una zona de circulación que está destinada en primer lugar a los peatones y en las que se aplican las normas especiales de circulación siguientes: la velocidad máxima de los vehículos será de 20 km/h; la circulación está compartida entre vehículos, ciclistas y peatones; los peatones tienen prioridad, pueden usar toda la zona de circulación y por tanto no se señalizan pasos peatonales; los ciclos y, en su caso, los VMP pueden circular en ambos sentidos, salvo que la autoridad competente establezca lo contrario; los vehículos pueden estacionarse únicamente en los lugares designados por señales o por marcas; los juegos y los deportes no están autorizados.",
+  "page": 84
+ },
+ {
+  "code": "S-48",
+  "name": "Fin de zona de coexistencia",
+  "definition": "Indica que se aplican de nuevo las normas generales de circulación.",
+  "page": 84
+ },
+ {
+  "code": "S-49",
+  "name": "Avanza moto o bici",
+  "definition": "Indica la existencia de una zona de espera previa a la línea de detención de una intersección regulada por semáforos reservada a los vehículos indicados en la señal (motocicletas, vehículos de tres ruedas asimilados a motocicletas y ciclomotores, representados los tres tipos por el pictograma de motocicleta, o ciclos).",
+  "page": 84
+ },
+ {
+  "code": "S-50a",
+  "name": "Carriles reservados en función de la velocidad señalizada",
+  "definition": "Indica, en una calzada de doble sentido de circulación, la ampliación de un carril por la izquierda que solo puede ser utilizado por los vehículos que circulen a velocidad igual o superior a la indicada, aunque si las circunstancias lo permiten deben circular por el carril de la derecha. El final de la obligatoriedad de velocidad mínima vendrá establecido por la señal R-506 o el tipo de señal S-52 correspondiente.",
+  "page": 86
+ },
+ {
+  "code": "S-50b",
+  "name": "Carriles reservados en función de la velocidad señalizada",
+  "definition": "Indica, en una calzada de doble sentido de circulación, la ampliación de un carril por la derecha. El carril sobre el que está situada la señal de velocidad mínima solo podrá ser utilizado por los vehículos que circulen a velocidad igual o superior a la indicada, aunque si las circunstancias lo permiten deben circular por el carril de la derecha. El final de la obligatoriedad de velocidad mínima vendrá establecido por la señal R-506 o el tipo de señal S-52 correspondiente.",
+  "page": 86
+ },
+ {
+  "code": "S-50c",
+  "name": "Carriles reservados en función de la velocidad señalizada",
+  "definition": "Indica, en una calzada de un único sentido de circulación, la ampliación de un carril por la derecha. Los carriles sobre los que está situada la señal de velocidad mínima solo podrán ser utilizados por los vehículos que circulen a velocidad igual o superior a la indicada, aunque si las circunstancias lo permiten deben circular por el carril de la derecha. El final de la obligatoriedad de velocidad mínima vendrá establecido por la señal R-506 o el tipo de señal S-52 correspondiente.",
+  "page": 86
+ },
+ {
+  "code": "S-50d",
+  "name": "Carriles reservados en función de la velocidad señalizada",
+  "definition": "Indica, en una calzada de doble sentido de circulación, que el carril sobre el que está situada la señal de velocidad mínima solo puede ser utilizado por los vehículos que circulen a velocidad igual o superior a la indicada, aunque si las circunstancias lo permiten deben circular por el carril de la derecha. El final de la obligatoriedad de velocidad mínima vendrá establecido por la señal R-506 o el tipo de señal S-52 correspondiente.",
+  "page": 87
+ },
+ {
+  "code": "S-50e",
+  "name": "Carriles reservados en función de la velocidad señalizada",
+  "definition": "Indica, en una calzada de un único sentido de circulación, que los carriles sobre los que están situadas las señales de velocidad mínima solo pueden ser utilizados por los vehículos que circulen a velocidad igual o superior a la indicada, aunque si las circunstancias lo permiten deben circular por el carril de la derecha. El final de la obligatoriedad de velocidad mínima vendrá establecido por la señal R-506 o el tipo de señal S-52 correspondiente.",
+  "page": 87
+ },
+ {
+  "code": "S-51a",
+  "name": "Carril reservado para tipos específicos de vehículos",
+  "definition": "Indica un carril destinado exclusivamente a la circulación de cierto o ciertos tipos de vehículos determinados (autobuses, motocicletas, vehículos de tres ruedas asimilados a motocicletas, taxis, ciclos, etc.). Se incluirá en la señal el pictograma representativo del tipo o tipos de vehículos autorizados. En tramos en que la marca vial longitudinal delimitadora del carril esté constituida por una línea discontinua, se permite su utilización al resto de vehículos únicamente para realizar alguna maniobra que no sea la de parar, estacionar, cambiar el sentido de la marcha o adelantar, dejando siempre preferencia a los vehículos autorizados a circular por este carril.",
+  "page": 87
+ },
+ {
+  "code": "S-51b",
+  "name": "Carril reservado para vehículos con alta ocupación (VAO)",
+  "definition": "Indica uno o varios carriles destinados exclusivamente a la circulación de vehículos con alta ocupación. En la imagen figurará el número de personas a partir de las cuales se considera alta ocupación, lo que será determinado por el órgano gestor competente en cada caso. Si el carril o carriles está reservado no solo a VAO sino también a otro u otros tipos específicos de vehículos, se podrán combinar las imágenes correspondientes del mismo modo que en la señal S-51a.",
+  "page": 88
+ },
+ {
+  "code": "S-52",
+  "name": "Final de carril destinado a la circulación",
+  "definition": "Indica en una calzada de tres carriles con un único sentido de circulación la desaparición del carril derecho y el cambio de carril preciso.",
+  "page": 88
+ },
+ {
+  "code": "S-52a",
+  "name": "Final de carril destinado a la circulación",
+  "definition": "Indica, en una calzada de doble sentido de circulación con dos carriles de circulación en el sentido de la marcha la desaparición del carril derecho y el cambio de carril preciso.",
+  "page": 88
+ },
+ {
+  "code": "S-52b",
+  "name": "Final de carril destinado a la circulación",
+  "definition": "Indica, en una calzada de doble sentido de circulación con dos carriles de circulación en el sentido de la marcha, la desaparición del carril izquierdo y el cambio de carril preciso.",
+  "page": 88
+ },
+ {
+  "code": "S-52c",
+  "name": "Final de carril destinado a la circulación",
+  "definition": "Indica, en una calzada de dos carriles con un único sentido de circulación, la desaparición del carril derecho y el cambio de carril preciso.",
+  "page": 88
+ },
+ {
+  "code": "S-52d",
+  "name": "Final de carril destinado a la circulación",
+  "definition": "Indica, en una calzada de dos carriles con un único sentido de circulación, la desaparición del carril izquierdo y el cambio de carril preciso.",
+  "page": 89
+ },
+ {
+  "code": "S-52e",
+  "name": "Final de carril destinado a la circulación",
+  "definition": "Indica, en una calzada de tres carriles con un único sentido de circulación, la desaparición del carril izquierdo y el cambio de carril preciso.",
+  "page": 89
+ },
+ {
+  "code": "S-52f",
+  "name": "Final de carril destinado a la circulación",
+  "definition": "Indica, en una calzada de cuatro carriles con un único sentido de circulación, la desaparición del carril izquierdo y el cambio de carril preciso.",
+  "page": 89
+ },
+ {
+  "code": "S-52g",
+  "name": "Final de carril destinado a la circulación",
+  "definition": "Indica, en una calzada de cuatro carriles con un único sentido de circulación, la desaparición del carril derecho y el cambio de carril preciso.",
+  "page": 89
+ },
+ {
+  "code": "S-53",
+  "name": "Paso de uno a dos carriles de circulación",
+  "definition": "Indica, en un tramo con un solo carril, que se va a pasar a disponer de dos carriles en el mismo sentido de la circulación.",
+  "page": 89
+ },
+ {
+  "code": "S-53a",
+  "name": "Paso de uno a dos carriles de circulación con especificación de la velocidad máxima en cada uno de ellos",
+  "definition": "Indica, en un tramo con un solo carril de circulación, que se va a pasar a disponer de dos carriles en el mismo sentido de circulación. También indica la velocidad máxima que está permitido alcanzar en cada uno de ellos.",
+  "page": 89
+ },
+ {
+  "code": "S-53b",
+  "name": "Paso de dos a tres carriles de circulación",
+  "definition": "Indica, en un tramo con dos carriles en un sentido de circulación, que se va a pasar a disponer de tres carriles en el mismo sentido de circulación.",
+  "page": 90
+ },
+ {
+  "code": "S-53c",
+  "name": "Paso de dos a tres carriles de circulación con especificación de la velocidad máxima en cada uno de ellos",
+  "definition": "Indica, en un tramo con dos carriles en un sentido de circulación, que se va a pasar a disponer de tres carriles en el mismo sentido de circulación. También indica la velocidad máxima que está permitido alcanzar en cada uno de ellos.",
+  "page": 90
+ },
+ {
+  "code": "S-60a",
+  "name": "Bifurcación hacia la izquierda en calzada de dos carriles",
+  "definition": "Indica, en una calzada con dos carriles de circulación en el mismo sentido, que se producirá una bifurcación con cambio de dirección en el carril izquierdo.",
+  "page": 90
+ },
+ {
+  "code": "S-60b",
+  "name": "Bifurcación hacia la derecha en calzada de dos carriles",
+  "definition": "Indica, en una calzada con dos carriles de circulación en el mismo sentido, que se producirá una bifurcación con cambio de dirección en el carril derecho.",
+  "page": 90
+ },
+ {
+  "code": "S-61a",
+  "name": "Bifurcación hacia la izquierda en calzada de tres carriles",
+  "definition": "Indica, en una calzada con tres carriles de circulación en el mismo sentido, que se producirá una bifurcación con cambio de dirección en el carril izquierdo.",
+  "page": 90
+ },
+ {
+  "code": "S-61b",
+  "name": "Bifurcación hacia la derecha en calzada de tres carriles",
+  "definition": "Indica, en una calzada con tres carriles de circulación en el mismo sentido, que se producirá una bifurcación con cambio de dirección en el carril derecho.",
+  "page": 91
+ },
+ {
+  "code": "S-61c",
+  "name": "Bifurcación hacia la derecha en calzada de dos carriles en el sentido propio de circulación y un carril en sentido opuesto",
+  "definition": "Indica, en una calzada de doble sentido de circulación con dos carriles de circulación en el sentido de la marcha, que se producirá una bifurcación con cambio de dirección en el carril derecho.",
+  "page": 91
+ },
+ {
+  "code": "S-62a",
+  "name": "Bifurcación hacia la izquierda en calzada de cuatro carriles",
+  "definition": "Indica, en una calzada con cuatro carriles de circulación en el mismo sentido, que se producirá una bifurcación con cambio de dirección en el carril izquierdo.",
+  "page": 91
+ },
+ {
+  "code": "S-62b",
+  "name": "Bifurcación hacia la derecha en calzada de cuatro carriles",
+  "definition": "Indica, en una calzada con cuatro carriles de circulación en el mismo sentido, que se producirá una bifurcación con cambio de dirección en el carril derecho.",
+  "page": 91
+ },
+ {
+  "code": "S-63a",
+  "name": "Bifurcación en calzada de cuatro carriles",
+  "definition": "Indica, en una calzada con cuatro carriles de circulación en el mismo sentido, que se producirá una bifurcación con cambio de dirección de dos carriles hacia la izquierda y dos carriles hacia la derecha.",
+  "page": 91
+ },
+ {
+  "code": "S-63b",
+  "name": "Bifurcación en calzada de tres carriles",
+  "definition": "Indica, en una calzada con tres carriles de circulación en el mismo sentido, que se producirá una bifurcación en el carril central con cambio de dirección de los cuatro carriles resultantes, dos hacia la izquierda y dos hacia la derecha.",
+  "page": 92
+ },
+ {
+  "code": "S-63c",
+  "name": "Bifurcación de dos carriles hacia la izquierda en calzada de cuatro carriles",
+  "definition": "Indica, en una calzada con cuatro carriles de circulación en el mismo sentido, que se producirá una bifurcación con cambio de dirección en los dos carriles izquierdos.",
+  "page": 92
+ },
+ {
+  "code": "S-63d",
+  "name": "Bifurcación de dos carriles hacia la derecha en calzada de cuatro carriles",
+  "definition": "Indica, en una calzada con cuatro carriles de circulación en el mismo sentido, que se producirá una bifurcación con cambio de dirección en los dos carriles derechos.",
+  "page": 92
+ },
+ {
+  "code": "S-64a",
+  "name": "Vía reservada y obligatoria para ciclos adosada a calzada de un único sentido de circulación",
+  "definition": "Indica, en calzadas de un único sentido de circulación, la obligación para los conductores de ciclos de circular por el carril sobre el que está situada la señal y la prohibición a los demás usuarios de la vía de utilizarlo. Las flechas indicarán el número de carriles de la calzada.",
+  "page": 92
+ },
+ {
+  "code": "S-64b",
+  "name": "Vía reservada y obligatoria para ciclos adosada a calzada de doble sentido de circulación",
+  "definition": "Indica, en calzadas de doble sentido de circulación, la obligación para los conductores de ciclos de circular por el carril sobre el que está situada la señal y la prohibición a los demás usuarios de la vía de utilizarlo. Las flechas indicarán el número de carriles de la calzada, así como el sentido de circulación.",
+  "page": 92
+ },
+ {
+  "code": "S-65a",
+  "name": "Vía reservada para ciclos adosada a calzada de un único sentido de circulación",
+  "definition": "Indica, en calzadas de un único sentido de circulación, que el carril sobre el que está situada la señal está reservado a la circulación de ciclos, quedando prohibida su utilización a los demás usuarios de la vía. Las flechas indicarán el número de carriles de la calzada.",
+  "page": 93
+ },
+ {
+  "code": "S-65b",
+  "name": "Vía reservada para ciclos adosada a calzada de doble sentido de circulación",
+  "definition": "Indica, en calzadas de doble sentido de circulación, que el carril sobre el que está situada la señal está reservado a la circulación de ciclos, quedando prohibida su utilización a los demás usuarios de la vía. Las flechas indicarán el número de carriles de la calzada, así como el sentido de circulación.",
+  "page": 93
+ },
+ {
+  "code": "S-66",
+  "name": "Carril bici en sentido opuesto",
+  "definition": "Indica la existencia de un carril obligatorio para ciclos cuyo sentido de circulación es el opuesto al del carril contiguo.",
+  "page": 93
+ },
+ {
+  "code": "S-68",
+  "name": "Tramo de calzada con un carril para el sentido propio de circulación y dos carriles para el sentido opuesto",
+  "definition": "Indica, en una calzada de doble sentido de circulación, que se dispone de un solo carril, mientras que el sentido opuesto dispone de dos. Se especificará la longitud en la que se mantiene esta configuración mediante un panel complementario S-810.",
+  "page": 93
+ },
+ {
+  "code": "S-70a",
+  "name": "Confluencia de un carril por la izquierda en calzada de un carril",
+  "definition": "Indica, en una calzada con un carril de circulación, que se producirá la confluencia de un carril por el lado izquierdo.",
+  "page": 93
+ },
+ {
+  "code": "S-70b",
+  "name": "Confluencia de un carril por la derecha en calzada de un carril",
+  "definition": "Indica, en una calzada con un carril de circulación, que se producirá la confluencia de un carril por el lado derecho.",
+  "page": 94
+ },
+ {
+  "code": "S-71a",
+  "name": "Confluencia de un carril por la izquierda en calzada de dos carriles",
+  "definition": "Indica, en una calzada con dos carriles de circulación en el mismo sentido, que se producirá la confluencia de un carril por el lado izquierdo.",
+  "page": 94
+ },
+ {
+  "code": "S-71b",
+  "name": "Confluencia de un carril por la derecha en calzada de dos carriles",
+  "definition": "Indica, en una calzada con dos carriles de circulación en el mismo sentido, que se producirá la confluencia de un carril por el lado derecho.",
+  "page": 94
+ },
+ {
+  "code": "S-72a",
+  "name": "Confluencia de un carril por la izquierda en calzada de tres carriles",
+  "definition": "Indica, en una calzada con tres carriles de circulación en el mismo sentido, que se producirá la confluencia de un carril por el lado izquierdo.",
+  "page": 94
+ },
+ {
+  "code": "S-72b",
+  "name": "Confluencia de un carril por la derecha en calzada de tres carriles",
+  "definition": "Indica, en una calzada con tres carriles de circulación en el mismo sentido, que se producirá la confluencia de un carril por el lado derecho.",
+  "page": 94
+ },
+ {
+  "code": "S-100",
+  "name": "Puesto de socorro",
+  "definition": "Indica la situación de un centro, oficialmente reconocido, donde puede realizarse una cura de urgencia.",
+  "page": 97
+ },
+ {
+  "code": "S-101",
+  "name": "Base de ambulancia",
+  "definition": "Indica la situación de una ambulancia en servicio permanente para cura y traslado de heridos en accidentes de circulación.",
+  "page": 97
+ },
+ {
+  "code": "S-102",
+  "name": "Servicio de inspección técnica de vehículos",
+  "definition": "Indica la situación de una estación de inspección técnica de vehículos.",
+  "page": 97
+ },
+ {
+  "code": "S-103",
+  "name": "Taller de reparación",
+  "definition": "Indica la situación de un taller de reparación de automóviles.",
+  "page": 97
+ },
+ {
+  "code": "S-104",
+  "name": "Teléfono",
+  "definition": "Indica la situación de un aparato telefónico. En caso de incluir la inscripción “S.O.S”, indica la situación de un teléfono de uso permanente para advertir a las autoridades de la existencia de un accidente o emergencia en la vía.",
+  "page": 97
+ },
+ {
+  "code": "S-105",
+  "name": "Surtidor de carburante",
+  "definition": "Indica la situación de un surtidor o estación de servicio de carburante.",
+  "page": 97
+ },
+ {
+  "code": "S-105b",
+  "name": "Surtidor de carburante y GLP",
+  "definition": "Indica la situación de un surtidor o estación de servicio de carburantes con disponibilidad de gas licuado de petróleo (GLP) o autogás.",
+  "page": 97
+ },
+ {
+  "code": "S-105c",
+  "name": "Surtidor de GLP",
+  "definition": "Indica la situación de un surtidor o estación de servicio de gas licuado de petróleo (GLP) o autogás.",
+  "page": 98
+ },
+ {
+  "code": "S-105d",
+  "name": "Surtidor de carburante y estación de recarga eléctrica",
+  "definition": "Indica la situación de un surtidor o estación de servicio de carburantes con disponibilidad de estación de recarga eléctrica.",
+  "page": 98
+ },
+ {
+  "code": "S-105e",
+  "name": "Estación de recarga eléctrica",
+  "definition": "Indica la situación de una estación de recarga eléctrica.",
+  "page": 98
+ },
+ {
+  "code": "S-105f",
+  "name": "Surtidor de carburante, GLP y estación de recarga eléctrica",
+  "definition": "Indica la situación de un surtidor o estación de servicio de carburantes con disponibilidad de gas licuado de petróleo (GLP) o autogás y estación de recarga eléctrica.",
+  "page": 98
+ },
+ {
+  "code": "S-106",
+  "name": "Taller de reparación y surtidor de carburante",
+  "definition": "Indica la situación de una instalación que dispone de taller de reparación y surtidor de carburante.",
+  "page": 98
+ },
+ {
+  "code": "S-107",
+  "name": "Campamento",
+  "definition": "Indica la situación de un lugar donde está permitida la acampada.",
+  "page": 98
+ },
+ {
+  "code": "S-108",
+  "name": "Agua",
+  "definition": "Indica la situación de una fuente con agua.",
+  "page": 98
+ },
+ {
+  "code": "S-109",
+  "name": "Lugar pintoresco",
+  "definition": "Indica un sitio pintoresco o el lugar desde el que se divisa. Su nombre podrá figurar inscrito en la señal.",
+  "page": 99
+ },
+ {
+  "code": "S-110",
+  "name": "Hotel o motel",
+  "definition": "Indica la situación de un hotel o motel.",
+  "page": 99
+ },
+ {
+  "code": "S-111",
+  "name": "Restauración",
+  "definition": "Indica la situación de un restaurante.",
+  "page": 99
+ },
+ {
+  "code": "S-112",
+  "name": "Cafetería",
+  "definition": "Indica la situación de un bar o cafetería.",
+  "page": 99
+ },
+ {
+  "code": "S-113",
+  "name": "Terreno para remolques-vivienda",
+  "definition": "Indica la situación de un terreno en el que puede acamparse con remolque-vivienda (caravana).",
+  "page": 99
+ },
+ {
+  "code": "S-114",
+  "name": "Merendero",
+  "definition": "Indica el lugar que puede utilizarse para el consumo de comidas o bebidas.",
+  "page": 99
+ },
+ {
+  "code": "S-115",
+  "name": "Punto de partida para excursiones a pie",
+  "definition": "Indica un lugar apropiado para iniciar excursiones a pie.",
+  "page": 99
+ },
+ {
+  "code": "S-116",
+  "name": "Campamento y terreno para remolques-vivienda",
+  "definition": "Indica la situación de un lugar donde puede acamparse con tienda de campaña o con remolque-vivienda.",
+  "page": 100
+ },
+ {
+  "code": "S-117",
+  "name": "Albergue juvenil",
+  "definition": "Indica la situación de un albergue juvenil.",
+  "page": 100
+ },
+ {
+  "code": "S-118",
+  "name": "Información turística",
+  "definition": "Indica la situación de una oficina de información turística.",
+  "page": 100
+ },
+ {
+  "code": "S-119",
+  "name": "Coto de pesca",
+  "definition": "Indica un lago o tramo de río en el que la pesca está sujeta a autorización especial.",
+  "page": 100
+ },
+ {
+  "code": "S-120",
+  "name": "Parque o espacio natural",
+  "definition": "Indica la situación de un parque o espacio natural. Su nombre podrá figurar inscrito en la señal.",
+  "page": 100
+ },
+ {
+  "code": "S-121",
+  "name": "Monumento",
+  "definition": "Indica la situación de una obra histórica o artística declarada monumento.",
+  "page": 100
+ },
+ {
+  "code": "S-122",
+  "name": "Otros servicios",
+  "definition": "Señal genérica para cualquier otro servicio, que se inscribirá en el recuadro blanco.",
+  "page": 100
+ },
+ {
+  "code": "S-123",
+  "name": "Área de descanso",
+  "definition": "Indica la situación de un área de descanso.",
+  "page": 101
+ },
+ {
+  "code": "S-124",
+  "name": "Estacionamiento para usuarios del ferrocarril",
+  "definition": "Indica la situación de una zona de estacionamiento conectada con una estación de ferrocarril, y destinada principalmente para los vehículos de los usuarios que realizan una parte de su viaje en vehículo privado y la otra en ferrocarril.",
+  "page": 101
+ },
+ {
+  "code": "S-125",
+  "name": "Estacionamiento para usuarios del metro",
+  "definition": "Indica la situación de una zona de estacionamiento, conectada con una estación de metro, y destinada principalmente para los vehículos de los usuarios que realizan una parte de su viaje en vehículo privado y la otra en metro.",
+  "page": 101
+ },
+ {
+  "code": "S-126",
+  "name": "Estacionamiento para usuarios de autobús",
+  "definition": "Indica la situación de una zona de estacionamiento, conectada con una estación o una terminal de autobuses, y destinada principalmente para los vehículos privados de los usuarios que realizan una parte de su viaje en vehículo privado y la otra en autobús.",
+  "page": 101
+ },
+ {
+  "code": "S-128",
+  "name": "Punto de vaciado de caravanas y autocaravanas",
+  "definition": "Indica la situación de un punto de vaciado de aguas residuales para caravanas y autocaravanas.",
+  "page": 101
+ },
+ {
+  "code": "S-129",
+  "name": "Estacionamiento de emergencia por nevadas",
+  "definition": "Indica la situación de un estacionamiento de emergencia por nevadas y, excepcionalmente, para incidencias.",
+  "page": 101
+ },
+ {
+  "code": "S-200",
+  "name": "Preseñalización de glorieta",
+  "definition": "Indica las direcciones de las distintas salidas de la próxima glorieta. Si alguna inscripción figura sobre fondo azul, indica que la salida conduce hacia una autopista o una autovía.",
+  "page": 103
+ },
+ {
+  "code": "S-201",
+  "name": "Preseñalización de glorieta partida desde la calzada principal",
+  "definition": "Indica las direcciones de las distintas salidas de una intersección cuya planta es similar a una glorieta pero la calzada principal, por la que en este caso el vehículo circula, no pierde continuidad. Si alguna inscripción figura sobre fondo azul, indica que la salida conduce hacia una autopista o una autovía.",
+  "page": 103
+ },
+ {
+  "code": "S-202",
+  "name": "Preseñalización de glorieta partida desde las calzadas secundarias",
+  "definition": "Indica las direcciones de las distintas salidas de una intersección cuya planta es similar a una glorieta pero la calzada principal, por la que en este caso el vehículo no circula, no pierde continuidad. Si alguna inscripción figura sobre fondo azul, indica que la salida conduce hacia una autopista o una autovía.",
+  "page": 103
+ },
+ {
+  "code": "S-203",
+  "name": "Preseñalización de glorieta con selección de carriles en función del movimiento a efectuar",
+  "definition": "Indica las direcciones de las distintas salidas de la próxima glorieta y el carril por el que acceder a cada una de ellas.",
+  "page": 103
+ },
+ {
+  "code": "S-220",
+  "name": "Preseñalización, con cartel lateral, en carretera convencional o carretera multicarril hacia carretera convencional o carretera multicarril",
+  "definition": "Indica, en una carretera convencional o una carretera multicarril, los destinos de las salidas del próximo nudo cuando estas dirigen hacia una carretera convencional o una carretera multicarril, así como la distancia a la que se encuentran dichas salidas.",
+  "page": 104
+ },
+ {
+  "code": "S-220a",
+  "name": "Preseñalización, con cartel lateral, en carretera convencional o carretera multicarril hacia carretera convencional o carretera multicarril y dirección propia",
+  "definition": "Indica, en una carretera convencional o una carretera multicarril, la dirección propia de la carretera por la que se circula y los destinos de las salidas del próximo nudo cuando estas dirigen hacia una carretera convencional o una carretera multicarril, así como la distancia a la que se encuentran dichas salidas.",
+  "page": 104
+ },
+ {
+  "code": "S-222",
+  "name": "Preseñalización, con cartel lateral, en carretera convencional o carretera multicarril hacia autopista o autovía",
+  "definition": "Indica, en una carretera convencional o una carretera multicarril, los destinos de las salidas del próximo nudo cuando estas dirigen hacia una autopista o una autovía, así como la distancia a la que se encuentran dichas salidas.",
+  "page": 104
+ },
+ {
+  "code": "S-222a",
+  "name": "Preseñalización, con cartel lateral, en carretera convencional o carretera multicarril hacia autopista o autovía y dirección propia",
+  "definition": "Indica, en una carretera convencional o una carretera multicarril, la dirección propia de la carretera por la que se circula y los destinos de las salidas del próximo nudo cuando estas dirigen hacia una autopista o una autovía, así como la distancia a la que se encuentran dichas salidas.",
+  "page": 105
+ },
+ {
+  "code": "S-225",
+  "name": "Preseñalización, con cartel lateral, en autopista o autovía hacia cualquier tipo de carretera",
+  "definition": "Indica, en una autopista o una autovía, los destinos de la salida del próximo enlace. También indica la distancia a dicha salida, su número y, en su caso, la letra.",
+  "page": 105
+ },
+ {
+  "code": "S-230",
+  "name": "Preseñalización, con cartel sobre la calzada, en carretera convencional o carretera multicarril hacia carretera convencional o carretera multicarril",
+  "definition": "Indica, en una carretera convencional o una carretera multicarril, los destinos de la salida del próximo nudo cuando esta dirige hacia una carretera convencional o una carretera multicarril, así como la distancia a la que se encuentra dicha salida.",
+  "page": 105
+ },
+ {
+  "code": "S-230a",
+  "name": "Preseñalización, con carteles sobre la calzada, en carretera convencional o carretera multicarril hacia carretera convencional o carretera multicarril y dirección propia",
+  "definition": "Indica, en una carretera convencional o una carretera multicarril, la dirección propia de la carretera por la que se circula y los destinos de la salida del próximo nudo cuando esta dirige hacia una carretera convencional o una carretera multicarril, así como la distancia a la que se encuentra dicha salida.",
+  "page": 106
+ },
+ {
+  "code": "S-232",
+  "name": "Preseñalización, con cartel sobre la calzada, en carretera convencional o carretera multicarril hacia autopista o autovía",
+  "definition": "Indica, en una carretera convencional o una carretera multicarril, los destinos de la salida del próximo nudo cuando esta dirige hacia una autopista o una autovía, así como la distancia a la que se encuentra dicha salida.",
+  "page": 106
+ },
+ {
+  "code": "S-232a",
+  "name": "Preseñalización, con carteles sobre la calzada, en carretera convencional o carretera multicarril hacia autopista o autovía y dirección propia",
+  "definition": "Indica, en una carretera convencional o una carretera multicarril, la dirección propia de la carretera por la que se circula y los destinos de la salida del próximo nudo cuando esta dirige hacia una autopista o una autovía, así como la distancia a la que se encuentra dicha salida.",
+  "page": 106
+ },
+ {
+  "code": "S-235",
+  "name": "Preseñalización, con cartel sobre la calzada, en autopista o autovía hacia cualquier tipo de carretera",
+  "definition": "Indica, en una autopista o una autovía, los destinos de la salida del próximo enlace. También indica la distancia a dicha salida, su número y, en su caso, la letra.",
+  "page": 107
+ },
+ {
+  "code": "S-235a",
+  "name": "Preseñalización, con carteles sobre la calzada, en autopista o autovía hacia cualquier tipo de carretera y dirección propia",
+  "definition": "Indica, en una autopista o una autovía, la dirección propia de la carretera por la que se circula y los destinos de la salida del próximo enlace. También indica la distancia a dicha salida, su número y, en su caso, la letra.",
+  "page": 107
+ },
+ {
+  "code": "S-242",
+  "name": "Preseñalización, con cartel sobre la calzada en autopista o autovía, de dos salidas muy próximas hacia cualquier tipo de carretera",
+  "definition": "Indica las direcciones de los ramales de las dos salidas consecutivas en una autopista o una autovía. También indica la distancia a dichas salidas, los números o el número y letras de cada una de ellas. Verificable en https://www.boe.es",
+  "page": 107
+ },
+ {
+  "code": "S-271",
+  "name": "Preseñalización de área de servicio",
+  "definition": "Indica, en una autopista o una autovía, la proximidad de una salida hacia un área de servicio, figurando su nombre y horario de apertura además de los pictogramas de los servicios que ofrece. En el cajetín superior figurará la distancia a la salida. En el subcartel inferior figurará la distancia y el horario de apertura de la siguiente área de servicio en el sentido de la marcha.",
+  "page": 111
+ },
+ {
+  "code": "S-344",
+  "name": "Señales de destino de salida inmediata, exclusiva o compartida con carretera convencional o carretera multicarril, hacia los servicios indicados",
+  "definition": "Indica el lugar de salida hacia los servicios señalizados, pudiendo esta ser coincidente con una salida hacia una carretera convencional o una carretera multicarril.",
+  "page": 115
+ },
+ {
+  "code": "S-347",
+  "name": "Señales de destino de salida inmediata hacia los servicios indicados, con salida compartida hacia autopista o autovía",
+  "definition": "Indica el lugar de salida hacia una zona, área o vía de servicios, siendo esta coincidente con una salida hacia una autopista o una autovía.",
+  "page": 115
+ },
+ {
+  "code": "S-348",
+  "name": "Señalización de salida inmediata, con cartel lateral, en carretera convencional o carretera multicarril hacia carretera convencional o carretera multicarril",
+  "definition": "Indica, en una carretera convencional o una carretera multicarril, los destinos de las salidas del próximo nudo cuando estas dirigen hacia una carretera convencional o una carretera multicarril.",
+  "page": 115
+ },
+ {
+  "code": "S-348a",
+  "name": "Señalización de salida inmediata, con cartel lateral, en carretera convencional o carretera multicarril hacia carretera convencional o carretera multicarril y dirección propia",
+  "definition": "Indica, en una carretera convencional o una carretera multicarril, la dirección propia de la carretera por la que se circula y los destinos de las salidas del próximo nudo cuando estas dirigen hacia una carretera convencional o una carretera multicarril.",
+  "page": 116
+ },
+ {
+  "code": "S-349",
+  "name": "Señalización de salida inmediata, con cartel lateral, en carretera convencional o carretera multicarril hacia autopista o autovía",
+  "definition": "Indica, en una carretera convencional o una carretera multicarril, los destinos de las salidas del próximo nudo cuando estas dirigen hacia una autopista o una autovía.",
+  "page": 116
+ },
+ {
+  "code": "S-349a",
+  "name": "Señalización de salida inmediata, con cartel lateral, en carretera convencional o carretera multicarril hacia autopista o autovía y dirección propia",
+  "definition": "Indica, en una carretera convencional o una carretera multicarril, la dirección propia de la carretera por la que se circula y los destinos de las salidas del próximo nudo cuando estas dirigen hacia una autopista o una autovía.",
+  "page": 116
+ },
+ {
+  "code": "S-350",
+  "name": "Señalización de salida inmediata, con cartel sobre la calzada, en carretera convencional o carretera multicarril hacia carretera convencional o carretera multicarril",
+  "definition": "Indica, en una carretera convencional o una carretera multicarril, los destinos de la salida del próximo nudo cuando esta dirige hacia una carretera convencional o una carretera multicarril.",
+  "page": 117
+ },
+ {
+  "code": "S-350a",
+  "name": "Señalización de salida inmediata, con carteles sobre la calzada, en carretera convencional o carretera multicarril hacia carretera convencional o carretera multicarril y dirección propia",
+  "definition": "Indica, en una carretera convencional o una carretera multicarril, la dirección propia de la carretera por la que se circula y los destinos de la salida del próximo nudo cuando esta dirige hacia una carretera convencional o una carretera multicarril.",
+  "page": 117
+ },
+ {
+  "code": "S-351",
+  "name": "Señalización de salida inmediata, con cartel sobre la calzada, en carretera convencional o carretera multicarril hacia autopista o autovía",
+  "definition": "Indica, en una carretera convencional o una carretera multicarril, los destinos de la salida del próximo nudo cuando esta dirige hacia una autopista o una autovía.",
+  "page": 117
+ },
+ {
+  "code": "S-351a",
+  "name": "Señalización de salida inmediata, con carteles sobre la calzada, en carretera convencional o carretera multicarril hacia autopista o autovía y dirección propia",
+  "definition": "Indica, en una carretera convencional o una carretera multicarril, la dirección propia de la carretera por la que se circula y los destinos de la salida del próximo nudo cuando esta dirige hacia una autopista o una autovía.",
+  "page": 118
+ },
+ {
+  "code": "S-352",
+  "name": "Señalización de salida inmediata, con cartel sobre la calzada, en autopista o autovía hacia carretera convencional o carretera multicarril",
+  "definition": "Indica, en una autopista o una autovía, los destinos de la salida del próximo enlace cuando esta dirige hacia una carretera convencional o hacia una carretera multicarril. También indica el número de salida y en su caso la letra.",
+  "page": 118
+ },
+ {
+  "code": "S-352a",
+  "name": "Señalización de salida inmediata, con carteles sobre la calzada, en autopista o autovía hacia carretera convencional o carretera multicarril y dirección propia",
+  "definition": "Indica, en una autopista o una autovía, la dirección propia de la carretera por la que se circula y los destinos de la salida del próximo enlace cuando esta dirige hacia una carretera convencional o una carretera multicarril. También indica el número de salida y en su caso la letra.",
+  "page": 118
+ },
+ {
+  "code": "S-353",
+  "name": "Señalización de salida inmediata, con cartel sobre la calzada, en autopista o autovía hacia autopista o autovía",
+  "definition": "Indica, en una autopista o una autovía, los destinos de la salida del próximo enlace cuando esta dirige hacia una autopista o una autovía. También indica el número de salida y en su caso la letra.",
+  "page": 119
+ },
+ {
+  "code": "S-353a",
+  "name": "Señalización de salida inmediata, con carteles sobre la calzada, en autopista o autovía hacia autopista o autovía y dirección propia",
+  "definition": "Indica, en una autopista o una autovía, la dirección propia de la carretera por la que se circula y los destinos de la salida del próximo enlace cuando esta dirige hacia una autopista o una autovía. También indica el número de salida y en su caso la letra.",
+  "page": 119
+ },
+ {
+  "code": "S-373",
+  "name": "Señalización de la primera salida inmediata de dos muy próximas, con carteles sobre la calzada, en autopista o autovía hacia carretera convencional o carretera multicarril, destinos de la segunda salida y dirección propia",
+  "definition": "Indica, en la primera salida de dos muy próximas en una autopista o una autovía, la dirección propia de la carretera por la que se circula (cartel izquierdo y central), los destinos de la segunda salida (cartel central) y los destinos de la primera salida cuando esta dirige hacia una carretera convencional o una carretera multicarril (cartel derecho). También indica el número de salida y en su caso la letra.",
+  "page": 120
+ },
+ {
+  "code": "S-375",
+  "name": "Señalización de la primera salida inmediata de dos muy próximas, con carteles sobre la calzada, en autopista o autovía hacia autopista o autovía, destinos de la segunda salida y dirección propia",
+  "definition": "Indica, en la primera salida de dos muy próximas en una autopista o una autovía, la dirección propia de la carretera por la que se circula (cartel izquierdo y central), los destinos de la segunda salida (cartel central) y los destinos de la primera salida cuando esta dirige hacia una autopista o una autovía (cartel derecho). También indica el número de salida y en su caso la letra.",
+  "page": 120
+ },
+ {
+  "code": "S-400",
+  "name": "Itinerario de la red internacional «E»",
+  "definition": "Identifica un itinerario de la red internacional «E».",
+  "page": 124
+ },
+ {
+  "code": "S-410",
+  "name": "Autopista y autovía",
+  "definition": "Identifica una autopista o una autovía. Cuando esta pertenezca a una administración autonómica, además de la letra A y a continuación del número correspondiente o bien encima de la señal con un panel complementario, pueden incluirse las siglas de identificación de la comunidad autónoma. Ninguna carretera que no tenga características de autopista o autovía podrá ser identificada con la letra A. Cuando la autopista o autovía sea una ronda o circunvalación, la letra A podrá sustituirse por las letras indicativas de la ciudad, de acuerdo con el código establecido al efecto por el Ministerio de Fomento.",
+  "page": 124
+ },
+ {
+  "code": "S-410a",
+  "name": "Autopista de peaje",
+  "definition": "Identifica una autopista de peaje. A las autopistas de peaje pertenecientes a una administración autonómica se les aplicará en cuanto a su nomenclatura las mismas reglas que las establecidas para la señal S-410.",
+  "page": 124
+ },
+ {
+  "code": "S-420",
+  "name": "Carretera convencional o carretera multicarril de la red del Estado",
+  "definition": "Identifica una carretera de la red del Estado que no sea autopista o autovía.",
+  "page": 124
+ },
+ {
+  "code": "S-430",
+  "name": "Carretera de primer nivel perteneciente a una red diferente de la del Estado",
+  "definition": "Identifica una carretera de primer nivel, que no sea autopista o autovía, perteneciente a una red diferente de la del Estado.",
+  "page": 124
+ },
+ {
+  "code": "S-440",
+  "name": "Carretera de segundo nivel perteneciente a una red diferente de la del Estado",
+  "definition": "Identifica una carretera de segundo nivel, que no sea autopista o autovía, perteneciente a una red diferente de la del Estado.",
+  "page": 125
+ },
+ {
+  "code": "S-450",
+  "name": "Carretera de tercer nivel perteneciente a una red diferente de la del Estado",
+  "definition": "Identifica una carretera de tercer nivel, que no sea autopista o autovía, perteneciente a una red diferente de la del Estado.",
+  "page": 125
+ },
+ {
+  "code": "S-531",
+  "name": "Localización de un túnel en autopista o autovía con información sobre sus instalaciones de seguridad",
+  "definition": "Indica la localización de un túnel en una autopista o una autovía incluyendo información sobre sus instalaciones de seguridad, así como su longitud.",
+  "page": 128
+ },
+ {
+  "code": "S-532",
+  "name": "Localización de túnel en carretera convencional o carretera multicarril con información sobre las obligaciones específicas de circulación dentro del mismo",
+  "definition": "Indica la localización de un túnel en una carretera convencional o una carretera multicarril incluyendo la información sobre las obligaciones específicas de circulación dentro del mismo.",
+  "page": 128
+ },
+ {
+  "code": "S-533",
+  "name": "Localización de túnel en autopista o autovía con información sobre las obligaciones específicas de circulación dentro del mismo",
+  "definition": "Indica la localización de un túnel en una autopista o una autovía incluyendo la información sobre las obligaciones específicas de circulación dentro del mismo.",
+  "page": 128
+ },
+ {
+  "code": "S-540",
+  "name": "Situación de límite de provincia",
+  "definition": "Indica el lugar a partir del cual la vía entra en la provincia indicada",
+  "page": 128
+ },
+ {
+  "code": "S-550",
+  "name": "Situación de límite de comunidad autónoma",
+  "definition": "Indica el lugar a partir del cual la vía entra en la comunidad autónoma indicada",
+  "page": 128
+ },
+ {
+  "code": "S-551",
+  "name": "Situación de límite de demarcación hidrográfica",
+  "definition": "Indica el lugar a partir del cual la vía entra en la demarcación hidrográfica indicada",
+  "page": 129
+ },
+ {
+  "code": "S-560",
+  "name": "Situación de límite de comunidad autónoma y provincia",
+  "definition": "Indica el lugar a partir del cual la vía entra en la comunidad autónoma y provincia indicadas.",
+  "page": 129
+ },
+ {
+  "code": "S-561",
+  "name": "Cartel institucional en carretera convencional o carretera multicarril",
+  "definition": "Señal indicativa de la titularidad, numeración y denominación de la carretera convencional o la carretera multicarril a la que se accede. Si la carretera no tiene denominación, el cartel contendrá el texto “Carretera” seguido del cajetín identificativo.",
+  "page": 129
+ },
+ {
+  "code": "S-562",
+  "name": "Cartel institucional en autopista o autovía",
+  "definition": "Señal indicativa de la titularidad, numeración y denominación de la autopista o la autovía a la que se accede. Si la autopista o la autovía no tienen denominación, el cartel contendrá el texto “Autopista” o “Autovía” seguido del cajetín identificativo.",
+  "page": 129
+ },
+ {
+  "code": "S-570",
+  "name": "Hito kilométrico en autopista o autovía",
+  "definition": "Indica el punto kilométrico de la autopista o la autovía cuya identificación aparece en la parte superior.",
+  "page": 129
+ },
+ {
+  "code": "S-574",
+  "name": "Hito miriamétrico en carretera convencional o carretera multicarril",
+  "definition": "Indica el punto kilométrico de una carretera convencional o una carretera multicarril cuando aquel es múltiplo de diez.",
+  "page": 131
+ },
+ {
+  "code": "S-574a",
+  "name": "Hito miriamétrico en autopista o autovía",
+  "definition": "Indica el punto kilométrico de una autopista o una autovía cuando aquel es múltiplo de diez.",
+  "page": 131
+ },
+ {
+  "code": "S-574b",
+  "name": "Hito miriamétrico en autopista de peaje",
+  "definition": "Indica el punto kilométrico de una autopista de peaje cuando aquel es múltiplo de diez.",
+  "page": 131
+ },
+ {
+  "code": "S-574c",
+  "name": "Hito miriamétrico en carretera convencional o carretera multicarril perteneciente a un itinerario internacional",
+  "definition": "Indica el punto kilométrico cuando aquel es múltiplo de diez en una carretera convencional o una carretera multicarril perteneciente a un itinerario internacional, cuya identificación aparece en la parte superior de la señal.",
+  "page": 131
+ },
+ {
+  "code": "S-600",
+  "name": "Confirmación de poblaciones en un itinerario por carretera convencional o carretera multicarril",
+  "definition": "Indica, en una carretera convencional o una carretera multicarril, los nombres de poblaciones de ese itinerario y las correspondientes distancias en kilómetros.",
+  "page": 134
+ },
+ {
+  "code": "S-602",
+  "name": "Confirmación de poblaciones en un itinerario por autopista o autovía",
+  "definition": "Indica, en una autopista o una autovía, los nombres de poblaciones de ese itinerario y las correspondientes distancias en kilómetros.",
+  "page": 134
+ },
+ {
+  "code": "S-603",
+  "name": "Confirmación complementaria con preseñalización de salida",
+  "definition": "Indica en una autopista o una autovía los nombres de capitales de provincia no adyacentes a la autopista o a la autovía por la que se circula y las correspondientes distancias en kilómetros. Asimismo, figurarán los cajetines identificativos de las autovías o las autopistas por las que se accede a dichas poblaciones. En los subcarteles superiores figurará además el número de salida correspondiente y la distancia existente a dicha salida.",
+  "page": 134
+ },
+ {
+  "code": "S-770",
+  "name": "Otros lugares y vías",
+  "definition": "Indica las carreteras que no sean autopistas o autovías y los poblados a los que por ellas pueda accederse, así como otros lugares de interés público no comprendidos en las señales S- 700 a S-760.",
+  "page": 137
+ },
+ {
+  "code": "S-800",
+  "name": "Distancia al comienzo del peligro o prescripción",
+  "definition": "Indica la distancia desde el lugar donde está la señal a aquel en que comienza el peligro o comienza a regir la prescripción de aquella. En el caso de que esté colocada bajo la señal de advertencia de peligro por estrechamiento de calzada, puede indicar la anchura libre del citado estrechamiento.",
+  "page": 139
+ },
+ {
+  "code": "S-810",
+  "name": "Longitud del tramo peligroso o sujeto a prescripción",
+  "definition": "Indica la longitud en la que existe el peligro o en la que se aplica la prescripción.",
+  "page": 139
+ },
+ {
+  "code": "S-820",
+  "name": "Extensión de la prohibición, a un lado",
+  "definition": "Colocada bajo una señal de prohibición, indica la distancia en que se aplica esta prohibición en el sentido de la flecha.",
+  "page": 139
+ },
+ {
+  "code": "S-821",
+  "name": "Extensión de la prohibición, a un lado",
+  "definition": "Colocada bajo una señal de prohibición, indica la distancia en que se aplica esta prohibición en el sentido de la flecha.",
+  "page": 139
+ },
+ {
+  "code": "S-830",
+  "name": "Extensión de la prohibición, a ambos lados",
+  "definition": "Colocada bajo una señal de prohibición, indica las distancias en que se aplica esta prohibición en cada sentido indicado por las flechas.",
+  "page": 139
+ },
+ {
+  "code": "S-840",
+  "name": "Preseñalización de detención obligatoria",
+  "definition": "Colocada bajo la señal de ceda el paso, indica la distancia a que se encuentra la señal de detención obligatoria o stop de la próxima intersección.",
+  "page": 139
+ },
+ {
+  "code": "S-850",
+  "name": "Itinerario con prioridad",
+  "definition": "Panel adicional de la señal R-3, que indica el itinerario con prioridad.",
+  "page": 140
+ },
+ {
+  "code": "S-851",
+  "name": "Itinerario con prioridad",
+  "definition": "Panel adicional de la señal R-3, que indica el itinerario con prioridad.",
+  "page": 140
+ },
+ {
+  "code": "S-852",
+  "name": "Itinerario con prioridad",
+  "definition": "Panel adicional de la señal R-3, que indica el itinerario con prioridad.",
+  "page": 140
+ },
+ {
+  "code": "S-853",
+  "name": "Itinerario con prioridad",
+  "definition": "Panel adicional de la señal R-3, que indica el itinerario con prioridad.",
+  "page": 140
+ },
+ {
+  "code": "S-860",
+  "name": "Genérico",
+  "definition": "Panel para cualquier otra aclaración o delimitación de la señal o semáforo bajo el que esté colocado.",
+  "page": 140
+ },
+ {
+  "code": "S-870a",
+  "name": "Aplicación de la señalización",
+  "definition": "Indica, bajo la señal vertical correspondiente, que esta se aplica solamente en el ramal de salida cuya dirección coincide aproximadamente con la de la flecha.",
+  "page": 140
+ },
+ {
+  "code": "S-870b",
+  "name": "Aplicación de la señalización",
+  "definition": "Indica, bajo la señal vertical correspondiente, que esta se aplica solamente en el ramal de salida cuya dirección coincide aproximadamente con la de la flecha.",
+  "page": 140
+ },
+ {
+  "code": "S-880a",
+  "name": "Aplicación de señalización a camiones",
+  "definition": "Indica, bajo la señal vertical correspondiente, que esta se refiere exclusivamente a camiones.",
+  "page": 141
+ },
+ {
+  "code": "S-880b",
+  "name": "Aplicación de señalización a vehículos con remolque exceptuando los de un solo eje",
+  "definition": "Indica, bajo la señal vertical correspondiente, que esta se refiere exclusivamente a vehículos con remolque a excepción de los de un solo eje.",
+  "page": 141
+ },
+ {
+  "code": "S-880c",
+  "name": "Aplicación de señalización a autobuses",
+  "definition": "Indica, bajo la señal vertical correspondiente, que esta se refiere exclusivamente a autobuses.",
+  "page": 141
+ },
+ {
+  "code": "S-880d",
+  "name": "Aplicación de señalización a ciclos",
+  "definition": "Indica, bajo la señal vertical correspondiente, que esta se refiere exclusivamente a ciclos.",
+  "page": 141
+ },
+ {
+  "code": "S-880e",
+  "name": "Aplicación de señalización a vehículos de movilidad personal",
+  "definition": "Indica, bajo la señal vertical correspondiente, que esta se refiere exclusivamente a vehículos de movilidad personal.",
+  "page": 141
+ },
+ {
+  "code": "S-880f",
+  "name": "Aplicación de señalización a ciclos y vehículos de movilidad personal",
+  "definition": "Indica, bajo la señal vertical correspondiente, que esta se refiere exclusivamente a ciclos y vehículos de movilidad personal.",
+  "page": 141
+ },
+ {
+  "code": "S-890a",
+  "name": "Aplicación de la señalización a circunstancias de nieve",
+  "definition": "Indica, bajo la señal vertical correspondiente, que esta se aplica únicamente cuando se den circunstancias de nieve.",
+  "page": 142
+ },
+ {
+  "code": "S-890b",
+  "name": "Aplicación de la señalización a circunstancias de lluvia",
+  "definition": "Indica, bajo la señal vertical correspondiente, que esta se aplica únicamente cuando se den circunstancias de lluvia.",
+  "page": 142
+ },
+ {
+  "code": "S-890c",
+  "name": "Aplicación de la señalización a circunstancias de niebla",
+  "definition": "Indica, bajo la señal vertical correspondiente, que esta se aplica únicamente cuando se den circunstancias de niebla.",
+  "page": 142
+ },
+ {
+  "code": "S-891",
+  "name": "Distancia lateral en adelantamiento a ciclo o ciclomotor",
+  "definition": "Recuerda, bajo la señal vertical correspondiente, la anchura de seguridad mínima que debe guardarse en caso de adelantamiento a un ciclo o ciclomotor, o, en ambos casos, conjunto de ellos. Cuando se trate de un conjunto de ciclos o ciclomotores, la anchura se refiere al que circula más escorado a la izquierda.",
+  "page": 142
+ },
+ {
+  "code": "S-892",
+  "name": "Vigilancia por medios automáticos",
+  "definition": "Indica la vigilancia mediante medios de captación y denuncia automáticos, del cumplimiento de lo establecido por la señal vertical a la que acompaña.",
+  "page": 142
+ },
+ {
+  "code": "S-900",
+  "name": "Peligro de incendio",
+  "definition": "Advierte del peligro que representa encender un fuego.",
+  "page": 144
+ },
+ {
+  "code": "S-910",
+  "name": "Extintor",
+  "definition": "Indica la situación de un extintor de incendios.",
+  "page": 144
+ },
+ {
+  "code": "S-920",
+  "name": "Entrada a España",
+  "definition": "Indica que se ha entrado en territorio español por una carretera procedente de otro país.",
+  "page": 144
+ },
+ {
+  "code": "S-930",
+  "name": "Confirmación del país",
+  "definition": "Indica el nombre del país hacia el que se dirige la carretera. La cifra en la parte inferior indica la distancia a la que se encuentra la frontera.",
+  "page": 144
+ },
+ {
+  "code": "S-940",
+  "name": "Limitaciones de velocidad en España",
+  "definition": "Indica los límites genéricos de velocidad en las distintas clases de carreteras y en zona urbana en España.",
+  "page": 144
+ },
+ {
+  "code": "S-950",
+  "name": "Radiofrecuencia de emisoras específicas de información sobre carreteras",
+  "definition": "Indica la frecuencia a que hay que conectar el receptor de radiofrecuencia para recibir información.",
+  "page": 145
+ },
+ {
+  "code": "S-960",
+  "name": "Teléfono de emergencia",
+  "definition": "Indica la situación de un teléfono de emergencia.",
+  "page": 145
+ },
+ {
+  "code": "S-970",
+  "name": "Teléfono de emergencia y extintor de incendios",
+  "definition": "Indica la situación de un extintor de incendios y teléfono de emergencia.",
+  "page": 145
+ },
+ {
+  "code": "S-980",
+  "name": "Salida de emergencia",
+  "definition": "Indica la situación de una salida de emergencia.",
+  "page": 145
+ },
+ {
+  "code": "S-980a",
+  "name": "Salida de emergencia contigua",
+  "definition": "Indica la posición en que se encuentra la salida de emergencia más cercana.",
+  "page": 145
+ },
+ {
+  "code": "S-980b",
+  "name": "Salida de emergencia contigua",
+  "definition": "Indica la posición en que se encuentra la salida de emergencia más cercana.",
+  "page": 145
+ },
+ {
+  "code": "S-990a",
+  "name": "Salida de emergencia próxima",
+  "definition": "Indica la dirección en que se encuentra la salida de emergencia más cercana y la distancia que resta hasta alcanzarla.",
+  "page": 146
+ },
+ {
+  "code": "S-990b",
+  "name": "Salida de emergencia próxima",
+  "definition": "Indica la dirección en que se encuentra la salida de emergencia más cercana y la distancia que resta hasta alcanzarla.",
+  "page": 146
+ },
+ {
+  "code": "S-991a",
+  "name": "Control de velocidad en carretera convencional o carretera multicarril",
+  "definition": "Indica la existencia de un dispositivo de control de velocidad en un punto o tramo de una carretera convencional o una carretera multicarril. Podrá incluir una señal R-301 con el valor de la velocidad correspondiente, así como añadirse subcarteles superiores o inferiores con información adicional.",
+  "page": 146
+ },
+ {
+  "code": "S-991b",
+  "name": "Control de velocidad en autopista o autovía",
+  "definition": "Indica la existencia de un dispositivo de control de velocidad en punto o tramo de una autopista o una autovía. Podrá incluir una señal R-301 con el valor de la velocidad correspondiente, así como añadirse subcarteles superiores o inferiores con información adicional.",
+  "page": 146
+ },
+ {
+  "code": "S-991c",
+  "name": "Control de semáforo en rojo",
+  "definition": "Indica la existencia de un dispositivo de control de paso con semáforo en rojo. Se podrán añadir subcarteles superiores o inferiores con información adicional.",
+  "page": 146
+ },
+ {
+  "code": "S-991d",
+  "name": "Control de STOP",
+  "definition": "Indica la existencia de un dispositivo de control de paso con STOP. Se podrán añadir subcarteles superiores o inferiores con información adicional",
+  "page": 147
+ },
+ {
+  "code": "S-991e",
+  "name": "Control de separación mínima en carretera convencional o carretera multicarril",
+  "definition": "Indica la existencia de un dispositivo de control de separación mínima entre vehículos en un punto o tramo de una carretera convencional o una carretera multicarril. Se podrán añadir subcarteles superiores o inferiores con información adicional.",
+  "page": 147
+ },
+ {
+  "code": "S-991f",
+  "name": "Control de separación mínima en autopista o autovía",
+  "definition": "Indica la existencia de un dispositivo de control de separación mínima entre vehículos en un punto o tramo de una autopista o autovía. Se podrán añadir subcarteles superiores o inferiores con información adicional.",
+  "page": 147
+ },
+ {
+  "code": "S-991g",
+  "name": "Control de velocidad mediante medios aéreos",
+  "definition": "Indica la posible existencia en el tramo de controles de velocidad mediante medios aéreos, como helicóptero o dron. En caso de que dichos controles tengan como objeto un tipo de vehículo en concreto, la señal podrá incluir únicamente el pictograma correspondiente a dicho vehículo.",
+  "page": 147
+ },
+ {
+  "code": "S-992a",
+  "name": "Señal informativa de la distancia mínima entre vehículos en carretera convencional o carretera multicarril",
+  "definition": "Indica, en un tramo de carretera convencional o una carretera multicarril donde se dan frecuentemente colisiones por alcance, el número de marcas viales de galón que debe dejar un vehículo entre él y el que le precede.",
+  "page": 147
+ },
+ {
+  "code": "S-992b",
+  "name": "Señal informativa de la distancia mínima entre vehículos dentro de un túnel en carretera convencional o carretera multicarril",
+  "definition": "Indica el número de marcas viales de galón que debe dejar un vehículo entre él y el que le precede dentro de un túnel en una carretera convencional o una carretera multicarril.",
+  "page": 148
+ },
+ {
+  "code": "S-992c",
+  "name": "Señal informativa de la distancia mínima entre vehículos en autopista o autovía",
+  "definition": "Indica, en un tramo de una autopista o una autovía donde se dan frecuentemente colisiones por alcance, el número de marcas viales de galón que debe que dejar un vehículo entre él y el que le precede.",
+  "page": 148
+ },
+ {
+  "code": "S-992d",
+  "name": "Señal informativa de la distancia mínima entre vehículos dentro de un túnel en autopista o autovía",
+  "definition": "Indica el número de marcas viales de galón que debe dejar un vehículo entre él y el que le precede dentro de un túnel en una autopista o una autovía.",
+  "page": 148
+ },
+ {
+  "code": "S-992e",
+  "name": "Señal informativa de la distancia mínima entre vehículos indicada mediante balizas luminosas",
+  "definition": "Indica, en un tramo donde es frecuente la pérdida de visibilidad debido a la niebla, el número de balizas luminosas que debe dejar un vehículo entre el y el que le precede.",
+  "page": 148
+ },
+ {
+  "code": "S-993",
+  "name": "Advertencia de riesgo de alcances en tramo de autopista o autovía en pendiente ascendente",
+  "definition": "Advierte del riesgo por alcances en un tramo de autopista o autovía debido a que la pendiente ascendente provoca que los camiones circulen a una velocidad sensiblemente menor que los turismos.",
+  "page": 149
+ }
+]

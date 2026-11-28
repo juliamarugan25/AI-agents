@@ -1,0 +1,75 @@
+{
+  "id": "grid-senales-peligro",
+  "format": "grid",
+  "theme": "light",
+  "scenes": [
+    {
+      "type": "grid",
+      "title": "¿Cuántas sabes? ==24 señales==",
+      "subtitle": "De peligro · di el nombre antes del ✓",
+      "quiz": true,
+      "columns": 4,
+      "per_item": 2.4,
+      "items": [
+        "P-1",
+        {
+          "sign": "P-2",
+          "label": "Prioridad de la derecha"
+        },
+        "P-3",
+        "P-4",
+        "P-8",
+        "P-13a",
+        "P-14a",
+        "P-15",
+        "P-15a",
+        "P-15b",
+        "P-16a",
+        "P-17",
+        "P-18",
+        "P-19",
+        "P-20a",
+        "P-21a",
+        "P-22b",
+        "P-24",
+        "P-25",
+        "P-26",
+        "P-29",
+        "P-31",
+        "P-34",
+        "P-50"
+      ],
+      "source": "Catálogo oficial de señales · RD 465/2025"
+    },
+    {
+      "type": "cta",
+      "duration": 4,
+      "text": "==Guárdalo== y repásalo antes del examen",
+      "next": "Próxima: **señales de prohibición**"
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Códigos y nombres oficiales de las 24 señales de advertencia de peligro mostradas",
+      "ref": "Catálogo de señales verticales de circulación, tomo I, apdo. 3.1 (RD 465/2025, anexo; págs. 35–43 del PDF)",
+      "url": "https://www.boe.es/boe/dias/2025/06/17/pdfs/BOE-A-2025-12199.pdf",
+      "checked": "2026-11-28"
+    }
+  ],
+  "kit": {
+    "caption": "¿Cuántas señales de peligro te sabes? 🚸 Di el nombre antes de que salga el ✓ y comenta tu nota /24 👇 Guárdalo para repasar antes del teórico.",
+    "hashtags": [
+      "señalesdetrafico",
+      "teoricodgt",
+      "carnetdeconducir",
+      "autoescuela",
+      "examenteorico",
+      "dgt",
+      "permisob",
+      "aprenderaconducir"
+    ],
+    "pinned_comment": "¿Cuántas sacaste? 🤔 Dato: la del círculo de flechas se llama oficialmente «Glorieta» (P-4). Sígueme: la próxima son las de prohibición 🚫",
+    "post_time": "domingo 18:00 (los vídeos para guardar funcionan mejor en fin de semana)",
+    "sound": "Sonido tranquilo en tendencia (lo-fi) al 10 %; los ✓ ya marcan el ritmo."
+  }
+}

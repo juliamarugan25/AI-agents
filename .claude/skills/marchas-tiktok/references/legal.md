@@ -8,6 +8,7 @@ Every rule, number, fine or point value that appears **on screen or in the capti
 | Driving rules, signs, traffic lights, priority, overtaking, speed | Reglamento General de Circulación (RD 1428/2003), consolidated text: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514 |
 | Infractions, fines, points, alcohol sanctions | Ley sobre Tráfico y Seguridad Vial (RDL 6/2015): https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722 (points: anexo II) |
 | Licences, exam, canje | Reglamento General de Conductores (RD 818/2009): https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481 and https://sede.dgt.gob.es |
+| Signs: code, official name, image, definition | Catálogo de señales verticales de circulación, tomo I (RD 465/2025 annex, BOE-A-2025-12199, PDF pp. 35–140), already extracted to `renderer/signs/es/catalog.json` |
 | Official explanations, statistics, campaigns | https://www.dgt.es and https://revista.dgt.es |
 
 Blogs, autoescuela sites and other TikTokers are **not** sources. Use them for ideas only.
@@ -28,6 +29,7 @@ Blogs, autoescuela sites and other TikTokers are **not** sources. Use them for i
 Add a line each time you verify something, so future runs know where to look. Still re-check before reuse.
 | Date | Fact | Reference |
 |---|---|---|
+| 2026-11-28 | P-4 is officially «Glorieta»; P-20a «Paso para peatones», P-24a «Paso de animales en libertad (jabalíes)», P-35 «Trenzado» exist; S-28 is «Zona de estancia y juego». Don't claim any of them is "new" without checking the previous catalog | RD 465/2025 catálogo, tomo I |
 | 2026-11-28 | A fixed red light prohibits passing; vehicles must not pass the light or the stop line | RGC anexo I 4.2.a |
 | 2026-11-28 | Green arrow: you may go that way whatever the other light, with caution, letting others pass | RGC anexo I 4.2.g |
 | 2026-11-28 | Black arrow on red/amber: limits that light's meaning to the arrow's movement | RGC anexo I 4.2.f |

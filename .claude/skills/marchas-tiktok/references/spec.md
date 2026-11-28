@@ -1,6 +1,6 @@
 # Video spec reference
 
-One JSON file per video in `content/videos/<id>.json`. The renderer builds the video scene by scene; the total length is the sum of the scene durations (target: 25–45 s).
+One JSON file per video in `content/videos/<id>.json`. The renderer builds the video scene by scene; the total length is the sum of the scene durations (target: 25–45 s, or up to 95 s for grid videos).
 
 ```jsonc
 {
@@ -42,11 +42,25 @@ Inline text markup works in `text`, `options`, `explain`, `title`, `items`, `nex
 ### `explain` (7–10 s)
 `title`, `items` (≤ 6), each `"texto"` or `{ "text", "mark": "ok" | "x" | "lie" | "<custom char>" }`. Optional `tag`, `icon`, `source`, `numbered: false`, `stagger` (seconds between items).
 
+### `grid` (auto length: intro + items × per_item + 1.2 s)
+A sheet of official signs that get ticked one by one. It can be the first scene if it has a `title`; its first frame then becomes the cover.
+| field | |
+|---|---|
+| `title` / `subtitle` | top text (markup allowed), e.g. `"¿Cuántas sabes? ==24 señales=="` |
+| `items` | 4–30 sign codes (`"P-4"`) or `{ "sign": "P-2", "label": "Prioridad de la derecha" }` |
+| `columns` | default 4 when there are more than 20 items, otherwise 3 |
+| `quiz` | `true` = hide each name until its ✓ |
+| `per_item` | seconds per sign (default 2.4, min 1.2); `intro` = seconds before the first one (default 1.2) |
+| `codes` | `true` = show the code (P-4) in each cell |
+| `source` | small line under the grid |
+
 ### `cta` (4 s)
 `text` (default "Sígueme y ==apruebas== el teórico a la primera"), `button` (default "+ Seguir"), `next` (the next episode). It shows the logo and the @handle automatically.
 
 ## Icons
-`logo stop ceda peligro prohibido no-adelantar semaforo semaforo-ambar semaforo-verde movil cinturon coche ciclista alcohol v16 antiniebla-trasera luz-cruce agente rotonda examen reloj calendario carnet puntos multa check cross niveles`, plus `speed:<n>` for a speed-limit sign. Any emoji also works. To add an icon, write a 200×200 SVG in `renderer/icons.js` using the palette constants there.
+`logo stop ceda peligro prohibido no-adelantar semaforo semaforo-ambar semaforo-verde movil cinturon coche ciclista alcohol v16 antiniebla-trasera luz-cruce agente rotonda examen reloj calendario carnet puntos multa check cross niveles`, plus `speed:<n>` for a speed-limit sign. Any emoji also works.
+
+**Official signs:** `"icon": "sign:<code>"` (for example `sign:R-2`, `sign:P-4`, `sign:S-28`) uses the real image from the BOE catalog. There are 410 signs in `renderer/signs/es/`, with code, official name and definition in `catalog.json`. Prefer these to drawn icons whenever the video is about a sign. Some direction boards (S-17a–S-21, S-242a–S-268, S-300–S-380, S-500–S-575, S-700–S-760) are missing because their pages mix several images per row; see `scripts/extract-signs.py`. To add an icon, write a 200×200 SVG in `renderer/icons.js` using the palette constants there.
 
 ## Timing
 - Hook ≤ 3 s. The tag, lines, icon and stamp are all on screen by 1.6 s.

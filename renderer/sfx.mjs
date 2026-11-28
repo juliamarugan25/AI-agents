@@ -7,6 +7,7 @@ const VOICES = {
   pop:    { dur: 0.09, amp: 0.20, fn: (t) => Math.sin(2 * Math.PI * (380 + 5200 * t) * t) * Math.exp(-t * 40) },
   ding:   { dur: 0.80, amp: 0.26, fn: (t) => (Math.sin(2 * Math.PI * 1047 * t) + 0.6 * Math.sin(2 * Math.PI * 1568 * t)) * Math.exp(-t * 5) },
   stamp:  { dur: 0.16, amp: 0.45, fn: (t, r) => (Math.sin(2 * Math.PI * 110 * t) + 0.5 * r()) * Math.exp(-t * 28) },
+  check:  { dur: 0.14, amp: 0.20, fn: (t) => Math.sin(2 * Math.PI * (t < 0.06 ? 1320 : 1760) * t) * Math.exp(-t * 22) },
   whoosh: { dur: 0.30, amp: 0.10, noise: true, fn: (t, r) => r() * Math.sin(Math.PI * (t / 0.30)) },
 };
 

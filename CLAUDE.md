@@ -5,6 +5,7 @@ Short videos that help people pass the Spanish driving theory exam (permiso B). 
 - **Making videos:** use the `marchas-tiktok` skill (`.claude/skills/marchas-tiktok/SKILL.md`). It covers topic choice, legal verification, specs, rendering and the publishing kit.
 - **Render:** `node renderer/render.mjs content/videos/<id>.json [--preview] [--no-sfx]` → `out/<id>/` (MP4, cover.jpg, contact.jpg, kit.md). First time: `cd renderer && npm ci && npx playwright install chromium`; ffmpeg must be installed.
 - **Validate:** `node renderer/validate.mjs content/videos/*.json`
+- **Signs:** `renderer/signs/es/` has 410 official sign images, with code, name and definition in `catalog.json`. Use `"icon": "sign:R-2"` or a `grid` scene.
 - **Catalog:** `content/catalog.csv` lists every published or draft video with its views. Read it before choosing topics and update it after creating videos.
 
 Rules:

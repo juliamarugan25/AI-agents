@@ -31,11 +31,12 @@ The request can be free text. Map it to one of these:
    - Write each claim shown on screen into `sources[]` with `ref`, `url` and `checked` (today's date).
    - If you cannot reach or confirm the source, **drop the topic**. Do not render from memory.
    - Never invent statistics ("el 80 % falla"). Only use numbers from an official source, and cite it.
-4. **Write the spec** in `content/videos/<id>.json`, following [references/spec.md](references/spec.md) and the format templates in [references/formats.md](references/formats.md). Ids follow the catalog convention: `pt10-…`, `reto-…`, `lista-…`, `exp-…`.
+4. **Write the spec** in `content/videos/<id>.json`, following [references/spec.md](references/spec.md) and the format templates in [references/formats.md](references/formats.md). Ids follow the catalog convention: `pt10-…`, `reto-…`, `lista-…`, `exp-…`, `grid-…`, `senal-…`. For anything about signs, use the official images and names in `renderer/signs/es/catalog.json` (extracted from the BOE catalog). The catalog itself is the source: cite *Catálogo de señales, RD 465/2025* and still confirm that the sign hasn't changed since.
 5. **Validate and preview.** Run `node renderer/validate.mjs content/videos/<id>.json`, then `node renderer/render.mjs content/videos/<id>.json --preview`. **Look at** `out/<id>/contact.jpg` and `out/<id>/cover.jpg` with the Read tool. Check that:
    - the cover reads in under 1 second, with a big hook and the highlighted key phrase, because the profile grid shows it;
    - no text is clipped and nothing overlaps the stamp or icon;
    - the correct option is the one the source supports.
+   - for grids, the bottom row is visible and every label is readable.
    Fix the spec and preview again until it is clean.
 6. **Render** the MP4: `node renderer/render.mjs content/videos/<id>.json`. This takes about 50 s per 30 s of video.
 7. **Log it.** Append a row to `content/catalog.csv` with `status=draft` and empty views, and bump the series number.

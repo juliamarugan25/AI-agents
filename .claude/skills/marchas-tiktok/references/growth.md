@@ -24,6 +24,10 @@
 - 1 × reto (3 preguntas / niveles)
 - 1 × lista (saves) **or** explicacion (sunset tutorial)
 - 1 × wild card: dos-verdades, dato, or a rule that changed recently
+- Every weekend: 1 × **grid** (sign sheet). This is the save magnet and works through the catalog family by family.
+
+## Outside reference that works
+- **@tipstok421, "Learn Road Signs"** (Nov 2025): 677k plays, 12.7k likes, 3.8k saves, 2.6k shares. 86 s: a full sheet of 28 labelled signs, each ticked in turn on a steady beat. Why it works: the cover is the whole sheet (instant value), the steady rhythm keeps people watching, and the finished sheet is worth saving. Our version is the `grid` format, with official Spanish signs and a quiz twist (name hidden until the ✓) to also drive comments. Don't copy their images or layout; use the BOE catalog images.
 
 ## Turning views into followers
 1. **Series with a number and a "next episode".** Every CTA says what comes tomorrow ("Mañana: Pregunta trampa #10"), and the series numbering never skips. People follow so they don't miss the next one.

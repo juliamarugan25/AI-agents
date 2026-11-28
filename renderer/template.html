@@ -102,6 +102,25 @@ body { font-family: "Lexend", "Inter", sans-serif; color: var(--ink); background
 .handle { margin-top: 36px; font-size: 36px; font-weight: 600; color: var(--muted); }
 .theme-sunset .handle { color: #fff; }
 .hidden-measure { visibility: hidden; }
+
+/* grid: a full sheet of signs that get ticked one by one */
+.scene.gridscene { padding: 150px 34px 190px; }
+.gtitle { font-size: 54px; font-weight: 700; text-align: center; line-height: 1.12; color: var(--title-ink); -webkit-text-stroke: 3px var(--title-stroke); paint-order: stroke fill; margin-bottom: 26px; }
+.gtitle .hlw { background: var(--yellow); padding: 0 14px; border-radius: 6px; color: var(--ink); -webkit-text-stroke: 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.gsub { font-size: 30px; font-weight: 600; color: var(--muted); text-align: center; margin: -12px 0 22px; }
+.theme-sunset .gsub { color: #fff; }
+.grid { flex: 1; min-height: 0; width: 100%; display: grid; gap: 10px; }
+.cell { position: relative; background: #fff; border: 3px solid var(--ink); border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 4px 5px; min-height: 0; }
+.cell img { flex: 1 1 0; min-height: 0; width: 100%; max-width: 96%; object-fit: contain; }
+.cell .lbl { margin-top: 6px; font-weight: 600; text-align: center; line-height: 1.08; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cell .code { position: absolute; left: 8px; top: 5px; font-size: 18px; font-weight: 700; color: var(--muted); }
+.cell .chk { position: absolute; top: -14px; right: -14px; width: 62px; height: 62px; border-radius: 50%; background: #22C55E; border: 4px solid #fff; color: #fff; font-size: 38px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 rgba(0,0,0,.18); z-index: 2; }
+.cell.cur { border-color: var(--orange); box-shadow: 0 0 0 6px var(--orange); z-index: 1; }
+.cell.done { border-color: #22C55E; }
+.qsign { width: 380px; height: 380px; object-fit: contain; }
+img.icon { width: 340px; height: 340px; object-fit: contain; }
+img.qicon { object-fit: contain; }
+.theme-light img.icon, .theme-light img.qicon { mix-blend-mode: multiply; } /* drop the sign's white square on the cream background */
 </style>
 </head>
 <body>
@@ -147,6 +166,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 // **bold** and ==highlight== inline markup
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/==(.+?)==/g, '<span class="hlw">$1</span>');
 function icon(name, cls = 'icon') {
+  if (/^sign:/.test(name)) { const im = h('img', cls); im.src = `signs/es/${name.slice(5)}.png`; return im; }
   if (/^speed:/.test(name)) { const w = h('div'); w.innerHTML = speedIcon(name.slice(6)); const s = w.firstElementChild; s.classList.add(...cls.split(' ')); return s; }
   const fn = ICONS[name] || null;
   if (fn) { const w = h('div'); w.innerHTML = typeof fn === 'function' ? fn() : fn; const s = w.firstElementChild; s.classList.add(...cls.split(' ')); return s; }
@@ -231,6 +251,36 @@ const B = {
     if (s.source) { const so = h('div', 'source', '📘 ' + esc(s.source)); sc.append(so); anim(so, 'fade', t0 + 0.8, 0.4); }
     requestAnimationFrame(() => fit(I, s.icon ? 760 : 1060));
   },
+  grid(sc, s, t0, dur) {
+    sc.classList.add('gridscene');
+    const items = s.items || [];
+    const cols = s.columns || (items.length > 20 ? 4 : 3), rows = Math.ceil(items.length / cols);
+    if (s.title) { const tt = h('div', 'gtitle', md(s.title)); sc.append(tt); anim(tt, 'rise', t0 + 0.05, 0.4); }
+    if (s.subtitle) { const st = h('div', 'gsub', md(s.subtitle)); sc.append(st); anim(st, 'fade', t0 + 0.3, 0.4); }
+    const G = h('div', 'grid'); G.style.gridTemplateColumns = `repeat(${cols}, 1fr)`; G.style.gridTemplateRows = `repeat(${rows}, minmax(0, 1fr))`; sc.append(G);
+    const intro = s.intro ?? 1.2, per = s.per_item ?? 2.4, lblPx = rows > 6 ? 21 : rows > 4 ? 25 : 30;
+    items.forEach((it, i) => {
+      const o = typeof it === 'string' ? { sign: it } : it;
+      const label = o.label || (window.__SIGNS__[o.sign] || {}).short || (window.__SIGNS__[o.sign] || {}).name || o.sign;
+      const c = h('div', 'cell', `${s.codes ? `<div class="code">${esc(o.sign)}</div>` : ''}<img src="signs/es/${esc(o.sign)}.png"><div class="lbl" style="font-size:${lblPx}px">${esc(label)}</div>`);
+      const chk = h('div', 'chk', '✓'); c.append(chk); G.append(c);
+      anim(c, 'pop', t0 + 0.15 + i * 0.025, 0.35);
+      const on = t0 + intro + i * per, tick = on + per * (s.quiz ? 0.6 : 0.45);
+      const lbl = c.querySelector('.lbl');
+      anim(chk, 'pop', tick, 0.3, 'check');
+      tickers.push(t => {
+        c.classList.toggle('cur', t >= on && t < on + per);
+        c.classList.toggle('done', t >= tick);
+        if (s.quiz) lbl.style.opacity = t >= tick ? 1 : 0;   // guess first, then the name appears
+      });
+    });
+    if (s.source) { const so = h('div', 'source', '📘 ' + esc(s.source)); so.style.marginTop = '14px'; sc.append(so); }
+    // long official names: shrink each label until it fits in two lines
+    requestAnimationFrame(() => G.querySelectorAll('.lbl').forEach(l => {
+      let fs = parseFloat(l.style.fontSize);
+      while (l.scrollHeight > l.clientHeight + 1 && fs > 17) { fs -= 1; l.style.fontSize = fs + 'px'; }
+    }));
+  },
   cta(sc, s, t0) {
     const b = h('div', 'cta-big', md(s.text || 'Sígueme y ==apruebas== el teórico a la primera')); sc.append(b); anim(b, 'rise', t0 + 0.1, 0.45);
     const lg = icon('logo', 'logo'); sc.append(lg); anim(lg, 'pop', t0 + 0.45, 0.5, 'pop');
@@ -241,15 +291,15 @@ const B = {
 };
 
 /* ---------- build ---------- */
-async function build(spec, brand) {
-  window.__BRAND__ = brand;
+async function build(spec, brand, signs) {
+  window.__BRAND__ = brand; window.__SIGNS__ = signs || {};
   document.body.className = 'theme-' + (spec.theme || 'light');
   document.querySelector('#header .brand').textContent = spec.header?.left ?? brand.headerLeft;
   document.querySelector('#header .claim').textContent = spec.header?.right ?? brand.headerRight;
   const stage = document.getElementById('stage');
   let t = 0;
   spec.scenes.forEach((s, i) => {
-    const dur = s.duration ?? { hook: 3, question: 8, reveal: 6, explain: 7, cta: 4 }[s.type] ?? 5;
+    const dur = s.duration ?? (s.type === 'grid' ? (s.intro ?? 1.2) + (s.items || []).length * (s.per_item ?? 2.4) + 1.2 : { hook: 3, question: 8, reveal: 6, explain: 7, cta: 4 }[s.type] ?? 5);
     const sc = h('div', 'scene'); stage.append(sc);
     if (!B[s.type]) throw new Error('Unknown scene type: ' + s.type);
     B[s.type](sc, s, t, dur);
@@ -257,6 +307,9 @@ async function build(spec, brand) {
     t += dur;
   });
   await document.fonts.ready;
+  await Promise.all([...document.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+  const broken = [...document.images].filter(im => !im.naturalWidth).map(im => im.getAttribute('src'));
+  if (broken.length) throw new Error('Missing images: ' + broken.join(', '));
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   seek(0);
   return { duration: t, scenes: sceneSpans.map(s => ({ type: s.type, start: s.start, end: s.end })), sfx };

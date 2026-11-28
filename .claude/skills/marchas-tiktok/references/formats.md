@@ -30,6 +30,19 @@ One everyday situation where intuition fails. Series numbering creates the follo
 `hook (the number, e.g. {text:"1.775", hl:true}) → explain (3 causes, each with its source) → cta`
 - Only use numbers from the DGT/INE and cite them in `source`. Keep the tone respectful.
 
+## grid (sign sheet that fills with ticks: the "Learn Road Signs" format)
+One full screen of 12–28 official signs. A tick lands on each one in turn, about 2.4 s apart. The finished sheet is a study card people **save**: the reference video (@tipstok421, "Learn Road Signs") had 677k plays and 3.8k saves.
+`grid (title acts as the hook, 24 signs, quiz: true) → cta "Guárdalo"` ≈ 60–65 s. Example: `content/videos/grid-senales-peligro.json`.
+- **quiz: true** (default for this channel): names stay hidden until the ✓, so viewers say them out loud first. Caption: "comenta tu nota /24".
+- One family per video, for a clean sheet: peligro (P), prioridad (R-1…R-5), prohibición (R-100…R-308), obligación (R-400…), indicación (S). Use the sign codes from `renderer/signs/es/catalog.json`.
+- 4 columns × 6 rows = 24 is the sweet spot. Labels default to the official `name`; set `label` only to shorten without changing the meaning (P-2 → "Prioridad de la derecha").
+- Series idea: "Todas las señales del teórico, parte 1/8". Each CTA names the next family.
+- Lookalikes make great follow-ups: a `question` with `"icon": "sign:R-307"` vs `"sign:R-308"` ("¿parada o estacionamiento?").
+
+## senal (which sign is it? — single-sign quiz)
+`hook ("¿Qué significa?", icon "sign:<code>") → question (icon sign, 3 options from the catalog names) → reveal (explain = the official definition, simplified) → cta`
+- The wrong options should be names of lookalike signs from the catalog.
+
 ## Hook bank (proven on the channel; vary them, don't repeat the same one twice in a week)
 - ¿La aciertas a la primera?
 - 3 preguntas, 3 segundos: ¿cuántas sacas?
