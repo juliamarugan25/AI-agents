@@ -1,0 +1,246 @@
+{
+  "id": "apuntes-dia2-velocidades-libreta",
+  "title": "Apuntes · Día 2/7: velocidades (carrusel libreta)",
+  "format": "carrusel",
+  "slides": [
+    {
+      "kicker": "mis apuntes del",
+      "title": "TEÓRICO",
+      "sub": "Día 2/7: ((velocidades))",
+      "items": [
+        {
+          "check": true,
+          "text": "Día 1: señales"
+        },
+        {
+          "check": false,
+          "text": "==Día 2: velocidades=="
+        },
+        {
+          "check": false,
+          "text": "Día 3: prioridad y adelantar"
+        },
+        {
+          "check": false,
+          "text": "Día 4: alcohol y puntos"
+        }
+      ],
+      "note": {
+        "head": "¡GUÁRDALO!",
+        "text": "Todos los límites en una sola chuleta",
+        "x": 330,
+        "y": 1330
+      },
+      "doodles": [
+        {
+          "sign": "R-301",
+          "x": 820,
+          "y": 300,
+          "size": 170,
+          "rot": 8
+        }
+      ]
+    },
+    {
+      "kicker": "vías urbanas",
+      "title": "En ciudad",
+      "items": [
+        {
+          "speed": 20,
+          "text": "Calle de ==plataforma única==",
+          "small": "calzada y acera al mismo nivel"
+        },
+        {
+          "speed": 30,
+          "text": "==Un carril== por sentido"
+        },
+        {
+          "speed": 50,
+          "text": "==Dos o más== carriles por sentido",
+          "small": "el carril bus no cuenta"
+        },
+        {
+          "speed": 50,
+          "text": "Travesías"
+        },
+        {
+          "speed": 80,
+          "text": "Autopista o autovía ++dentro de poblado++"
+        }
+      ],
+      "sub": "el ayuntamiento puede ((cambiarlos)) con una señal 👀"
+    },
+    {
+      "kicker": "fuera de poblado",
+      "title": "Coches y motos",
+      "items": [
+        {
+          "speed": 120,
+          "text": "Autopista y autovía"
+        },
+        {
+          "speed": 90,
+          "text": "Carretera convencional"
+        },
+        {
+          "speed": 100,
+          "text": "Convencional con ==separación física==",
+          "small": "solo si lo fija el titular de la vía"
+        }
+      ],
+      "note": {
+        "head": "Ojo",
+        "text": "Igual para autocaravanas de hasta 3.500 kg y pick-up",
+        "x": 330,
+        "y": 1300
+      }
+    },
+    {
+      "kicker": "fuera de poblado",
+      "title": "Furgos, camiones y buses",
+      "title_size": 120,
+      "items": [
+        {
+          "speed": 90,
+          "text": "Camiones, furgonetas o con remolque: ==autovía=="
+        },
+        {
+          "speed": 80,
+          "text": "Los mismos: ==convencional=="
+        },
+        {
+          "speed": 100,
+          "text": "Autobús: ++autovía++"
+        },
+        {
+          "speed": 90,
+          "text": "Autobús: ++convencional++"
+        }
+      ]
+    },
+    {
+      "kicker": "los que más se olvidan",
+      "title": "Casos ((raros))",
+      "items": [
+        {
+          "speed": 45,
+          "text": "Bicis y ciclomotores",
+          "small": "la bici puede pasarse si la vía lo permite"
+        },
+        {
+          "speed": 30,
+          "text": "Vía ==sin asfaltar=="
+        },
+        {
+          "speed": "−10",
+          "text": "Transporte escolar o mercancías peligrosas"
+        },
+        {
+          "speed": 80,
+          "text": "Autobús con gente ==de pie== o sin cinturones"
+        }
+      ]
+    },
+    {
+      "kicker": "y por abajo…",
+      "title": "Mínimas",
+      "items": [
+        {
+          "speed": 60,
+          "min": true,
+          "text": "Autopista y autovía",
+          "small": "salvo causa justificada"
+        },
+        {
+          "speed": "½",
+          "min": true,
+          "text": "Resto de vías: ==la mitad== del límite genérico"
+        }
+      ],
+      "note": {
+        "head": "Truco",
+        "text": "Ir lentísimo también se multa: 200 €",
+        "x": 330,
+        "y": 1250,
+        "rot": -4
+      }
+    },
+    {
+      "kicker": "a ver si te lo sabes",
+      "title": "Mini test",
+      "sub": "respuestas en el ==comentario fijado== 👇",
+      "quiz": [
+        {
+          "q": "Calle de un carril por sentido, sin señales. ¿Límite?"
+        },
+        {
+          "q": "Furgoneta por autovía. ¿Máximo?"
+        },
+        {
+          "q": "Ciclomotor por carretera. ¿Máximo?"
+        }
+      ]
+    },
+    {
+      "kicker": "mañana…",
+      "title": "Día 3/7",
+      "sub": "((prioridad)) y adelantamientos",
+      "items": [
+        {
+          "check": true,
+          "text": "Día 1: señales"
+        },
+        {
+          "check": true,
+          "text": "Día 2: velocidades"
+        },
+        {
+          "check": false,
+          "text": "==Día 3: prioridad y adelantar=="
+        }
+      ],
+      "note": {
+        "head": "Síguenos",
+        "text": "para aprobar el teórico lo antes posible y gratis ‼️",
+        "x": 330,
+        "y": 1250
+      }
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Límites urbanos: 20 plataforma única, 30 un carril por sentido, 50 dos o más (carriles reservados no cuentan), travesías 50, autopista/autovía en poblado 80; el ayuntamiento puede rebajarlos con señal",
+      "ref": "RGC (RD 1428/2003), art. 50 (redacción RD 970/2020)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50",
+      "checked": "2026-11-29"
+    },
+    {
+      "claim": "Fuera de poblado: turismos/motos/autocaravanas ≤3.500 kg/pick-up 120 y 90 (100 en convencional con separación física si lo fija el titular); camiones, furgonetas, con remolque 90 y 80; autobuses 100 y 90; ciclos y ciclomotores 45; sin pavimentar 30; escolar y mercancías peligrosas −10; autobús con pasajeros de pie o sin cinturones 80",
+      "ref": "RGC, art. 48.1 (texto vigente 2026)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a48",
+      "checked": "2026-11-29"
+    },
+    {
+      "claim": "Mínimas: 60 km/h en autopistas y autovías; en el resto, la mitad de la genérica; grave (200 €)",
+      "ref": "RGC, art. 49; LSV art. 80.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a49",
+      "checked": "2026-11-29"
+    }
+  ],
+  "kit": {
+    "title": "Día 2/7 del teórico 📒 TODOS los límites de velocidad en una chuleta. Guárdalo y haz el mini test 👇",
+    "hashtags": [
+      "carnetdeconducir",
+      "teoricoalaprimera",
+      "examenteorico",
+      "testteorico",
+      "carnet",
+      "autoescuela",
+      "apuntes",
+      "velocidad"
+    ],
+    "pinned_comment": "Respuestas del mini test: 1) 30 km/h · 2) 90 km/h · 3) 45 km/h. ¿Cuántas acertaste? 🔥 Mañana, Día 3: prioridad y adelantamientos",
+    "post_time": "domingo 18:00 (los apuntes se guardan más el fin de semana)"
+  },
+  "theme": "libreta"
+}
