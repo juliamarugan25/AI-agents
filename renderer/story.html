@@ -379,10 +379,13 @@ function drawOverlays(t) {
 }
 
 /* ============ cover ============ */
+function setCover(on) { forceCover = on; showCover(on); }
 function showCover(on) { const c = document.getElementById('cover'); c.style.display = on ? 'block' : 'none'; cap.style.display = on ? 'none' : 'flex'; cards.style.display = on ? 'none' : 'block'; }
 
 /* ============ build / seek ============ */
-function seek(t) { drawRoad(t); drawCaptions(t); drawOverlays(t); }
+// The first 0.7 s show the cover (hook title), so TikTok's default thumbnail is the hook.
+let forceCover = false;
+function seek(t) { drawRoad(t); drawCaptions(t); drawOverlays(t); if (!forceCover) showCover(t < (window.__COVER_S ?? 0.7)); }
 async function build(spec, brand, signs, timings) {
   document.getElementById('handle').textContent = '@' + brand.handle;
   if (spec.series) { const s_ = document.getElementById('series'); s_.textContent = `🔥 ${spec.series.name}${spec.series.ep ? ' · #' + spec.series.ep : ''}`; s_.style.display = 'block'; document.body.classList.add('has-series'); }
@@ -399,7 +402,7 @@ async function build(spec, brand, signs, timings) {
   seek(0);
   return { duration: BEATS.at(-1).end, scenes: BEATS.map((b, i) => ({ type: 'beat', start: b.start, end: b.end })), sfx };
 }
-window.build = build; window.seek = seek; window.showCover = showCover;
+window.build = build; window.seek = seek; window.showCover = setCover;
 </script>
 </body>
 </html>

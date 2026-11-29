@@ -1,13 +1,13 @@
 {
   "id": "pt10-continua-ciclista",
-  "title": "Pregunta trampa #10 · ¿Cruzar la continua para adelantar a una bici?",
+  "title": "Pregunta trampa #11 · ¿Cruzar la continua para adelantar a una bici?",
   "format": "pregunta-trampa",
   "theme": "light",
   "scenes": [
     {
       "type": "hook",
       "duration": 3,
-      "tag": "Pregunta trampa #10 · DGT",
+      "tag": "Pregunta trampa #11 · DGT",
       "lines": [
         {
           "text": "¿Cruzar la continua"
@@ -74,7 +74,7 @@
       "type": "cta",
       "duration": 4,
       "text": "1 pregunta trampa al día y ==apruebas a la primera==",
-      "next": "Mañana: **Pregunta trampa #11**"
+      "next": "Mañana: **Pregunta trampa #12**"
     }
   ],
   "sources": [
@@ -109,7 +109,7 @@
       "dgt",
       "ciclistas"
     ],
-    "pinned_comment": "La respuesta es la B ✅ (art. 88.2 RGC). Pero solo si es seguro: 1,5 m de separación y, fuera de poblado, 20 km/h menos que el límite. Sígueme: mañana la #11 🚗",
+    "pinned_comment": "La respuesta es la B ✅ (art. 88.2 RGC). Pero solo si es seguro: 1,5 m de separación y, fuera de poblado, 20 km/h menos que el límite. Sígueme: mañana la #12 🚗",
     "post_time": "martes o miércoles, 19:30",
     "title": "¿Se puede cruzar la continua para adelantar a una bici? 🚴"
   }

@@ -6,7 +6,7 @@
 //
 // Needs MARCHAS_DRIVE_WEBHOOK (web app URL) and MARCHAS_DRIVE_TOKEN (from setup()).
 // Without them it prints a notice and exits 0, so rendering never fails because of Drive.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 const args = process.argv.slice(2);
@@ -38,7 +38,10 @@ for (const id of ids) {
     { role: 'video', name: `${id}.mp4`, mimeType: 'video/mp4', path: mp4 },
     { role: 'cover', name: `${id}-portada.jpg`, mimeType: 'image/jpeg', path: join(dir, 'cover.jpg') },
     { role: 'kit', name: `${id}-kit.txt`, mimeType: 'text/plain', path: join(dir, 'kit.md') },
-  ].filter(f => existsSync(f.path)).map(({ path, ...f }) => ({ ...f, base64: readFileSync(path).toString('base64') }));
+  ].filter(f => existsSync(f.path));
+  const sdir = join(dir, 'slides');   // carousels: every slide image too (they land in "Portadas y kits")
+  if (existsSync(sdir)) readdirSync(sdir).filter(n => n.endsWith('.png')).sort().forEach(n => files.push({ role: 'slide', name: n, mimeType: 'image/png', path: join(sdir, n) }));
+  files.forEach(f => { f.base64 = readFileSync(f.path).toString('base64'); delete f.path; });
 
   try {
     // Apps Script answers POST with a redirect to the result; fetch follows it.

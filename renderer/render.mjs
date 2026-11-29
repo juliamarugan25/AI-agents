@@ -46,6 +46,7 @@ async function renderOne(browser, file) {
   const problems = validate(spec, signs);
   if (problems.length) throw new Error(`${file} is not valid:\n - ${problems.join('\n - ')}`);
   const dir = join(OUT, spec.id); mkdirSync(dir, { recursive: true });
+  if (spec.format === 'carrusel') return renderCarousel(browser, spec, dir);
 
   // "historia" videos: AI voice-over first; its timings drive the captions and every beat.
   const story = spec.format === 'historia';
@@ -126,6 +127,38 @@ async function renderOne(browser, file) {
     console.log(`  ${spec.id}: preview (${total.toFixed(1)}s) → ${join(dir, 'contact.jpg')}`);
   }
   await page.close();
+}
+
+// Photo carousels: one PNG per slide (TikTok photo mode) + an MP4 slideshow alternative.
+async function renderCarousel(browser, spec, dir) {
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  page.on('pageerror', e => console.error('  page error:', e.message));
+  await page.goto(pathToFileURL(join(HERE, 'slides.html')).href);
+  const { count } = await page.evaluate(([s, b]) => window.setup(s, b), [spec, brand]);
+  const sdir = join(dir, 'slides'); rmSync(sdir, { recursive: true, force: true }); mkdirSync(sdir, { recursive: true });
+  const pngs = [];
+  for (let i = 0; i < count; i++) {
+    await page.evaluate(k => window.show(k), i);
+    const p = join(sdir, `${spec.id}-${String(i + 1).padStart(2, '0')}.png`); await page.screenshot({ path: p }); pngs.push(p);
+  }
+  await page.close();
+  await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', pngs[0], '-q:v', '2', join(dir, 'cover.jpg')]);
+  await run('ffmpeg', ['-y', '-loglevel', 'error', ...pngs.flatMap(p => ['-i', p]), '-filter_complex',
+    `${pngs.map((_, i) => `[${i}]scale=300:533[s${i}]`).join(';')};${pngs.map((_, i) => `[s${i}]`).join('')}hstack=inputs=${pngs.length}`, '-q:v', '3', join(dir, 'contact.jpg')]);
+  const per = spec.slide_seconds ?? 3.5, xf = 0.35, total = per * count - xf * (count - 1);
+  writeFileSync(join(dir, 'kit.md'), kit(spec, total) + `\n## Carrusel (modo foto)\nSube en este orden las ${count} imágenes de la carpeta slides/. Si prefieres vídeo, usa ${spec.id}.mp4.\n`);
+  if (PREVIEW) { console.log(`  ${spec.id}: carousel preview (${count} slides) → ${join(dir, 'contact.jpg')}`); return; }
+  // slideshow: slide-left transitions + a soft whoosh on each change
+  const audio = join(dir, 'sfx.wav');
+  writeFileSync(audio, synthSfx(Array.from({ length: count - 1 }, (_, i) => ({ t: (i + 1) * (per - xf), kind: 'whoosh' })), total));
+  let chain = '', last = '0:v';
+  for (let i = 1; i < count; i++) { const out = i === count - 1 ? 'v' : `x${i}`; chain += `[${last}][${i}:v]xfade=transition=slideleft:duration=${xf}:offset=${(i * (per - xf)).toFixed(3)}[${out}];`; last = out; }
+  const mp4 = join(dir, `${spec.id}.mp4`);
+  await run('ffmpeg', ['-y', '-loglevel', 'error', ...pngs.flatMap(p => ['-loop', '1', '-t', String(per), '-framerate', String(FPS), '-i', p]), '-i', audio,
+    '-filter_complex', chain.slice(0, -1), '-map', '[v]', '-map', `${count}:a`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(FPS),
+    '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', '-t', total.toFixed(3), mp4]);
+  rmSync(audio);
+  console.log(`  ${spec.id}: ${count} slides + ${total.toFixed(1)}s slideshow → ${dir}`);
 }
 
 function kit(spec, total) {

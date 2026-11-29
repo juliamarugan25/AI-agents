@@ -16,6 +16,8 @@ The request can be free text. Map it to one of these:
 | Request | What to do |
 |---|---|
 | `generate [N]` (default 3) / "haz vídeos" | Full pipeline below, N new videos |
+| `apuntes día N` / "carrusel" | Notebook carousel (format `carrusel`, see formats.md) |
+| `fallo tonto` | Next «fallo tonto N/5» |
 | `pregunta del día` / "siguiente episodio" | Next episode of the daily series (see `content/series/una-pregunta-al-dia.md`) |
 | `video sobre <tema>` | Full pipeline, 1 video on that topic |
 | `week` / "plan de la semana" | Write `content/plan-YYYY-WW.md` with 7 ideas (format, hook, rule, source to check), no rendering |
@@ -25,7 +27,7 @@ The request can be free text. Map it to one of these:
 ## Pipeline (generate)
 
 1. **Read the state.** Read `content/catalog.csv` (what is published, views, next series numbers) and [references/growth.md](references/growth.md) (what performs). Never repeat a topic+format pair that is already in the catalog.
-2. **Pick the mix.** For N videos, follow the format weights in growth.md. **`historia` comes first**: Julia finds the static formats not addictive enough. Default for 3: two `historia` + one `pregunta-trampa` or `grid`. Prefer everyday situations where people's intuition is wrong or that they want to tag a friend in.
+2. **Pick the mix.** For N videos, follow the format weights in growth.md (updated 2026-11-29: **notebook carousels and numbered series perform best**; `historia` stays for the daily series). Default for 3: one `carrusel` (Día N/7), one «fallo tonto» and one «1 pregunta al día». Check `content/catalog.csv` for the series numbers Julia already used: she also posts her own videos. Prefer everyday situations where people's intuition is wrong or that they want to tag a friend in.
 3. **Verify the rule** (mandatory, see [references/legal.md](references/legal.md)):
    - Fetch the consolidated text (`https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514` for the RGC, `id=BOE-A-2015-11722` for the LSV). Use the DGT site for fines, points and procedures.
    - Find the exact article or annex section. **Articles were renumbered by RD 465/2025**: traffic-light meanings, for example, are now in anexo I, apdo. 4, not art. 146. Check for later changes too (RD 518/2026 took effect on 01/10/2026).

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Marchas slides</title>
+<style>
+@font-face { font-family: "Lexend"; src: url("fonts/Lexend.ttf") format("truetype"); font-weight: 100 900; }
+@font-face { font-family: "Brush"; src: url("fonts/CaveatBrush.ttf") format("truetype"); }
+@font-face { font-family: "Hand"; src: url("fonts/Caveat.ttf") format("truetype"); font-weight: 400 700; }
+:root { --paper: #FBF7EE; --line: #CFDDEB; --margin: #E79A9A; --ink: #1F2633; --blue: #2B4C9B; --red: #D9363E; --orange: #F28A30; --hl: rgba(255, 221, 64, .72); --hlp: rgba(255, 150, 190, .55); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #e9e4d8; }
+.slide { position: absolute; inset: 0; display: none; background: var(--paper); font-family: "Hand", cursive; color: var(--ink); overflow: hidden;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 79px, var(--line) 79px 82px); background-position: 0 30px; }
+.slide.on { display: block; }
+.slide::before { content: ""; position: absolute; top: 0; bottom: 0; left: 150px; width: 4px; background: var(--margin); }
+.holes i { position: absolute; left: 44px; width: 52px; height: 52px; border-radius: 50%; background: #e6dfcf; box-shadow: inset 0 4px 8px rgba(0,0,0,.25); }
+.wrap { position: absolute; left: 190px; right: 70px; top: 150px; bottom: 170px; display: flex; flex-direction: column; }
+.kicker { font-size: 62px; color: var(--blue); transform: rotate(-2deg); }
+.title { font-family: "Brush"; font-size: 150px; line-height: .95; color: var(--ink); margin-top: 6px; }
+.title .o { color: var(--orange); }
+.sub { font-size: 70px; color: var(--blue); margin-top: 18px; line-height: 1.05; }
+.items { margin-top: 56px; display: flex; flex-direction: column; gap: 46px; }
+.it { display: flex; align-items: center; gap: 32px; font-size: 76px; line-height: 1.02; }
+.it .t { flex: 1; }
+.it .small { display: block; font-size: 52px; color: #5a6272; margin-top: 4px; }
+.spd { flex: 0 0 168px; height: 168px; border-radius: 50%; background: #fff; border: 17px solid var(--red); display: flex; align-items: center; justify-content: center; font-family: "Lexend"; font-weight: 800; font-size: 68px; transform: rotate(-4deg); box-shadow: 0 6px 0 rgba(0,0,0,.08); }
+.spd.min { background: #2B66D9; border-color: #fff; color: #fff; outline: 4px solid #2B66D9; }
+.spd.txt { font-size: 40px; }
+.box { flex: 0 0 64px; height: 64px; border: 5px solid var(--ink); border-radius: 8px; position: relative; }
+.box.on::after { content: "✓"; position: absolute; left: 6px; top: -34px; font-size: 96px; color: var(--red); font-family: "Hand"; font-weight: 700; }
+.num { flex: 0 0 96px; height: 96px; border-radius: 50%; border: 5px solid var(--ink); display: flex; align-items: center; justify-content: center; font-family: "Brush"; font-size: 70px; background: #fff; }
+.img { flex: 0 0 150px; height: 150px; object-fit: contain; transform: rotate(-3deg); }
+mark { background: linear-gradient(100deg, transparent 2%, var(--hl) 4%, var(--hl) 96%, transparent 98%); color: inherit; padding: 0 6px; border-radius: 6px; }
+mark.p { background: linear-gradient(100deg, transparent 2%, var(--hlp) 4%, var(--hlp) 96%, transparent 98%); }
+.circ { position: relative; display: inline-block; padding: 0 8px; }
+.circ::after { content: ""; position: absolute; left: -14px; right: -14px; top: -8px; bottom: -10px; border: 6px solid var(--red); border-radius: 50%; transform: rotate(-4deg); }
+.note { position: absolute; width: 640px; background: #FFE873; padding: 46px 44px 40px; font-size: 56px; line-height: 1.08; transform: rotate(-3deg); box-shadow: 0 14px 22px rgba(0,0,0,.18); }
+.note::before { content: ""; position: absolute; top: -26px; left: 50%; width: 200px; height: 52px; margin-left: -100px; background: rgba(255,255,255,.55); transform: rotate(4deg); box-shadow: 0 2px 4px rgba(0,0,0,.08); }
+.note .nh { font-family: "Brush"; color: var(--red); font-size: 66px; margin-bottom: 8px; }
+.page { position: absolute; right: 70px; bottom: 60px; font-size: 58px; color: var(--blue); }
+.brand { position: absolute; left: 190px; bottom: 66px; font-family: "Lexend"; font-size: 28px; font-weight: 700; color: #8a8f9a; }
+.doodle { position: absolute; width: 190px; height: 190px; object-fit: contain; }
+.swipe { position: absolute; right: 80px; bottom: 140px; font-size: 64px; color: var(--red); transform: rotate(-4deg); }
+.qa { margin-top: 60px; display: flex; flex-direction: column; gap: 56px; }
+.q { font-size: 76px; line-height: 1.05; }
+.q .line { display: block; margin-top: 18px; width: 460px; border-bottom: 5px dotted #9aa3b5; height: 54px; }
+.q b { font-family: "Brush"; color: var(--red); font-weight: 400; margin-right: 10px; }
+.q .ans { display: block; margin-top: 10px; font-size: 54px; color: #8a8f9a; }
+</style>
+</head>
+<body>
+<div id="deck"></div>
+<script>
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// markup: ==highlight==  ++pink highlight++  ((red circle))  **orange**
+const md = s => esc(s).replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/\+\+(.+?)\+\+/g, '<mark class="p">$1</mark>')
+  .replace(/\(\((.+?)\)\)/g, '<span class="circ">$1</span>').replace(/\*\*(.+?)\*\*/g, '<span class="o">$1</span>');
+function lead(it) {
+  if (it.speed != null) return `<div class="spd${it.min ? ' min' : ''}${String(it.speed).length > 3 ? ' txt' : ''}">${esc(it.speed)}</div>`;
+  if (it.sign) return `<img class="img" src="signs/es/${esc(it.sign)}.png">`;
+  if (it.check != null) return `<div class="box${it.check ? ' on' : ''}"></div>`;
+  if (it.n != null) return `<div class="num">${esc(it.n)}</div>`;
+  if (it.emoji) return `<div style="font-size:110px;flex:0 0 150px;text-align:center">${esc(it.emoji)}</div>`;
+  return '';
+}
+function build(spec, brand) {
+  const deck = document.getElementById('deck'), n = spec.slides.length;
+  spec.slides.forEach((s, i) => {
+    const el = document.createElement('div'); el.className = 'slide';
+    let h = `<div class="holes">${[300, 960, 1620].map(y => `<i style="top:${y}px"></i>`).join('')}</div><div class="wrap">`;
+    if (s.kicker) h += `<div class="kicker">${md(s.kicker)}</div>`;
+    if (s.title) h += `<div class="title" style="${s.title_size ? `font-size:${s.title_size}px` : ''}">${md(s.title)}</div>`;
+    if (s.sub) h += `<div class="sub">${md(s.sub)}</div>`;
+    if (s.items) h += `<div class="items" style="${s.gap ? `gap:${s.gap}px` : ''}">${s.items.map(it => `<div class="it" style="${it.size ? `font-size:${it.size}px` : ''}">${lead(it)}<div class="t">${md(it.text)}${it.small ? `<span class="small">${md(it.small)}</span>` : ''}</div></div>`).join('')}</div>`;
+    if (s.quiz) h += `<div class="qa">${s.quiz.map((q, k) => `<div class="q"><b>${k + 1}.</b>${md(q.q)}${q.hint ? `<span class="ans">${md(q.hint)}</span>` : '<span class="line"></span>'}</div>`).join('')}</div>`;
+    h += `</div>`;
+    if (s.note) h += `<div class="note" style="left:${s.note.x ?? 300}px; top:${s.note.y ?? 1380}px; transform:rotate(${s.note.rot ?? -3}deg)">${s.note.head ? `<div class="nh">${md(s.note.head)}</div>` : ''}${md(s.note.text)}</div>`;
+    (s.doodles || []).forEach(d => { h += `<img class="doodle" src="signs/es/${esc(d.sign)}.png" style="left:${d.x}px; top:${d.y}px; width:${d.size || 190}px; height:${d.size || 190}px; transform:rotate(${d.rot ?? 6}deg)">`; });
+    if (i === 0 && n > 1) h += `<div class="swipe">desliza →</div>`;
+    h += `<div class="brand">@${esc(brand.handle)}</div><div class="page">${i + 1}/${n}</div>`;
+    el.innerHTML = h; deck.append(el);
+  });
+}
+async function setup(spec, brand) {
+  build(spec, brand);
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+  const broken = [...document.images].filter(im => !im.naturalWidth).map(im => im.getAttribute('src'));
+  if (broken.length) throw new Error('Missing images: ' + broken.join(', '));
+  // shrink any slide whose text overflows the page
+  [...document.querySelectorAll('.slide')].forEach(sl => { sl.classList.add('on'); const w = sl.querySelector('.wrap'); let k = 1;
+    while (w.scrollHeight > w.clientHeight + 2 && k > .6) { k -= .04; w.style.fontSize = ''; w.querySelectorAll('.it, .q, .sub').forEach(e => { e.style.zoom = k; }); }
+    sl.classList.remove('on'); });
+  return { count: spec.slides.length };
+}
+function show(i) { document.querySelectorAll('.slide').forEach((s, k) => s.classList.toggle('on', k === i)); }
+window.setup = setup; window.show = show;
+</script>
+</body>
+</html>

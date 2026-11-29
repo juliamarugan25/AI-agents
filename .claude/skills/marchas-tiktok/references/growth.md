@@ -19,7 +19,19 @@
 2. A personal challenge ("¿la aciertas?", "¿aprobarías?") beats an informative title.
 3. Everyday situations with a trap beat novelties and meta formats.
 
-## Format weights for a normal week (7 videos)
+## Snapshot 2026-11-29 (109 followers, 655 likes): what the data says now
+- **Save-type content wins.** «Teórico para aprobar en 7 días» (notebook notes with a checklist) went from 521 to ~2,490 views; «¿Hombres o mujeres?» from 411 to 616; Julia's «Fallo tonto 1/5» reached 368 quickly.
+- **Recent posts are at 7–80 views**, including the dark road-animation videos (31 and 33). Their TikTok covers showed a random frame instead of the hook. Fixed: story videos now open with the hook title for 0.7 s, so the default thumbnail is the hook. Also ask Julia to pick the cover frame in TikTok.
+- A light, consistent grid helps: dark thumbnails stand out from the brand. Keep `historia` for some videos, but prefer the light formats for the grid.
+- New weights: carousels of notes (`carrusel`) and numbered series (`fallo tonto N/5`, `Día N/7`, `1 pregunta al día`) first.
+
+## Format weights for a normal week (7 videos), updated 2026-11-29
+- 2 × **carrusel «apuntes» Día N/7** (one per day of the 7-day plan; mini test with the answers in the pinned comment)
+- 2 × **fallo tonto N/5** (carousel or video)
+- 2 × **1 pregunta al día** (historia with streak)
+- 1 × data/controversy question («¿Hombres o mujeres?» style, official statistics only)
+
+## Older weights (2026-11-28)
 Updated 2026-11-28 after Julia's feedback ("not addicting enough"): **historia is now the main format.**
 - 3 × **historia** (voice + road animation + humour)
 - 2 × pregunta-trampa (numbered series)

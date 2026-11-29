@@ -1,0 +1,75 @@
+{
+  "id": "fallo-tonto-2-parar-estacionar",
+  "title": "Fallo tonto 2/5 · Confundir parar con estacionar (carrusel)",
+  "format": "carrusel",
+  "slides": [
+    {
+      "kicker": "fallo tonto 2/5",
+      "title": "Confundir ((parar)) con estacionar",
+      "title_size": 128,
+      "sub": "…y suspender por ==2 minutos==",
+      "note": { "head": "¿Sabes la diferencia?", "text": "Desliza y compruébalo 👉", "x": 330, "y": 1250 },
+      "doodles": [{ "sign": "R-308", "x": 790, "y": 1000, "size": 190, "rot": 9 }]
+    },
+    {
+      "kicker": "1.",
+      "title": "Parada",
+      "items": [
+        { "emoji": "⏱️", "text": "==Menos de 2 minutos==" },
+        { "emoji": "🧍", "text": "y ++sin que el conductor pueda bajarse++" }
+      ],
+      "note": { "text": "Ley de Tráfico, anexo I, definición 81", "x": 360, "y": 1450, "rot": 2 }
+    },
+    {
+      "kicker": "2.",
+      "title": "Estacionar",
+      "items": [
+        { "emoji": "🅿️", "text": "Todo lo que ==no sea parada ni detención==" }
+      ],
+      "note": { "head": "O sea…", "text": "Te bajas «un segundito» a por el pan = ((estacionamiento))", "x": 300, "y": 1130, "rot": -3 }
+    },
+    {
+      "kicker": "3. (la que nadie se acuerda)",
+      "title": "Detención",
+      "items": [
+        { "emoji": "🚦", "text": "Por ==emergencia==, por la circulación o por cumplir una norma", "small": "semáforo en rojo, un atasco…" }
+      ]
+    },
+    {
+      "kicker": "y en las señales…",
+      "title": "La X y la barra",
+      "title_size": 120,
+      "items": [
+        { "sign": "R-307", "text": "La ((X)): ni paras ni estacionas" },
+        { "sign": "R-308", "text": "La ((barra)): ==sí puedes parar==", "small": "solo prohíbe estacionar" }
+      ]
+    },
+    {
+      "kicker": "a ver si te lo sabes",
+      "title": "¿Parada o estacionar?",
+      "title_size": 118,
+      "sub": "respuestas en el ==comentario fijado== 👇",
+      "quiz": [
+        { "q": "Paras 1 minuto para que suba tu amiga, sin bajarte." },
+        { "q": "Te bajas 30 segundos a tirar la basura." },
+        { "q": "Esperas en un semáforo en rojo." }
+      ]
+    },
+    {
+      "kicker": "próximamente…",
+      "title": "Fallo tonto 3/5",
+      "sub": "no fijarte en el ((tipo de vehículo)) del enunciado",
+      "note": { "head": "Síguenos", "text": "para aprobar el teórico lo antes posible y gratis ‼️", "x": 330, "y": 1250 }
+    }
+  ],
+  "sources": [
+    { "claim": "Parada: inmovilización durante menos de dos minutos, sin que el conductor pueda abandonar el vehículo. Estacionamiento: la que no es detención ni parada. Detención: por emergencia, necesidades de la circulación o para cumplir algún precepto", "ref": "RDL 6/2015 (Ley de Tráfico), anexo I, definiciones 80, 81 y 82", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722", "checked": "2026-11-29" },
+    { "claim": "R-307 prohíbe parada y estacionamiento; R-308 prohíbe estacionar y no prohíbe la parada", "ref": "Catálogo de señales, RD 465/2025 (R-307, R-308)", "url": "https://www.boe.es/boe/dias/2025/06/17/pdfs/BOE-A-2025-12199.pdf", "checked": "2026-11-29" }
+  ],
+  "kit": {
+    "title": "Fallo tonto 2/5 😅 ¿Parar o estacionar? Si te bajas del coche, aunque sea un segundo… Haz el test 👇",
+    "hashtags": ["carnetdeconducir", "teoricoalaprimera", "examenteorico", "testteorico", "carnet", "autoescuela", "fallotonto", "apuntes"],
+    "pinned_comment": "Respuestas: 1) parada · 2) estacionamiento (te has bajado) · 3) detención. ¿Las tres? 🔥 Pronto el fallo tonto 3/5",
+    "post_time": "martes 19:30"
+  }
+}

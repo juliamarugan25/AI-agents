@@ -1,10 +1,10 @@
 id,title,format,series_no,topic,views,status,views_updated
 pinned-3-preguntas,3 preguntas 3 segundos ¿cuántas sacas?,reto,,mixto,1083,published,2026-11-28
-pinned-limites-ciudad,Límites en ciudad,explicacion,,velocidad urbana 20/30/50,1471,published,2026-11-28
-pinned-la-aciertas,¿La aciertas a la primera?,pregunta-trampa,,,2440,published,2026-11-28
+pinned-limites-ciudad,Límites en ciudad,explicacion,,velocidad urbana 20/30/50,1581,published,2026-11-29
+pinned-la-aciertas,¿La aciertas a la primera?,pregunta-trampa,,,2507,published,2026-11-29
 test-del-teorico,Test del teórico (agente/semáforo · móvil en semáforo · calle 1 carril),reto,,agente vs semáforo; móvil parado; velocidad calle un carril,546,published,2026-11-28
-plan-7-dias,Mis apuntes del teórico para aprobar en 7 días,lista,,plan de estudio 7 días,521,published,2026-11-28
-dato-hombres-mujeres,¿Hombres o mujeres? ¿quién muere más?,dato,,siniestralidad por sexo,411,published,2026-11-28
+plan-7-dias,Mis apuntes del teórico para aprobar en 7 días,lista,,plan de estudio 7 días,2490,published,2026-11-29
+dato-hombres-mujeres,¿Hombres o mujeres? ¿quién muere más?,dato,,siniestralidad por sexo,616,published,2026-11-29
 lista-5-fallos,Los 5 fallos más tontos del teórico,lista,,errores típicos del examen,293,published,2026-11-28
 pt-luz-antiniebla,¿Cuándo enciendes esta luz?,pregunta-trampa,,antiniebla,247,published,2026-11-28
 reto-5-preguntas,¿Aprobarías el teórico? solo 5 preguntas,reto,,mixto,355,published,2026-11-28
@@ -17,11 +17,17 @@ reto-ordena-prioridad,Ordena la prioridad,reto,,orden de prioridad (agente/semá
 cta-mandaselo,Mándaselo a quien… Ahora ya lo sabes,cta,,,173,published,2026-11-28
 pt03-v16,Pregunta trampa #3 V16,pregunta-trampa,3,baliza V16,223,published,2026-11-28
 pt02-cinturon,¿Conducir sin cinturón… y que sea legal?,pregunta-trampa,2,exenciones del cinturón,728,published,2026-11-28
-pt09-derecha-en-rojo,¿Girar a la derecha en rojo?,pregunta-trampa,9,semáforo rojo y flechas,,draft,
+pt09-derecha-en-rojo,¿Girar a la derecha en rojo?,pregunta-trampa,9,semáforo rojo y flechas,80,published,2026-11-29
 grid-senales-peligro,¿Cuántas sabes? 24 señales de peligro,grid,,señales de peligro (P),,draft,
-pt10-continua-ciclista,¿Cruzar la continua para adelantar a un ciclista?,pregunta-trampa,10,adelantar ciclistas con línea continua,,draft,
+pt10-continua-ciclista,¿Cruzar la continua para adelantar a un ciclista?,pregunta-trampa,11,adelantar ciclistas con línea continua,,draft,
 grid-senales-prohibicion,¿Cuántas sabes? 24 señales de prohibición,grid,,señales de prohibición y restricción (R-100 a R-310),,draft,
 hist-okupa-carril-izquierdo,El okupa del carril izquierdo,historia,,uso de carriles fuera de poblado (art. 31.1),,draft,
-hist-caracol-autovia,El caracol de la autovía,historia,,velocidad mínima en autovía (art. 49),,draft,
-dia01-movil-soporte,1 pregunta al día #1 · móvil en el soporte,serie-dia,1,uso del móvil (art. 18.2; anexo II LSV),,draft,
+hist-caracol-autovia,El caracol de la autovía,historia,,velocidad mínima en autovía (art. 49),33,published,2026-11-29
+dia01-movil-soporte,1 pregunta al día #1 · móvil en el soporte,serie-dia,1,uso del móvil (art. 18.2; anexo II LSV),31,published,2026-11-29
 dia02-ambulancia-rojo,1 pregunta al día #2 · ambulancia y semáforo rojo,serie-dia,2,vehículos prioritarios (art. 69),,draft,
+julia-pt10-sin-puntos,Pregunta trampa #10 · ¿Sin puntos? ¿cuánto tiempo sin carnet?,pregunta-trampa,10,pérdida de puntos,72,published,2026-11-29
+julia-historia-cinturon,La historia del cinturón: salvó +1 millón de vidas… y lo regalaron,dato,,cinturón de tres puntos,7,published,2026-11-29
+julia-carnet-latam,¿Carnet de Latinoamérica? ¿Te examinas?,explicacion,,canje de permisos latinoamericanos,19,published,2026-11-29
+julia-fallo-tonto-1,Fallo tonto 1/5 · #1 No leer el «NO»,fallo-tonto,1,errores al leer el examen,368,published,2026-11-29
+apuntes-dia2-velocidades,Apuntes · Día 2/7: velocidades (carrusel),carrusel,2,límites de velocidad (arts. 48–50),,draft,
+fallo-tonto-2-parar-estacionar,Fallo tonto 2/5 · parar vs estacionar (carrusel),carrusel,2,parada/estacionamiento/detención,,draft,

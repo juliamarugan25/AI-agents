@@ -21,6 +21,15 @@ Julia's favourite references: @CariosityLab ("inmunidad diplomática" for hazard
 - Script tone: colloquial Spain Spanish, "tú", ironic and never insulting. Write numbers the way they're said ("a ciento veinte", "doscientos euros") so the voice reads them naturally.
 - Good topics: everyday conflicts on the road that viewers can tag a friend in (left-lane hogging, slow drivers, merging, roundabout lanes, indicators, distance, double parking…). Don't remake those creators' exact topics or jokes.
 
+## carrusel «apuntes» (photo carousel, notebook style): the top format on the account
+Lined notebook paper, handwriting (Caveat), highlighter, red circles, sticky notes, official sign images. Output: one PNG per slide in `out/<id>/slides/` (upload them in TikTok photo mode, in order) and an MP4 slideshow as an alternative. Example: `content/videos/apuntes-dia2-velocidades.json`.
+- Series «Día N/7» follows the plan from the pinned video: 1 señales · 2 velocidades · 3 prioridad y adelantar · 4 alcohol y puntos · 5 seguridad · 6 normas 2026 · 7 tests y repaso. The cover slide shows the checklist with the previous days ticked; the last slide announces the next day.
+- 6–9 slides: cover → 4–6 content slides (one idea each, ≤ 6 items) → mini test (answers ONLY in the pinned comment, to drive comments) → next episode + «Síguenos para aprobar el teórico lo antes posible y gratis» (Julia's bio).
+- Markup: `==highlight==`, `++pink highlight++`, `((red circle))`, `**orange**`. Items: `{speed: 50}` (red-ring sign; `min: true` for blue minimum), `{sign: "R-308"}`, `{check: true|false}`, `{n: 1}`, `{emoji}`, plus `text` and `small`. Slide extras: `kicker`, `title`, `title_size`, `sub`, `items`, `quiz: [{q}]`, `note {head, text, x, y, rot}`, `doodles [{sign, x, y, size, rot}]`.
+
+## fallo tonto N/5 (Julia's series)
+One typical exam mistake per post, numbered. Julia made #1 («No leer el «NO»»). Example #2: `content/videos/fallo-tonto-2-parar-estacionar.json` (carousel). The last slide teases the next number.
+
 ## serie «1 PREGUNTA AL DÍA» (daily historia episodes, Julia's main series)
 The plan, structure and episode list are in `content/series/una-pregunta-al-dia.md`. Read it first.
 - `historia` spec + `"series": { "name": "1 PREGUNTA AL DÍA", "ep": N }`; id `diaNN-…`; cover tag `PREGUNTA #N`.

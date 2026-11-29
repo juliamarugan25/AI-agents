@@ -36,8 +36,24 @@ function validateStory(s, signs) {
   return p;
 }
 
+function validateCarousel(s, signs) {
+  const p = [];
+  if (!/^[a-z0-9-]+$/.test(s.id || '')) p.push('id must be lowercase-kebab-case');
+  if (!Array.isArray(s.slides) || s.slides.length < 3 || s.slides.length > 12) return [...p, 'slides: 3–12 (the sweet spot is 6–9)'];
+  s.slides.forEach((sl, i) => {
+    if (!sl.title && !sl.items && !sl.quiz) p.push(`slide ${i + 1}: needs a title, items or quiz`);
+    [...(sl.items || []).map(x => x.sign), ...(sl.doodles || []).map(x => x.sign)].filter(Boolean).forEach(c => { if (!signs[c]) p.push(`slide ${i + 1}: unknown sign ${c}`); });
+    if ((sl.items || []).length > 6) p.push(`slide ${i + 1}: max 6 items, split it`);
+  });
+  if (!Array.isArray(s.sources) || !s.sources.length) p.push('sources: list at least one official source (BOE/DGT)');
+  if (!s.kit?.title) p.push('kit.title is required');
+  if (!s.kit?.hashtags?.length) p.push('kit.hashtags is required');
+  return p;
+}
+
 export function validate(s, signs = loadSigns()) {
   if (s.format === 'historia') return validateStory(s, signs);
+  if (s.format === 'carrusel') return validateCarousel(s, signs);
   const p = [];
   if (!/^[a-z0-9-]+$/.test(s.id || '')) p.push('id must be lowercase-kebab-case');
   if (!s.format) p.push('format is required');
