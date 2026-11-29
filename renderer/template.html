@@ -53,7 +53,9 @@ body { font-family: "Lexend", "Inter", sans-serif; color: var(--ink); background
 .visual svg.icon { width: 340px; height: 340px; }
 .stamp { position: absolute; right: -190px; top: -30px; font-family: "Brush", "Lexend", sans-serif; font-size: 78px; color: var(--red); background: var(--pink);
   border: 5px solid var(--red); border-radius: 18px; padding: 2px 26px 6px; transform: rotate(9deg); white-space: nowrap; box-shadow: 0 6px 0 rgba(224,57,75,.25); }
-.footer { position: absolute; bottom: 330px; left: 0; right: 0; text-align: center; color: var(--red); font-weight: 700; font-size: 40px; }
+.headline { font-weight: 800; font-size: 92px; line-height: 1.05; text-align: center; color: var(--title-ink); margin: 10px 0 26px; }
+.headline .hlw { background: var(--yellow); padding: 0 16px; border-radius: 8px; color: var(--ink); }
+.footer { position: absolute; bottom: 420px; left: 0; right: 0; text-align: center; color: var(--red); font-weight: 700; font-size: 40px; }
 .theme-sunset .footer { color: #fff; -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
 
 /* question / reveal */
@@ -152,7 +154,7 @@ function anim(el, kind, start, dur = 0.45, sound) {
 }
 function seek(t) {
   for (const s of sceneSpans) {
-    const fin = clamp((t - s.start) / 0.18), fout = s.last ? 1 : clamp((s.end - t) / 0.18);
+    const fin = s.start <= 0 ? 1 : clamp((t - s.start) / 0.18), fout = s.last ? 1 : clamp((s.end - t) / 0.18);   // first scene: fully visible at frame 0
     s.el.style.opacity = Math.min(fin, fout);
     s.el.style.visibility = (t >= s.start - 0.01 && t <= s.end + 0.01) ? 'visible' : 'hidden';
   }
@@ -200,6 +202,8 @@ const B = {
   },
   question(sc, s, t0, dur) {
     lastQuestion = s;
+    if (s.instant) t0 -= 2;   // opening question: everything already on screen at frame 0 (first second = the question)
+    if (s.headline) { const hd = h('div', 'headline', md(s.headline)); sc.append(hd); anim(hd, 'pop', t0, 0.3); }
     if (s.tag) { const tg = h('div', 'tag', esc(s.tag)); sc.append(tg); anim(tg, 'fade', t0, 0.3); }
     const card = h('div', 'qcard'); sc.append(card);
     if (s.icon) card.append(icon(s.icon, 'qicon'));
@@ -213,7 +217,7 @@ const B = {
     if (cd > 0) {
       const T = h('div', 'timer', '<div class="num"></div><div class="bar"><div class="fill"></div></div>'); sc.append(T);
       const num = T.querySelector('.num'), fill = T.querySelector('.fill');
-      const cs = t0 + dur - cd - 0.15; anim(T, 'fade', cs - 0.3, 0.3);
+      const cs = (s.instant ? t0 + 2 : t0) + dur - cd - 0.15; anim(T, 'fade', cs - 0.3, 0.3);
       for (let k = 0; k < cd; k++) sfx.push({ t: cs + k, kind: 'tick' });
       tickers.push(t => { const left = clamp(cd - (t - cs), 0, cd); num.textContent = Math.ceil(left) || 0; fill.style.transform = `scaleX(${left / cd})`; });
     }

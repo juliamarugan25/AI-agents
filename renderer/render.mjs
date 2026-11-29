@@ -50,7 +50,20 @@ async function renderOne(browser, file) {
 
   // "historia" videos: AI voice-over first; its timings drive the captions and every beat.
   const story = spec.format === 'historia';
+  // template videos (quiz / pregunta trampa) can have a voice-over: scene.say, read by the same TTS
+  const voiced = !story && spec.voice && spec.scenes?.some(s => s.say);
   let timings = null;
+  if (voiced) {
+    const ttsDir = join(dir, 'tts'); mkdirSync(ttsDir, { recursive: true });
+    const job = join(ttsDir, 'job.json');
+    const dflt = { hook: 3, question: 8, reveal: 6, explain: 7, cta: 4 };
+    writeFileSync(job, JSON.stringify({ voice: spec.voice.model || 'azure:es-ES-ElviraNeural', speed: spec.voice.speed ?? 1.1, fallback: spec.voice.fallback,
+      beats: spec.scenes.map(s => ({ say: s.say || '', pad: s.type === 'question' ? (s.countdown ?? 5) + 0.6 : 0.35, min: s.duration ?? dflt[s.type] ?? 5 })) }));
+    await run('python3', [join(HERE, 'tts.py'), job, ttsDir]);
+    timings = JSON.parse(readFileSync(join(ttsDir, 'timings.json'), 'utf8'));
+    timings.beats.forEach((b, i) => { spec.scenes[i].duration = +(b.end - b.start).toFixed(3); });   // scenes stretch to fit the voice
+    if (existsSync(join(ttsDir, 'VOICE_FALLBACK.txt'))) console.warn(`  ⚠ ${spec.id}: Azure voice unavailable, used Piper instead`);
+  }
   if (story) {
     const ttsDir = join(dir, 'tts'); mkdirSync(ttsDir, { recursive: true });
     const job = join(ttsDir, 'job.json');
@@ -78,7 +91,7 @@ async function renderOne(browser, file) {
     await shot(Math.min(first.end - 0.1, first.start + 1.2), join(dir, 'cover.jpg'));
     await page.evaluate(() => window.showCover(false));
   } else {
-    const coverT = first.type === 'grid' ? first.start + 0.9 : Math.min(first.end - 0.2, first.start + 2.4);
+      const coverT = first.type === 'grid' ? first.start + 0.9 : first.type === 'question' ? 0.05 : Math.min(first.end - 0.2, first.start + 2.4);
     await shot(coverT, join(dir, 'cover.jpg'));
   }
 
@@ -98,14 +111,14 @@ async function renderOne(browser, file) {
     const frames = Math.round(total * FPS);
     const audio = join(dir, 'sfx.wav');
     if (SFX) writeFileSync(audio, synthSfx(info.sfx, total));
-    if (story) {   // voice + effects (effects lower, so the voice always leads)
+    if (story || voiced) {   // voice + effects (effects lower, so the voice always leads)
       const fx = join(dir, 'fx.wav'); writeFileSync(fx, synthSfx(SFX ? info.sfx : [], total));
       await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(dir, 'tts', 'voice.wav'), '-i', fx, '-filter_complex',
         // voice chain: cut rumble and boxiness, add presence, even out the level
         `[0]highpass=f=80,${timings.engine === 'piper' ? 'agate=threshold=0.04:ratio=6:attack=1:release=25:range=0.05,' : ''}`+'equalizer=f=300:t=q:w=1.2:g=-3,equalizer=f=4500:t=q:w=1.5:g=2.5,acompressor=threshold=0.08:ratio=3:attack=8:release=80:makeup=2,aresample=44100,volume=1.3[v];[1]volume=0.4[f];[v][f]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89', '-ar', '44100', audio]);
       rmSync(fx);
     }
-    const withAudio = SFX || story;
+    const withAudio = SFX || story || voiced;
     const mp4 = join(dir, `${spec.id}.mp4`);
     const t0 = Date.now();
     await run('ffmpeg', ['-y', '-loglevel', 'error',

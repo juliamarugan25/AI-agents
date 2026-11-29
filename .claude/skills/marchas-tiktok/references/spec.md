@@ -54,8 +54,11 @@ Inline text markup works in `text`, `options`, `explain`, `title`, `items`, `nex
 | `stamp` | rotated red stamp, e.g. `"¿SEGURO?"` |
 | `footer` | small red line at the bottom, e.g. `"Ojo: tiene trampa"` |
 
+### Voice-over in template videos
+Add `"voice": {"model": "azure:es-ES-ElviraNeural", "speed": 1.1, "fallback": "es_ES-sharvard-medium#1"}` and a `say` line to each scene. Each scene stretches to fit its line; on `question` the countdown runs in silence after the voice.
+
 ### `question` (8 s with a 5 s countdown)
-`text`, `options` (2–4), optional `icon`, `tag`, `countdown` (seconds, default 5, 0 = none), `prompt` (default "💬 Comenta tu respuesta"; `""` hides it). Duration must be ≥ countdown + 2.
+`instant: true` (as the first scene: fully visible at frame 0), `headline` (big 3–5 word line on top, which is the cover), `text`, `options` (2–4), optional `icon`, `tag`, `countdown` (seconds, default 5, 0 = none), `prompt` (default "💬 Comenta tu respuesta"; `""` hides it). Duration must be ≥ countdown + 2.
 
 ### `reveal` (6 s)
 `correct` (0-based index), `explain` (required), optional `verdict` (big brush text, e.g. `"¡Esperas!"`; `verdictBad: true` makes it red), `source`. It reuses the options of the previous `question`, or you can give `options` yourself.

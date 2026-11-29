@@ -24,6 +24,10 @@ The request can be free text. Map it to one of these:
 | `stats` + pasted numbers or screenshot | Update `views` in `content/catalog.csv`, then rewrite the "What is working" section of [references/growth.md](references/growth.md) |
 | `render <id>` | `node renderer/render.mjs content/videos/<id>.json` |
 
+## Julia's growth plan and 30-day calendar (2026-11-29): FOLLOW THEM
+Read `content/strategy/plan-y-calendario.md` first. In short: ~80 % «¿la aciertas?» quizzes numbered from #11 on; the **question on screen at frame 0** (opening `question` scene with `instant: true` and a 3–5 word `headline` that is also the cover); a **voice-over** reading the question with the keywords «test DGT / examen teórico / permiso B» (`voice` + `say` on each scene); «¿A, B o C? Comenta antes de ver la respuesta»; the caption template and hashtags `testdgt, examenteorico, carnetdeconducir, permisob, autoescuela, dgt2026`; nothing important in the bottom 15 %. When asked for «more videos», produce the next calendar days. Example: `content/videos/cal02-pt12-margen-adelantar.json`.
+Never use invented percentages in hooks (e.g. «el 80 % falla»), even if a plan suggests them.
+
 ## Pipeline (generate)
 
 1. **Read the state.** Read `content/catalog.csv` (what is published, views, next series numbers) and [references/growth.md](references/growth.md) (what performs). Never repeat a topic+format pair that is already in the catalog.

@@ -1,0 +1,84 @@
+{
+  "id": "cal01-pt11-calle-un-carril",
+  "title": "Pregunta trampa #11 · Calle de un carril: ¿velocidad máxima?",
+  "format": "pregunta-trampa",
+  "theme": "light",
+  "voice": {
+    "model": "azure:es-ES-ElviraNeural",
+    "speed": 1.1,
+    "fallback": "es_ES-sharvard-medium#1"
+  },
+  "scenes": [
+    {
+      "type": "question",
+      "instant": true,
+      "headline": "¿==30, 40 o 50==?",
+      "tag": "Pregunta trampa #11 · Test DGT 2026",
+      "countdown": 3,
+      "text": "En ciudad, calle con **un carril por sentido**. ¿Velocidad máxima?",
+      "options": [
+        "50 km/h",
+        "30 km/h",
+        "40 km/h"
+      ],
+      "prompt": "💬 ¿A, B o C? Comenta antes de ver la respuesta",
+      "say": "Pregunta trampa del test DGT. En ciudad, en una calle con un solo carril por sentido, ¿cuál es la velocidad máxima? ¿A, cincuenta? ¿B, treinta? ¿O C, cuarenta? Comenta antes de ver la respuesta."
+    },
+    {
+      "type": "reveal",
+      "correct": 1,
+      "verdict": "¡La B: 30!",
+      "explain": "Con **un carril por sentido**, 30 km/h. Con **dos o más**, 50. Y en **plataforma única**, 20.",
+      "source": "Art. 50 Reglamento General de Circulación",
+      "say": "La B: treinta. Con dos o más carriles por sentido son cincuenta, y en plataforma única, veinte."
+    },
+    {
+      "type": "explain",
+      "tag": "Guárdalo para el examen",
+      "title": "Los 3 límites ==de ciudad==",
+      "items": [
+        {
+          "text": "**20** · plataforma única (calzada y acera al mismo nivel)",
+          "mark": "ok"
+        },
+        {
+          "text": "**30** · un carril por sentido",
+          "mark": "ok"
+        },
+        {
+          "text": "**50** · dos o más carriles por sentido",
+          "mark": "ok"
+        }
+      ],
+      "source": "Art. 50.1 RGC",
+      "say": "Veinte, treinta y cincuenta. Guárdalo para el examen."
+    },
+    {
+      "type": "cta",
+      "text": "Una pregunta trampa al día y ==apruebas a la primera==",
+      "next": "Mañana: **Pregunta trampa #12**",
+      "say": "Sígueme: mañana, la pregunta trampa número doce."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Límites genéricos en vías urbanas: 20 km/h plataforma única, 30 km/h un carril por sentido, 50 km/h dos o más carriles por sentido",
+      "ref": "RGC, art. 50.1 (redacción RD 970/2020)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50",
+      "checked": "2026-11-29"
+    }
+  ],
+  "kit": {
+    "title": "Pregunta trampa #11: velocidad máxima en una calle de un carril por sentido. ¿A, B o C? Comenta antes de ver la respuesta. Guárdalo para el examen.",
+    "hashtags": [
+      "testdgt",
+      "examenteorico",
+      "carnetdeconducir",
+      "permisob",
+      "autoescuela",
+      "dgt2026"
+    ],
+    "pinned_comment": "Respuesta: B) 30 km/h ✅ Con dos o más carriles por sentido, 50; en plataforma única, 20 (art. 50 RGC). Mañana, la #12 🚗",
+    "post_time": "lunes 30 nov, 19:30"
+  }
+}

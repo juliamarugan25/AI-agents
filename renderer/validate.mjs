@@ -59,7 +59,7 @@ export function validate(s, signs = loadSigns()) {
   if (!s.format) p.push('format is required');
   if (!Array.isArray(s.scenes) || !s.scenes.length) return [...p, 'scenes must be a non-empty array'];
   const s0 = s.scenes[0];
-  if (s0.type !== 'hook' && !(s0.type === 'grid' && s0.title)) p.push('first scene must be a "hook", or a "grid" with a "title" (the first second decides retention)');
+  if (s0.type !== 'hook' && !(s0.type === 'grid' && s0.title) && !(s0.type === 'question' && s0.headline)) p.push('first scene must be a "hook", or a "grid" with a "title" (the first second decides retention)');
   if (s.scenes.at(-1).type !== 'cta') p.push('last scene must be a "cta" (that is where followers come from)');
   let total = 0, lastQ = null;
   s.scenes.forEach((sc, i) => {

@@ -1,0 +1,90 @@
+{
+  "id": "cal02-pt12-margen-adelantar",
+  "title": "Pregunta trampa #12 · ¿Puedes pasarte para adelantar?",
+  "format": "pregunta-trampa",
+  "theme": "light",
+  "voice": {
+    "model": "azure:es-ES-ElviraNeural",
+    "speed": 1.1,
+    "fallback": "es_ES-sharvard-medium#1"
+  },
+  "scenes": [
+    {
+      "type": "question",
+      "instant": true,
+      "headline": "¿==+20== para adelantar?",
+      "tag": "Pregunta trampa #12 · Test DGT 2026",
+      "countdown": 3,
+      "text": "Carretera convencional a **90**. Para adelantar, ¿puedes ir a **110**?",
+      "options": [
+        "Sí, +20 km/h para adelantar",
+        "No",
+        "Solo los turismos"
+      ],
+      "prompt": "💬 ¿A, B o C? Comenta antes de ver la respuesta",
+      "say": "Pregunta trampa del examen teórico. Carretera convencional a noventa. Para adelantar, ¿puedes ir a ciento diez? ¿A, sí, veinte más? ¿B, no? ¿O C, solo los turismos? Comenta antes de ver la respuesta."
+    },
+    {
+      "type": "reveal",
+      "correct": 1,
+      "verdict": "¡No!",
+      "explain": "El margen de **+20 km/h** para adelantar **se eliminó en 2022**. El límite es el límite, también adelantando.",
+      "source": "Art. 51 RGC, derogado desde el 21/03/2022",
+      "say": "La B: no. Ese margen de veinte kilómetros por hora se eliminó en dos mil veintidós. El límite es el límite, también adelantando."
+    },
+    {
+      "type": "explain",
+      "tag": "La trampa",
+      "title": "¿No te da? ==No adelantes==",
+      "items": [
+        {
+          "text": "El «+20» era la **norma antigua**",
+          "mark": "x"
+        },
+        {
+          "text": "Hoy, **nunca** por encima del límite",
+          "mark": "ok"
+        },
+        {
+          "text": "¿No te da para adelantar? **Espera** a otro tramo",
+          "mark": "ok"
+        }
+      ],
+      "source": "Ley 18/2021 · art. 48 RGC",
+      "say": "Si no te da para adelantar sin pasarte, espera a otro tramo."
+    },
+    {
+      "type": "cta",
+      "text": "Una pregunta trampa al día y ==apruebas a la primera==",
+      "next": "Mañana: **todos los límites en una chuleta**",
+      "say": "Guárdalo para el examen y sígueme: mañana, todos los límites en una sola chuleta."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "El artículo 51 del RGC (velocidades máximas en adelantamientos, el margen de +20 km/h) está derogado desde el 21/03/2022",
+      "ref": "RGC art. 51, derogado por la disposición derogatoria única.2 de la Ley 18/2021 (en vigor 21/03/2022)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a51",
+      "checked": "2026-11-29"
+    },
+    {
+      "claim": "Las velocidades máximas fuera de poblado no deben ser rebasadas",
+      "ref": "RGC, art. 48.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a48",
+      "checked": "2026-11-29"
+    }
+  ],
+  "kit": {
+    "title": "Pregunta trampa #12: ¿puedes pasarte del límite para adelantar? ¿A, B o C? Comenta antes de ver la respuesta. Guárdalo para el examen.",
+    "hashtags": [
+      "testdgt",
+      "examenteorico",
+      "carnetdeconducir",
+      "permisob",
+      "autoescuela",
+      "dgt2026"
+    ],
+    "pinned_comment": "Respuesta: B) No ✅ El margen de +20 km/h se eliminó en 2022 (Ley 18/2021). Mañana: todos los límites en una chuleta 📒",
+    "post_time": "martes 1 dic, 19:30"
+  }
+}

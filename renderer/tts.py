@@ -228,7 +228,9 @@ def main(job_path, out_dir):
             p = PAUSE.get(clause.strip()[-1:], 0.06)
             track.extend(array("h", [0]) * int(rate * p))
             t += p
-        gap = GAP_BETWEEN_BEATS + float(job["beats"][len(beats)].get("pad", 0))   # pad = silent seconds (countdowns)
+        jb = job["beats"][len(beats)]
+        gap = GAP_BETWEEN_BEATS + float(jb.get("pad", 0))   # pad = silent seconds (countdowns)
+        gap = max(gap, float(jb.get("min", 0)) - (t - start))   # min = the beat lasts at least this long
         track.extend(array("h", [0]) * int(rate * gap))
         t += gap
         beats.append({"start": round(start, 3), "end": round(t, 3), "words": words_out})
