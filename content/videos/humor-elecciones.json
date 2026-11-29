@@ -1,0 +1,68 @@
+{
+  "id": "humor-elecciones",
+  "title": "Humor · Elecciones: gane quien gane, el teórico te lo sacas tú",
+  "format": "humor",
+  "theme": "light",
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3,
+      "tag": "Especial elecciones 🗳️",
+      "lines": [
+        { "text": "Hoy hay" },
+        { "text": "elecciones", "hl": true },
+        { "text": "y tengo una mala noticia…", "size": "s" }
+      ],
+      "icon": "🗳️",
+      "stamp": "¿NERVIOS?",
+      "footer": "Quédate hasta el final 😅"
+    },
+    {
+      "type": "question",
+      "duration": 7,
+      "countdown": 3,
+      "tag": "Pregunta del día",
+      "text": "¿A quién votarías **para aprobar el teórico**?",
+      "options": [
+        "Al que quite el examen teórico",
+        "Al que regale el carnet con la barra de pan",
+        "Da igual: el teórico lo apruebas tú"
+      ],
+      "prompt": "💬 Comenta A, B o C"
+    },
+    {
+      "type": "reveal",
+      "duration": 6,
+      "correct": 2,
+      "verdict": "¡La C, siempre!",
+      "explain": "Gane quien gane, mañana el teórico **sigue ahí esperándote**. Y no se aprueba en el recuento 😅"
+    },
+    {
+      "type": "explain",
+      "duration": 7,
+      "tag": "Plan de hoy",
+      "title": "Hoy, ==urnas==. Mañana, ==test==.",
+      "numbered": false,
+      "items": [
+        { "text": "**Hoy**: lo tuyo es tuyo, vota lo que quieras 🗳️", "mark": "ok" },
+        { "text": "**Mañana**: una pregunta al día 📚", "mark": "ok" },
+        { "text": "Esperar a que **un gobierno te regale el carnet**", "mark": "x" }
+      ]
+    },
+    {
+      "type": "cta",
+      "duration": 4,
+      "text": "Gane quien gane, ==el teórico lo apruebas tú==",
+      "next": "Mañana volvemos con **más preguntas**"
+    }
+  ],
+  "sources": [
+    { "claim": "Vídeo de humor: no muestra ninguna norma de tráfico, cifra ni dato electoral", "ref": "Sin norma que verificar (neutral, sin partidos ni candidatos)", "checked": "2026-11-29" }
+  ],
+  "kit": {
+    "title": "Gane quien gane hoy… el teórico te lo tienes que sacar tú 😅🗳️ ¿A, B o C?",
+    "hashtags": ["carnetdeconducir", "teoricoalaprimera", "examenteorico", "testteorico", "carnet", "autoescuela", "humor", "elecciones"],
+    "pinned_comment": "La C, siempre 😅 Gane quien gane, mañana seguimos estudiando: síguenos para aprobar el teórico lo antes posible y gratis ‼️",
+    "post_time": "hoy, a media tarde (antes de que empiece el recuento)"
+  }
+}
