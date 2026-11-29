@@ -42,6 +42,12 @@ The plan, structure and episode list are in `content/series/una-pregunta-al-dia.
 - The end teaser must be the next episode in the plan, and after producing episode N, mark it ✅ in the plan file.
 - Example: `content/videos/dia01-movil-soporte.json`.
 
+## cruce «¿Qué coche pasa primero?» (top-down junction quiz; reference @mydmvtest, 275K plays in 20 s)
+`historia` spec with `"scene": "cruce"`: Julia's light panel with the question at frame 0, a top-down junction, numbered cars (`cruce.cars: [{n, arm: S|N|E|W, color}]`, all going straight), official signs at the corners (`cruce.signs: {S: "R-2"}`), a `countdown` overlay (beat `pad` ≥ 5), then beats with `move: [n…]` (cars in the same beat leave together; the rank badge 1º/2º appears at their stop line) while the voice explains the rule. Double-check the order against RGC 56/57 before writing; avoid layouts where two cars would deadlock. Example: `content/videos/cruce-02-stop.json`.
+
+## «Conductores que…» (humour monologue; reference @cariositylab, 27K–245K plays)
+A recognisable annoying-driver archetype with a nickname («El Faro»), a voice-over monologue, a gag every 2–3 s, then **the real rule** (verified) + fine, and «etiqueta a tu ___». Night road: `road.night: true`, `hero.beam` / `special.beam: "low"|"high"`, oncoming cars `oncoming: true`, `glare` overlay. Write our own jokes; never reuse theirs. Example: `content/videos/conductores-que-01-largas.json`.
+
 ## pregunta-trampa (exam-style quiz)
 One everyday situation where intuition fails. Series numbering creates the follow habit.
 `hook (3) → question (8) → reveal (6) → explain "La trampa" (7–9) → cta (4)` ≈ 30 s

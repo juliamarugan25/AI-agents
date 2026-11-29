@@ -1,0 +1,530 @@
+{
+  "id": "conductores-que-01-largas",
+  "title": "Conductores que… #1 · El Faro (las largas)",
+  "format": "historia",
+  "series": {
+    "name": "CONDUCTORES QUE…",
+    "ep": 1
+  },
+  "voice": {
+    "model": "azure:es-ES-ElviraNeural",
+    "speed": 1.12,
+    "fallback": "es_ES-sharvard-medium#1"
+  },
+  "cover": {
+    "tag": "TODOS CONOCEMOS A UNO",
+    "text": "El de las ==largas=="
+  },
+  "beats": [
+    {
+      "say": "Conductores que llevan ==las largas== puestas de noche… tenemos que hablar.",
+      "road": {
+        "lanes": 2,
+        "night": true,
+        "hero": {
+          "lane": 1,
+          "speed": 80,
+          "label": "TÚ",
+          "beam": "low"
+        },
+        "flow": [
+          80,
+          80
+        ],
+        "density": [
+          0,
+          0
+        ],
+        "specials": [
+          {
+            "kind": "car",
+            "lane": 0,
+            "oncoming": true,
+            "rel": -40,
+            "y": -200,
+            "color": "#F2F2F2",
+            "label": "",
+            "beam": "high"
+          }
+        ]
+      },
+      "overlays": [
+        {
+          "type": "emoji",
+          "text": "🔦",
+          "at": 0.55,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "say": "Este es el Faro. Lleva tanta luz que ==los gallos creen que ya es de día==.",
+      "road": {
+        "lanes": 2,
+        "night": true,
+        "hero": {
+          "lane": 1,
+          "speed": 80,
+          "label": "TÚ",
+          "beam": "low"
+        },
+        "flow": [
+          80,
+          80
+        ],
+        "density": [
+          0,
+          0
+        ],
+        "specials": [
+          {
+            "kind": "car",
+            "lane": 0,
+            "oncoming": true,
+            "rel": 0,
+            "y": 560,
+            "color": "#F2F2F2",
+            "label": "EL FARO",
+            "beam": "high"
+          }
+        ]
+      },
+      "overlays": [
+        {
+          "type": "emoji",
+          "text": "🐓☀️",
+          "at": 0.6,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "say": "Tú pones las cortas, como manda la norma. Él… ==ni se inmuta==.",
+      "road": {
+        "lanes": 2,
+        "night": true,
+        "hero": {
+          "lane": 1,
+          "speed": 80,
+          "label": "TÚ",
+          "beam": "low"
+        },
+        "flow": [
+          80,
+          80
+        ],
+        "density": [
+          0,
+          0
+        ],
+        "specials": [
+          {
+            "kind": "car",
+            "lane": 0,
+            "oncoming": true,
+            "rel": 0,
+            "y": 560,
+            "color": "#F2F2F2",
+            "label": "EL FARO",
+            "beam": "high"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Y tú, ==ciego==, adivinando dónde acaba la carretera.",
+      "road": {
+        "lanes": 2,
+        "night": true,
+        "hero": {
+          "lane": 1,
+          "speed": 80,
+          "label": "TÚ",
+          "beam": "low"
+        },
+        "flow": [
+          80,
+          80
+        ],
+        "density": [
+          0,
+          0
+        ],
+        "specials": [
+          {
+            "kind": "car",
+            "lane": 0,
+            "oncoming": true,
+            "rel": 0,
+            "y": 560,
+            "color": "#F2F2F2",
+            "label": "EL FARO",
+            "beam": "high"
+          }
+        ]
+      },
+      "overlays": [
+        {
+          "type": "glare",
+          "at": 0.05
+        },
+        {
+          "type": "meter",
+          "label": "Lo que ves ahora mismo",
+          "from": 100,
+          "to": 3,
+          "at": 0.35,
+          "y": 1300
+        }
+      ]
+    },
+    {
+      "say": "Pues la norma es clara: en cuanto puedas ==deslumbrar== a alguien, cortas.",
+      "road": {
+        "lanes": 2,
+        "night": true,
+        "hero": {
+          "lane": 1,
+          "speed": 80,
+          "label": "TÚ",
+          "beam": "low"
+        },
+        "flow": [
+          80,
+          80
+        ],
+        "density": [
+          0,
+          0
+        ],
+        "specials": [
+          {
+            "kind": "car",
+            "lane": 0,
+            "oncoming": true,
+            "rel": 0,
+            "y": 560,
+            "color": "#F2F2F2",
+            "label": "EL FARO",
+            "beam": "high"
+          }
+        ]
+      },
+      "overlays": [
+        {
+          "type": "ley",
+          "ref": "Art. 102.1 · deslumbramiento",
+          "quote": "«…deberá ser sustituido por el de corto alcance o de cruce tan pronto como se aprecie la posibilidad de producir **deslumbramiento**…»",
+          "at": 0.12,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "say": "Y lo mejor: ==aunque el otro no las quite==, tú tienes que poner las cortas.",
+      "road": {
+        "lanes": 2,
+        "night": true,
+        "hero": {
+          "lane": 1,
+          "speed": 80,
+          "label": "TÚ",
+          "beam": "low"
+        },
+        "flow": [
+          80,
+          80
+        ],
+        "density": [
+          0,
+          0
+        ],
+        "specials": [
+          {
+            "kind": "car",
+            "lane": 0,
+            "oncoming": true,
+            "rel": 0,
+            "y": 560,
+            "color": "#F2F2F2",
+            "label": "EL FARO",
+            "beam": "high"
+          }
+        ]
+      },
+      "overlays": [
+        {
+          "type": "stamp",
+          "text": "AUNQUE ÉL NO",
+          "at": 0.3,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "say": "Nada de vengarte con ráfagas. ==Esto no es un duelo del Oeste==.",
+      "road": {
+        "lanes": 2,
+        "night": true,
+        "hero": {
+          "lane": 1,
+          "speed": 80,
+          "label": "TÚ",
+          "beam": "low"
+        },
+        "flow": [
+          80,
+          80
+        ],
+        "density": [
+          0,
+          0
+        ],
+        "specials": [
+          {
+            "kind": "car",
+            "lane": 0,
+            "oncoming": true,
+            "rel": 0,
+            "y": 560,
+            "color": "#F2F2F2",
+            "label": "EL FARO",
+            "beam": "high"
+          }
+        ]
+      },
+      "overlays": [
+        {
+          "type": "emoji",
+          "text": "🤠🔦",
+          "at": 0.45,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "say": "Y si te deslumbran, ==reduce la velocidad==, incluso hasta parar si hace falta.",
+      "road": {
+        "lanes": 2,
+        "night": true,
+        "hero": {
+          "lane": 1,
+          "speed": 40,
+          "label": "TÚ",
+          "beam": "low"
+        },
+        "flow": [
+          80,
+          80
+        ],
+        "density": [
+          0,
+          0
+        ],
+        "specials": [
+          {
+            "kind": "car",
+            "lane": 0,
+            "oncoming": true,
+            "rel": 0,
+            "y": 1650,
+            "color": "#F2F2F2",
+            "label": "EL FARO",
+            "beam": "high"
+          }
+        ]
+      },
+      "overlays": [
+        {
+          "type": "text",
+          "text": "¿Deslumbrado? **Frena**, no aceleres",
+          "at": 0.4,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "say": "¿Y el Faro? Enhorabuena…",
+      "road": {
+        "lanes": 2,
+        "night": true,
+        "hero": {
+          "lane": 1,
+          "speed": 80,
+          "label": "TÚ",
+          "beam": "low"
+        },
+        "flow": [
+          80,
+          80
+        ],
+        "density": [
+          0,
+          0
+        ],
+        "specials": [
+          {
+            "kind": "car",
+            "lane": 0,
+            "oncoming": true,
+            "rel": 0,
+            "y": 560,
+            "color": "#F2F2F2",
+            "label": "EL FARO",
+            "beam": "high"
+          }
+        ]
+      },
+      "overlays": [
+        {
+          "type": "logro",
+          "icon": "🏆",
+          "text": "Faro de Alejandría",
+          "sub": "Iluminando tres provincias a la vez",
+          "at": 0.05,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "say": "==Doscientos euros==. Infracción grave.",
+      "road": {
+        "lanes": 2,
+        "night": true,
+        "hero": {
+          "lane": 1,
+          "speed": 80,
+          "label": "TÚ",
+          "beam": "low"
+        },
+        "flow": [
+          80,
+          80
+        ],
+        "density": [
+          0,
+          0
+        ],
+        "specials": [
+          {
+            "kind": "car",
+            "lane": 0,
+            "oncoming": true,
+            "rel": 0,
+            "y": 560,
+            "color": "#F2F2F2",
+            "label": "EL FARO",
+            "beam": "high"
+          }
+        ]
+      },
+      "overlays": [
+        {
+          "type": "multa",
+          "amount": 200,
+          "law": "Reglamento, art. 102.4 · Ley de Tráfico, art. 80.1",
+          "stamp": "GRAVE",
+          "at": 0.02,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "say": "Si te ha hecho gracia, ==sígueme==. Mañana, otro conductor que todos conocemos.",
+      "road": {
+        "lanes": 2,
+        "night": true,
+        "hero": {
+          "lane": 1,
+          "speed": 80,
+          "label": "TÚ",
+          "beam": "low"
+        },
+        "flow": [
+          80,
+          80
+        ],
+        "density": [
+          0,
+          0
+        ],
+        "specials": []
+      },
+      "overlays": [
+        {
+          "type": "pause",
+          "at": 0.05,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "say": "Y etiqueta ==a tu Faro==. Todos tenemos uno.",
+      "road": {
+        "lanes": 2,
+        "night": true,
+        "hero": {
+          "lane": 1,
+          "speed": 80,
+          "label": "TÚ",
+          "beam": "low"
+        },
+        "flow": [
+          80,
+          80
+        ],
+        "density": [
+          0,
+          0
+        ],
+        "specials": []
+      },
+      "overlays": [
+        {
+          "type": "share",
+          "at": 0.1,
+          "pick": 3
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Hay que sustituir las largas por las cortas en cuanto se aprecie posibilidad de deslumbrar, especialmente a quien viene de frente, aunque este no lo cumpla; también por el retrovisor",
+      "ref": "RGC, art. 102.1 y 102.2",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a102",
+      "checked": "2026-11-29"
+    },
+    {
+      "claim": "Si te deslumbran, reducir la velocidad lo necesario, incluso hasta detenerte",
+      "ref": "RGC, art. 102.3",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a102",
+      "checked": "2026-11-29"
+    },
+    {
+      "claim": "Prohibidos los destellos alternos largas/cortas con fines distintos de los previstos en el reglamento",
+      "ref": "RGC, art. 100.2",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a100",
+      "checked": "2026-11-29"
+    },
+    {
+      "claim": "Deslumbrar es infracción grave; las graves se sancionan con 200 €",
+      "ref": "RGC art. 102.4; RDL 6/2015 art. 80.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a80",
+      "checked": "2026-11-29"
+    }
+  ],
+  "kit": {
+    "title": "Conductores que llevan las largas puestas 🔦😂 Todos conocemos a uno… ETIQUETA A TU FARO 👇",
+    "hashtags": [
+      "humor",
+      "coches",
+      "luceslargas",
+      "conducir",
+      "carnetdeconducir",
+      "examenteorico"
+    ],
+    "pinned_comment": "Dato de examen: aunque el otro no quite las largas, tú tienes que poner las cortas (art. 102.1 RGC). Y si te deslumbran, frena 👀 Mañana, otro conductor que todos conocemos 😂",
+    "post_time": "viernes o sábado, 21:00 (de noche pega más)"
+  }
+}

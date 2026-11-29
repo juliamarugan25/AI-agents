@@ -43,6 +43,8 @@ Add a line each time you verify something, so future runs know where to look. St
 | 2026-11-29 | Unsigned junction: yield to the right; except paved road, rails, inside roundabout, motorway | RGC art. 57.1 |
 | 2026-11-29 | Overtake on the left; right if the vehicle ahead turns/stops left, trams in the centre, urban 2+ lanes; no overtaking on blind bends/crests, crossings (pedestrian, cycle, rail), junctions (except roundabouts, two-wheelers…), single-lane tunnels | RGC arts. 82, 87 |
 | 2026-11-29 | Speed limits urban 20/30/50 (+80 motorway in town) and interurban by vehicle type | RGC arts. 48, 50 |
+| 2026-11-29 | With STOP / give-way you yield to the priority road whichever side traffic comes from; R-2 = stop at the line and yield | RGC 56.5; catálogo R-2 |
+| 2026-11-29 | High beams: switch to dipped as soon as you could dazzle anyone (oncoming even if they don't, or via the mirror); if dazzled, slow down even to a stop; no alternate flashing for other purposes; grave | RGC 100.2, 102.1–102.4 |
 | 2026-11-28 | A fixed red light prohibits passing; vehicles must not pass the light or the stop line | RGC anexo I 4.2.a |
 | 2026-11-28 | Green arrow: you may go that way whatever the other light, with caution, letting others pass | RGC anexo I 4.2.g |
 | 2026-11-28 | Black arrow on red/amber: limits that light's meaning to the arrow's movement | RGC anexo I 4.2.f |

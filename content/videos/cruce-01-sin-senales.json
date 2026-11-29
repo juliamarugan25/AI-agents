@@ -1,0 +1,108 @@
+{
+  "id": "cruce-01-sin-senales",
+  "title": "¿Qué coche pasa primero? #1 · Cruce sin señales",
+  "format": "historia",
+  "scene": "cruce",
+  "voice": {
+    "model": "azure:es-ES-ElviraNeural",
+    "speed": 1.1,
+    "fallback": "es_ES-sharvard-medium#1"
+  },
+  "cruce": {
+    "tag": "¿Qué coche pasa? #1 · Test DGT",
+    "question": "¿Qué coche ==pasa primero==?",
+    "cars": [
+      {
+        "n": 1,
+        "arm": "S",
+        "color": "#2B66D9"
+      },
+      {
+        "n": 2,
+        "arm": "E",
+        "color": "#F5C542"
+      },
+      {
+        "n": 3,
+        "arm": "W",
+        "color": "#F2F2F2"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "say": "Cruce sin señales. Los tres llegan a la vez y siguen recto. ¿Qué coche pasa primero? ==Comenta el orden== antes de que acabe el tiempo.",
+      "pad": 5.4,
+      "overlays": [
+        {
+          "type": "countdown",
+          "from": 5,
+          "at": 0.5,
+          "y": 1060
+        }
+      ]
+    },
+    {
+      "say": "Sin señales, cedes el paso ==al que viene por tu derecha==.",
+      "overlays": [
+        {
+          "type": "ley",
+          "ref": "Art. 57.1 · intersecciones sin señalizar",
+          "quote": "«…el conductor está obligado a cederlo a los vehículos que se aproximen **por su derecha**…»",
+          "at": 0.1,
+          "y": 1060
+        }
+      ]
+    },
+    {
+      "say": "El dos ==no tiene a nadie a su derecha==: pasa primero.",
+      "move": [
+        2
+      ]
+    },
+    {
+      "say": "El uno ya tiene libre su derecha: ==pasa segundo==.",
+      "move": [
+        1
+      ]
+    },
+    {
+      "say": "Y el tres, que tenía al uno a su derecha, ==el último==.",
+      "move": [
+        3
+      ]
+    },
+    {
+      "say": "¿Lo has acertado? Comenta tu orden y sígueme: ==un cruce nuevo cada día==.",
+      "overlays": [
+        {
+          "type": "text",
+          "text": "Orden: **2 → 1 → 3**",
+          "at": 0.05,
+          "y": 1060
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "En una intersección sin señalizar se cede el paso a los vehículos que se aproximan por la derecha",
+      "ref": "RGC, art. 57.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a57",
+      "checked": "2026-11-29"
+    }
+  ],
+  "kit": {
+    "title": "¿Qué coche pasa primero? 🚦 Cruce sin señales del test DGT. Comenta el orden antes de ver la respuesta. Guárdalo para el examen.",
+    "hashtags": [
+      "testdgt",
+      "examenteorico",
+      "carnetdeconducir",
+      "permisob",
+      "autoescuela",
+      "dgt2026"
+    ],
+    "pinned_comment": "Orden: 2 → 1 → 3 ✅ Sin señales, cedes al que viene por tu derecha (art. 57.1 RGC). El 2 no tiene a nadie a su derecha. ¿Lo acertaste? 🔥",
+    "post_time": "miércoles 19:30"
+  }
+}

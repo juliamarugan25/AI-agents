@@ -1,0 +1,123 @@
+{
+  "id": "cruce-02-stop",
+  "title": "¿Qué coche pasa primero? #2 · STOP con trampa",
+  "format": "historia",
+  "scene": "cruce",
+  "voice": {
+    "model": "azure:es-ES-ElviraNeural",
+    "speed": 1.1,
+    "fallback": "es_ES-sharvard-medium#1"
+  },
+  "cruce": {
+    "tag": "¿Qué coche pasa? #2 · Test DGT",
+    "question": "¿Quién pasa primero? ==Ojo al STOP==",
+    "signs": {
+      "S": "R-2"
+    },
+    "cars": [
+      {
+        "n": 1,
+        "arm": "S",
+        "color": "#2B66D9"
+      },
+      {
+        "n": 2,
+        "arm": "W",
+        "color": "#E5484D"
+      },
+      {
+        "n": 3,
+        "arm": "E",
+        "color": "#3DBE6B"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "say": "Cruce con un STOP. Los tres siguen recto. ¿Quién pasa primero? Ojo, que ==tiene trampa==. Comenta el orden.",
+      "pad": 5.4,
+      "overlays": [
+        {
+          "type": "countdown",
+          "from": 5,
+          "at": 0.5,
+          "y": 1060
+        }
+      ]
+    },
+    {
+      "say": "El uno tiene un ==STOP==: se detiene y cede el paso a los que van por la otra vía.",
+      "overlays": [
+        {
+          "type": "ley",
+          "ref": "Art. 56.5 RGC · señal R-2",
+          "quote": "«…cederán siempre el paso a los vehículos que transiten por la vía preferente, **cualquiera que sea el lado** por el que se aproximen…»",
+          "at": 0.1,
+          "y": 1060
+        }
+      ]
+    },
+    {
+      "say": "Aunque el dos le venga ==por la izquierda==. Aquí no vale la regla de la derecha.",
+      "overlays": [
+        {
+          "type": "stamp",
+          "text": "¡TRAMPA!",
+          "at": 0.3,
+          "y": 1060
+        }
+      ]
+    },
+    {
+      "say": "Así que el dos y el tres ==pasan a la vez==: no se cruzan.",
+      "move": [
+        2,
+        3
+      ]
+    },
+    {
+      "say": "Y el uno, ==el último==.",
+      "move": [
+        1
+      ]
+    },
+    {
+      "say": "¿Acertaste? Comenta y sígueme: ==un cruce nuevo cada día==.",
+      "overlays": [
+        {
+          "type": "text",
+          "text": "Orden: **2 y 3 → 1**",
+          "at": 0.05,
+          "y": 1060
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Con STOP o ceda el paso se cede siempre a los vehículos de la vía preferente, cualquiera que sea el lado por el que se aproximen",
+      "ref": "RGC, art. 56.5",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a56",
+      "checked": "2026-11-29"
+    },
+    {
+      "claim": "R-2: detenerse ante la línea de detención y ceder el paso a los vehículos de la vía a la que se aproxima",
+      "ref": "Catálogo de señales, RD 465/2025 (R-2)",
+      "url": "https://www.boe.es/boe/dias/2025/06/17/pdfs/BOE-A-2025-12199.pdf",
+      "checked": "2026-11-29"
+    }
+  ],
+  "kit": {
+    "title": "¿Qué coche pasa primero? 🛑 Cruce con STOP del test DGT, con trampa. Comenta el orden antes de ver la respuesta. Guárdalo para el examen.",
+    "hashtags": [
+      "testdgt",
+      "examenteorico",
+      "carnetdeconducir",
+      "permisob",
+      "autoescuela",
+      "dgt2026"
+    ],
+    "pinned_comment": "Orden: 2 y 3 a la vez → 1 ✅ Con STOP cedes a los de la vía preferente vengan por donde vengan (art. 56.5 RGC). ¿Caíste en la trampa? 😅",
+    "post_time": "jueves 19:30"
+  }
+}

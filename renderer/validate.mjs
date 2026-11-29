@@ -13,7 +13,7 @@ function validateStory(s, signs) {
   const p = [];
   if (!/^[a-z0-9-]+$/.test(s.id || '')) p.push('id must be lowercase-kebab-case');
   if (!Array.isArray(s.beats) || s.beats.length < 4) return [...p, 'beats: at least 4'];
-  const OV = ['multa', 'ley', 'meter', 'gauge', 'sign', 'emoji', 'stamp', 'text', 'pause', 'share', 'logro', 'notif', 'quiz', 'answer', 'streak'];
+  const OV = ['multa', 'ley', 'meter', 'gauge', 'sign', 'emoji', 'stamp', 'text', 'pause', 'share', 'logro', 'notif', 'quiz', 'answer', 'streak', 'countdown', 'glare'];
   s.beats.forEach((b, i) => {
     const at = `beat ${i + 1}`;
     if (!b.say || b.say.length < 3) p.push(`${at}: needs "say" (the voice line)`);
@@ -28,8 +28,9 @@ function validateStory(s, signs) {
   });
   const words = s.beats.reduce((n, b) => n + (b.say || '').split(/\s+/).length, 0);
   if (words < 40 || words > 200) p.push(`total ${words} words; aim for 80–170 (≈ 25–60 s of voice)`);
-  if (!s.cover?.text) p.push('cover.text is required (big hook on the profile grid)');
-  if (!s.beats.some(b => (b.overlays || []).some(o => o.type === 'pause' || o.type === 'share'))) p.push('add a "pause" (follow) or "share" overlay: that is where followers come from');
+  if (!s.cover?.text && s.scene !== 'cruce') p.push('cover.text is required (big hook on the profile grid)');
+  if (s.scene === 'cruce') { const ns = (s.cruce?.cars || []).map(c => c.n); s.beats.forEach((b, i) => (b.move || []).forEach(n => { if (!ns.includes(n)) p.push(`beat ${i + 1}: move ${n} is not a car`); })); Object.values(s.cruce?.signs || {}).forEach(c => { if (!signs[c]) p.push(`cruce: unknown sign ${c}`); }); }
+  if (s.scene !== 'cruce' && !s.beats.some(b => (b.overlays || []).some(o => o.type === 'pause' || o.type === 'share')))   // short junction quizzes end on «comenta» p.push('add a "pause" (follow) or "share" overlay: that is where followers come from');
   if (!Array.isArray(s.sources) || !s.sources.length) p.push('sources: list at least one official source (BOE/DGT)');
   if (!s.kit?.title) p.push('kit.title is required (TikTok description, also goes to the sheet)');
   if (!s.kit?.hashtags?.length) p.push('kit.hashtags is required');
