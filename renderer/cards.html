@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Marchas card slides</title>
+<style>
+/* Julia's channel template ("Teórico carnet B"): light grey card, Lexend titles,
+   Space Grotesk for numbers, labels and stamps. Keep it identical across posts. */
+@font-face { font-family: "Lexend"; src: url("fonts/Lexend.ttf") format("truetype"); font-weight: 100 900; }
+@font-face { font-family: "Grotesk"; src: url("fonts/SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; }
+:root { --bg: #F4F6F9; --ink: #1A2233; --muted: #6B7280; --orange: #F28A30; --green: #2E9E5B; --yellow: #FCE7A6; --pink: #FADCE3; --blue: #D9ECFB; --red: #E0394B; --line: #E3E6EC; --mint: #CDEFD9; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+.slide { position: absolute; inset: 0; display: none; background: var(--bg); color: var(--ink); font-family: "Lexend", sans-serif; overflow: hidden; }
+.slide.on { display: block; }
+.hdr { position: absolute; top: 70px; left: 70px; right: 70px; height: 92px; border-bottom: 3px solid var(--line); display: flex; justify-content: space-between; }
+.hdr .b { font-weight: 700; font-size: 32px; position: relative; }
+.hdr .b::after { content: ""; position: absolute; left: 0; top: 60px; width: 190px; height: 8px; border-radius: 4px; background: var(--orange); }
+.hdr .c { font-size: 28px; color: var(--muted); font-weight: 500; }
+.hdr .c::before { content: "●"; color: var(--green); margin-right: 12px; font-size: 22px; vertical-align: 3px; }
+.body { position: absolute; left: 70px; right: 70px; top: 200px; bottom: 230px; display: flex; flex-direction: column; align-items: stretch; }
+.label { font-family: "Grotesk"; font-weight: 600; font-size: 34px; letter-spacing: 12px; color: var(--muted); text-transform: uppercase; display: flex; align-items: center; gap: 22px; margin-top: 30px; }
+.label::before { content: ""; width: 40px; height: 22px; background: linear-gradient(90deg, var(--orange) 0 8px, transparent 8px 15px, var(--orange) 15px 23px, transparent 23px 30px, var(--orange) 30px 38px); clip-path: polygon(0 70%, 20% 70%, 20% 100%, 0 100%, 0 70%, 37% 40%, 57% 40%, 57% 100%, 37% 100%, 37% 40%, 75% 0, 95% 0, 95% 100%, 75% 100%, 75% 0); }
+.tag { align-self: center; margin-top: 40px; background: var(--pink); border: 4px solid var(--ink); border-radius: 18px; padding: 12px 30px; font-weight: 700; font-size: 32px; text-transform: uppercase; box-shadow: 0 7px 0 var(--ink); transform: rotate(-2deg); }
+.box { margin-top: 44px; background: var(--blue); border: 5px solid var(--ink); border-radius: 30px; box-shadow: 0 8px 0 var(--ink); padding: 44px 50px; display: flex; align-items: center; gap: 44px; }
+.box .n { font-family: "Grotesk"; font-weight: 700; font-size: 108px; line-height: 1; letter-spacing: -2px; }
+.box .x { font-family: "Grotesk"; font-weight: 700; font-size: 66px; line-height: 1.1; }
+.lines { margin-top: 56px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.line { font-weight: 600; font-size: 84px; line-height: 1.12; }
+.line.s { font-size: 64px; font-weight: 500; }
+.line.hl { background: var(--yellow); padding: 6px 28px; font-weight: 700; font-size: 96px; }
+.items { margin-top: 50px; display: flex; flex-direction: column; gap: 30px; }
+.it { display: flex; align-items: center; gap: 30px; background: #fff; border: 4px solid var(--ink); border-radius: 26px; box-shadow: 0 7px 0 var(--ink); padding: 26px 30px; font-size: 46px; font-weight: 500; line-height: 1.2; }
+.it b { font-weight: 700; }
+.it .small { display: block; font-size: 34px; color: var(--muted); margin-top: 4px; font-weight: 500; }
+.lead { flex: 0 0 auto; }
+.num { width: 88px; height: 88px; border-radius: 50%; border: 4px solid var(--ink); background: var(--yellow); display: flex; align-items: center; justify-content: center; font-family: "Grotesk"; font-weight: 700; font-size: 48px; }
+.num.x { background: var(--pink); color: var(--red); } .num.ok { background: var(--mint); color: var(--green); }
+.spd { width: 132px; height: 132px; border-radius: 50%; background: #fff; border: 15px solid var(--red); display: flex; align-items: center; justify-content: center; font-family: "Grotesk"; font-weight: 700; font-size: 54px; }
+.spd.min { background: #2B66D9; border-color: #2B66D9; color: #fff; box-shadow: inset 0 0 0 5px #fff; }
+.spd.t { font-size: 40px; }
+.sign { width: 132px; height: 132px; object-fit: contain; }
+.sign, .big img { mix-blend-mode: multiply; }   /* no white square around official sign images */
+.emo { width: 110px; text-align: center; font-size: 76px; }
+.big { margin: 60px auto 0; width: 420px; height: 420px; display: flex; align-items: center; justify-content: center; font-size: 300px; }
+.big img { width: 400px; height: 400px; object-fit: contain; }
+mark { background: var(--yellow); color: inherit; padding: 0 8px; border-radius: 6px; }
+.stamp { position: absolute; font-family: "Grotesk"; font-weight: 700; font-size: 84px; color: var(--red); background: rgba(255,255,255,.92); border: 7px solid var(--red); border-radius: 20px; padding: 6px 34px; text-transform: uppercase; white-space: nowrap; }
+.quiz { margin-top: 46px; display: flex; flex-direction: column; gap: 30px; }
+.quiz .q { background: #fff; border: 4px solid var(--ink); border-radius: 26px; box-shadow: 0 7px 0 var(--ink); padding: 28px 32px; font-size: 46px; font-weight: 600; line-height: 1.2; display: flex; gap: 26px; align-items: flex-start; }
+.quiz .q .num { flex: 0 0 88px; }
+.quiz .q .ln { display: block; margin-top: 18px; height: 6px; border-bottom: 5px dotted #B8BEC9; width: 60%; }
+.foot { position: absolute; left: 0; right: 0; bottom: 330px; text-align: center; color: var(--red); font-weight: 700; font-size: 44px; }
+.page { position: absolute; right: 70px; bottom: 120px; font-family: "Grotesk"; font-weight: 600; font-size: 34px; color: var(--muted); }
+.swipe { position: absolute; right: 70px; bottom: 260px; font-weight: 700; font-size: 40px; color: var(--orange); }
+.handle { position: absolute; left: 70px; bottom: 120px; font-size: 30px; font-weight: 600; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="deck"></div>
+<script>
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/==(.+?)==/g, '<mark>$1</mark>');
+function lead(it) {
+  if (it.speed != null) return `<div class="lead spd${it.min ? ' min' : ''}${String(it.speed).length > 3 ? ' t' : ''}">${esc(it.speed)}</div>`;
+  if (it.sign) return `<img class="lead sign" src="signs/es/${esc(it.sign)}.png">`;
+  if (it.emoji) return `<div class="lead emo">${esc(it.emoji)}</div>`;
+  if (it.n != null || it.mark) { const m = it.mark === 'x' ? '✕' : it.mark === 'ok' ? '✓' : it.n; return `<div class="lead num${it.mark === 'x' ? ' x' : it.mark === 'ok' ? ' ok' : ''}">${esc(m)}</div>`; }
+  return '';
+}
+function build(spec, brand) {
+  const deck = document.getElementById('deck'), n = spec.slides.length;
+  spec.slides.forEach((s, i) => {
+    const el = document.createElement('div'); el.className = 'slide';
+    let h = `<div class="hdr"><div class="b">${esc(brand.headerLeft)}</div><div class="c">${esc(brand.headerRight)}</div></div><div class="body">`;
+    if (s.label) h += `<div class="label">${esc(s.label)}</div>`;
+    if (s.tag) h += `<div class="tag">${esc(s.tag)}</div>`;
+    if (s.box) h += `<div class="box">${s.box.num ? `<div class="n">${esc(s.box.num)}</div>` : ''}<div class="x">${md(s.box.text)}</div></div>`;
+    if (s.lines) h += `<div class="lines">${s.lines.map(l => { const o = typeof l === 'string' ? { text: l } : l; return `<div class="line${o.hl ? ' hl' : ''}${o.size ? ' ' + o.size : ''}">${md(o.text)}</div>`; }).join('')}</div>`;
+    if (s.items) h += `<div class="items">${s.items.map(it => `<div class="it">${lead(it)}<div>${md(it.text)}${it.small ? `<span class="small">${md(it.small)}</span>` : ''}</div></div>`).join('')}</div>`;
+    if (s.quiz) h += `<div class="quiz">${s.quiz.map((q, k) => `<div class="q"><div class="num">${k + 1}</div><div style="flex:1">${md(q.q)}<span class="ln"></span></div></div>`).join('')}</div>`;
+    if (s.icon) h += `<div class="big">${/^sign:/.test(s.icon) ? `<img src="signs/es/${esc(s.icon.slice(5))}.png">` : esc(s.icon)}</div>`;
+    h += `</div>`;
+    if (s.stamp) h += `<div class="stamp" style="left:${s.stamp.x ?? 520}px; top:${s.stamp.y ?? 1300}px; transform:rotate(${s.stamp.rot ?? 8}deg)">${esc(s.stamp.text)}</div>`;
+    if (s.foot) h += `<div class="foot">${md(s.foot)}</div>`;
+    if (i === 0 && n > 1 && !s.foot) h += `<div class="swipe">Desliza →</div>`;
+    h += `<div class="handle">@${esc(brand.handle)}</div><div class="page">${i + 1}/${n}</div>`;
+    el.innerHTML = h; deck.append(el);
+  });
+}
+async function setup(spec, brand) {
+  build(spec, brand);
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+  const broken = [...document.images].filter(im => !im.naturalWidth).map(im => im.getAttribute('src'));
+  if (broken.length) throw new Error('Missing images: ' + broken.join(', '));
+  [...document.querySelectorAll('.slide')].forEach(sl => { sl.classList.add('on'); const b = sl.querySelector('.body'); let k = 1;
+    while (b.scrollHeight > b.clientHeight + 2 && k > .6) { k -= .04; b.querySelectorAll('.it, .q, .lines, .box').forEach(e => { e.style.zoom = k; }); }
+    sl.classList.remove('on'); });
+  return { count: spec.slides.length };
+}
+function show(i) { document.querySelectorAll('.slide').forEach((s, k) => s.classList.toggle('on', k === i)); }
+window.setup = setup; window.show = show;
+</script>
+</body>
+</html>

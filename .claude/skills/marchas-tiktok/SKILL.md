@@ -46,6 +46,9 @@ The request can be free text. Map it to one of these:
 8. **Log it.** Append a row to `content/catalog.csv` with `status=draft` and empty views, and bump the series number.
 9. **Report.** For each video, give the hook, the correct answer, the sources checked, the Drive link and the path to `out/<id>/`. Say plainly if anything was dropped and why.
 
+## Visual rule
+Use Julia's existing templates exactly (light card «Teórico carnet B» look, Lexend, Space Grotesk numbers and stamps). Never change fonts or styles on your own; propose changes first.
+
 ## Copy rules (Spanish, España)
 
 - Tú form, short sentences, ≤ 12 words per line on screen, ≤ 3 lines in the hook.

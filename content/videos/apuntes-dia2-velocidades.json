@@ -1,62 +1,60 @@
 {
   "id": "apuntes-dia2-velocidades",
-  "title": "Apuntes · Día 2/7: velocidades (carrusel)",
+  "title": "Día 2/7 · Velocidades (carrusel)",
   "format": "carrusel",
   "slides": [
     {
-      "kicker": "mis apuntes del",
-      "title": "TEÓRICO",
-      "sub": "Día 2/7: ((velocidades))",
+      "label": "Apuntes · Día 2/7",
+      "lines": [
+        {
+          "text": "Todos los límites"
+        },
+        {
+          "text": "de velocidad",
+          "hl": true
+        },
+        {
+          "text": "en una sola chuleta",
+          "size": "s"
+        }
+      ],
       "items": [
         {
-          "check": true,
+          "mark": "ok",
           "text": "Día 1: señales"
         },
         {
-          "check": false,
-          "text": "==Día 2: velocidades=="
+          "n": 2,
+          "text": "**Día 2: velocidades**"
         },
         {
-          "check": false,
+          "n": 3,
           "text": "Día 3: prioridad y adelantar"
-        },
-        {
-          "check": false,
-          "text": "Día 4: alcohol y puntos"
         }
       ],
-      "note": {
-        "head": "¡GUÁRDALO!",
-        "text": "Todos los límites en una sola chuleta",
-        "x": 330,
-        "y": 1330
+      "stamp": {
+        "text": "GUÁRDALO",
+        "x": 560,
+        "y": 1330,
+        "rot": 8
       },
-      "doodles": [
-        {
-          "sign": "R-301",
-          "x": 820,
-          "y": 300,
-          "size": 170,
-          "rot": 8
-        }
-      ]
+      "foot": "Desliza 👉"
     },
     {
-      "kicker": "vías urbanas",
-      "title": "En ciudad",
+      "label": "Día 2/7 · En ciudad",
       "items": [
         {
           "speed": 20,
-          "text": "Calle de ==plataforma única==",
+          "text": "Calle de **plataforma única**",
           "small": "calzada y acera al mismo nivel"
         },
         {
           "speed": 30,
-          "text": "==Un carril== por sentido"
+          "text": "**Un carril** por sentido"
         },
         {
           "speed": 50,
-          "text": "==Dos o más== carriles por sentido",
+          "text": "**Dos o más** carriles por sentido",
           "small": "el carril bus no cuenta"
         },
         {
@@ -65,19 +63,19 @@
         },
         {
           "speed": 80,
-          "text": "Autopista o autovía ++dentro de poblado++"
+          "text": "Autopista o autovía **dentro de poblado**"
         }
       ],
-      "note": {
-        "text": "El ayuntamiento puede ((cambiarlos)) con una señal 👀",
-        "x": 360,
-        "y": 1590,
-        "rot": 3
-      }
+      "foot": "El ayuntamiento puede cambiarlos con una señal"
     },
     {
-      "kicker": "fuera de poblado",
-      "title": "Coches y motos",
+      "label": "Día 2/7 · Coches y motos",
+      "lines": [
+        {
+          "text": "fuera de poblado",
+          "size": "s"
+        }
+      ],
       "items": [
         {
           "speed": 120,
@@ -89,43 +87,41 @@
         },
         {
           "speed": 100,
-          "text": "Convencional con ==separación física==",
+          "text": "Convencional con **separación física**",
           "small": "solo si lo fija el titular de la vía"
         }
       ],
-      "note": {
-        "head": "Ojo",
-        "text": "Igual para autocaravanas de hasta 3.500 kg y pick-up",
-        "x": 330,
-        "y": 1300
-      }
+      "foot": "Igual para autocaravanas de hasta 3.500 kg y pick-up"
     },
     {
-      "kicker": "fuera de poblado",
-      "title": "Furgos, camiones y buses",
-      "title_size": 120,
+      "label": "Día 2/7 · Camiones y buses",
+      "lines": [
+        {
+          "text": "fuera de poblado",
+          "size": "s"
+        }
+      ],
       "items": [
         {
           "speed": 90,
-          "text": "Camiones, furgonetas o con remolque: ==autovía=="
+          "text": "Camiones, furgonetas o con remolque: **autovía**"
         },
         {
           "speed": 80,
-          "text": "Los mismos: ==convencional=="
+          "text": "Los mismos: **convencional**"
         },
         {
           "speed": 100,
-          "text": "Autobús: ++autovía++"
+          "text": "Autobús: **autovía**"
         },
         {
           "speed": 90,
-          "text": "Autobús: ++convencional++"
+          "text": "Autobús: **convencional**"
         }
       ]
     },
     {
-      "kicker": "los que más se olvidan",
-      "title": "Casos ((raros))",
+      "label": "Día 2/7 · Casos raros",
       "items": [
         {
           "speed": 45,
@@ -134,7 +130,7 @@
         },
         {
           "speed": 30,
-          "text": "Vía ==sin asfaltar=="
+          "text": "Vía **sin asfaltar**"
         },
         {
           "speed": "−10",
@@ -142,13 +138,12 @@
         },
         {
           "speed": 80,
-          "text": "Autobús con gente ==de pie== o sin cinturones"
+          "text": "Autobús con gente **de pie** o sin cinturones"
         }
       ]
     },
     {
-      "kicker": "y por abajo…",
-      "title": "Mínimas",
+      "label": "Día 2/7 · Mínimas",
       "items": [
         {
           "speed": 60,
@@ -159,21 +154,20 @@
         {
           "speed": "½",
           "min": true,
-          "text": "Resto de vías: ==la mitad== del límite genérico"
+          "text": "Resto de vías: **la mitad** del límite genérico"
         }
       ],
-      "note": {
-        "head": "Truco",
-        "text": "Ir lentísimo también se multa: 200 €",
-        "x": 330,
-        "y": 1250,
-        "rot": -4
-      }
+      "stamp": {
+        "text": "200 €",
+        "x": 600,
+        "y": 1240,
+        "rot": -7
+      },
+      "foot": "Ir lentísimo también se multa"
     },
     {
-      "kicker": "a ver si te lo sabes",
-      "title": "Mini test",
-      "sub": "respuestas en el ==comentario fijado== 👇",
+      "label": "Día 2/7",
+      "tag": "Mini test",
       "quiz": [
         {
           "q": "Calle de un carril por sentido, sin señales. ¿Límite?"
@@ -184,32 +178,35 @@
         {
           "q": "Ciclomotor por carretera. ¿Máximo?"
         }
-      ]
+      ],
+      "foot": "Respuestas en el comentario fijado 👇"
     },
     {
-      "kicker": "mañana…",
-      "title": "Día 3/7",
-      "sub": "((prioridad)) y adelantamientos",
+      "label": "Mañana · Día 3/7",
+      "lines": [
+        {
+          "text": "Prioridad"
+        },
+        {
+          "text": "y adelantamientos",
+          "hl": true
+        }
+      ],
       "items": [
         {
-          "check": true,
+          "mark": "ok",
           "text": "Día 1: señales"
         },
         {
-          "check": true,
+          "mark": "ok",
           "text": "Día 2: velocidades"
         },
         {
-          "check": false,
-          "text": "==Día 3: prioridad y adelantar=="
+          "n": 3,
+          "text": "**Día 3: prioridad y adelantar**"
         }
       ],
-      "note": {
-        "head": "Síguenos",
-        "text": "para aprobar el teórico lo antes posible y gratis ‼️",
-        "x": 330,
-        "y": 1250
-      }
+      "foot": "Síguenos para aprobar el teórico lo antes posible y gratis ‼️"
     }
   ],
   "sources": [

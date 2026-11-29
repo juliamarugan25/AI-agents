@@ -7,6 +7,7 @@
  * Every time the pipeline creates a video, it POSTs the MP4 (plus cover and kit) here:
  *   - the MP4 is saved in the folder "Marchas · Vídeos TikTok" (all videos together),
  *   - the cover and publishing kit go in its subfolder "Portadas y kits",
+ *   - carousels (photo posts): each photo goes in a subfolder named after the post, and the sheet links to it,
  *   - the sheet gets a row. Columns are matched by their header (any order, extra columns are left alone):
  *       Tiktok Video | Link (MP4 in Drive) | Title (TikTok description) | Hashtags | Comentario fijado | Publicar
  * Re-rendering a video replaces its files and updates its row instead of duplicating it.
@@ -46,15 +47,18 @@ function doPost(e) {
     const folder = getFolder_(props);
     const extras = child_(folder, EXTRAS_NAME);
     const urls = {};
+    // carousels: every photo in its own subfolder (named after the post), linked from the sheet
+    const slideFolder = body.files.some(function (f) { return f.role === 'slide'; }) ? child_(folder, body.title) : null;
+    if (slideFolder) { try { slideFolder.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (err) {} urls.slides = slideFolder.getUrl(); }
     body.files.forEach(function (f) {
-      const target = f.role === 'video' ? folder : extras;
+      const target = f.role === 'video' ? folder : f.role === 'slide' ? slideFolder : extras;
       const old = target.getFilesByName(f.name);
       while (old.hasNext()) old.next().setTrashed(true);
       const file = target.createFile(Utilities.newBlob(Utilities.base64Decode(f.base64), f.mimeType, f.name));
       try { file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (err) { /* domain policy may forbid it */ }
       urls[f.role] = file.getUrl();
     });
-    const link = urls.video || folder.getUrl();
+    const link = urls.video || urls.slides || folder.getUrl();
     upsertRow_(body.id, { name: body.title, link: link, caption: body.caption || '', hashtags: body.hashtags || '', pinned: body.pinned || '', post_time: body.post_time || '' });
     return json_({ ok: true, link: link, folder: folder.getUrl() });
   } catch (err) {

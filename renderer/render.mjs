@@ -133,7 +133,8 @@ async function renderOne(browser, file) {
 async function renderCarousel(browser, spec, dir) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   page.on('pageerror', e => console.error('  page error:', e.message));
-  await page.goto(pathToFileURL(join(HERE, 'slides.html')).href);
+  // default = Julia's card template; 'libreta' = notebook look (only if she asks for it)
+  await page.goto(pathToFileURL(join(HERE, spec.theme === 'libreta' ? 'slides.html' : 'cards.html')).href);
   const { count } = await page.evaluate(([s, b]) => window.setup(s, b), [spec, brand]);
   const sdir = join(dir, 'slides'); rmSync(sdir, { recursive: true, force: true }); mkdirSync(sdir, { recursive: true });
   const pngs = [];
@@ -146,8 +147,9 @@ async function renderCarousel(browser, spec, dir) {
   await run('ffmpeg', ['-y', '-loglevel', 'error', ...pngs.flatMap(p => ['-i', p]), '-filter_complex',
     `${pngs.map((_, i) => `[${i}]scale=300:533[s${i}]`).join(';')};${pngs.map((_, i) => `[s${i}]`).join('')}hstack=inputs=${pngs.length}`, '-q:v', '3', join(dir, 'contact.jpg')]);
   const per = spec.slide_seconds ?? 3.5, xf = 0.35, total = per * count - xf * (count - 1);
-  writeFileSync(join(dir, 'kit.md'), kit(spec, total) + `\n## Carrusel (modo foto)\nSube en este orden las ${count} imágenes de la carpeta slides/. Si prefieres vídeo, usa ${spec.id}.mp4.\n`);
-  if (PREVIEW) { console.log(`  ${spec.id}: carousel preview (${count} slides) → ${join(dir, 'contact.jpg')}`); return; }
+  writeFileSync(join(dir, 'kit.md'), kit(spec, total) + `\n## Carrusel (modo foto)\nSube en este orden las ${count} imágenes (modo foto de TikTok): ${spec.id}-01.png … ${spec.id}-${String(count).padStart(2, '0')}.png.\n`);
+  // Julia wants the separate photos, not a video: the slideshow MP4 is only made if the spec asks for it
+  if (PREVIEW || !spec.slideshow) { console.log(`  ${spec.id}: ${count} slides → ${sdir}`); return; }
   // slideshow: slide-left transitions + a soft whoosh on each change
   const audio = join(dir, 'sfx.wav');
   writeFileSync(audio, synthSfx(Array.from({ length: count - 1 }, (_, i) => ({ t: (i + 1) * (per - xf), kind: 'whoosh' })), total));

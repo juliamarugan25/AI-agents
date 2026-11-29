@@ -21,7 +21,12 @@ Julia's favourite references: @CariosityLab ("inmunidad diplomática" for hazard
 - Script tone: colloquial Spain Spanish, "tú", ironic and never insulting. Write numbers the way they're said ("a ciento veinte", "doscientos euros") so the voice reads them naturally.
 - Good topics: everyday conflicts on the road that viewers can tag a friend in (left-lane hogging, slow drivers, merging, roundabout lanes, indicators, distance, double parking…). Don't remake those creators' exact topics or jokes.
 
-## carrusel «apuntes» (photo carousel, notebook style): the top format on the account
+## carrusel (photo carousel), ALWAYS in Julia's card template
+**Rule from Julia (2026-11-29): "hazlo exactamente igual".** Carousels use `renderer/cards.html`, the same look as her posts: light grey card, «Teórico carnet B» header with orange underline and green dot, letter-spaced orange-bar labels («F A L L O  T O N T O  2/5»), light-blue `box` with «#N», Lexend titles with a yellow `hl` line, white bordered item cards, red stamps in Space Grotesk, red footer text. Don't invent new fonts or styles. Deliver **separate photos** (PNG per slide), not a slideshow video (only if a spec sets `"slideshow": true`).
+Slide fields: `label`, `tag` (pink pill), `box {num, text}`, `lines` (like hook lines: `{text, hl, size: "s"}`), `items` (`{speed|sign|emoji|n|mark, text, small}`), `quiz [{q}]`, `icon` (`sign:R-308` or emoji, big), `stamp {text, x, y, rot}`, `foot` (red line). Examples: `content/videos/fallo-tonto-2-parar-estacionar.json`, `content/videos/apuntes-dia2-velocidades.json`.
+The notebook look (`"theme": "libreta"`, `renderer/slides.html`) exists but is only used if Julia asks for it.
+
+### Older notes on the notebook carousel
 Lined notebook paper, handwriting (Caveat), highlighter, red circles, sticky notes, official sign images. Output: one PNG per slide in `out/<id>/slides/` (upload them in TikTok photo mode, in order) and an MP4 slideshow as an alternative. Example: `content/videos/apuntes-dia2-velocidades.json`.
 - Series «Día N/7» follows the plan from the pinned video: 1 señales · 2 velocidades · 3 prioridad y adelantar · 4 alcohol y puntos · 5 seguridad · 6 normas 2026 · 7 tests y repaso. The cover slide shows the checklist with the previous days ticked; the last slide announces the next day.
 - 6–9 slides: cover → 4–6 content slides (one idea each, ≤ 6 items) → mini test (answers ONLY in the pinned comment, to drive comments) → next episode + «Síguenos para aprobar el teórico lo antes posible y gratis» (Julia's bio).
