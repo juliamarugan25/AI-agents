@@ -32,7 +32,8 @@ function titleOf(spec) {
 let failed = 0;
 for (const id of ids) {
   const dir = join(OUT, id), mp4 = join(dir, `${id}.mp4`);
-  if (!existsSync(mp4)) { console.error(`✗ ${id}: ${mp4} not found (render it first)`); failed++; continue; }
+  const isCarousel = existsSync(join(dir, 'slides'));   // carousels are photos only, no MP4
+  if (!existsSync(mp4) && !isCarousel) { console.error(`✗ ${id}: ${mp4} not found (render it first)`); failed++; continue; }
   const spec = JSON.parse(readFileSync(join('content/videos', `${id}.json`), 'utf8'));
   const files = [
     { role: 'video', name: `${id}.mp4`, mimeType: 'video/mp4', path: mp4 },
