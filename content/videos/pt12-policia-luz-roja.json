@@ -1,0 +1,99 @@
+{
+  "id": "pt12-policia-luz-roja",
+  "title": "Pregunta trampa #12 · Policía detrás con luz roja",
+  "format": "pregunta-trampa",
+  "theme": "light",
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3,
+      "tag": "Pregunta trampa #12 · DGT",
+      "lines": [
+        {
+          "text": "¿La aciertas"
+        },
+        {
+          "text": "a la primera?",
+          "hl": true
+        },
+        {
+          "text": "policía detrás con luz roja",
+          "size": "s"
+        }
+      ],
+      "icon": "agente",
+      "stamp": "¿TE BAJAS?",
+      "footer": "Ojo: tiene trampa"
+    },
+    {
+      "type": "question",
+      "duration": 9,
+      "countdown": 5,
+      "text": "Un coche de **policía** se pone detrás y enciende una **luz roja intermitente** hacia delante. ¿Qué haces?",
+      "icon": "agente",
+      "options": [
+        "Paro a la derecha, delante de él, y me quedo dentro",
+        "Paro y me bajo con la documentación",
+        "Me aparto y sigo circulando"
+      ]
+    },
+    {
+      "type": "reveal",
+      "duration": 7,
+      "correct": 0,
+      "verdict": "¡Te quedas dentro!",
+      "explain": "Paras con precaución **a la derecha, delante del coche policial**, donde no molestes, y **permaneces en el interior**.",
+      "source": "Art. 69 Reglamento General de Circulación"
+    },
+    {
+      "type": "explain",
+      "duration": 8,
+      "tag": "La trampa",
+      "title": "Lo que ==no== debes hacer",
+      "items": [
+        {
+          "text": "**Bajarte del coche** por tu cuenta",
+          "mark": "x"
+        },
+        {
+          "text": "**Parar detrás** del coche policial",
+          "mark": "x"
+        },
+        {
+          "text": "Seguir las **instrucciones del agente** (megafonía…)",
+          "mark": "ok"
+        }
+      ],
+      "source": "Art. 69 RGC"
+    },
+    {
+      "type": "cta",
+      "duration": 4,
+      "text": "1 pregunta trampa al día y ==apruebas a la primera==",
+      "next": "Mañana: **Pregunta trampa #13**"
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Si un vehículo de policía se sitúa detrás y activa una luz roja intermitente o destellante hacia delante, hay que detenerse con precaución en el lado derecho, delante del vehículo policial, donde no genere riesgos, y permanecer en el interior, siguiendo las instrucciones del agente",
+      "ref": "RGC (RD 1428/2003), art. 69, párrafo 2 (redacción RD 465/2025)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a69",
+      "checked": "2026-11-29"
+    }
+  ],
+  "kit": {
+    "title": "¿La aciertas a la primera? 🚓 Policía detrás con luz roja: ¿qué haces? Comenta A, B o C 👇",
+    "hashtags": [
+      "carnetdeconducir",
+      "teoricoalaprimera",
+      "examenteorico",
+      "testteorico",
+      "carnet",
+      "autoescuela",
+      "dgt",
+      "preguntatrampa"
+    ],
+    "pinned_comment": "La respuesta es la A ✅ Paras a la derecha, delante del coche policial, y te quedas dentro (art. 69 RGC). Sígueme: mañana la #13 🚗",
+    "post_time": "martes 19:30"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "reto-3-preguntas-2",
+  "title": "3 preguntas, 3 segundos #2",
+  "format": "reto",
+  "theme": "light",
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 3,
+      "tag": "Reto rápido · DGT",
+      "lines": [
+        {
+          "text": "3 preguntas"
+        },
+        {
+          "text": "3 segundos",
+          "hl": true
+        },
+        {
+          "text": "¿cuántas sacas?",
+          "size": "s"
+        }
+      ],
+      "icon": "reloj",
+      "stamp": "¡YA!",
+      "footer": "Sin pausar, ¿eh?"
+    },
+    {
+      "type": "question",
+      "duration": 5,
+      "countdown": 3,
+      "tag": "1/3",
+      "text": "Calle de **un carril por sentido**, sin señales. ¿Límite?",
+      "options": [
+        "30 km/h",
+        "40 km/h",
+        "50 km/h"
+      ],
+      "prompt": ""
+    },
+    {
+      "type": "reveal",
+      "duration": 4,
+      "correct": 0,
+      "explain": "Vías urbanas de **un carril por sentido**: 30 km/h.",
+      "source": "Art. 50 RGC"
+    },
+    {
+      "type": "question",
+      "duration": 5,
+      "countdown": 3,
+      "tag": "2/3",
+      "text": "Paras 1 minuto, pero **te bajas del coche**. ¿Es parada?",
+      "options": [
+        "Sí, es menos de 2 minutos",
+        "No, ya es estacionamiento"
+      ],
+      "prompt": ""
+    },
+    {
+      "type": "reveal",
+      "duration": 4,
+      "correct": 1,
+      "explain": "La parada exige que el conductor **no abandone el vehículo**.",
+      "source": "Ley de Tráfico, anexo I"
+    },
+    {
+      "type": "question",
+      "duration": 5,
+      "countdown": 3,
+      "tag": "3/3",
+      "text": "¿Puedes adelantar a una **moto** en un cruce?",
+      "options": [
+        "Nunca en un cruce",
+        "Sí, a dos ruedas se permite",
+        "Solo con semáforo en verde"
+      ],
+      "prompt": ""
+    },
+    {
+      "type": "reveal",
+      "duration": 4,
+      "correct": 1,
+      "explain": "En las intersecciones se permite adelantar a **vehículos de dos ruedas**.",
+      "source": "Art. 87.1.c RGC"
+    },
+    {
+      "type": "explain",
+      "duration": 5,
+      "title": "¿Cuántas ==sacaste==?",
+      "numbered": false,
+      "items": [
+        {
+          "text": "**3/3** → estás listo 🔥",
+          "mark": "ok"
+        },
+        {
+          "text": "**2/3** → casi, casi"
+        },
+        {
+          "text": "**0–1** → guarda el vídeo y repite 😅",
+          "mark": "x"
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "duration": 4,
+      "text": "Sígueme: cada día ==una pregunta más==",
+      "next": "Comenta tu nota: **3/3, 2/3…**"
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Límite genérico de 30 km/h en vías urbanas de un único carril por sentido",
+      "ref": "RGC, art. 50.1.b",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50",
+      "checked": "2026-11-29"
+    },
+    {
+      "claim": "Parada: menos de dos minutos sin que el conductor pueda abandonar el vehículo",
+      "ref": "RDL 6/2015, anexo I, def. 81",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "checked": "2026-11-29"
+    },
+    {
+      "claim": "Excepción a la prohibición de adelantar en intersecciones: adelantamiento a vehículos de dos ruedas",
+      "ref": "RGC, art. 87.1.c.4º",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a87",
+      "checked": "2026-11-29"
+    }
+  ],
+  "kit": {
+    "title": "3 preguntas, 3 segundos ⏱️ ¿Cuántas sacas sin pausar? Comenta tu nota 👇",
+    "hashtags": [
+      "carnetdeconducir",
+      "teoricoalaprimera",
+      "examenteorico",
+      "testteorico",
+      "carnet",
+      "autoescuela",
+      "dgt",
+      "reto"
+    ],
+    "pinned_comment": "Respuestas: 1) 30 km/h · 2) No, es estacionamiento · 3) Sí, a dos ruedas se permite. ¿3/3? 🔥",
+    "post_time": "jueves 20:00"
+  }
+}

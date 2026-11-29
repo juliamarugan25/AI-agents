@@ -1,0 +1,250 @@
+{
+  "id": "apuntes-dia3-prioridad-libreta",
+  "title": "Día 3/7 · Prioridad y adelantamientos (carrusel libreta)",
+  "format": "carrusel",
+  "theme": "libreta",
+  "slides": [
+    {
+      "kicker": "mis apuntes del",
+      "title": "TEÓRICO",
+      "sub": "Día 3/7: ((prioridad))",
+      "items": [
+        {
+          "check": true,
+          "text": "Día 1: señales"
+        },
+        {
+          "check": true,
+          "text": "Día 2: velocidades"
+        },
+        {
+          "check": false,
+          "text": "==Día 3: prioridad y adelantar=="
+        },
+        {
+          "check": false,
+          "text": "Día 4: alcohol y puntos"
+        }
+      ],
+      "note": {
+        "head": "¡GUÁRDALO!",
+        "text": "Quién pasa primero, en una sola chuleta",
+        "x": 330,
+        "y": 1330
+      },
+      "doodles": [
+        {
+          "sign": "R-1",
+          "x": 830,
+          "y": 300,
+          "size": 170,
+          "rot": 8
+        }
+      ]
+    },
+    {
+      "kicker": "si dos señales se contradicen…",
+      "title": "¿Quién manda?",
+      "items": [
+        {
+          "n": 1,
+          "text": "El ==agente=="
+        },
+        {
+          "n": 2,
+          "text": "Señales de obras",
+          "small": "conos, balizas, desvíos"
+        },
+        {
+          "n": 3,
+          "text": "Semáforos"
+        },
+        {
+          "n": 4,
+          "text": "Señales verticales"
+        },
+        {
+          "n": 5,
+          "text": "Marcas viales",
+          "small": "las pintadas en el suelo"
+        }
+      ],
+      "note": {
+        "text": "Mismo tipo de señal → gana la ((más restrictiva))",
+        "x": 360,
+        "y": 1600,
+        "rot": 2
+      }
+    },
+    {
+      "kicker": "cruce sin señales",
+      "title": "La derecha",
+      "sub": "cedes el paso a quien viene ++por tu derecha++",
+      "items": [
+        {
+          "emoji": "➡️",
+          "text": "Si no hay ninguna señal, ==pasa primero el de la derecha=="
+        }
+      ],
+      "note": {
+        "head": "Ojo",
+        "text": "Tiene excepciones 👉",
+        "x": 330,
+        "y": 1250
+      }
+    },
+    {
+      "kicker": "excepciones",
+      "title": "Pasa primero…",
+      "items": [
+        {
+          "emoji": "🛣️",
+          "text": "El que va por vía ==asfaltada==",
+          "small": "frente al que sale de un camino de tierra"
+        },
+        {
+          "emoji": "🚋",
+          "text": "Los que van ==por raíles==",
+          "small": "tranvía, tren"
+        },
+        {
+          "sign": "P-4",
+          "text": "El que está ==dentro de la glorieta==",
+          "small": "antes que el que quiere entrar"
+        },
+        {
+          "sign": "S-1a",
+          "text": "El que va ==por la autovía==",
+          "small": "antes que el que se incorpora"
+        }
+      ]
+    },
+    {
+      "kicker": "adelantar",
+      "title": "Por la izquierda",
+      "sub": "siempre… ((salvo)):",
+      "items": [
+        {
+          "emoji": "⬅️",
+          "text": "El de delante va a ==girar a la izquierda== o parar a ese lado",
+          "small": "si hay sitio y con máxima precaución"
+        },
+        {
+          "emoji": "🚋",
+          "text": "Tranvías por el centro"
+        },
+        {
+          "emoji": "🏙️",
+          "text": "En ciudad con ==2 o más carriles== por sentido",
+          "small": "si es seguro"
+        }
+      ]
+    },
+    {
+      "kicker": "prohibido adelantar",
+      "title": "Nunca en…",
+      "items": [
+        {
+          "emoji": "🌀",
+          "text": "Curvas y cambios de rasante ==sin visibilidad=="
+        },
+        {
+          "emoji": "🚶",
+          "text": "Pasos de peatones, cruces con ==carril bici== y pasos a nivel",
+          "small": "y en sus proximidades"
+        },
+        {
+          "emoji": "✖️",
+          "text": "Intersecciones",
+          "small": "salvo glorietas, adelantar a dos ruedas y otros casos"
+        },
+        {
+          "emoji": "🚇",
+          "text": "Túneles con ==un solo carril== por sentido"
+        }
+      ]
+    },
+    {
+      "kicker": "a ver si te lo sabes",
+      "title": "Mini test",
+      "sub": "respuestas en el ==comentario fijado== 👇",
+      "quiz": [
+        {
+          "q": "Cruce sin señales: viene un coche por tu derecha. ¿Quién pasa?"
+        },
+        {
+          "q": "El agente te dice que pases y el semáforo está en rojo. ¿Pasas?"
+        },
+        {
+          "q": "¿Puedes adelantar a una moto en un cruce?"
+        }
+      ]
+    },
+    {
+      "kicker": "mañana…",
+      "title": "Día 4/7",
+      "sub": "((alcohol)) y puntos",
+      "items": [
+        {
+          "check": true,
+          "text": "Día 2: velocidades"
+        },
+        {
+          "check": true,
+          "text": "Día 3: prioridad y adelantar"
+        },
+        {
+          "check": false,
+          "text": "==Día 4: alcohol y puntos=="
+        }
+      ],
+      "note": {
+        "head": "Síguenos",
+        "text": "para aprobar el teórico lo antes posible y gratis ‼️",
+        "x": 330,
+        "y": 1250
+      }
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Orden de preferencia: agentes > señalización circunstancial y balizamiento > semáforos > señales verticales > marcas viales; mismo tipo → la más restrictiva",
+      "ref": "RGC, art. 133 (redacción RD 465/2025)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a133",
+      "checked": "2026-11-29"
+    },
+    {
+      "claim": "Intersección sin señalizar: ceder a los que vienen por la derecha; excepciones: vía pavimentada, raíles, dentro de la glorieta, autopista/autovía",
+      "ref": "RGC, art. 57.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a57",
+      "checked": "2026-11-29"
+    },
+    {
+      "claim": "Adelantar por la izquierda; por la derecha si el de delante gira o para a la izquierda, tranvías por el centro, y en poblado con 2+ carriles por sentido si es seguro",
+      "ref": "RGC, art. 82",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a82",
+      "checked": "2026-11-29"
+    },
+    {
+      "claim": "Prohibido adelantar en curvas y cambios de rasante sin visibilidad; pasos de peatones, cruces con vías ciclistas y pasos a nivel; intersecciones (salvo glorietas, por la derecha según 82.2, calzada con prioridad señalizada, vehículos de dos ruedas); túneles de un carril por sentido",
+      "ref": "RGC, art. 87.1 (letra b desde 01/10/2026, RD 518/2026)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a87",
+      "checked": "2026-11-29"
+    }
+  ],
+  "kit": {
+    "title": "Día 3/7 del teórico 📒 Prioridad y adelantamientos en una chuleta. Guárdalo y haz el mini test 👇",
+    "hashtags": [
+      "carnetdeconducir",
+      "teoricoalaprimera",
+      "examenteorico",
+      "testteorico",
+      "carnet",
+      "autoescuela",
+      "apuntes",
+      "prioridad"
+    ],
+    "pinned_comment": "Respuestas: 1) Él, viene por tu derecha · 2) Sí: el agente manda más que el semáforo · 3) Sí: en un cruce se puede adelantar a vehículos de dos ruedas. ¿Cuántas? 🔥 Mañana, Día 4: alcohol y puntos",
+    "post_time": "lunes 19:30"
+  }
+}

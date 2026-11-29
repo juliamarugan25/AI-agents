@@ -93,7 +93,7 @@ export function validate(s, signs = loadSigns()) {
   if (total < 12 || total > maxLen) p.push(`total duration ${total.toFixed(1)}s is outside 12–${maxLen} s`);
   if (!Array.isArray(s.sources) || !s.sources.length) p.push('sources: list at least one official source (BOE/DGT) for the rule shown');
   else s.sources.forEach((x, i) => { if (!x.claim || !x.ref) p.push(`sources[${i}] needs "claim" and "ref"`); });
-  if (!s.kit?.caption) p.push('kit.caption is required');
+  if (!s.kit?.caption && !s.kit?.title) p.push('kit.title (TikTok description) is required');
   if (!s.kit?.hashtags?.length) p.push('kit.hashtags is required');
   return p;
 }

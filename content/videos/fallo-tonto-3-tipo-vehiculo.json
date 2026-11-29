@@ -1,0 +1,181 @@
+{
+  "id": "fallo-tonto-3-tipo-vehiculo",
+  "title": "Fallo tonto 3/5 · No fijarte en el tipo de vehículo (carrusel)",
+  "format": "carrusel",
+  "slides": [
+    {
+      "label": "Fallo tonto 3/5",
+      "box": {
+        "num": "#3",
+        "text": "No fijarte en el tipo de vehículo"
+      },
+      "lines": [
+        {
+          "text": "Misma pregunta, distinta respuesta",
+          "size": "s"
+        }
+      ],
+      "icon": "🚐",
+      "stamp": {
+        "text": "¡OJO!",
+        "x": 600,
+        "y": 1250,
+        "rot": 8
+      },
+      "foot": "Desliza y compruébalo 👉"
+    },
+    {
+      "label": "Fallo tonto 3/5",
+      "lines": [
+        {
+          "text": "«…por autovía»"
+        },
+        {
+          "text": "¿máximo?",
+          "hl": true
+        }
+      ],
+      "items": [
+        {
+          "speed": 120,
+          "text": "Si vas en **coche o moto**"
+        },
+        {
+          "speed": 90,
+          "text": "Si vas en **furgoneta o camión**"
+        },
+        {
+          "speed": 100,
+          "text": "Si vas en **autobús**"
+        }
+      ],
+      "foot": "Misma vía, tres respuestas"
+    },
+    {
+      "label": "Fallo tonto 3/5",
+      "lines": [
+        {
+          "text": "Carretera convencional"
+        },
+        {
+          "text": "tampoco es igual",
+          "hl": true
+        }
+      ],
+      "items": [
+        {
+          "speed": 90,
+          "text": "**Coche o moto**"
+        },
+        {
+          "speed": 80,
+          "text": "**Furgoneta, camión** o con remolque"
+        },
+        {
+          "speed": 90,
+          "text": "**Autobús**"
+        }
+      ]
+    },
+    {
+      "label": "Fallo tonto 3/5",
+      "lines": [
+        {
+          "text": "Y el que más cae"
+        },
+        {
+          "text": "el ciclomotor",
+          "hl": true
+        }
+      ],
+      "items": [
+        {
+          "speed": 45,
+          "text": "**Ciclomotor** fuera de poblado",
+          "small": "aunque la vía permita ir más rápido"
+        }
+      ]
+    },
+    {
+      "label": "Fallo tonto 3/5",
+      "lines": [
+        {
+          "text": "El truco"
+        }
+      ],
+      "items": [
+        {
+          "n": 1,
+          "text": "Fíjate primero en el **vehículo**"
+        },
+        {
+          "n": 2,
+          "text": "Luego en la **vía**"
+        },
+        {
+          "n": 3,
+          "text": "Y solo entonces **contesta**"
+        }
+      ],
+      "stamp": {
+        "text": "VEHÍCULO + VÍA",
+        "x": 330,
+        "y": 1330,
+        "rot": -6
+      }
+    },
+    {
+      "label": "Fallo tonto 3/5",
+      "tag": "Mini test",
+      "quiz": [
+        {
+          "q": "Furgoneta por carretera convencional. ¿Máximo?"
+        },
+        {
+          "q": "Autobús por autovía. ¿Máximo?"
+        },
+        {
+          "q": "Moto por autovía. ¿Máximo?"
+        }
+      ],
+      "foot": "Respuestas en el comentario fijado 👇"
+    },
+    {
+      "label": "Fallo tonto 4/5",
+      "box": {
+        "num": "#4",
+        "text": "Contestar antes de leer las tres opciones"
+      },
+      "lines": [
+        {
+          "text": "Próximamente…",
+          "size": "s"
+        }
+      ],
+      "foot": "Síguenos para aprobar el teórico lo antes posible y gratis ‼️"
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Máximas fuera de poblado por tipo de vehículo: turismos y motos 120/90; camiones, furgonetas y con remolque 90/80; autobuses 100/90; ciclomotores 45",
+      "ref": "RGC, art. 48.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a48",
+      "checked": "2026-11-29"
+    }
+  ],
+  "kit": {
+    "title": "Fallo tonto 3/5 😅 Misma pregunta, distinta respuesta según el vehículo. ¿Aciertas el test? 👇",
+    "hashtags": [
+      "carnetdeconducir",
+      "teoricoalaprimera",
+      "examenteorico",
+      "testteorico",
+      "carnet",
+      "autoescuela",
+      "fallotonto",
+      "velocidad"
+    ],
+    "pinned_comment": "Respuestas: 1) 80 km/h · 2) 100 km/h · 3) 120 km/h. ¿Las tres? 🔥 Pronto el fallo tonto 4/5",
+    "post_time": "miércoles 19:30"
+  }
+}
