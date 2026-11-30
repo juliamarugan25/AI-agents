@@ -109,6 +109,11 @@ body { font-family: "Lexend", "Inter", sans-serif; color: var(--ink); background
 .handle { margin-top: 36px; font-size: 36px; font-weight: 600; color: var(--muted); }
 .theme-sunset .handle { color: #fff; }
 .hidden-measure { visibility: hidden; }
+/* guide page preview */
+.pagewrap { margin-top: 40px; position: relative; }
+.pageimg { width: 760px; border: 5px solid var(--ink); border-radius: 18px; box-shadow: 10px 14px 0 var(--ink); background: #fff; display: block; }
+.pagecap { margin-top: 46px; font-family: "Grotesk", sans-serif; font-weight: 700; font-size: 62px; text-align: center; line-height: 1.1; color: var(--ink); }
+.pagecap .hlw { background: var(--yellow); padding: 0 14px; }
 
 /* ===== Julia's «Marchas.» template (light theme) — matches her published covers exactly ===== */
 .theme-light { --bg: #F2F4F7; --ink: #121725; --muted: #6B7280; --orange: #F09264; --yellow: #FBEBB7; --red: #D43A4A; --pink: #FBDDE6; --green-dot: #2E8B4E; }
@@ -328,6 +333,13 @@ const B = {
       let fs = parseFloat(l.style.fontSize);
       while (l.scrollHeight > l.clientHeight + 1 && fs > 17) { fs -= 1; l.style.fontSize = fs + 'px'; }
     }));
+  },
+  page(sc, s, t0) {   // a page of the free guide, tilted, with a caption
+    if (s.tag) { const tg = h('div', 'tag', esc(s.tag)); sc.append(tg); anim(tg, 'fade', t0, 0.3); }
+    const w = h('div', 'pagewrap'); const im = h('img', 'pageimg'); im.src = s.image; w.append(im); sc.append(w);
+    w.style.transform = `rotate(${s.rot ?? -2.5}deg)`; anim(w, 'pop', t0 + 0.05, 0.45, 'whoosh');
+    if (s.caption) { const c = h('div', 'pagecap', md(s.caption)); sc.append(c); anim(c, 'rise', t0 + 0.35, 0.4); }
+    if (s.stamp) { const st = h('div', 'stamp', esc(s.stamp)); st.style.cssText = 'position:absolute; right:60px; top:470px; transform:rotate(9deg)'; sc.append(st); anim(st, 'stamp', t0 + 0.6, 0.3, 'stamp'); }
   },
   cta(sc, s, t0) {
     const b = h('div', 'cta-big', md(s.text || 'Sígueme y ==apruebas== el teórico a la primera')); sc.append(b); anim(b, 'rise', t0 + 0.1, 0.45);

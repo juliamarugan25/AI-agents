@@ -1,0 +1,150 @@
+{
+  "id": "guia-02-minitest",
+  "title": "Guía gratis · Mini test: ¿cuántas sacas?",
+  "format": "reto",
+  "theme": "light",
+  "voice": {
+    "model": "azure:es-ES-ElviraNeural",
+    "speed": 1.1,
+    "fallback": "es_ES-sharvard-medium#1"
+  },
+  "cover": {
+    "tag": "Mini test · Test DGT",
+    "lines": [
+      {
+        "text": "3 preguntas"
+      },
+      {
+        "text": "de mi resumen",
+        "hl": true
+      },
+      {
+        "text": "¿cuántas sacas?",
+        "size": "s"
+      }
+    ],
+    "icon": "reloj",
+    "stamp": "¡YA!",
+    "footer": "Sin pausar, ¿eh?"
+  },
+  "scenes": [
+    {
+      "type": "question",
+      "countdown": 3,
+      "tag": "1/3",
+      "text": "Tasa máxima en aire espirado para un **novel**:",
+      "options": [
+        "0,15 mg/l",
+        "0,25 mg/l",
+        "0,30 mg/l"
+      ],
+      "prompt": "",
+      "say": "Primera. Tasa máxima en aire espirado para un novel. ¿A, cero quince? ¿B, cero veinticinco? ¿O C, cero treinta?"
+    },
+    {
+      "type": "reveal",
+      "correct": 0,
+      "explain": "Los **2 primeros años** de permiso: **0,15 mg/l** en aire.",
+      "source": "Art. 20 RGC",
+      "say": "La A. Cero coma quince los dos primeros años."
+    },
+    {
+      "type": "question",
+      "countdown": 3,
+      "tag": "2/3",
+      "text": "Usar el móvil **sujetándolo con la mano** resta:",
+      "options": [
+        "3 puntos",
+        "4 puntos",
+        "6 puntos"
+      ],
+      "prompt": "",
+      "say": "Segunda. Usar el móvil sujetándolo con la mano resta. ¿A, tres puntos? ¿B, cuatro? ¿O C, seis?"
+    },
+    {
+      "type": "reveal",
+      "correct": 2,
+      "explain": "**6 puntos** en la mano. Usarlo con las manos de otro modo: **3**.",
+      "source": "Ley de Tráfico, anexo II",
+      "say": "La C. Seis puntos en la mano, y tres si lo usas con las manos de otra forma."
+    },
+    {
+      "type": "question",
+      "countdown": 3,
+      "tag": "3/3",
+      "text": "Con una señal **R-308**, ¿puedes hacer una parada?",
+      "options": [
+        "No, nunca",
+        "Sí, salvo otra prohibición",
+        "Solo de noche"
+      ],
+      "prompt": "",
+      "say": "Tercera. Con una señal R trescientos ocho, ¿puedes hacer una parada? ¿A, no, nunca? ¿B, sí, salvo otra prohibición? ¿O C, solo de noche?"
+    },
+    {
+      "type": "reveal",
+      "correct": 1,
+      "explain": "La **R-308** prohíbe **estacionar**, no parar. La del aspa (R-307) prohíbe las dos.",
+      "source": "Catálogo de señales, RD 465/2025",
+      "say": "La B. La R trescientos ocho prohíbe estacionar, pero no parar."
+    },
+    {
+      "type": "explain",
+      "title": "¿Cuántas ==sacaste==?",
+      "numbered": false,
+      "items": [
+        {
+          "text": "**3/3** → vas muy bien 🔥",
+          "mark": "ok"
+        },
+        {
+          "text": "**2/3** → casi, casi"
+        },
+        {
+          "text": "**0–1** → la guía te viene genial 😅",
+          "mark": "x"
+        }
+      ],
+      "say": "¿Cuántas sacaste? Comenta tu nota."
+    },
+    {
+      "type": "cta",
+      "text": "Las 10 preguntas están en ==mi guía gratis==",
+      "next": "Comenta **«GUÍA»** y te la envío 📩",
+      "say": "Las diez preguntas están en mi resumen gratis. Comenta guía y te lo envío."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Noveles (2 primeros años) y profesionales: 0,15 mg/l en aire",
+      "ref": "RGC art. 20",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a20",
+      "checked": "2026-11-30"
+    },
+    {
+      "claim": "Móvil sujeto con la mano: 6 puntos; uso manual de otra forma: 3 puntos",
+      "ref": "LSV anexo II, ordinales 8 y 20",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "checked": "2026-11-30"
+    },
+    {
+      "claim": "R-308 prohíbe estacionar y no prohíbe la parada; R-307 prohíbe ambas",
+      "ref": "Catálogo de señales, RD 465/2025",
+      "url": "https://www.boe.es/boe/dias/2025/06/17/pdfs/BOE-A-2025-12199.pdf",
+      "checked": "2026-11-30"
+    }
+  ],
+  "kit": {
+    "title": "Mini test del examen teórico permiso B: 3 preguntas, ¿cuántas sacas? ⏱️ Comenta tu nota. Las 10 están en mi guía gratis: comenta «GUÍA» 📩",
+    "hashtags": [
+      "testdgt",
+      "examenteorico",
+      "carnetdeconducir",
+      "permisob",
+      "autoescuela",
+      "dgt2026"
+    ],
+    "pinned_comment": "Respuestas: 1) A · 2) C · 3) B ✅ ¿Cuántas sacaste? Comenta «GUÍA» y te envío el resumen completo gratis 📚",
+    "post_time": "martes 19:30"
+  }
+}

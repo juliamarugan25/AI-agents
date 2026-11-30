@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const loadSigns = () => Object.fromEntries(JSON.parse(readFileSync(join(HERE, 'signs/es/catalog.json'), 'utf8')).map(x => [x.code, x]));
 
-const TYPES = ['hook', 'question', 'reveal', 'explain', 'grid', 'cta'];
+const TYPES = ['hook', 'question', 'reveal', 'explain', 'grid', 'page', 'cta'];
 
 function validateStory(s, signs) {
   const p = [];

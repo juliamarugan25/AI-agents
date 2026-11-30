@@ -58,6 +58,7 @@ mark { background: var(--yellow); color: inherit; padding: 0 8px; border-radius:
 .quiz .q .num { flex: 0 0 88px; }
 .quiz .q .ln { display: block; margin-top: 18px; height: 6px; border-bottom: 5px dotted #B8BEC9; width: 60%; }
 .foot { position: absolute; left: 0; right: 0; bottom: 330px; text-align: center; color: var(--red); font-weight: 700; font-size: 44px; }
+.pageimg { display: block; margin: 40px auto 0; width: 640px; border: 5px solid var(--ink); border-radius: 18px; box-shadow: 9px 12px 0 var(--ink); background: #fff; transform: rotate(-2deg); }
 .page { position: absolute; right: 70px; bottom: 120px; font-family: "Grotesk"; font-weight: 600; font-size: 34px; color: var(--muted); }
 .swipe { position: absolute; right: 70px; bottom: 260px; font-weight: 700; font-size: 40px; color: var(--orange); }
 .handle { position: absolute; left: 70px; bottom: 120px; font-size: 30px; font-weight: 600; color: var(--muted); }
@@ -86,6 +87,7 @@ function build(spec, brand) {
     if (s.lines) h += `<div class="lines">${s.lines.map(l => { const o = typeof l === 'string' ? { text: l } : l; return `<div class="line${o.hl ? ' hl' : ''}${o.size ? ' ' + o.size : ''}">${md(o.text)}</div>`; }).join('')}</div>`;
     if (s.items) h += `<div class="items">${s.items.map(it => `<div class="it">${lead(it)}<div>${md(it.text)}${it.small ? `<span class="small">${md(it.small)}</span>` : ''}</div></div>`).join('')}</div>`;
     if (s.quiz) h += `<div class="quiz">${s.quiz.map((q, k) => `<div class="q"><div class="num">${k + 1}</div><div style="flex:1">${md(q.q)}<span class="ln"></span></div></div>`).join('')}</div>`;
+    if (s.image) h += `<img class="pageimg" src="${esc(s.image)}" style="${s.image_w ? `width:${s.image_w}px` : ''}">`;
     if (s.icon) h += `<div class="big">${/^sign:/.test(s.icon) ? `<img src="signs/es/${esc(s.icon.slice(5))}.png">` : esc(s.icon)}</div>`;
     h += `</div>`;
     if (s.stamp) h += `<div class="stamp" style="left:${s.stamp.x ?? 520}px; top:${s.stamp.y ?? 1300}px; transform:rotate(${s.stamp.rot ?? 8}deg)">${esc(s.stamp.text)}</div>`;

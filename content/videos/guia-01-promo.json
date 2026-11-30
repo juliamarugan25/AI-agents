@@ -1,0 +1,111 @@
+{
+  "id": "guia-01-promo",
+  "title": "Guía gratis · El resumen del teórico (promo)",
+  "format": "guia",
+  "theme": "light",
+  "voice": {
+    "model": "azure:es-ES-ElviraNeural",
+    "speed": 1.1,
+    "fallback": "es_ES-sharvard-medium#1"
+  },
+  "cover": {
+    "tag": "Guía gratis · Permiso B",
+    "lines": [
+      {
+        "text": "Te regalo"
+      },
+      {
+        "text": "el resumen",
+        "hl": true
+      },
+      {
+        "text": "del teórico entero",
+        "size": "s"
+      }
+    ],
+    "icon": "examen",
+    "stamp": "GRATIS",
+    "footer": "Comenta «GUÍA»"
+  },
+  "scenes": [
+    {
+      "type": "page",
+      "tag": "20 páginas · gratis",
+      "image": "../content/guia/pages/p-01.jpg",
+      "caption": "El resumen del ==teórico==",
+      "say": "He hecho un resumen del examen teórico del permiso B. Veinte páginas, todo el temario, y es gratis."
+    },
+    {
+      "type": "page",
+      "tag": "Señales",
+      "image": "../content/guia/pages/p-03.jpg",
+      "rot": 2,
+      "caption": "Formas, orden y ==semáforos==",
+      "say": "Las señales y los semáforos, con el orden de preferencia."
+    },
+    {
+      "type": "page",
+      "tag": "Velocidades",
+      "image": "../content/guia/pages/p-07.jpg",
+      "caption": "Todas las ==velocidades==",
+      "say": "Todas las velocidades, en tablas y gráficos."
+    },
+    {
+      "type": "page",
+      "tag": "Prioridad",
+      "image": "../content/guia/pages/p-09.jpg",
+      "rot": 2,
+      "caption": "¿Quién ==pasa primero==?",
+      "say": "Quién pasa primero en cada cruce."
+    },
+    {
+      "type": "page",
+      "tag": "Alcohol y puntos",
+      "image": "../content/guia/pages/p-13.jpg",
+      "caption": "Alcohol, ==puntos y multas==",
+      "say": "Alcohol, puntos y multas, de un vistazo."
+    },
+    {
+      "type": "page",
+      "tag": "Emergencias",
+      "image": "../content/guia/pages/p-17.jpg",
+      "rot": 2,
+      "caption": "Averías y ==primeros auxilios==",
+      "say": "Qué hacer en una avería o en un accidente."
+    },
+    {
+      "type": "page",
+      "tag": "Trampas",
+      "image": "../content/guia/pages/p-20.jpg",
+      "caption": "Trampas y ==mini test==",
+      "stamp": "¡GRATIS!",
+      "say": "Y las trampas típicas del examen, con un mini test al final."
+    },
+    {
+      "type": "cta",
+      "text": "¿La quieres? Comenta ==«GUÍA»==",
+      "next": "Y te la envío **gratis** 📩",
+      "say": "¿La quieres? Comenta guía y te la envío gratis. Y guárdate este vídeo."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Contenido de la guía «Resumen Permiso B» de Marchas (normativa verificada en el BOE a 29–30/11/2026, según la propia guía)",
+      "ref": "Guía Resumen_Permiso_B.pdf (Julia)",
+      "checked": "2026-11-30"
+    }
+  ],
+  "kit": {
+    "title": "Te regalo el resumen del examen teórico del permiso B 📚 20 páginas, todo el temario, GRATIS. Comenta «GUÍA» y te la envío 📩",
+    "hashtags": [
+      "testdgt",
+      "examenteorico",
+      "carnetdeconducir",
+      "permisob",
+      "autoescuela",
+      "dgt2026"
+    ],
+    "pinned_comment": "Comenta «GUÍA» y te la envío 📩 Son 20 páginas: señales, velocidades, prioridad, alcohol y puntos, emergencias, trampas y mini test. Totalmente gratis 💛",
+    "post_time": "domingo 18:00"
+  }
+}

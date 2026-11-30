@@ -135,7 +135,8 @@ class PiperEngine:
         voice, _, spk = voice.partition("#")            # es_ES-sharvard-medium#1 = speaker 1 (female)
         self.v = PiperVoice.load(str(voice_path(voice)))
         self.rate = self.v.config.sample_rate
-        self.cfg = SynthesisConfig(speaker_id=int(spk) if spk else None, length_scale=1 / speed, noise_scale=0.5, noise_w_scale=0.333)
+        # more variation in pitch and timing = less robotic (Piper's own defaults are 0.667 / 0.8)
+        self.cfg = SynthesisConfig(speaker_id=int(spk) if spk else None, length_scale=1 / speed, noise_scale=0.62, noise_w_scale=0.75)
         self.tmp = tmp
 
     def pcm(self, text):
@@ -143,6 +144,34 @@ class PiperEngine:
             self.v.synthesize_wav(text, w, syn_config=self.cfg)
         with wave.open(str(self.tmp), "rb") as r:
             return array("h", r.readframes(r.getnframes()))
+
+
+def split_at_pauses(audio, rate, n, min_ms=45):
+    """Cut one utterance into n pieces at its n-1 longest internal pauses (None if it can't)."""
+    if n <= 1:
+        return [audio]
+    win = max(1, int(rate * 0.01))
+    frames = [max(abs(x) for x in audio[i:i + win]) if audio[i:i + win] else 0 for i in range(0, len(audio), win)]
+    loud = max(frames) or 1
+    silent = [f < loud * 0.03 for f in frames]
+    runs, i = [], 0
+    while i < len(silent):
+        if silent[i]:
+            j = i
+            while j < len(silent) and silent[j]: j += 1
+            if (j - i) * 10 >= min_ms and i > 2 and j < len(silent) - 2: runs.append((j - i, i, j))
+            i = j
+        else:
+            i += 1
+    if len(runs) < n - 1:
+        return None
+    cuts = sorted(sorted(runs, reverse=True)[:n - 1], key=lambda r: r[1])
+    out, prev = [], 0
+    for _, a, b in cuts:
+        mid = (a + b) // 2 * win
+        out.append(audio[prev:mid]); prev = mid
+    out.append(audio[prev:])
+    return out
 
 
 def syllables(word):
@@ -181,8 +210,31 @@ def main(job_path, out_dir):
             cl.append(c)
         plan.append(cl)
     flat = [c.replace("==", "").strip() for cl in plan for c in cl]
+    natural = False
+    def piper_by_beat(e):
+        # Fluent mode: every SENTENCE is synthesised in one go (natural intonation), with a short
+        # natural pause between sentences; inside a sentence the clauses share the audio by syllables.
+        out = []
+        for cl in plan:
+            sent = []
+            for k, c in enumerate(cl):
+                sent.append(c)
+                if re.search(r"[.?!…]=*\s*$", c.strip()) or k == len(cl) - 1:
+                    pcm = trim(e.pcm(" ".join(x.replace("==", "").strip() for x in sent)), e.rate)
+                    w = [sum(syllables(x) + 0.4 for x in c2.split()) or 1 for c2 in sent]; tot = sum(w); acc = 0
+                    for j, wk in enumerate(w):
+                        a = int(len(pcm) * acc / tot); acc += wk; b = len(pcm) if j == len(w) - 1 else int(len(pcm) * acc / tot)
+                        seg = pcm[a:b]
+                        if j == len(w) - 1:   # breath between sentences
+                            seg = seg + array("h", [0]) * int(e.rate * (0.26 if sent[-1].strip().rstrip("=")[-1:] in "?!" else 0.2))
+                        out.append(seg)
+                    sent = []
+        return out
     try:
-        audio = eng.batch(flat) if hasattr(eng, "batch") else [eng.pcm(c) for c in flat]
+        if isinstance(eng, PiperEngine):
+            audio, natural = piper_by_beat(eng), True
+        else:
+            audio = eng.batch(flat) if hasattr(eng, "batch") else [eng.pcm(c) for c in flat]
     except Exception as e:
         if not name.startswith("azure:"):
             raise
@@ -191,7 +243,7 @@ def main(job_path, out_dir):
         print(f"WARNING: Azure voice failed ({e}); falling back to Piper {fb}", file=sys.stderr)
         (out / "VOICE_FALLBACK.txt").write_text(f"Azure failed: {e}\nUsed Piper {fb} instead.\n")
         eng = PiperEngine(fb, speed, out / "_clause.wav")
-        audio = [eng.pcm(c) for c in flat]
+        audio, natural = piper_by_beat(eng), True
     rate = eng.rate
     audio_iter = iter(audio)
 
@@ -203,7 +255,8 @@ def main(job_path, out_dir):
         words_out = []
         hl = False                      # a highlight can span several clauses
         for clause in clauses:
-            pcm = trim(next(audio_iter), rate)
+            pcm = next(audio_iter)
+            if not natural: pcm = trim(pcm, rate)
             dur = len(pcm) / rate
             # words with their highlight flag (==word== or ==several words==)
             toks = []
@@ -225,7 +278,7 @@ def main(job_path, out_dir):
                 acc += d
             track.extend(pcm)
             t += dur
-            p = PAUSE.get(clause.strip()[-1:], 0.06)
+            p = 0.0 if natural else PAUSE.get(clause.strip()[-1:], 0.06)   # natural mode keeps the voice's own pauses
             track.extend(array("h", [0]) * int(rate * p))
             t += p
         jb = job["beats"][len(beats)]

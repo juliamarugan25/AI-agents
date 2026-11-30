@@ -48,6 +48,9 @@ The plan, structure and episode list are in `content/series/una-pregunta-al-dia.
 ## «Conductores que…» (humour monologue; reference @cariositylab, 27K–245K plays)
 A recognisable annoying-driver archetype with a nickname («El Faro»), a voice-over monologue, a gag every 2–3 s, then **the real rule** (verified) + fine, and «etiqueta a tu ___». Night road: `road.night: true`, `hero.beam` / `special.beam: "low"|"high"`, oncoming cars `oncoming: true`, `glare` overlay. Write our own jokes; never reuse theirs. Example: `content/videos/conductores-que-01-largas.json`.
 
+## guía gratis (lead magnet: Julia's 20-page «Resumen Permiso B»)
+Pages are in `content/guia/pages/p-NN.jpg` (rendered from her PDF). Light videos can show them with a `page` scene (`{type: "page", tag, image: "../content/guia/pages/p-07.jpg", caption, rot, stamp, say}`), and card carousels with a slide `image` (+ `image_w`). CTA: «Comenta «GUÍA» y te la envío» (more comments; TikTok bio links need 1,000 followers). Examples: `guia-01-promo`, `guia-02-minitest`, `guia-carrusel`.
+
 ## pregunta-trampa (exam-style quiz)
 One everyday situation where intuition fails. Series numbering creates the follow habit.
 `hook (3) → question (8) → reveal (6) → explain "La trampa" (7–9) → cta (4)` ≈ 30 s
