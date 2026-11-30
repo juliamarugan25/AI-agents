@@ -133,6 +133,8 @@ body { font-family: "Lexend", "Inter", sans-serif; color: var(--ink); background
 .theme-light .line.xs { font-family: "Inter"; font-size: 36px; }
 .theme-light .line.hl { align-self: stretch; padding: 16px 10px 24px; font-weight: 700; font-size: 136px; line-height: 1; }
 .theme-light .line.hl .mark { top: 0; height: 100%; border-radius: 0; }
+.theme-light .line { white-space: nowrap; }   /* one line each, like Julia's covers: the text shrinks to fit */
+.theme-light .stamp.long { font-size: 70px; }
 .theme-light .visual { margin-top: 120px; width: 940px; height: 400px; justify-content: flex-start; padding-left: 185px; }
 .theme-light .visual svg.icon { width: 280px; height: 280px; }
 .theme-light .stamp { font-family: "Grotesk"; font-weight: 700; font-size: 96px; letter-spacing: -1px; color: var(--red); background: #fff; border: 7px solid var(--red); border-radius: 20px; padding: 4px 34px 8px; right: 50px; top: 6px; transform: rotate(8deg); box-shadow: none; }
@@ -216,7 +218,7 @@ function icon(name, cls = 'icon') {
   // fallback: any emoji / short text
   const d = h('div', cls); d.style.cssText = 'font-size:260px;line-height:1;display:flex;align-items:center;justify-content:center'; d.textContent = name; return d;
 }
-function speedIcon(n) { return `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#E0394B" stroke-width="22"/><text x="100" y="${String(n).length > 2 ? 124 : 128}" text-anchor="middle" font-family="Lexend" font-weight="800" font-size="${String(n).length > 2 ? 66 : 82}" fill="#1A2233">${n}</text></svg>`; }
+function speedIcon(n) { return `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#fff" stroke="#C51C26" stroke-width="22"/><text x="100" y="${String(n).length > 2 ? 124 : 130}" text-anchor="middle" font-family="Grotesk" font-weight="700" font-size="${String(n).length > 2 ? 68 : 86}" fill="#121725">${n}</text></svg>`; }
 function fit(el, maxH, minPx = 26) { // shrink font until it fits
   let fs = parseFloat(getComputedStyle(el).fontSize);
   while (el.scrollHeight > maxH && fs > minPx) { fs -= 2; el.style.fontSize = fs + 'px'; }
@@ -226,6 +228,7 @@ function fit(el, maxH, minPx = 26) { // shrink font until it fits
 let lastQuestion = null;
 const B = {
   hook(sc, s, t0) {
+    if (s.instant) t0 -= 3;   // cover: everything already in place at frame 0
     if (s.tag) { const tg = h('div', 'tag', esc(s.tag)); sc.append(tg); anim(tg, 'pop', t0 + 0.05, 0.45, 'pop'); }
     const L = h('div', 'lines'); sc.append(L);
     (s.lines || []).forEach((ln, i) => {
@@ -238,7 +241,7 @@ const B = {
     });
     const V = h('div', 'visual'); sc.append(V);
     if (s.icon) { const ic = icon(s.icon); V.append(ic); anim(ic, 'pop', t0 + 0.9, 0.5); }
-    if (s.stamp) { const st = h('div', 'stamp', esc(s.stamp)); V.append(st); anim(st, 'stamp', t0 + 1.35, 0.3, 'stamp'); }
+    if (s.stamp) { const st = h('div', 'stamp' + (s.stamp.length > 9 ? ' long' : ''), esc(s.stamp)); V.append(st); anim(st, 'stamp', t0 + 1.35, 0.3, 'stamp'); }
     if (s.footer) { const f = h('div', 'footer', esc(s.footer)); sc.append(f); anim(f, 'fade', t0 + 1.6, 0.4); }
   },
   question(sc, s, t0, dur) {
@@ -352,6 +355,17 @@ async function build(spec, brand, signs) {
     t += dur;
   });
   await document.fonts.ready;
+  // title lines never wrap: shrink each one until it fits the width (light theme)
+  if ((spec.theme || 'light') === 'light') document.querySelectorAll('.line').forEach(l => {
+    const sc = l.closest('.scene'); const was = sc.style.opacity; sc.style.opacity = 1;
+    const max = l.parentElement.clientWidth - 40;
+    const textW = () => { const r = document.createRange(); let w = 0;   // width of the words only (not the yellow band)
+      l.childNodes.forEach(n => { if (n.nodeType === 3 || !n.classList.contains('mark')) { r.selectNodeContents(n); w += r.getBoundingClientRect().width; } }); return w; };
+    const tf = l.style.transform; l.style.transform = 'none';   // measure at real size, not mid-animation
+    let fs = parseFloat(getComputedStyle(l).fontSize);
+    while (textW() > max && fs > 40) { fs -= 2; l.style.fontSize = fs + 'px'; }
+    l.style.transform = tf; sc.style.opacity = was;
+  });
   await Promise.all([...document.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
   const broken = [...document.images].filter(im => !im.naturalWidth).map(im => im.getAttribute('src'));
   if (broken.length) throw new Error('Missing images: ' + broken.join(', '));

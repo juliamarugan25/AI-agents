@@ -55,6 +55,7 @@ function validateCarousel(s, signs) {
 export function validate(s, signs = loadSigns()) {
   if (s.format === 'historia') return validateStory(s, signs);
   if (s.format === 'carrusel') return validateCarousel(s, signs);
+  if (s.cover && s.scenes) s = { ...s, scenes: [{ type: 'hook', duration: s.cover.duration ?? 0.8, ...s.cover }, ...s.scenes] };   // cover screen counts as the hook
   const p = [];
   if (!/^[a-z0-9-]+$/.test(s.id || '')) p.push('id must be lowercase-kebab-case');
   if (!s.format) p.push('format is required');

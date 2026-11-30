@@ -8,6 +8,25 @@
     "speed": 1.1,
     "fallback": "es_ES-sharvard-medium#1"
   },
+  "cover": {
+    "tag": "Pregunta trampa · DGT",
+    "lines": [
+      {
+        "text": "¿Puedes beber"
+      },
+      {
+        "text": "si vas en bici?",
+        "hl": true
+      },
+      {
+        "text": "vuelta de fiesta",
+        "size": "s"
+      }
+    ],
+    "icon": "ciclista",
+    "stamp": "¿LEGAL?",
+    "footer": "Etiqueta al de la bici"
+  },
   "scenes": [
     {
       "type": "question",

@@ -48,6 +48,11 @@ async function renderOne(browser, file) {
   const dir = join(OUT, spec.id); mkdirSync(dir, { recursive: true });
   if (spec.format === 'carrusel') return renderCarousel(browser, spec, dir);
 
+  // Cover screen: light template videos open with a cover in Julia's style (tag, 3-line title with
+  // the yellow band, icon, stamp, red footer). It is frame 0, so TikTok uses it as the thumbnail.
+  if (spec.cover && spec.scenes && spec.format !== 'historia') {
+    spec.scenes.unshift({ type: 'hook', instant: true, duration: spec.cover.duration ?? 0.8, ...spec.cover });
+  }
   // "historia" videos: AI voice-over first; its timings drive the captions and every beat.
   const story = spec.format === 'historia';
   // template videos (quiz / pregunta trampa) can have a voice-over: scene.say, read by the same TTS

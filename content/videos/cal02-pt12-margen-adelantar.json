@@ -8,6 +8,25 @@
     "speed": 1.1,
     "fallback": "es_ES-sharvard-medium#1"
   },
+  "cover": {
+    "tag": "Pregunta trampa #12 · DGT",
+    "lines": [
+      {
+        "text": "¿Puedes pasarte"
+      },
+      {
+        "text": "para adelantar?",
+        "hl": true
+      },
+      {
+        "text": "de 90 a 110",
+        "size": "s"
+      }
+    ],
+    "icon": "speed:90",
+    "stamp": "¿+20?",
+    "footer": "Comenta tu respuesta"
+  },
   "scenes": [
     {
       "type": "question",

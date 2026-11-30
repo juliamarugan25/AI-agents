@@ -8,6 +8,25 @@
     "speed": 1.1,
     "fallback": "es_ES-sharvard-medium#1"
   },
+  "cover": {
+    "tag": "Pregunta trampa #11 · DGT",
+    "lines": [
+      {
+        "text": "¿La aciertas"
+      },
+      {
+        "text": "a la primera?",
+        "hl": true
+      },
+      {
+        "text": "calle de un carril",
+        "size": "s"
+      }
+    ],
+    "icon": "speed:?",
+    "stamp": "¿30, 40 o 50?",
+    "footer": "Ojo: tiene trampa"
+  },
   "scenes": [
     {
       "type": "question",

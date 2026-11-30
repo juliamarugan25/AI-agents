@@ -71,6 +71,10 @@ window.ICONS = {
   multa: svg(`<rect x="34" y="14" width="132" height="172" rx="12" fill="#fff" stroke="${INK}" stroke-width="9"/>
     <text x="100" y="80" text-anchor="middle" font-family="Lexend" font-weight="800" font-size="40" fill="${RED}">MULTA</text>
     <g stroke="#cfd4dc" stroke-width="10" stroke-linecap="round"><line x1="58" y1="112" x2="142" y2="112"/><line x1="58" y1="142" x2="120" y2="142"/></g>`),
+  cerveza: svg(`<rect x="118" y="70" width="44" height="80" rx="20" fill="none" stroke="#121725" stroke-width="12"/>
+    <rect x="40" y="46" width="96" height="140" rx="16" fill="#F5B83D" stroke="#121725" stroke-width="7"/>
+    <path d="M40 66 q12 -34 32 -18 q14 -26 34 -6 q22 -16 30 14 v12 h-96 Z" fill="#fff" stroke="#121725" stroke-width="7" stroke-linejoin="round"/>
+    <g stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"><line x1="64" y1="104" x2="64" y2="164"/><line x1="92" y1="104" x2="92" y2="164"/></g>`),
   check: svg(`<circle cx="100" cy="100" r="86" fill="#D3F2DF" stroke="${GRN}" stroke-width="10"/><path d="M58 102 l28 28 l56 -60" stroke="${GRN}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
   cross: svg(`<circle cx="100" cy="100" r="86" fill="#F9C9D6" stroke="${RED}" stroke-width="10"/><path d="M66 66 l68 68 M134 66 l-68 68" stroke="${RED}" stroke-width="18" stroke-linecap="round"/>`),
   niveles: svg(`<rect x="12" y="140" width="38" height="44" rx="6" fill="#CDEFD9" stroke="${INK}" stroke-width="6"/><rect x="60" y="110" width="38" height="74" rx="6" fill="${YEL}" stroke="${INK}" stroke-width="6"/>

@@ -8,6 +8,25 @@
     "speed": 1.1,
     "fallback": "es_ES-sharvard-medium#1"
   },
+  "cover": {
+    "tag": "Especial alcohol · DGT",
+    "lines": [
+      {
+        "text": "¿Cuántas cañas"
+      },
+      {
+        "text": "puedes tomar?",
+        "hl": true
+      },
+      {
+        "text": "antes de dar positivo",
+        "size": "s"
+      }
+    ],
+    "icon": "cerveza",
+    "stamp": "¿0,25?",
+    "footer": "Ojo: tiene trampa"
+  },
   "scenes": [
     {
       "type": "question",
