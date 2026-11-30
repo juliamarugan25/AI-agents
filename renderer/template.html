@@ -6,6 +6,11 @@
 <style>
 @font-face { font-family: "Lexend"; src: url("fonts/Lexend.ttf") format("truetype"); font-weight: 100 900; }
 @font-face { font-family: "Brush"; src: url("fonts/CaveatBrush.ttf") format("truetype"); }
+@font-face { font-family: "Grotesk"; src: url("fonts/SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Medium.otf"); font-weight: 500; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-SemiBold.otf"); font-weight: 600; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Bold.otf"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-ExtraBold.otf"); font-weight: 800; }
 
 :root {
   --bg: #F4F2EE; --paper: #FFFFFF; --ink: #1A2233; --muted: #6B7280;
@@ -105,6 +110,42 @@ body { font-family: "Lexend", "Inter", sans-serif; color: var(--ink); background
 .theme-sunset .handle { color: #fff; }
 .hidden-measure { visibility: hidden; }
 
+/* ===== Julia's «Marchas.» template (light theme) — matches her published covers exactly ===== */
+.theme-light { --bg: #F2F4F7; --ink: #121725; --muted: #6B7280; --orange: #F09264; --yellow: #FBEBB7; --red: #D43A4A; --pink: #FBDDE6; --green-dot: #2E8B4E; }
+.theme-light, .theme-light body { font-family: "Inter", sans-serif; }
+.theme-light #stage { font-family: "Inter", sans-serif; }
+.theme-light #stage::after { display: none; }
+#brandbar { display: none; }
+.theme-light #brandbar { display: flex; position: absolute; top: 88px; left: 70px; align-items: center; gap: 26px; z-index: 5; }
+#brandbar svg { width: 108px; height: 108px; }
+#brandbar .word { font-family: "Grotesk"; font-weight: 700; font-size: 76px; letter-spacing: -1px; color: var(--ink); line-height: 1; position: relative; }
+#brandbar .word i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--orange); margin-left: 8px; }
+.theme-light #header { top: 236px; left: 70px; right: 70px; padding-bottom: 20px; border-bottom: 3px solid #E1E4EA; align-items: center; }
+.theme-light #header .brand { font-family: "Inter"; font-weight: 600; font-size: 31px; position: relative; }
+.theme-light #header .brand::after { position: absolute; left: 0; top: 60px; margin: 0; width: 262px; height: 10px; border-radius: 5px; }
+.theme-light #header .claim { font-family: "Inter"; font-weight: 500; font-size: 30px; }
+.theme-light #header .claim::before { color: var(--green-dot); font-size: 24px; margin-right: 20px; }
+.theme-light .scene { padding: 368px 70px 300px; }
+.theme-light .tag { font-family: "Inter"; font-weight: 700; font-size: 34px; letter-spacing: 0; background: var(--pink); padding: 14px 36px; border-radius: 18px; box-shadow: 6px 8px 0 var(--ink); transform: rotate(-3deg); }
+.theme-light .lines { margin-top: 96px; gap: 44px; }
+.theme-light .line { font-family: "Grotesk"; font-weight: 700; font-size: 100px; line-height: 1.05; letter-spacing: -.5px; }
+.theme-light .line.s { font-size: 92px; font-weight: 700; }
+.theme-light .line.xs { font-family: "Inter"; font-size: 36px; }
+.theme-light .line.hl { align-self: stretch; padding: 16px 10px 24px; font-weight: 700; font-size: 136px; line-height: 1; }
+.theme-light .line.hl .mark { top: 0; height: 100%; border-radius: 0; }
+.theme-light .visual { margin-top: 120px; width: 940px; height: 400px; justify-content: flex-start; padding-left: 185px; }
+.theme-light .visual svg.icon { width: 280px; height: 280px; }
+.theme-light .stamp { font-family: "Grotesk"; font-weight: 700; font-size: 96px; letter-spacing: -1px; color: var(--red); background: #fff; border: 7px solid var(--red); border-radius: 20px; padding: 4px 34px 8px; right: 50px; top: 6px; transform: rotate(8deg); box-shadow: none; }
+.theme-light .footer { font-family: "Inter"; font-weight: 700; font-size: 56px; bottom: 296px; color: var(--red); }
+.theme-light .headline { font-family: "Grotesk"; font-weight: 700; letter-spacing: -1px; margin: 44px 0 6px; font-size: 100px; }
+.theme-light .headline .hlw { padding: 0 18px; border-radius: 0; }
+.theme-light .qtext, .theme-light .h2, .theme-light .cta-big { font-family: "Grotesk"; letter-spacing: -.5px; }
+.theme-light .verdict { font-family: "Grotesk"; font-weight: 700; font-size: 96px; transform: rotate(-3deg); }
+.theme-light .opt, .theme-light .item, .theme-light .explain, .theme-light .prompt, .theme-light .source, .theme-light .next, .theme-light .follow, .theme-light .handle { font-family: "Inter"; }
+.theme-light .opt .k, .theme-light .item .n, .theme-light .timer .num { font-family: "Grotesk"; }
+.theme-light .tag, .theme-light .qcard, .theme-light .opt, .theme-light .item, .theme-light .explain { border-color: var(--ink); }
+.theme-light .qcard { box-shadow: 6px 10px 0 var(--ink); } .theme-light .opt, .theme-light .item { box-shadow: 5px 8px 0 var(--ink); }
+
 /* grid: a full sheet of signs that get ticked one by one */
 .scene.gridscene { padding: 150px 34px 190px; }
 .gtitle { font-size: 54px; font-weight: 700; text-align: center; line-height: 1.12; color: var(--title-ink); -webkit-text-stroke: 3px var(--title-stroke); paint-order: stroke fill; margin-bottom: 26px; }
@@ -126,7 +167,7 @@ img.qicon { object-fit: contain; }
 </style>
 </head>
 <body>
-<div id="stage"><div id="header"><div class="brand"></div><div class="claim"></div></div></div>
+<div id="stage"><div id="brandbar"><svg viewBox="0 0 112 112" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="100" height="100" rx="24" fill="#121725"/><rect x="3" y="3" width="100" height="100" rx="24" fill="#FBEBB7" stroke="#121725" stroke-width="5"/><circle cx="53" cy="53" r="20" fill="#F09264"/><circle cx="53" cy="53" r="8" fill="#fff"/><circle cx="87.0" cy="53.0" r="4.3" fill="#121725"/><circle cx="82.4" cy="70.0" r="4.3" fill="#121725"/><circle cx="70.0" cy="82.4" r="4.3" fill="#121725"/><circle cx="53.0" cy="87.0" r="4.3" fill="#121725"/><circle cx="36.0" cy="82.4" r="4.3" fill="#121725"/><circle cx="23.6" cy="70.0" r="4.3" fill="#121725"/><circle cx="19.0" cy="53.0" r="4.3" fill="#121725"/><circle cx="23.6" cy="36.0" r="4.3" fill="#121725"/><circle cx="36.0" cy="23.6" r="4.3" fill="#121725"/><circle cx="53.0" cy="19.0" r="4.3" fill="#121725"/><circle cx="70.0" cy="23.6" r="4.3" fill="#121725"/><circle cx="82.4" cy="36.0" r="4.3" fill="#121725"/></svg><div class="word">Marchas<i></i></div></div><div id="header"><div class="brand"></div><div class="claim"></div></div></div>
 <script src="icons.js"></script>
 <script>
 /* ---------- tiny deterministic animation engine ---------- */
@@ -203,8 +244,8 @@ const B = {
   question(sc, s, t0, dur) {
     lastQuestion = s;
     if (s.instant) t0 -= 2;   // opening question: everything already on screen at frame 0 (first second = the question)
+    if (s.tag) { const tg = h('div', 'tag', esc(s.tag)); sc.append(tg); anim(tg, 'fade', t0, 0.3); }   // tag on top, like Julia's covers
     if (s.headline) { const hd = h('div', 'headline', md(s.headline)); sc.append(hd); anim(hd, 'pop', t0, 0.3); }
-    if (s.tag) { const tg = h('div', 'tag', esc(s.tag)); sc.append(tg); anim(tg, 'fade', t0, 0.3); }
     const card = h('div', 'qcard'); sc.append(card);
     if (s.icon) card.append(icon(s.icon, 'qicon'));
     const q = h('div', 'qtext', md(s.text)); card.append(q); anim(card, 'rise', t0 + 0.1, 0.4, 'whoosh');

@@ -8,17 +8,24 @@
    Space Grotesk for numbers, labels and stamps. Keep it identical across posts. */
 @font-face { font-family: "Lexend"; src: url("fonts/Lexend.ttf") format("truetype"); font-weight: 100 900; }
 @font-face { font-family: "Grotesk"; src: url("fonts/SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; }
-:root { --bg: #F4F6F9; --ink: #1A2233; --muted: #6B7280; --orange: #F28A30; --green: #2E9E5B; --yellow: #FCE7A6; --pink: #FADCE3; --blue: #D9ECFB; --red: #E0394B; --line: #E3E6EC; --mint: #CDEFD9; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Medium.otf"); font-weight: 500; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-SemiBold.otf"); font-weight: 600; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Bold.otf"); font-weight: 700; }
+:root { --bg: #F2F4F7; --ink: #121725; --muted: #6B7280; --orange: #F28A30; --green: #2E9E5B; --yellow: #FCE7A6; --pink: #FADCE3; --blue: #D9ECFB; --red: #E0394B; --line: #E3E6EC; --mint: #CDEFD9; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
-.slide { position: absolute; inset: 0; display: none; background: var(--bg); color: var(--ink); font-family: "Lexend", sans-serif; overflow: hidden; }
+.slide { position: absolute; inset: 0; display: none; background: var(--bg); color: var(--ink); font-family: "Inter", sans-serif; overflow: hidden; }
+.brandbar { position: absolute; top: 88px; left: 70px; display: flex; align-items: center; gap: 26px; }
+.brandbar svg { width: 108px; height: 108px; }
+.brandbar .word { font-family: "Grotesk"; font-weight: 700; font-size: 76px; letter-spacing: -1px; line-height: 1; }
+.brandbar .word i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #F09264; margin-left: 8px; }
 .slide.on { display: block; }
-.hdr { position: absolute; top: 70px; left: 70px; right: 70px; height: 92px; border-bottom: 3px solid var(--line); display: flex; justify-content: space-between; }
-.hdr .b { font-weight: 700; font-size: 32px; position: relative; }
-.hdr .b::after { content: ""; position: absolute; left: 0; top: 60px; width: 190px; height: 8px; border-radius: 4px; background: var(--orange); }
+.hdr { position: absolute; top: 236px; left: 70px; right: 70px; height: 76px; border-bottom: 3px solid var(--line); display: flex; justify-content: space-between; }
+.hdr .b { font-weight: 600; font-size: 31px; position: relative; }
+.hdr .b::after { content: ""; position: absolute; left: 0; top: 60px; width: 262px; height: 10px; border-radius: 4px; background: var(--orange); }
 .hdr .c { font-size: 28px; color: var(--muted); font-weight: 500; }
 .hdr .c::before { content: "●"; color: var(--green); margin-right: 12px; font-size: 22px; vertical-align: 3px; }
-.body { position: absolute; left: 70px; right: 70px; top: 200px; bottom: 230px; display: flex; flex-direction: column; align-items: stretch; }
+.body { position: absolute; left: 70px; right: 70px; top: 340px; bottom: 230px; display: flex; flex-direction: column; align-items: stretch; }
 .label { font-family: "Grotesk"; font-weight: 600; font-size: 34px; letter-spacing: 12px; color: var(--muted); text-transform: uppercase; display: flex; align-items: center; gap: 22px; margin-top: 30px; }
 .label::before { content: ""; width: 40px; height: 22px; background: linear-gradient(90deg, var(--orange) 0 8px, transparent 8px 15px, var(--orange) 15px 23px, transparent 23px 30px, var(--orange) 30px 38px); clip-path: polygon(0 70%, 20% 70%, 20% 100%, 0 100%, 0 70%, 37% 40%, 57% 40%, 57% 100%, 37% 100%, 37% 40%, 75% 0, 95% 0, 95% 100%, 75% 100%, 75% 0); }
 .tag { align-self: center; margin-top: 40px; background: var(--pink); border: 4px solid var(--ink); border-radius: 18px; padding: 12px 30px; font-weight: 700; font-size: 32px; text-transform: uppercase; box-shadow: 0 7px 0 var(--ink); transform: rotate(-2deg); }
@@ -26,9 +33,9 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .box .n { font-family: "Grotesk"; font-weight: 700; font-size: 108px; line-height: 1; letter-spacing: -2px; }
 .box .x { font-family: "Grotesk"; font-weight: 700; font-size: 66px; line-height: 1.1; }
 .lines { margin-top: 56px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.line { font-weight: 600; font-size: 84px; line-height: 1.12; }
-.line.s { font-size: 64px; font-weight: 500; }
-.line.hl { background: var(--yellow); padding: 6px 28px; font-weight: 700; font-size: 96px; }
+.line { font-family: "Grotesk"; font-weight: 700; font-size: 92px; line-height: 1.08; letter-spacing: -.5px; }
+.line.s { font-size: 70px; font-weight: 700; }
+.line.hl { align-self: stretch; background: #FBEBB7; padding: 14px 10px 20px; font-weight: 700; font-size: 112px; line-height: 1; }
 .items { margin-top: 50px; display: flex; flex-direction: column; gap: 30px; }
 .it { display: flex; align-items: center; gap: 30px; background: #fff; border: 4px solid var(--ink); border-radius: 26px; box-shadow: 0 7px 0 var(--ink); padding: 26px 30px; font-size: 46px; font-weight: 500; line-height: 1.2; }
 .it b { font-weight: 700; }
@@ -72,7 +79,7 @@ function build(spec, brand) {
   const deck = document.getElementById('deck'), n = spec.slides.length;
   spec.slides.forEach((s, i) => {
     const el = document.createElement('div'); el.className = 'slide';
-    let h = `<div class="hdr"><div class="b">${esc(brand.headerLeft)}</div><div class="c">${esc(brand.headerRight)}</div></div><div class="body">`;
+    let h = `<div class="brandbar"><svg viewBox="0 0 112 112" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="100" height="100" rx="24" fill="#121725"/><rect x="3" y="3" width="100" height="100" rx="24" fill="#FBEBB7" stroke="#121725" stroke-width="5"/><circle cx="53" cy="53" r="20" fill="#F09264"/><circle cx="53" cy="53" r="8" fill="#fff"/><circle cx="87.0" cy="53.0" r="4.3" fill="#121725"/><circle cx="82.4" cy="70.0" r="4.3" fill="#121725"/><circle cx="70.0" cy="82.4" r="4.3" fill="#121725"/><circle cx="53.0" cy="87.0" r="4.3" fill="#121725"/><circle cx="36.0" cy="82.4" r="4.3" fill="#121725"/><circle cx="23.6" cy="70.0" r="4.3" fill="#121725"/><circle cx="19.0" cy="53.0" r="4.3" fill="#121725"/><circle cx="23.6" cy="36.0" r="4.3" fill="#121725"/><circle cx="36.0" cy="23.6" r="4.3" fill="#121725"/><circle cx="53.0" cy="19.0" r="4.3" fill="#121725"/><circle cx="70.0" cy="23.6" r="4.3" fill="#121725"/><circle cx="82.4" cy="36.0" r="4.3" fill="#121725"/></svg><div class="word">Marchas<i></i></div></div><div class="hdr"><div class="b">${esc(brand.headerLeft)}</div><div class="c">${esc(brand.headerRight)}</div></div><div class="body">`;
     if (s.label) h += `<div class="label">${esc(s.label)}</div>`;
     if (s.tag) h += `<div class="tag">${esc(s.tag)}</div>`;
     if (s.box) h += `<div class="box">${s.box.num ? `<div class="n">${esc(s.box.num)}</div>` : ''}<div class="x">${md(s.box.text)}</div></div>`;

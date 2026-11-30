@@ -1,0 +1,121 @@
+{
+  "id": "alcohol-01-cuantas-canas",
+  "title": "Alcohol · ¿Cuántas cañas puedes tomar antes de dar positivo?",
+  "format": "pregunta-trampa",
+  "theme": "light",
+  "voice": {
+    "model": "azure:es-ES-ElviraNeural",
+    "speed": 1.1,
+    "fallback": "es_ES-sharvard-medium#1"
+  },
+  "scenes": [
+    {
+      "type": "question",
+      "instant": true,
+      "headline": "¿Cuántas ==cañas==?",
+      "tag": "Especial alcohol 🍺 · Test DGT",
+      "countdown": 3,
+      "text": "¿Cuántas cervezas puedes tomar **antes de dar positivo** en un control?",
+      "options": [
+        "Dos cañas, como mucho",
+        "Una, si has comido",
+        "No hay un número seguro"
+      ],
+      "prompt": "💬 ¿A, B o C? Comenta antes de ver la respuesta",
+      "say": "Pregunta del examen teórico. ¿Cuántas cervezas puedes tomar antes de dar positivo en un control? ¿A, dos cañas? ¿B, una si has comido? ¿O C, no hay un número seguro? Comenta antes de ver la respuesta."
+    },
+    {
+      "type": "reveal",
+      "correct": 2,
+      "verdict": "¡La C!",
+      "explain": "La ley **no cuenta cañas**: cuenta la **tasa de alcohol**. Y eso no se calcula a ojo en la barra.",
+      "source": "Art. 20 Reglamento General de Circulación",
+      "say": "La C. La ley no cuenta cañas, cuenta la tasa de alcohol. Y eso no se calcula a ojo en la barra."
+    },
+    {
+      "type": "explain",
+      "tag": "Los límites",
+      "title": "Lo que mide ==el control==",
+      "items": [
+        {
+          "text": "**0,25 mg/l** en aire · conductor general",
+          "mark": "ok"
+        },
+        {
+          "text": "**0,15 mg/l** · noveles (2 primeros años) y profesionales",
+          "mark": "ok"
+        },
+        {
+          "text": "«Yo controlo» **no es una unidad de medida**",
+          "mark": "x"
+        }
+      ],
+      "source": "Art. 20 RGC",
+      "say": "Cero coma veinticinco en aire para la mayoría. Y cero coma quince si eres novel. «Yo controlo» no es una unidad de medida."
+    },
+    {
+      "type": "explain",
+      "tag": "Y si te pasas",
+      "title": "Lo que ==te cuesta==",
+      "items": [
+        {
+          "text": "De 0,25 a 0,50 → **500 € y 4 puntos**"
+        },
+        {
+          "text": "Más de 0,50 → **1.000 € y 6 puntos**"
+        },
+        {
+          "text": "Más de 0,60 → **delito** (Código Penal)",
+          "mark": "x"
+        }
+      ],
+      "source": "Ley de Tráfico arts. 77, 80, anexo II · Código Penal art. 379",
+      "say": "De cero veinticinco a cero cincuenta, quinientos euros y cuatro puntos. Más de cero cincuenta, mil euros y seis puntos. Y más de cero sesenta, ya es delito."
+    },
+    {
+      "type": "cta",
+      "text": "El único número seguro de cañas al volante es ==cero==",
+      "next": "Mándaselo al amigo que dice **«yo controlo»**",
+      "say": "El único número seguro de cañas al volante es cero. Mándaselo al amigo que dice «yo controlo»."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Tasa máxima general: 0,5 g/l en sangre o 0,25 mg/l en aire espirado (también ciclistas); profesionales y conductores con menos de 2 años de permiso: 0,3 g/l y 0,15 mg/l",
+      "ref": "RGC (RD 1428/2003), art. 20",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a20",
+      "checked": "2026-11-30"
+    },
+    {
+      "claim": "Conducir con tasa superior a la permitida es infracción muy grave: 500 €; 1.000 € si se supera el doble de la permitida o si hay reincidencia en el último año",
+      "ref": "LSV (RDL 6/2015), art. 77.c y 80.1–80.2.a",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a80",
+      "checked": "2026-11-30"
+    },
+    {
+      "claim": "Puntos: más de 0,25 hasta 0,50 mg/l → 4; más de 0,50 mg/l → 6 (noveles y profesionales: más de 0,15 hasta 0,30 → 4; más de 0,30 → 6)",
+      "ref": "LSV, anexo II, punto 1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "checked": "2026-11-30"
+    },
+    {
+      "claim": "Es delito conducir bajo la influencia de bebidas alcohólicas y, en todo caso, con más de 0,60 mg/l en aire o 1,2 g/l en sangre",
+      "ref": "Código Penal, art. 379.2",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a379",
+      "checked": "2026-11-30"
+    }
+  ],
+  "kit": {
+    "title": "¿Cuántas cañas puedes tomar antes de dar positivo? 🍺 Test DGT: ¿A, B o C? Comenta antes de ver la respuesta. Guárdalo para el examen.",
+    "hashtags": [
+      "testdgt",
+      "examenteorico",
+      "carnetdeconducir",
+      "permisob",
+      "autoescuela",
+      "dgt2026"
+    ],
+    "pinned_comment": "Respuesta: C ✅ La ley no cuenta cañas, cuenta tasa: 0,25 mg/l (0,15 si eres novel). +0,50 = 1.000 € y 6 puntos; +0,60 = delito. Si bebes, no conduzcas 🍺🚫",
+    "post_time": "viernes 19:30 (antes del finde)"
+  }
+}

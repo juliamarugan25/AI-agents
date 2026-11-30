@@ -6,18 +6,10 @@ const INK = '#1A2233', OR = '#F28A30', RED = '#E0394B', YEL = '#FCE7A6', GRN = '
 const svg = body => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 
 window.ICONS = {
-  // channel logo: orange sun with ink rays
-  logo: () => {
-    let rays = '';
-    for (let i = 0; i < 16; i++) {
-      const a = (i / 16) * Math.PI * 2, r1 = 68, r2 = 96, w = 0.11;
-      const p = (r, d) => `${100 + r * Math.cos(a + d)},${100 + r * Math.sin(a + d)}`;
-      rays += `<polygon points="${p(r1, -w)} ${p(r2, -w * 0.8)} ${p(r2, w * 0.8)} ${p(r1, w)}" fill="${INK}"/>`;
-    }
-    return svg(`${rays}<circle cx="100" cy="100" r="62" fill="${OR}"/><circle cx="100" cy="100" r="25" fill="#fff"/>`);
-  },
-  stop: svg(`<polygon points="62,8 138,8 192,62 192,138 138,192 62,192 8,138 8,62" fill="${RED}" stroke="#fff" stroke-width="8"/>
-    <text x="100" y="122" text-anchor="middle" font-family="Lexend" font-weight="800" font-size="58" fill="#fff">STOP</text>`),
+  // channel logo (Julia's «Marchas.» icon)
+  logo: `<svg viewBox="0 0 112 112" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="100" height="100" rx="24" fill="#121725"/><rect x="3" y="3" width="100" height="100" rx="24" fill="#FBEBB7" stroke="#121725" stroke-width="5"/><circle cx="53" cy="53" r="20" fill="#F09264"/><circle cx="53" cy="53" r="8" fill="#fff"/><circle cx="87.0" cy="53.0" r="4.3" fill="#121725"/><circle cx="82.4" cy="70.0" r="4.3" fill="#121725"/><circle cx="70.0" cy="82.4" r="4.3" fill="#121725"/><circle cx="53.0" cy="87.0" r="4.3" fill="#121725"/><circle cx="36.0" cy="82.4" r="4.3" fill="#121725"/><circle cx="23.6" cy="70.0" r="4.3" fill="#121725"/><circle cx="19.0" cy="53.0" r="4.3" fill="#121725"/><circle cx="23.6" cy="36.0" r="4.3" fill="#121725"/><circle cx="36.0" cy="23.6" r="4.3" fill="#121725"/><circle cx="53.0" cy="19.0" r="4.3" fill="#121725"/><circle cx="70.0" cy="23.6" r="4.3" fill="#121725"/><circle cx="82.4" cy="36.0" r="4.3" fill="#121725"/></svg>`,
+  stop: svg(`<polygon points="62,8 138,8 192,62 192,138 138,192 62,192 8,138 8,62" fill="#C51C26"/>
+    <text x="100" y="121" text-anchor="middle" font-family="Inter" font-weight="700" font-size="54" fill="#fff">STOP</text>`),
   ceda: svg(`<polygon points="12,22 188,22 100,182" fill="#fff" stroke="${RED}" stroke-width="20" stroke-linejoin="round"/>`),
   peligro: svg(`<polygon points="100,14 190,178 10,178" fill="#fff" stroke="${RED}" stroke-width="18" stroke-linejoin="round"/>
     <rect x="91" y="70" width="18" height="60" rx="8" fill="${INK}"/><circle cx="100" cy="152" r="11" fill="${INK}"/>`),

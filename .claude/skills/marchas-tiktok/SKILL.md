@@ -50,8 +50,8 @@ Never use invented percentages in hooks (e.g. «el 80 % falla»), even if a plan
 8. **Log it.** Append a row to `content/catalog.csv` with `status=draft` and empty views, and bump the series number.
 9. **Report.** For each video, give the hook, the correct answer, the sources checked, the Drive link and the path to `out/<id>/`. Say plainly if anything was dropped and why.
 
-## Visual rule
-Use Julia's existing templates exactly (light card «Teórico carnet B» look, Lexend, Space Grotesk numbers and stamps). Never change fonts or styles on your own; propose changes first.
+## Visual rule (updated 2026-11-30 from Julia's own covers)
+Every light video and card carousel uses the **«Marchas.» template**: logo icon + «Marchas.» wordmark at the top, «Teórico carnet B» with the orange underline and «● A tu ritmo. Sin coste.» with the green dot, a pink tag pill with an offset ink shadow, **Space Grotesk** titles (the key line on a full-width yellow band), red Space Grotesk stamps on white, **Inter** for small text, and the red footer line. This is built into `renderer/template.html` (`theme: "light"`) and `renderer/cards.html`. Never change fonts or styles on your own; propose changes first.
 
 ## Copy rules (Spanish, España)
 

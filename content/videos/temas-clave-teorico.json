@@ -1,0 +1,123 @@
+{
+  "id": "temas-clave-teorico",
+  "title": "Los 3 temas clave del teórico (según la ley)",
+  "format": "pregunta-trampa",
+  "theme": "light",
+  "voice": {
+    "model": "azure:es-ES-ElviraNeural",
+    "speed": 1.1,
+    "fallback": "es_ES-sharvard-medium#1"
+  },
+  "scenes": [
+    {
+      "type": "question",
+      "instant": true,
+      "headline": "Los 3 temas ==clave==",
+      "tag": "Examen teórico permiso B",
+      "countdown": 3,
+      "text": "La ley dice que el teórico se centra **especialmente** en 3 temas. ¿Cuáles?",
+      "options": [
+        "Señales, prioridad y velocidad",
+        "Motor, ITV y seguros",
+        "Multas, puntos y radares"
+      ],
+      "prompt": "💬 ¿A, B o C? Comenta antes de ver la respuesta",
+      "say": "¿Sabías que la propia ley dice en qué temas se centra especialmente el examen teórico del permiso B? ¿A, señales, prioridad y velocidad? ¿B, motor, ITV y seguros? ¿O C, multas, puntos y radares? Comenta antes de ver la respuesta."
+    },
+    {
+      "type": "reveal",
+      "correct": 0,
+      "verdict": "¡La A!",
+      "explain": "Lo dice el Reglamento de Conductores: normas de tráfico, **especialmente señalización, prioridad y límites de velocidad**.",
+      "source": "RD 818/2009, anexo V.B.1",
+      "say": "La A. Lo dice el Reglamento General de Conductores: especialmente señalización, reglas de prioridad y límites de velocidad."
+    },
+    {
+      "type": "explain",
+      "tag": "Y además entran…",
+      "title": "El resto del ==temario==",
+      "items": [
+        {
+          "text": "**Alcohol**, drogas, fatiga y sueño"
+        },
+        {
+          "text": "**Distancias** de seguridad y de frenado"
+        },
+        {
+          "text": "**Peatones, ciclistas** y motos"
+        },
+        {
+          "text": "**Accidentes** y primeros auxilios"
+        },
+        {
+          "text": "**Cinturón** y sillas para niños"
+        },
+        {
+          "text": "Conducción **eficiente**"
+        }
+      ],
+      "source": "RD 818/2009, anexo V.B.1 (materias 1.ª a 16.ª)",
+      "say": "Además entran el alcohol y la fatiga, las distancias de seguridad, los usuarios vulnerables, los accidentes y primeros auxilios, el cinturón y las sillas de niños, y la conducción eficiente."
+    },
+    {
+      "type": "explain",
+      "tag": "El examen",
+      "title": "Lo que ==tienes que saber==",
+      "items": [
+        {
+          "text": "Mínimo **30 preguntas**",
+          "mark": "ok"
+        },
+        {
+          "text": "El apto te dura **2 años**",
+          "mark": "ok"
+        },
+        {
+          "text": "Empieza por **señales, prioridad y velocidad**",
+          "mark": "ok"
+        }
+      ],
+      "source": "RD 818/2009, art. 53.1 y anexo VI",
+      "say": "Mínimo treinta preguntas, y el apto te dura dos años. Empieza por los tres temas clave."
+    },
+    {
+      "type": "cta",
+      "text": "Guárdalo y ==empieza por estos 3==",
+      "next": "Mañana: **las señales que más se confunden**",
+      "say": "Guárdalo y sígueme: mañana, las señales que más se confunden."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "La prueba común versa sobre la normativa de tráfico, especialmente señalización, reglas de prioridad y limitaciones de velocidad, y además sobre las materias 2.ª a 16.ª (accidentes, alcohol y fatiga, distancias, vulnerables, primeros auxilios, cinturón y sistemas para niños, medio ambiente…)",
+      "ref": "Reglamento General de Conductores (RD 818/2009), anexo V.B.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481",
+      "checked": "2026-11-30"
+    },
+    {
+      "claim": "La prueba común tiene un mínimo de 30 preguntas y un máximo de 50",
+      "ref": "RD 818/2009, anexo VI",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481",
+      "checked": "2026-11-30"
+    },
+    {
+      "claim": "La declaración de apto tiene una vigencia de dos años",
+      "ref": "RD 818/2009, art. 53.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#a53",
+      "checked": "2026-11-30"
+    }
+  ],
+  "kit": {
+    "title": "Los 3 temas clave del examen teórico permiso B (lo dice la ley) 📚 ¿A, B o C? Comenta antes de ver la respuesta. Guárdalo para el examen.",
+    "hashtags": [
+      "testdgt",
+      "examenteorico",
+      "carnetdeconducir",
+      "permisob",
+      "autoescuela",
+      "dgt2026"
+    ],
+    "pinned_comment": "Respuesta: A ✅ El Reglamento General de Conductores (anexo V) dice «especialmente señalización, reglas de prioridad y limitaciones de velocidad». Empieza por ahí 📚",
+    "post_time": "domingo 18:00"
+  }
+}

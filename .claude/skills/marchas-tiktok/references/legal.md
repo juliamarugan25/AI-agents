@@ -45,6 +45,8 @@ Add a line each time you verify something, so future runs know where to look. St
 | 2026-11-29 | Speed limits urban 20/30/50 (+80 motorway in town) and interurban by vehicle type | RGC arts. 48, 50 |
 | 2026-11-29 | With STOP / give-way you yield to the priority road whichever side traffic comes from; R-2 = stop at the line and yield | RGC 56.5; catálogo R-2 |
 | 2026-11-29 | High beams: switch to dipped as soon as you could dazzle anyone (oncoming even if they don't, or via the mirror); if dazzled, slow down even to a stop; no alternate flashing for other purposes; grave | RGC 100.2, 102.1–102.4 |
+| 2026-11-30 | Alcohol: 0.5 g/l blood / 0.25 mg/l air (cyclists too); novices (2 years) and professionals 0.3 / 0.15; very serious offence 500 € (1,000 € above double the limit or repeat); points 4 (0.25–0.50) / 6 (>0.50), novices 4 (0.15–0.30) / 6 (>0.30); crime above 0.60 mg/l or 1.2 g/l, or when driving under the influence | RGC 20; LSV 77.c, 80, annex II; Código Penal 379.2 |
+| 2026-11-30 | Theory exam: covers traffic rules «especialmente señalización, reglas de prioridad y limitaciones de velocidad» + 15 more subjects; min 30 / max 50 questions; pass valid 2 years | RD 818/2009 annex V.B.1, annex VI, art. 53.1 |
 | 2026-11-28 | A fixed red light prohibits passing; vehicles must not pass the light or the stop line | RGC anexo I 4.2.a |
 | 2026-11-28 | Green arrow: you may go that way whatever the other light, with caution, letting others pass | RGC anexo I 4.2.g |
 | 2026-11-28 | Black arrow on red/amber: limits that light's meaning to the arrow's movement | RGC anexo I 4.2.f |

@@ -1,0 +1,84 @@
+{
+  "id": "alcohol-02-bici",
+  "title": "Alcohol · ¿En bici puedes beber?",
+  "format": "pregunta-trampa",
+  "theme": "light",
+  "voice": {
+    "model": "azure:es-ES-ElviraNeural",
+    "speed": 1.1,
+    "fallback": "es_ES-sharvard-medium#1"
+  },
+  "scenes": [
+    {
+      "type": "question",
+      "instant": true,
+      "headline": "¿Y en ==bici==?",
+      "tag": "Especial alcohol 🍺 · Test DGT",
+      "countdown": 3,
+      "text": "Vuelves de fiesta **en bici**. ¿Tienes límite de alcohol?",
+      "options": [
+        "No, la bici no es un vehículo de motor",
+        "Sí, el mismo que un coche",
+        "Solo si vas por carretera"
+      ],
+      "prompt": "💬 ¿A, B o C? Comenta antes de ver la respuesta",
+      "say": "Pregunta trampa del test DGT. Vuelves de fiesta en bici. ¿Tienes límite de alcohol? ¿A, no, la bici no es un vehículo de motor? ¿B, sí, el mismo que un coche? ¿O C, solo por carretera? Comenta antes de ver la respuesta."
+    },
+    {
+      "type": "reveal",
+      "correct": 1,
+      "verdict": "¡La B!",
+      "explain": "El límite de **0,25 mg/l** en aire también vale para los **conductores de bicicletas**.",
+      "source": "Art. 20 Reglamento General de Circulación",
+      "say": "La B. El límite de cero coma veinticinco también vale para los que van en bicicleta."
+    },
+    {
+      "type": "explain",
+      "tag": "La trampa",
+      "title": "La bici ==también sopla==",
+      "items": [
+        {
+          "text": "«Es una bici, no un coche» **no te libra**",
+          "mark": "x"
+        },
+        {
+          "text": "Mismo límite: **0,5 g/l** en sangre · **0,25 mg/l** en aire",
+          "mark": "ok"
+        },
+        {
+          "text": "Si has bebido: **a pie o en taxi**",
+          "mark": "ok"
+        }
+      ],
+      "source": "Art. 20 RGC",
+      "say": "Aunque sea una bici, el control también te puede tocar. Si has bebido, a pie o en taxi."
+    },
+    {
+      "type": "cta",
+      "text": "Una pregunta trampa al día y ==apruebas a la primera==",
+      "next": "Etiqueta a tu amigo **el de la bici** 🚲",
+      "say": "Guárdalo para el examen y etiqueta a tu amigo el de la bici."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Tasa máxima general: 0,5 g/l en sangre o 0,25 mg/l en aire espirado (también ciclistas); profesionales y conductores con menos de 2 años de permiso: 0,3 g/l y 0,15 mg/l",
+      "ref": "RGC (RD 1428/2003), art. 20",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a20",
+      "checked": "2026-11-30"
+    }
+  ],
+  "kit": {
+    "title": "¿Y en bici puedes beber? 🚲🍺 Pregunta trampa del test DGT: ¿A, B o C? Comenta antes de ver la respuesta. Guárdalo para el examen.",
+    "hashtags": [
+      "testdgt",
+      "examenteorico",
+      "carnetdeconducir",
+      "permisob",
+      "autoescuela",
+      "dgt2026"
+    ],
+    "pinned_comment": "Respuesta: B ✅ El límite de alcohol (0,5 g/l en sangre · 0,25 mg/l en aire) también se aplica a los ciclistas (art. 20 RGC) 🚲",
+    "post_time": "sábado 13:00"
+  }
+}
