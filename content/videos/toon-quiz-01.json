@@ -1,0 +1,328 @@
+{
+  "id": "toon-quiz-01",
+  "title": "Quiz Marchas #1 · 4 preguntas trampa en 4 segundos",
+  "format": "toon",
+  "episode": "Quiz · 4 preguntas",
+  "cover": {
+    "tag": "Quiz · 4 preguntas trampa",
+    "lines": [
+      {
+        "text": "¿Cuántas"
+      },
+      {
+        "text": "aciertas?",
+        "hl": true
+      },
+      {
+        "text": "4 preguntas · 4 segundos",
+        "size": "s"
+      }
+    ],
+    "icon": "examen",
+    "stamp": "¿4/4?",
+    "footer": "Comenta tu nota"
+  },
+  "cast": {
+    "pepe": {
+      "kind": "car",
+      "color": "#F09264",
+      "name": "Pepe",
+      "plate": "PEPE",
+      "endExpr": "happy"
+    },
+    "rosa": {
+      "kind": "car",
+      "color": "#6FA8FF",
+      "name": "Rosa",
+      "plate": "ROSA",
+      "endExpr": "love"
+    },
+    "carlos": {
+      "kind": "car",
+      "color": "#8B6CF0",
+      "name": "Carlos",
+      "plate": "CARLOS",
+      "endExpr": "cool"
+    },
+    "lucia": {
+      "kind": "car",
+      "color": "#4CC97F",
+      "name": "Lucía",
+      "plate": "LUCIA",
+      "endExpr": "happy"
+    }
+  },
+  "shots": [
+    {
+      "dur": 2.8,
+      "view": "face",
+      "face": {
+        "id": "pepe",
+        "expr": [
+          [
+            0,
+            "smug"
+          ]
+        ]
+      },
+      "say": "==4 preguntas trampa==. 4 segundos cada una.",
+      "bubbles": [
+        {
+          "who": "face",
+          "at": 0.5,
+          "text": "¿Te atreves? 😏",
+          "name": "PEPE"
+        }
+      ],
+      "sfx": [
+        [
+          0.2,
+          "slide"
+        ]
+      ]
+    },
+    {
+      "dur": 6.6,
+      "view": "burst",
+      "bg": [
+        "#CFE3FA",
+        "#BBD6F7"
+      ],
+      "quiz": {
+        "tag": "Pregunta 1/4",
+        "question": "Vas en ==moto== de día. ¿Qué luces llevas?",
+        "options": [
+          "Ninguna, es de día",
+          "Las de cruce (cortas)",
+          "Solo en autovía"
+        ],
+        "countdown": 4,
+        "prompt": "💬 Apunta tu respuesta",
+        "top": 470
+      },
+      "cast": [
+        "pepe",
+        "rosa",
+        "carlos",
+        "lucia"
+      ]
+    },
+    {
+      "dur": 4.6,
+      "view": "burst",
+      "bg": [
+        "#D3F2DF",
+        "#BFEBCF"
+      ],
+      "reveal": {
+        "verdict": "¡Cortas!",
+        "options": [
+          "Ninguna, es de día",
+          "Las de cruce (cortas)",
+          "Solo en autovía"
+        ],
+        "correct": 1,
+        "explain": "Las motos llevan ==la luz de cruce== encendida también de día, en cualquier vía.",
+        "source": "RGC, art. 104.a · BOE",
+        "top": 400
+      }
+    },
+    {
+      "dur": 6.6,
+      "view": "burst",
+      "bg": [
+        "#FFE6B3",
+        "#FFDA94"
+      ],
+      "quiz": {
+        "tag": "Pregunta 2/4",
+        "question": "Llevas ==1 año== de carnet. ¿Tasa máxima en aire?",
+        "options": [
+          "0,15 mg/l",
+          "0,25 mg/l",
+          "0,50 mg/l"
+        ],
+        "countdown": 4,
+        "prompt": "💬 Apunta tu respuesta",
+        "top": 470
+      },
+      "cast": [
+        "pepe",
+        "rosa",
+        "carlos",
+        "lucia"
+      ]
+    },
+    {
+      "dur": 4.6,
+      "view": "burst",
+      "bg": [
+        "#D3F2DF",
+        "#BFEBCF"
+      ],
+      "reveal": {
+        "verdict": "¡0,15!",
+        "options": [
+          "0,15 mg/l",
+          "0,25 mg/l",
+          "0,50 mg/l"
+        ],
+        "correct": 0,
+        "explain": "Durante los ==2 primeros años== de carnet: 0,15 mg/l en aire (0,3 g/l en sangre).",
+        "source": "RGC, art. 20 · BOE",
+        "top": 400
+      }
+    },
+    {
+      "dur": 6.6,
+      "view": "burst",
+      "bg": [
+        "#E3D7FF",
+        "#D2C2FF"
+      ],
+      "quiz": {
+        "tag": "Pregunta 3/4",
+        "question": "Adelantas a un coche ==averiado== en tu carril. ¿Separación mínima?",
+        "options": [
+          "1 metro",
+          "50 centímetros",
+          "1,5 metros"
+        ],
+        "countdown": 4,
+        "prompt": "💬 Apunta tu respuesta",
+        "top": 470
+      },
+      "cast": [
+        "pepe",
+        "rosa",
+        "carlos",
+        "lucia"
+      ]
+    },
+    {
+      "dur": 4.6,
+      "view": "burst",
+      "bg": [
+        "#D3F2DF",
+        "#BFEBCF"
+      ],
+      "reveal": {
+        "verdict": "¡1,5 m!",
+        "options": [
+          "1 metro",
+          "50 centímetros",
+          "1,5 metros"
+        ],
+        "correct": 2,
+        "explain": "Deja ==al menos 1,5 m== y reduce la velocidad al menos 20 km/h respecto al límite.",
+        "source": "RGC, art. 88.1 · BOE",
+        "top": 400
+      }
+    },
+    {
+      "dur": 6.6,
+      "view": "burst",
+      "bg": [
+        "#FBDDE6",
+        "#F7C7D6"
+      ],
+      "quiz": {
+        "tag": "Pregunta 4/4",
+        "question": "¿Cuándo enciendes la ==antiniebla trasera==?",
+        "options": [
+          "Con niebla espesa o lluvia muy intensa",
+          "Siempre que llueve",
+          "Por la noche"
+        ],
+        "countdown": 4,
+        "prompt": "💬 Apunta tu respuesta",
+        "top": 470
+      },
+      "cast": [
+        "pepe",
+        "rosa",
+        "carlos",
+        "lucia"
+      ]
+    },
+    {
+      "dur": 4.6,
+      "view": "burst",
+      "bg": [
+        "#D3F2DF",
+        "#BFEBCF"
+      ],
+      "reveal": {
+        "verdict": "¡Solo si es muy denso!",
+        "options": [
+          "Con niebla espesa o lluvia muy intensa",
+          "Siempre que llueve",
+          "Por la noche"
+        ],
+        "correct": 0,
+        "explain": "Solo con condiciones ==especialmente desfavorables==: niebla espesa, lluvia muy intensa, fuerte nevada o nubes densas de polvo o humo.",
+        "source": "RGC, art. 106.2 · BOE",
+        "top": 400
+      }
+    },
+    {
+      "dur": 5.0,
+      "view": "burst",
+      "bg": [
+        "#FFE6B3",
+        "#FFDA94"
+      ],
+      "cast": [
+        "pepe",
+        "rosa",
+        "carlos",
+        "lucia"
+      ],
+      "cta": {
+        "text": "¿Cuántas has acertado? Comenta tu ==nota /4==",
+        "next": "Si aciertas las 4, ==guárdalo== y repásalo antes del examen"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Las motocicletas deben llevar encendida durante el día la luz de corto alcance o cruce en cualquier vía",
+      "ref": "RGC, art. 104.a",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a104",
+      "checked": "2026-12-03"
+    },
+    {
+      "claim": "Durante los dos años siguientes a la obtención del permiso: máximo 0,3 g/l en sangre o 0,15 mg/l en aire espirado",
+      "ref": "RGC, art. 20",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a20",
+      "checked": "2026-12-03"
+    },
+    {
+      "claim": "Al rebasar un vehículo inmovilizado que ocupa el carril: anchura de seguridad de al menos 1,5 m y reducir al menos 20 km/h respecto al límite",
+      "ref": "RGC, art. 88.1 (redacción en vigor desde 01/10/2026)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a88",
+      "checked": "2026-12-03"
+    },
+    {
+      "claim": "La antiniebla trasera solo con condiciones especialmente desfavorables: niebla espesa, lluvia muy intensa, fuerte nevada o nubes densas de polvo o humo",
+      "ref": "RGC, art. 106.2",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a106",
+      "checked": "2026-12-03"
+    }
+  ],
+  "kit": {
+    "title": "4 preguntas trampa del teórico 🧠 ¿Cuántas aciertas? Comenta tu nota /4",
+    "hashtags": [
+      "carnetdeconducir",
+      "teoricoalaprimera",
+      "examenteorico",
+      "testteorico",
+      "carnet",
+      "autoescuela",
+      "quiz",
+      "dgt"
+    ],
+    "pinned_comment": "✅ Respuestas: 1-B (cortas, RGC 104) · 2-A (0,15 mg/l, RGC 20) · 3-C (1,5 m, RGC 88.1) · 4-A (RGC 106.2). ¿Cuántas has sacado? 👇",
+    "post_time": "martes 20:00"
+  }
+}
