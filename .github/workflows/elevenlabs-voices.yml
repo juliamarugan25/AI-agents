@@ -16,7 +16,7 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
-          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
           import json, os, urllib.request, urllib.error
           key = os.environ.get("ELEVENLABS_API_KEY")
           if not key:
@@ -38,3 +38,4 @@ jobs:
           for v in lib[:60]:
               print(f"| {v.get('name')} | `{v.get('voice_id')}` | {v.get('accent')} | {v.get('gender')} | {v.get('use_case')} | [▶︎]({v.get('preview_url')}) |")
           PY
+
