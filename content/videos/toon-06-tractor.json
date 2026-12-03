@@ -207,7 +207,8 @@
           "Sí, pero pitando antes"
         ],
         "countdown": 5
-      }
+      },
+      "vo": "¿Puede Paco adelantar al tractor con línea continua? Comenta A, B o C."
     },
     {
       "dur": 2.5,
@@ -462,7 +463,8 @@
         "correct": 1,
         "explain": "Con línea continua puedes adelantar a ==vehículos agrícolas== (y a bicis, ciclomotores, peatones o animales) si van tan lentos que lo haces sin riesgo, tras comprobar que no hay peligro.",
         "source": "Reglamento General de Circulación, art. 88.2 · BOE"
-      }
+      },
+      "vo": "¡Sí se puede! Con línea continua puedes adelantar a un vehículo agrícola, o a una bici, si va tan lento que lo haces sin riesgo, y después de comprobar que no hay peligro."
     },
     {
       "dur": 2.4,
@@ -505,7 +507,8 @@
       "cta": {
         "text": "Sígueme y ==apruebas== el teórico a la primera",
         "next": "💬 ¿Lo sabías? Comenta"
-      }
+      },
+      "vo": "Sígueme y apruebas el teórico a la primera."
     }
   ],
   "sources": [
@@ -536,5 +539,10 @@
     ],
     "pinned_comment": "✅ Respuesta: B. A vehículos agrícolas (y bicis, ciclomotores, peatones, animales…) que vayan lentos se les puede adelantar aunque haya línea continua, si se hace sin riesgo y tras comprobar que no hay peligro (RGC art. 88.2). Síguenos para más episodios 🚗",
     "post_time": "domingo 18:30"
+  },
+  "voice": {
+    "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+    "speed": 1.05,
+    "fallback": "es_ES-sharvard-medium#1"
   }
 }

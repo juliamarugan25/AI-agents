@@ -288,7 +288,8 @@
           "Solo si va por autovía"
         ],
         "countdown": 5
-      }
+      },
+      "vo": "¿Puede Toni dar positivo yendo en bici? Comenta A, B o C."
     },
     {
       "dur": 2.5,
@@ -343,7 +344,8 @@
         "correct": 1,
         "explain": "Los ciclistas tienen ==la tasa general==: 0,5 g/l en sangre o 0,25 mg/l en aire espirado. Y están obligados a hacer la prueba.",
         "source": "Reglamento General de Circulación, arts. 20 y 21 · BOE"
-      }
+      },
+      "vo": "¡Pues sí! Los ciclistas tienen la tasa general: cero coma cinco gramos por litro en sangre, o cero coma veinticinco miligramos en aire. Y tienen que hacer la prueba."
     },
     {
       "dur": 4.4,
@@ -357,7 +359,8 @@
         "amount": 500,
         "stamp": "MUY GRAVE",
         "law": "Ley de Tráfico, arts. 77.c y 80 · 1.000 € si duplicas la tasa o reincides"
-      }
+      },
+      "vo": "Multa: quinientos euros. Y mil, si duplicas la tasa o repites."
     },
     {
       "dur": 4.6,
@@ -373,7 +376,8 @@
       "cta": {
         "text": "Sígueme y ==apruebas== el teórico a la primera",
         "next": "Ep. 6: ¿adelantar a un ==tractor== con línea continua?"
-      }
+      },
+      "vo": "Sígueme y apruebas el teórico a la primera."
     }
   ],
   "sources": [
@@ -410,5 +414,10 @@
     ],
     "pinned_comment": "✅ Respuesta: B. Los ciclistas tienen la misma tasa general: 0,5 g/l en sangre o 0,25 mg/l en aire (RGC art. 20), y deben hacer la prueba. Multa: 500 € (1.000 € si duplicas o reincides). Síguenos para el Ep. 6 🚜",
     "post_time": "jueves 19:30"
+  },
+  "voice": {
+    "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+    "speed": 1.05,
+    "fallback": "es_ES-sharvard-medium#1"
   }
 }

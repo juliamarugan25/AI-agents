@@ -186,8 +186,21 @@ async function renderCarousel(browser, spec, dir) {
 // «Marchas Toons»: cartoon episode (toon.html) opened by Julia's cover screen (template.html).
 async function renderToon(browser, spec, dir) {
   const newPage = async file => { const p = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 }); p.on('pageerror', e => console.error('  page error:', e.message)); await p.goto(pathToFileURL(join(HERE, file)).href); return p; };
+  // voice-over (optional): one beat per shot = its "vo" line (voice only) or its "say" card; shots stretch to fit
+  let timings = null;
+  if (spec.voice) {
+    const ttsDir = join(dir, 'tts'); mkdirSync(ttsDir, { recursive: true });
+    const job = join(ttsDir, 'job.json');
+    writeFileSync(job, JSON.stringify({ voice: spec.voice.model, speed: spec.voice.speed ?? 1.05, fallback: spec.voice.fallback || 'es_ES-sharvard-medium#1',
+      beats: spec.shots.map(sh => ({ say: sh.vo ?? sh.say ?? '', pad: sh.quiz ? (sh.quiz.countdown ?? 5) + 0.6 : 0.3, min: sh.dur })) }));
+    await run('python3', [join(HERE, 'tts.py'), job, ttsDir]);
+    timings = JSON.parse(readFileSync(join(ttsDir, 'timings.json'), 'utf8'));
+    timings.beats.forEach((b, i) => { spec.shots[i].dur = +(b.end - b.start).toFixed(3); });
+    if (existsSync(join(ttsDir, 'VOICE_FALLBACK.txt'))) console.warn(`  ⚠ ${spec.id}: premium voice unavailable, used the free Piper voice instead`);
+    else console.log(`  ${spec.id}: voice ${timings.engine} ${timings.duration}s`);
+  }
   const toon = await newPage('toon.html');
-  const info = await toon.evaluate(([s, b, g]) => window.build(s, b, g), [spec, brand, signs]);
+  const info = await toon.evaluate(([s, b, g, tm]) => window.build(s, b, g, tm), [spec, brand, signs, timings]);
   let cover = null, C = 0;
   if (spec.cover) {
     cover = await newPage('template.html'); C = spec.cover.duration ?? 1.0;
@@ -208,10 +221,17 @@ async function renderToon(browser, spec, dir) {
   writeFileSync(join(dir, 'kit.md'), kit(spec, total));
   if (PREVIEW) { console.log(`  ${spec.id}: preview (${total.toFixed(1)}s) → ${join(dir, 'contact.jpg')}`); await toon.close(); return; }
   const audio = join(dir, 'sfx.wav');
-  if (SFX) writeFileSync(audio, synthSfx([...(cover ? [{ t: 0.05, kind: 'stamp' }] : []), ...info.sfx.map(e => ({ ...e, t: e.t + C }))], total));
+  const fxEvents = SFX ? [...(cover ? [{ t: 0.05, kind: 'stamp' }] : []), ...info.sfx.map(e => ({ ...e, t: e.t + C }))] : [];
+  if (timings) {   // voice (delayed by the cover) leads, effects underneath
+    const fx = join(dir, 'fx.wav'); writeFileSync(fx, synthSfx(fxEvents, total));
+    const ms = Math.round(C * 1000);
+    await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(dir, 'tts', 'voice.wav'), '-i', fx, '-filter_complex',
+      `[0]adelay=${ms}|${ms},highpass=f=80,${timings.engine === 'piper' ? 'agate=threshold=0.04:ratio=6:attack=1:release=25:range=0.05,' : ''}equalizer=f=300:t=q:w=1.2:g=-3,equalizer=f=4500:t=q:w=1.5:g=2.5,acompressor=threshold=0.08:ratio=3:attack=8:release=80:makeup=2,aresample=44100,volume=1.3[v];[1]volume=0.4[f];[v][f]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89`, '-ar', '44100', audio]);
+    rmSync(fx);
+  } else if (SFX) writeFileSync(audio, synthSfx(fxEvents, total));
   const mp4 = join(dir, `${spec.id}.mp4`), frames = Math.round(total * FPS), t0 = Date.now();
   await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-    ...(SFX ? ['-i', audio, '-c:a', 'aac', '-b:a', '160k'] : []),
+    ...(SFX || timings ? ['-i', audio, '-c:a', 'aac', '-b:a', '160k'] : []),
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-movflags', '+faststart', '-t', total.toFixed(3), mp4],
   async stdin => {
     for (let f = 0; f < frames; f++) {
@@ -221,7 +241,7 @@ async function renderToon(browser, spec, dir) {
     }
     stdin.end();
   });
-  if (SFX) rmSync(audio);
+  if (SFX || timings) rmSync(audio);
   console.log(`  ${spec.id}: ${total.toFixed(1)}s toon in ${((Date.now() - t0) / 1000).toFixed(0)}s → ${mp4}`);
   await toon.close(); if (cover) await cover.close();
 }

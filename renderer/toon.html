@@ -88,6 +88,11 @@ canvas { position: absolute; left: 0; top: 0; }
 .cta .handle { margin-top: 26px; font-size: 38px; font-weight: 700; color: var(--ink); }
 .tap { width: 110px; height: 110px; border-radius: 50%; border: 10px solid #fff; box-shadow: 0 0 0 5px var(--ink); z-index: 4; }
 #fx { z-index: 5; pointer-events: none; }
+.notif { left: 50px; right: 50px; top: 430px; z-index: 3; display: flex; gap: 24px; align-items: center; background: rgba(250,250,252,.97); border-radius: 36px; padding: 26px 30px; box-shadow: 0 16px 40px rgba(0,0,0,.35); border: 4px solid var(--ink); }
+.notif .ic { flex: 0 0 96px; height: 96px; border-radius: 24px; background: #25D366; display: flex; align-items: center; justify-content: center; font-size: 58px; border: 4px solid var(--ink); }
+.notif .top { display: flex; justify-content: space-between; font-size: 28px; color: var(--muted); font-weight: 700; }
+.notif .from { font-size: 40px; font-weight: 800; margin-top: 2px; }
+.notif .msg { font-size: 40px; font-weight: 500; margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -253,6 +258,14 @@ function mouth(c, y, w, expr, t, s = 1) {
     c.stroke();
   }
 }
+function phoneProp(c, x, y, s, gt, rot) {
+  c.save(); c.translate(x, y); c.rotate(rot + Math.sin(gt * 3) * 0.05); c.scale(s, s);
+  c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(0, 0, 0, 0, 0, 110); g.addColorStop(0, 'rgba(150,210,255,.55)'); g.addColorStop(1, 'rgba(150,210,255,0)'); c.fillStyle = g; c.fillRect(-110, -110, 220, 220); c.restore();
+  rrect(c, -34, -62, 68, 124, 14); c.fillStyle = INK; c.fill();
+  rrect(c, -27, -52, 54, 100, 8); const sg = c.createLinearGradient(0, -52, 0, 48); sg.addColorStop(0, '#9FE3FF'); sg.addColorStop(1, '#4F8CFF'); c.fillStyle = sg; c.fill();
+  c.fillStyle = '#fff'; rrect(c, -20, -40, 34, 14, 6); c.fill(); c.fillStyle = '#25D366'; rrect(c, -12, -18, 32, 14, 6); c.fill(); c.fillStyle = '#fff'; rrect(c, -20, 4, 28, 14, 6); c.fill();
+  c.restore();
+}
 function heart(c, x, y, s, col) {
   c.save(); c.translate(x, y); c.scale(s / 30, s / 30); c.beginPath();
   c.moveTo(0, 10); c.bezierCurveTo(-30, -12, -12, -32, 0, -16); c.bezierCurveTo(12, -32, 30, -12, 0, 10); c.closePath();
@@ -335,6 +348,7 @@ function drawCarTop(c, a, t, gt) {
     brows(c, 28, -40, 34, expr, 0.6);
     if (props.includes('sunglasses')) sunglasses(c, 28, -6, 22);
     mouth(c, 34, 46, expr, gt, 0.6);
+    if (props.includes('phone')) phoneProp(c, 52, 0, 0.55, gt, -0.4);
     c.restore();
   }
   // brake glow
@@ -440,6 +454,7 @@ function drawFace(c, a, cx, cy, sc, t, gt) {
   if (props.includes('sunglasses')) sunglasses(c, 168, 40, 96);
   if (props.includes('blush') || expr === 'love') { c.fillStyle = 'rgba(255,110,140,.55)'; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * 250, 128, 44, 22, 0, 0, Math.PI * 2); c.fill(); } }
   mouth(c, 126, 200, expr, gt, 1.4);
+  if (props.includes('phone')) phoneProp(c, 330, 20, 2.2, gt, -0.25);
   if (a.hat) { c.save(); c.translate(90, -250); c.rotate(0.25); c.beginPath(); c.moveTo(-70, 0); c.lineTo(0, -170); c.lineTo(70, 0); c.closePath(); c.fillStyle = a.hat; c.fill(); c.lineWidth = 8; c.stroke(); c.restore(); }
   c.restore();
   floatProps(c, cx, cy - 60 * sc, props, gt, a.seed || 0, sc * 2.4);
@@ -761,15 +776,16 @@ function darkPass(sh, t, T, cx, cy, z) {
 
 /* ================= build ================= */
 let SPEC, SHOTS = [], TOTAL = 0, SFX = [], CONF = [], ACTORS = {};
-function build(spec, brand, signs) {
-  SPEC = spec; window.__BRAND__ = brand;
+function build(spec, brand, signs, timings) {
+  SPEC = spec; window.__TIMINGS__ = timings; window.__BRAND__ = brand;
   UI.innerHTML = ''; ANIMS.length = 0; SHOTS = []; SFX = []; CONF = [];
   const b = h('div', '', ''); b.id = 'brand'; b.innerHTML = window.ICONS.logo + `<div class="word">Marchas<i></i></div>`; UI.append(b);
   if (spec.episode) { const e = h('div', '', esc(spec.episode)); e.id = 'ep'; UI.append(e); }
   ACTORS = {}; for (const [id, a] of Object.entries(spec.cast || {})) ACTORS[id] = { id, seed: Object.keys(ACTORS).length * 1.7 + 0.4, ...a };
   let t = 0;
   spec.shots.forEach((s, i) => {
-    const sh = { ...s, i, start: t, end: t + s.dur, actors: (s.actors || []).map(x => { const a = { ...ACTORS[x.id], ...x }; prepActor(a); return a; }) };
+    const vb = timings?.beats?.[i];
+    const sh = { ...s, i, start: t, end: t + s.dur, voiceWords: vb && s.say && s.vo == null ? vb.words.map(w => w.start - vb.start) : null, actors: (s.actors || []).map(x => { const a = { ...ACTORS[x.id], ...x }; prepActor(a); return a; }) };
     if (sh.face) { sh.faceActor = { ...ACTORS[sh.face.id], ...sh.face }; }
     SHOTS.push(sh); buildShotUI(sh); t += s.dur;
     (s.sfx || []).forEach(([at, kind]) => SFX.push({ t: sh.start + at, kind }));
@@ -804,6 +820,11 @@ function buildShotUI(sh) {
     return { el, bb };
   });
   const T0 = sh.start;
+  if (sh.notif) {
+    const n = sh.notif, el = h('div', 'el notif', `<div class="ic">${esc(n.icon || '💬')}</div><div style="flex:1"><div class="top"><span>${esc(n.app || 'MENSAJES')}</span><span>ahora</span></div><div class="from">${esc(n.from)}</div><div class="msg">${md(n.text)}</div></div>`);
+    UI.append(el); anim(el, 'drop', T0 + n.at, 0.6, T0 + (n.to ?? sh.dur), 0.2);
+    SFX.push({ t: T0 + n.at, kind: 'buzz' }, { t: T0 + n.at + 0.5, kind: 'buzz' });
+  }
   if (sh.quiz) {
     const q = sh.quiz, card = h('div', 'el card'); card.style.top = (q.top ?? 560) + 'px';
     const box = h('div', 'qbox'); card.append(box);
@@ -894,7 +915,7 @@ function seek(T) {
     el.style.transformOrigin = `${tx * 100}% ${bb.down ? '0%' : '100%'}`;
   }
   // narration words
-  if (sh.sayWords) sh.sayWords.forEach((w, i) => { const u = clamp((t - 0.15 - i * 0.075) / 0.18); w.style.opacity = u; w.style.transform = `translateY(${(1 - u) * 10}px)`; });
+  if (sh.sayWords) sh.sayWords.forEach((w, i, arr) => { const vw = sh.voiceWords, at = vw && vw.length ? vw[Math.min(vw.length - 1, Math.round(i * vw.length / arr.length))] - 0.05 : 0.15 + i * 0.075; const u = clamp((t - at) / 0.18); w.style.opacity = u; w.style.transform = `translateY(${(1 - u) * 10}px)`; });
   if (sh.timer) { const { el, c0, cd } = sh.timer; const u = clamp((t - c0) / cd); el.querySelector('.fill').style.transform = `scaleX(${1 - u})`; el.querySelector('.num').textContent = t < c0 ? cd : Math.max(1, Math.ceil(cd - (t - c0))); }
   if (sh.fineNum) { const f = sh.fineNum; f.el.textContent = Math.round(f.to * EASE.out(clamp((T - f.t0) / f.d))); }
   if (sh.ctaEls) { const e = sh.ctaEls; e.follow.classList.toggle('done', T >= e.tapAt); e.follow.textContent = T >= e.tapAt ? '✓ Siguiendo' : (sh.cta.button || '+ Seguir'); e.logo.style.transform = `rotate(${Math.sin(T * 3) * 6}deg) scale(${1 + 0.04 * Math.sin(T * 6)})`;

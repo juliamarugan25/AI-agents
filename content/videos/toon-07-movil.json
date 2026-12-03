@@ -1,0 +1,505 @@
+{
+  "id": "toon-07-movil",
+  "title": "Marchas Toons #7 · Solo es un segundito (el móvil)",
+  "format": "toon",
+  "episode": "Ep. 7 · El móvil",
+  "cover": {
+    "tag": "Marchas Toons · Ep. 7",
+    "lines": [
+      {
+        "text": "«Solo es un"
+      },
+      {
+        "text": "segundito»",
+        "hl": true
+      },
+      {
+        "text": "móvil al volante",
+        "size": "s"
+      }
+    ],
+    "icon": "movil",
+    "stamp": "−6 PUNTOS",
+    "footer": "¿Sabías cuántos puntos?"
+  },
+  "cast": {
+    "marta": {
+      "kind": "car",
+      "color": "#FF8FB1",
+      "name": "Marta",
+      "plate": "MARTA",
+      "endExpr": "happy"
+    },
+    "camion": {
+      "kind": "truck",
+      "color": "#3B82F6",
+      "name": "Camión",
+      "label": "MARCHAS"
+    }
+  },
+  "shots": [
+    {
+      "dur": 5.0,
+      "view": "map",
+      "map": "autovia",
+      "cam": {
+        "follow": "marta",
+        "dy": -150,
+        "x": 560,
+        "zoom": 1.25
+      },
+      "say": "Marta conduce tranquila… hasta que le vibra ==el móvil==.",
+      "actors": [
+        {
+          "id": "marta",
+          "at": [
+            740,
+            0,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                5
+              ],
+              "to": [
+                740,
+                -3500
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "happy"
+            ],
+            [
+              2.6,
+              "shock"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              2.4,
+              "notes"
+            ],
+            [
+              2.6,
+              5,
+              "alert"
+            ]
+          ]
+        }
+      ],
+      "notif": {
+        "at": 2.3,
+        "app": "WHATSAPP",
+        "from": "Mamá",
+        "text": "¿Ya has llegado? 🙂"
+      },
+      "sfx": [
+        [
+          0.2,
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "dur": 3.0,
+      "view": "face",
+      "face": {
+        "id": "marta",
+        "expr": [
+          [
+            0,
+            "smug"
+          ]
+        ],
+        "props": [
+          [
+            0,
+            3,
+            "phone"
+          ]
+        ],
+        "look": [
+          [
+            0,
+            [
+              0.6,
+              0.5
+            ]
+          ]
+        ]
+      },
+      "bubbles": [
+        {
+          "who": "face",
+          "at": 0.4,
+          "text": "Solo es un segundito… 📱",
+          "name": "MARTA"
+        }
+      ],
+      "sfx": [
+        [
+          0.2,
+          "slide"
+        ]
+      ]
+    },
+    {
+      "dur": 4.8,
+      "view": "map",
+      "map": "autovia",
+      "cam": {
+        "follow": "marta",
+        "dy": -420,
+        "x": 600,
+        "zoom": 1.0
+      },
+      "say": "Mientras, el camión de delante ==frena==…",
+      "actors": [
+        {
+          "id": "camion",
+          "at": [
+            740,
+            -900,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                2
+              ],
+              "to": [
+                740,
+                -2300
+              ],
+              "ease": "linear"
+            },
+            {
+              "t": [
+                2,
+                4.5
+              ],
+              "to": [
+                740,
+                -2900
+              ],
+              "ease": "out"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ],
+            [
+              3.6,
+              "angry"
+            ]
+          ],
+          "brake": [
+            [
+              2,
+              4.8
+            ]
+          ]
+        },
+        {
+          "id": "marta",
+          "at": [
+            740,
+            0,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                1
+              ],
+              "to": [
+                660,
+                -700
+              ],
+              "ease": "inout",
+              "ey": "linear"
+            },
+            {
+              "t": [
+                1,
+                2
+              ],
+              "to": [
+                760,
+                -1400
+              ],
+              "ease": "inout",
+              "ey": "linear"
+            },
+            {
+              "t": [
+                2,
+                3
+              ],
+              "to": [
+                710,
+                -2100
+              ],
+              "ease": "inout",
+              "ey": "linear"
+            },
+            {
+              "t": [
+                3,
+                3.9
+              ],
+              "to": [
+                740,
+                -2500
+              ],
+              "ease": "out"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ],
+            [
+              3.0,
+              "shock"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              3.0,
+              "phone"
+            ],
+            [
+              3.1,
+              4.8,
+              "sweat"
+            ]
+          ],
+          "look": [
+            [
+              0,
+              [
+                0.3,
+                0.9
+              ]
+            ],
+            [
+              3.0,
+              [
+                0,
+                -0.8
+              ]
+            ]
+          ],
+          "skid": [
+            [
+              3.0,
+              3.9
+            ]
+          ],
+          "brake": [
+            [
+              3.0,
+              4.8
+            ]
+          ]
+        }
+      ],
+      "bubbles": [
+        {
+          "who": "marta",
+          "at": 3.2,
+          "to": 4.8,
+          "text": "¡¡AAAH!!",
+          "style": "shout",
+          "dx": -150,
+          "dy": -120,
+          "tail": 80
+        }
+      ],
+      "fx": [
+        {
+          "type": "shake",
+          "at": 3.6,
+          "dur": 0.6,
+          "amp": 22
+        },
+        {
+          "type": "zoom",
+          "at": 3.6,
+          "amount": 0.08
+        }
+      ],
+      "sfx": [
+        [
+          3.0,
+          "skid"
+        ],
+        [
+          3.5,
+          "honk"
+        ],
+        [
+          3.7,
+          "stamp"
+        ]
+      ]
+    },
+    {
+      "dur": 7.6,
+      "view": "map",
+      "map": "autovia",
+      "dim": true,
+      "cam": {
+        "x": 600,
+        "y": -2600,
+        "zoom": 1.0
+      },
+      "actors": [
+        {
+          "id": "camion",
+          "at": [
+            740,
+            -2892,
+            0
+          ],
+          "expr": [
+            [
+              0,
+              "angry"
+            ]
+          ]
+        },
+        {
+          "id": "marta",
+          "at": [
+            740,
+            -2500,
+            0
+          ],
+          "expr": [
+            [
+              0,
+              "shock"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              9,
+              "phone"
+            ]
+          ]
+        }
+      ],
+      "quiz": {
+        "tag": "Conduciendo",
+        "question": "Te escriben mientras conduces. ¿Qué ==haces==?",
+        "options": [
+          "Contesto rápido: es un segundo",
+          "Nada hasta parar en un sitio seguro",
+          "Lo leo en la mano sin dejar de mirar"
+        ],
+        "countdown": 5
+      }
+    },
+    {
+      "dur": 7.8,
+      "view": "burst",
+      "bg": [
+        "#D3F2DF",
+        "#BFEBCF"
+      ],
+      "say": "La respuesta del examen:",
+      "reveal": {
+        "verdict": "¡Ni tocarlo!",
+        "options": [
+          "Contesto rápido: es un segundo",
+          "Nada hasta parar en un sitio seguro",
+          "Lo leo en la mano sin dejar de mirar"
+        ],
+        "correct": 1,
+        "explain": "Usar el móvil conduciendo está prohibido. Solo se permite ==sin usar las manos== y sin auriculares (manos libres).",
+        "source": "Reglamento General de Circulación, art. 18.2 · BOE"
+      }
+    },
+    {
+      "dur": 4.6,
+      "view": "burst",
+      "bg": [
+        "#FBDDE6",
+        "#F7C7D6"
+      ],
+      "fine": {
+        "why": "Conducir ==con el móvil en la mano==",
+        "amount": 200,
+        "stamp": "−6 PUNTOS",
+        "law": "Grave · Ley de Tráfico, art. 76.g y anexo II · 3 puntos si lo tocas en el soporte"
+      }
+    },
+    {
+      "dur": 4.6,
+      "view": "burst",
+      "bg": [
+        "#FFE6B3",
+        "#FFDA94"
+      ],
+      "cast": [
+        "marta",
+        "camion"
+      ],
+      "cta": {
+        "text": "Sígueme y ==apruebas== el teórico a la primera",
+        "next": "💬 Etiqueta a quien siempre «solo mira un segundo»"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Se prohíbe utilizar durante la conducción dispositivos de telefonía móvil u otros sistemas de comunicación, salvo cuando la comunicación tenga lugar sin emplear las manos ni usar cascos, auriculares o similares",
+      "ref": "RGC, art. 18.2",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a18",
+      "checked": "2026-12-03"
+    },
+    {
+      "claim": "Utilizar sujetándolo con la mano el móvil mientras se conduce, o usarlo manualmente en otras condiciones, es infracción grave (200 €)",
+      "ref": "LSV (RDL 6/2015), arts. 76.g y 80.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a76",
+      "checked": "2026-12-03"
+    },
+    {
+      "claim": "Puntos: sujetar con la mano el móvil conduciendo, 6; usarlo manualmente en condiciones distintas, 3",
+      "ref": "LSV, anexo II, ordinales 8 y 20",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "checked": "2026-12-03"
+    }
+  ],
+  "kit": {
+    "title": "«Solo es un segundito» 📱 ¿Qué haces si te escriben conduciendo? Comenta A, B o C",
+    "hashtags": [
+      "carnetdeconducir",
+      "teoricoalaprimera",
+      "examenteorico",
+      "testteorico",
+      "carnet",
+      "autoescuela",
+      "movil",
+      "dgt"
+    ],
+    "pinned_comment": "✅ Respuesta: B. El móvil conduciendo está prohibido salvo manos libres sin auriculares (RGC art. 18.2). En la mano: 200 € y 6 puntos; tocándolo en el soporte: 3 puntos. Síguenos 🚗",
+    "post_time": "martes 19:30"
+  }
+}

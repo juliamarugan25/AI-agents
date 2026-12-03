@@ -67,7 +67,8 @@ function validateToon(s) {
     if (sh.face && !cast[sh.face.id]) p.push(`${at}: face ${sh.face.id} is not in "cast"`);
     (sh.bubbles || []).forEach(b => { if (b.who && b.who !== 'face' && !(sh.actors || []).some(a => a.id === b.who)) p.push(`${at}: bubble speaker ${b.who} is not on screen`); if ((b.text || '').split(/\s+/).length > 12) p.push(`${at}: bubble ≤ 12 words`); });
     if (sh.say && sh.say.split(/\s+/).length > 22) p.push(`${at}: "say" ≤ 22 words (it must be read in the shot)`);
-    if (sh.say && sh.say.split(/\s+/).length / 3.2 > sh.dur + 0.5) p.push(`${at}: "say" is too long for ${sh.dur}s (≈ 3 words/s)`);
+    if (sh.vo && sh.vo.split(/\s+/).length > 45) p.push(`${at}: "vo" ≤ 45 words`);
+    if (!s.voice && sh.say && sh.say.split(/\s+/).length / 3.2 > sh.dur + 0.5) p.push(`${at}: "say" is too long for ${sh.dur}s (≈ 3 words/s)`);
     if (sh.quiz && (sh.quiz.options?.length < 2 || sh.quiz.options?.length > 3)) p.push(`${at}: quiz needs 2–3 options`);
     if (sh.quiz && sh.dur < (sh.quiz.countdown ?? 5) + 1.5) p.push(`${at}: quiz shot must last ≥ countdown + 1.5 s`);
     if (sh.reveal && (!Number.isInteger(sh.reveal.correct) || !sh.reveal.explain)) p.push(`${at}: reveal needs "correct" and "explain"`);
