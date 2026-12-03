@@ -1,0 +1,546 @@
+{
+  "id": "toon-08-el-faro",
+  "title": "Marchas Toons #8 · El Faro (luces largas)",
+  "format": "toon",
+  "episode": "Ep. 8 · El Faro",
+  "cover": {
+    "tag": "Marchas Toons · Ep. 8",
+    "lines": [
+      {
+        "text": "Conductores que"
+      },
+      {
+        "text": "llevan 2 soles",
+        "hl": true
+      },
+      {
+        "text": "y no quitan las largas",
+        "size": "s"
+      }
+    ],
+    "icon": "🔦",
+    "stamp": "200 €",
+    "footer": "Etiqueta a tu Faro"
+  },
+  "cast": {
+    "lucia": {
+      "kind": "car",
+      "color": "#4CC97F",
+      "name": "Lucía",
+      "plate": "LUCIA"
+    },
+    "faro": {
+      "kind": "car",
+      "color": "#D9DEE7",
+      "name": "El Faro",
+      "plate": "FARO",
+      "endExpr": "cool"
+    }
+  },
+  "shots": [
+    {
+      "dur": 5.6,
+      "view": "map",
+      "map": "carretera",
+      "line": "discontinua",
+      "night": true,
+      "cam": {
+        "follow": "lucia",
+        "dy": -330,
+        "x": 560,
+        "zoom": 1.0
+      },
+      "say": "De noche, en una carretera… aparece ==El Faro==.",
+      "actors": [
+        {
+          "id": "lucia",
+          "at": [
+            660,
+            0,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                5.6
+              ],
+              "to": [
+                660,
+                -2240
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "happy"
+            ],
+            [
+              1.3,
+              "shock"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              1.2,
+              "notes"
+            ],
+            [
+              1.6,
+              5.6,
+              "sweat"
+            ]
+          ],
+          "lights": [
+            [
+              0,
+              "cruce"
+            ]
+          ],
+          "look": [
+            [
+              0,
+              [
+                0,
+                -0.6
+              ]
+            ],
+            [
+              1.3,
+              [
+                0,
+                0.3
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "faro",
+          "at": [
+            420,
+            -2700,
+            180
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                5.6
+              ],
+              "to": [
+                420,
+                800
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "cool"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              5.6,
+              "sunglasses"
+            ]
+          ],
+          "lights": [
+            [
+              0,
+              "largo"
+            ]
+          ]
+        }
+      ],
+      "bubbles": [
+        {
+          "who": "faro",
+          "at": 0.5,
+          "to": 2.2,
+          "text": "Así veo hasta Portugal 😎",
+          "name": "EL FARO",
+          "dx": 180,
+          "dy": 120,
+          "down": true,
+          "tail": 20
+        }
+      ],
+      "fx": [
+        {
+          "type": "glare",
+          "at": 1.2,
+          "dur": 1.6,
+          "pts": [
+            [
+              420,
+              520
+            ],
+            [
+              640,
+              520
+            ]
+          ]
+        }
+      ],
+      "sfx": [
+        [
+          0.2,
+          "whoosh"
+        ],
+        [
+          1.3,
+          "boing"
+        ]
+      ]
+    },
+    {
+      "dur": 2.8,
+      "view": "face",
+      "bg": [
+        "#2B2F5C",
+        "#23264D"
+      ],
+      "face": {
+        "id": "lucia",
+        "expr": [
+          [
+            0,
+            "angry"
+          ]
+        ],
+        "props": [
+          [
+            0,
+            2.8,
+            "sweat"
+          ]
+        ]
+      },
+      "bubbles": [
+        {
+          "who": "face",
+          "at": 0.3,
+          "text": "¿¡Quién ha encendido DOS SOLES!?",
+          "style": "shout"
+        }
+      ],
+      "fx": [
+        {
+          "type": "glare",
+          "at": 0,
+          "dur": 2.8,
+          "pts": [
+            [
+              330,
+              420
+            ],
+            [
+              750,
+              420
+            ]
+          ]
+        }
+      ],
+      "sfx": [
+        [
+          0.2,
+          "buzz"
+        ]
+      ]
+    },
+    {
+      "dur": 7.6,
+      "view": "map",
+      "map": "carretera",
+      "line": "discontinua",
+      "night": true,
+      "dim": true,
+      "cam": {
+        "x": 560,
+        "y": -700,
+        "zoom": 1.0
+      },
+      "actors": [
+        {
+          "id": "lucia",
+          "at": [
+            660,
+            -500,
+            0
+          ],
+          "expr": [
+            [
+              0,
+              "angry"
+            ]
+          ],
+          "lights": [
+            [
+              0,
+              "cruce"
+            ]
+          ]
+        },
+        {
+          "id": "faro",
+          "at": [
+            420,
+            -1300,
+            180
+          ],
+          "expr": [
+            [
+              0,
+              "cool"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              9,
+              "sunglasses"
+            ]
+          ],
+          "lights": [
+            [
+              0,
+              "largo"
+            ]
+          ]
+        }
+      ],
+      "quiz": {
+        "tag": "De noche",
+        "question": "Te deslumbra el de enfrente. ¿Qué ==haces==?",
+        "options": [
+          "Le pongo yo también las largas",
+          "Reduzco la velocidad (y paro si hace falta)",
+          "Cierro los ojos y acelero"
+        ],
+        "countdown": 5
+      }
+    },
+    {
+      "dur": 5.0,
+      "view": "map",
+      "map": "carretera",
+      "line": "discontinua",
+      "night": true,
+      "cam": {
+        "follow": "lucia",
+        "dy": -330,
+        "x": 560,
+        "zoom": 1.0
+      },
+      "say": "Lucía ==levanta el pie== hasta que El Faro pasa.",
+      "actors": [
+        {
+          "id": "lucia",
+          "at": [
+            660,
+            0,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                2.4
+              ],
+              "to": [
+                660,
+                -500
+              ],
+              "ease": "out"
+            },
+            {
+              "t": [
+                3.0,
+                5.0
+              ],
+              "to": [
+                660,
+                -1300
+              ],
+              "ease": "in"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ],
+            [
+              3.0,
+              "happy"
+            ]
+          ],
+          "lights": [
+            [
+              0,
+              "cruce"
+            ]
+          ],
+          "brake": [
+            [
+              0.2,
+              2.6
+            ]
+          ]
+        },
+        {
+          "id": "faro",
+          "at": [
+            420,
+            -1500,
+            180
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                3.2
+              ],
+              "to": [
+                420,
+                1200
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "cool"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              5,
+              "sunglasses"
+            ]
+          ],
+          "lights": [
+            [
+              0,
+              "largo"
+            ]
+          ]
+        }
+      ],
+      "bubbles": [
+        {
+          "who": "lucia",
+          "at": 3.2,
+          "text": "Ya veo otra vez 🥲",
+          "name": "LUCÍA",
+          "dx": -150,
+          "dy": -120,
+          "tail": 80
+        }
+      ],
+      "sfx": [
+        [
+          0.4,
+          "skid"
+        ],
+        [
+          3.2,
+          "ding"
+        ]
+      ]
+    },
+    {
+      "dur": 7.8,
+      "view": "burst",
+      "bg": [
+        "#D3F2DF",
+        "#BFEBCF"
+      ],
+      "say": "La respuesta del examen:",
+      "reveal": {
+        "verdict": "¡Frena!",
+        "options": [
+          "Le pongo yo también las largas",
+          "Reduzco la velocidad (y paro si hace falta)",
+          "Cierro los ojos y acelero"
+        ],
+        "correct": 1,
+        "explain": "Si te deslumbran, ==reduce la velocidad==, incluso hasta parar. Y el Faro: debe poner las cortas en cuanto pueda deslumbrar a alguien.",
+        "source": "Reglamento General de Circulación, art. 102 · BOE"
+      }
+    },
+    {
+      "dur": 4.4,
+      "view": "burst",
+      "bg": [
+        "#FBDDE6",
+        "#F7C7D6"
+      ],
+      "fine": {
+        "why": "Deslumbrar con ==las largas==",
+        "amount": 200,
+        "stamp": "GRAVE",
+        "law": "Grave · RGC art. 102.4 · Ley de Tráfico art. 80.1"
+      }
+    },
+    {
+      "dur": 4.6,
+      "view": "burst",
+      "bg": [
+        "#FFE6B3",
+        "#FFDA94"
+      ],
+      "cast": [
+        "lucia",
+        "faro"
+      ],
+      "cta": {
+        "text": "Sígueme y ==apruebas== el teórico a la primera",
+        "next": "💬 Etiqueta a tu ==Faro=="
+      }
+    }
+  ],
+  "sources": [
+    {
+      "claim": "La luz de largo alcance debe sustituirse por la de cruce en cuanto se aprecie posibilidad de deslumbrar, especialmente a quien circula en sentido contrario",
+      "ref": "RGC, art. 102.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a102",
+      "checked": "2026-12-03"
+    },
+    {
+      "claim": "El conductor deslumbrado reducirá la velocidad lo necesario, incluso hasta la detención total",
+      "ref": "RGC, art. 102.3",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a102",
+      "checked": "2026-12-03"
+    },
+    {
+      "claim": "Las infracciones de este precepto son graves (200 €)",
+      "ref": "RGC, art. 102.4 · LSV (RDL 6/2015), art. 80.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a80",
+      "checked": "2026-12-03"
+    }
+  ],
+  "kit": {
+    "title": "¿Conoces a algún Faro? 🔦😎 Si te deslumbra, ¿qué haces? Comenta A, B o C",
+    "hashtags": [
+      "carnetdeconducir",
+      "teoricoalaprimera",
+      "examenteorico",
+      "testteorico",
+      "carnet",
+      "autoescuela",
+      "luceslargas",
+      "humor"
+    ],
+    "pinned_comment": "✅ Respuesta: B. Si te deslumbran, reduce la velocidad, incluso hasta parar (RGC art. 102.3). Y quien deslumbra debe poner las cortas: infracción grave, 200 €. Etiqueta a tu Faro 🔦",
+    "post_time": "jueves 20:30"
+  }
+}

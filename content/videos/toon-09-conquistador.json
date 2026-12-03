@@ -1,0 +1,770 @@
+{
+  "id": "toon-09-conquistador",
+  "title": "Marchas Toons #9 · El conquistador de plazas",
+  "format": "toon",
+  "episode": "Ep. 9 · El conquistador",
+  "cover": {
+    "tag": "Marchas Toons · Ep. 9",
+    "lines": [
+      {
+        "text": "No aparca:"
+      },
+      {
+        "text": "conquista",
+        "hl": true
+      },
+      {
+        "text": "¿una plaza o dos?",
+        "size": "s"
+      }
+    ],
+    "icon": "👑",
+    "stamp": "¿MULTA?",
+    "footer": "Etiqueta a tu conquistador"
+  },
+  "cast": {
+    "alvaro": {
+      "kind": "car",
+      "color": "#B07CF0",
+      "name": "Álvaro",
+      "plate": "REY",
+      "endExpr": "cool"
+    },
+    "lola": {
+      "kind": "car",
+      "color": "#36C2A0",
+      "name": "Lola",
+      "plate": "LOLA"
+    },
+    "p0": {
+      "kind": "car",
+      "color": "#9CC3F0",
+      "name": "Aparcado"
+    },
+    "p1": {
+      "kind": "car",
+      "color": "#F6C445",
+      "name": "Aparcado"
+    },
+    "p2": {
+      "kind": "car",
+      "color": "#F2A07B",
+      "name": "Aparcado"
+    },
+    "p3": {
+      "kind": "car",
+      "color": "#B39DFF",
+      "name": "Aparcado"
+    },
+    "p4": {
+      "kind": "car",
+      "color": "#FF8FB1",
+      "name": "Aparcado"
+    },
+    "p5": {
+      "kind": "car",
+      "color": "#36C2A0",
+      "name": "Aparcado"
+    },
+    "p6": {
+      "kind": "car",
+      "color": "#E8604C",
+      "name": "Aparcado"
+    }
+  },
+  "shots": [
+    {
+      "dur": 5.6,
+      "view": "map",
+      "map": "parking",
+      "cam": {
+        "x": 600,
+        "y": 200,
+        "zoom": 1.0
+      },
+      "say": "Esto es Álvaro. Álvaro no aparca: ==conquista territorio==.",
+      "actors": [
+        {
+          "id": "p0",
+          "at": [
+            700,
+            -630,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p1",
+          "at": [
+            700,
+            -450,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "at": [
+            700,
+            -270,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "at": [
+            700,
+            270,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "at": [
+            700,
+            450,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "at": [
+            700,
+            630,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "at": [
+            700,
+            810,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "alvaro",
+          "at": [
+            420,
+            1400,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                2.4
+              ],
+              "to": [
+                420,
+                320
+              ],
+              "ease": "out"
+            },
+            {
+              "t": [
+                2.6,
+                4.0
+              ],
+              "to": [
+                700,
+                0
+              ],
+              "ease": "inout"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "cool"
+            ],
+            [
+              4.0,
+              "smug"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              5.6,
+              "crown"
+            ],
+            [
+              0,
+              5.6,
+              "sunglasses"
+            ]
+          ]
+        }
+      ],
+      "bubbles": [
+        {
+          "who": "alvaro",
+          "at": 4.1,
+          "text": "Perfecto. 👌",
+          "name": "ÁLVARO",
+          "dx": -200,
+          "dy": -120,
+          "tail": 85
+        }
+      ],
+      "sfx": [
+        [
+          0.2,
+          "whoosh"
+        ],
+        [
+          3.0,
+          "skid"
+        ],
+        [
+          4.0,
+          "tada"
+        ]
+      ]
+    },
+    {
+      "dur": 2.8,
+      "view": "face",
+      "face": {
+        "id": "alvaro",
+        "expr": [
+          [
+            0,
+            "smug"
+          ]
+        ],
+        "props": [
+          [
+            0,
+            2.8,
+            "crown"
+          ],
+          [
+            0,
+            2.8,
+            "sunglasses"
+          ]
+        ]
+      },
+      "bubbles": [
+        {
+          "who": "face",
+          "at": 0.3,
+          "text": "Así no me rayan el coche 👑",
+          "name": "ÁLVARO"
+        }
+      ],
+      "sfx": [
+        [
+          0.2,
+          "slide"
+        ]
+      ]
+    },
+    {
+      "dur": 5.0,
+      "view": "map",
+      "map": "parking",
+      "cam": {
+        "x": 600,
+        "y": 200,
+        "zoom": 1.0
+      },
+      "say": "Mientras, Lola da ==su sexta vuelta== buscando sitio.",
+      "actors": [
+        {
+          "id": "p0",
+          "at": [
+            700,
+            -630,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p1",
+          "at": [
+            700,
+            -450,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "at": [
+            700,
+            -270,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "at": [
+            700,
+            270,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "at": [
+            700,
+            450,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "at": [
+            700,
+            630,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "at": [
+            700,
+            810,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "alvaro",
+          "at": [
+            700,
+            0,
+            53
+          ],
+          "expr": [
+            [
+              0,
+              "smug"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              5,
+              "crown"
+            ],
+            [
+              0,
+              5,
+              "sunglasses"
+            ]
+          ]
+        },
+        {
+          "id": "lola",
+          "at": [
+            420,
+            1400,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                2.2
+              ],
+              "to": [
+                420,
+                240
+              ],
+              "ease": "out"
+            },
+            {
+              "t": [
+                3.4,
+                5.0
+              ],
+              "to": [
+                420,
+                -900
+              ],
+              "ease": "in"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ],
+            [
+              2.2,
+              "sad"
+            ],
+            [
+              3.0,
+              "angry"
+            ]
+          ],
+          "props": [
+            [
+              3.0,
+              5.0,
+              "steam"
+            ]
+          ],
+          "look": [
+            [
+              0,
+              [
+                0,
+                -0.6
+              ]
+            ],
+            [
+              1.8,
+              [
+                0.9,
+                -0.2
+              ]
+            ]
+          ]
+        }
+      ],
+      "bubbles": [
+        {
+          "who": "lola",
+          "at": 2.3,
+          "to": 3.6,
+          "text": "¿En serio…? 😩",
+          "name": "LOLA",
+          "dx": -130,
+          "dy": -140,
+          "tail": 80
+        }
+      ],
+      "sfx": [
+        [
+          2.3,
+          "buzz"
+        ],
+        [
+          3.2,
+          "honk"
+        ]
+      ]
+    },
+    {
+      "dur": 7.6,
+      "view": "map",
+      "map": "parking",
+      "dim": true,
+      "cam": {
+        "x": 600,
+        "y": 200,
+        "zoom": 1.0
+      },
+      "actors": [
+        {
+          "id": "p0",
+          "at": [
+            700,
+            -630,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p1",
+          "at": [
+            700,
+            -450,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "at": [
+            700,
+            -270,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "at": [
+            700,
+            270,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "at": [
+            700,
+            450,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "at": [
+            700,
+            630,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "at": [
+            700,
+            810,
+            90
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        },
+        {
+          "id": "alvaro",
+          "at": [
+            700,
+            0,
+            53
+          ],
+          "expr": [
+            [
+              0,
+              "smug"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              9,
+              "crown"
+            ]
+          ]
+        },
+        {
+          "id": "lola",
+          "at": [
+            420,
+            240,
+            0
+          ],
+          "expr": [
+            [
+              0,
+              "angry"
+            ]
+          ]
+        }
+      ],
+      "quiz": {
+        "tag": "Aparcar",
+        "question": "¿Puede Álvaro aparcar ==ocupando dos plazas==?",
+        "options": [
+          "Sí, si no hay nadie esperando",
+          "No: hay que aprovechar el espacio",
+          "Sí, si su coche es nuevo"
+        ],
+        "countdown": 5
+      }
+    },
+    {
+      "dur": 7.6,
+      "view": "burst",
+      "bg": [
+        "#D3F2DF",
+        "#BFEBCF"
+      ],
+      "say": "La respuesta del examen:",
+      "reveal": {
+        "verdict": "¡Una plaza, un coche!",
+        "options": [
+          "Sí, si no hay nadie esperando",
+          "No: hay que aprovechar el espacio",
+          "Sí, si su coche es nuevo"
+        ],
+        "correct": 1,
+        "explain": "Al parar o aparcar, colócate de forma que ==se aproveche al máximo== el espacio que queda libre.",
+        "source": "Reglamento General de Circulación, art. 92.2 · BOE"
+      }
+    },
+    {
+      "dur": 4.4,
+      "view": "burst",
+      "bg": [
+        "#FBDDE6",
+        "#F7C7D6"
+      ],
+      "fine": {
+        "why": "Aparcar ==desperdiciando espacio==",
+        "prefix": "hasta",
+        "amount": 100,
+        "stamp": "LEVE",
+        "law": "Leve · Ley de Tráfico, arts. 75.c y 80.1"
+      }
+    },
+    {
+      "dur": 4.6,
+      "view": "burst",
+      "bg": [
+        "#FFE6B3",
+        "#FFDA94"
+      ],
+      "cast": [
+        "lola",
+        "alvaro"
+      ],
+      "cta": {
+        "text": "Sígueme y ==apruebas== el teórico a la primera",
+        "next": "💬 Etiqueta a tu ==conquistador=="
+      }
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Todo conductor que pare o estacione debe hacerlo de forma que permita la mejor utilización del restante espacio disponible",
+      "ref": "RGC, art. 92.2",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a92",
+      "checked": "2026-12-03"
+    },
+    {
+      "claim": "Las infracciones no calificadas expresamente como graves o muy graves son leves, con multa de hasta 100 €",
+      "ref": "LSV (RDL 6/2015), arts. 75.c y 80.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a75",
+      "checked": "2026-12-03"
+    }
+  ],
+  "kit": {
+    "title": "Una plaza para el coche… y otra para el ego 👑 ¿Es legal? Comenta A, B o C",
+    "hashtags": [
+      "carnetdeconducir",
+      "teoricoalaprimera",
+      "examenteorico",
+      "testteorico",
+      "carnet",
+      "autoescuela",
+      "aparcar",
+      "humor"
+    ],
+    "pinned_comment": "✅ Respuesta: B. Al aparcar hay que dejar el máximo espacio útil para los demás (RGC art. 92.2). Infracción leve: hasta 100 €. Etiqueta a tu conquistador 👑",
+    "post_time": "domingo 19:00"
+  }
+}
