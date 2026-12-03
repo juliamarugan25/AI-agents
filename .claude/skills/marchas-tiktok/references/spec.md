@@ -39,7 +39,7 @@ To change lanes, set `hero.lane` to keyframes in **seconds** from the beat start
 **overlays** (`at` = fraction of the beat when it appears, `y` = vertical centre, `hold` = extra beats to stay on screen):
 `multa {amount, law, stamp}` · `ley {ref, quote (**bold** = yellow marker)}` · `meter {label, from, to}` · `gauge {value, max, color}` · `sign {sign: "S-1a"}` · `emoji {text}` · `stamp {text}` · `text {text, flag}` · `pause` (fake pause + follow tap) · `share {pick}` (share sheet) · `logro {icon, text, sub}` (game achievement) · `notif {app, icon, color, from, text}` (phone notification sliding in) · `quiz {question, options (2–3), countdown}` (needs beat `pad` ≥ countdown) · `answer {options, correct, delay}` · `streak {day}`.
 Top-level `series {name, ep}` shows a permanent badge. Beat `pad` adds silent seconds after the voice line.
-Voice: **Azure es-ES-AlvaroNeural** (native accent from Spain) is the default and Julia's choice. Don't use Kokoro (Julia rejected it: not a Spanish accent) or Piper (robotic, with echo); Piper is only the automatic fallback when Azure fails, and the renderer warns when that happens. Tell Julia if a video fell back.
+Voice: **ElevenLabs first** — when the GitHub secret `ELEVENLABS_API_KEY` and `elevenVoiceId` in `renderer/brand.json` are set, every voiced video uses that voice (exact word timings for captions); never ask for or accept the key in chat. Then Azure es-ES-AlvaroNeural (native accent from Spain) is the default and Julia's choice. Don't use Kokoro (Julia rejected it: not a Spanish accent) or Piper (robotic, with echo); Piper is only the automatic fallback when Azure fails, and the renderer warns when that happens. Tell Julia if a video fell back.
 
 ## Scene types
 

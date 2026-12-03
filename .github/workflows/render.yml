@@ -48,6 +48,7 @@ jobs:
         env:
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: node renderer/render.mjs ${{ steps.pick.outputs.specs }} --out out
       - name: Upload to Google Drive and log in the sheet
         if: steps.pick.outputs.specs != ''

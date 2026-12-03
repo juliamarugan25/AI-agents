@@ -8,6 +8,9 @@ Writes out_dir/voice.wav and out_dir/timings.json:
     {"beats": [{"start", "end", "words": [{"w", "hl", "start", "end"}]}]}
 
 Engines (chosen by the "voice" prefix):
+  eleven:<voice_id> ElevenLabs (eleven_multilingual_v2). Needs ELEVENLABS_API_KEY. One request per
+                  beat; the API returns per-character timings, so captions are exactly in sync.
+                  On any error the renderer falls back to the free Piper voice and warns.
   azure:<voice>   Microsoft Azure neural TTS, native Castilian, e.g. azure:es-ES-AlvaroNeural (default)
                   or azure:es-ES-ElviraNeural. Needs AZURE_SPEECH_KEY (or a proxy that injects it)
                   and AZURE_SPEECH_REGION (default westeurope). The whole script goes in ONE request
@@ -187,10 +190,88 @@ def trim(samples, rate, thr=350):
     return samples[max(0, idx[0] - pad): idx[-1] + pad]
 
 
+def tokens_of(text):
+    """Words of a voice line with their ==highlight== flag (punctuation sticks to the word)."""
+    toks, hl = [], False
+    for part in re.split(r"(==)", text):
+        if part == "==":
+            hl = not hl; continue
+        for w_ in part.split():
+            if toks and not re.search(r"\w", w_): toks[-1] = (toks[-1][0] + w_, toks[-1][1])
+            else: toks.append((w_, hl))
+    return toks
+
+
+def eleven_main(job, out, voice_id, speed):
+    """ElevenLabs path: natural voice + exact word timings from the character alignment."""
+    import base64, os, subprocess, tempfile, urllib.error
+    key = os.environ.get("ELEVENLABS_API_KEY")
+    if not key:
+        raise RuntimeError("ELEVENLABS_API_KEY is not set")
+    model = job.get("eleven_model", "eleven_multilingual_v2")
+    rate = 44100
+    says = [b.get("say", "") for b in job["beats"]]
+    track, t, beats = array("h"), 0.0, []
+    for k, b in enumerate(job["beats"]):
+        start, words = t, []
+        plain = re.sub(r"\s+", " ", says[k].replace("==", "")).strip()
+        if plain:
+            body = {"text": plain, "model_id": model,
+                    "previous_text": " ".join(x.replace("==", "") for x in says[max(0, k - 1):k]) or None,
+                    "next_text": says[k + 1].replace("==", "") if k + 1 < len(says) else None,
+                    "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": True,
+                                       "speed": max(0.7, min(1.2, speed))}}
+            body = {a: v for a, v in body.items() if v is not None}
+            req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128",
+                                         data=json.dumps(body).encode(), method="POST",
+                                         headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "application/json"})
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    res = json.loads(r.read())
+            except urllib.error.HTTPError as e:
+                raise RuntimeError(f"ElevenLabs HTTP {e.code}: {e.read()[:300]!r}") from None
+            with tempfile.TemporaryDirectory() as td:
+                mp3 = Path(td) / "a.mp3"; mp3.write_bytes(base64.b64decode(res["audio_base64"]))
+                raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp3), "-f", "s16le", "-ac", "1", "-ar", str(rate), "-"], capture_output=True, check=True).stdout
+            pcm = array("h", raw)
+            al = res.get("alignment") or res.get("normalized_alignment") or {}
+            chars, st, en = al.get("characters", []), al.get("character_start_times_seconds", []), al.get("character_end_times_seconds", [])
+            aligned = "".join(chars)
+            cur = 0
+            for w_, h in tokens_of(says[k]):
+                i = aligned.find(w_, cur)
+                if i < 0:   # alignment text differs (normalised numbers…): estimate from the previous word
+                    s0 = words[-1]["end"] - t if words else 0.0
+                    words.append({"w": w_, "hl": h, "start": round(t + s0, 3), "end": round(t + s0 + 0.25, 3)}); continue
+                j = min(i + len(w_) - 1, len(en) - 1)
+                words.append({"w": w_, "hl": h, "start": round(t + st[i], 3), "end": round(t + en[j], 3)})
+                cur = i + len(w_)
+            track.extend(pcm); t += len(pcm) / rate
+        gap = max(GAP_BETWEEN_BEATS + float(b.get("pad", 0)), float(b.get("min", 0)) - (t - start))
+        track.extend(array("h", [0]) * int(rate * gap)); t += gap
+        beats.append({"start": round(start, 3), "end": round(t, 3), "words": words})
+    with wave.open(str(out / "voice.wav"), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(track.tobytes())
+    (out / "timings.json").write_text(json.dumps({"duration": round(t, 3), "engine": "eleven", "beats": beats}, ensure_ascii=False))
+    print(f"voice (ElevenLabs): {t:.1f}s, {len(beats)} beats", file=sys.stderr)
+
+
 def main(job_path, out_dir):
+    import os
     job = json.loads(Path(job_path).read_text())
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     name, speed = job.get("voice") or "azure:es-ES-AlvaroNeural", float(job.get("speed", 1.1))
+    # ElevenLabs wins when it is configured (key + voice), whatever the spec says
+    if os.environ.get("ELEVENLABS_API_KEY") and os.environ.get("ELEVENLABS_VOICE_ID") and not name.startswith("eleven:"):
+        name = "eleven:" + os.environ["ELEVENLABS_VOICE_ID"]
+    if name.startswith("eleven:"):
+        try:
+            return eleven_main(job, out, name.split(":", 1)[1], speed)
+        except Exception as e:
+            fb = job.get("fallback") or "es_ES-sharvard-medium#1"
+            print(f"WARNING: ElevenLabs failed ({e}); falling back to Piper {fb}", file=sys.stderr)
+            (out / "VOICE_FALLBACK.txt").write_text(f"ElevenLabs failed: {e}\nUsed Piper {fb} instead.\n")
+            name = fb
     if name.startswith("azure:"):
         eng = AzureEngine(name.split(":", 1)[1], speed, job.get("region"))
     elif name.startswith("kokoro:"):

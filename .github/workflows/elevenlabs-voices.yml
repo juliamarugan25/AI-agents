@@ -1,0 +1,40 @@
+# Checks the ElevenLabs key and lists Spanish voices to choose from (no speech is generated,
+# so it costs no credits). Results: Actions → this run → Summary.
+name: ElevenLabs voices
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List voices
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os, urllib.request, urllib.error
+          key = os.environ.get("ELEVENLABS_API_KEY")
+          if not key:
+              print("❌ The secret ELEVENLABS_API_KEY is not set."); raise SystemExit
+          def get(url):
+              req = urllib.request.Request(url, headers={"xi-api-key": key})
+              with urllib.request.urlopen(req, timeout=60) as r: return json.loads(r.read())
+          try:
+              sub = get("https://api.elevenlabs.io/v1/user/subscription")
+              print(f"✅ Key works · plan **{sub.get('tier')}** · credits used {sub.get('character_count')} / {sub.get('character_limit')}\n")
+          except urllib.error.HTTPError as e:
+              print(f"⚠️ Subscription check: HTTP {e.code} (the key may lack the 'user_read' permission; voices below still tell if it works)\n")
+          print("## Voices in your account\n\n| Name | Voice ID | Labels | Preview |\n|---|---|---|---|")
+          for v in get("https://api.elevenlabs.io/v2/voices?page_size=100").get("voices", []):
+              print(f"| {v.get('name')} | `{v.get('voice_id')}` | {', '.join(f'{k}: {x}' for k, x in (v.get('labels') or {}).items())} | [▶︎]({v.get('preview_url')}) |")
+          print("\n## Spanish voices from the Voice Library (add one to your account before using it)\n\n| Name | Voice ID | Accent | Gender | Use case | Preview |\n|---|---|---|---|---|---|")
+          lib = get("https://api.elevenlabs.io/v1/shared-voices?language=es&page_size=100&sort=usage_character_count_1y").get("voices", [])
+          lib.sort(key=lambda v: (0 if any(w in (v.get('accent') or '').lower() for w in ('peninsular', 'spain', 'castil', 'españa')) else 1))
+          for v in lib[:60]:
+              print(f"| {v.get('name')} | `{v.get('voice_id')}` | {v.get('accent')} | {v.get('gender')} | {v.get('use_case')} | [▶︎]({v.get('preview_url')}) |")
+          PY

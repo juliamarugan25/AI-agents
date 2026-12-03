@@ -28,6 +28,7 @@ const FPS = Number(opt('--fps', 30));
 const PREVIEW = flag('--preview');
 const SFX = !flag('--no-sfx');
 const brand = JSON.parse(readFileSync(join(HERE, 'brand.json'), 'utf8'));
+if (brand.elevenVoiceId && !process.env.ELEVENLABS_VOICE_ID) process.env.ELEVENLABS_VOICE_ID = brand.elevenVoiceId;   // ElevenLabs voice (brand.json)
 const signs = Object.fromEntries(JSON.parse(readFileSync(join(HERE, 'signs/es/catalog.json'), 'utf8')).map(x => [x.code, x]));
 
 if (!files.length) { console.error('Usage: node renderer/render.mjs <spec.json>... [--out out] [--preview] [--no-sfx]'); process.exit(1); }
@@ -67,7 +68,7 @@ async function renderOne(browser, file) {
     await run('python3', [join(HERE, 'tts.py'), job, ttsDir]);
     timings = JSON.parse(readFileSync(join(ttsDir, 'timings.json'), 'utf8'));
     timings.beats.forEach((b, i) => { spec.scenes[i].duration = +(b.end - b.start).toFixed(3); });   // scenes stretch to fit the voice
-    if (existsSync(join(ttsDir, 'VOICE_FALLBACK.txt'))) console.warn(`  ⚠ ${spec.id}: Azure voice unavailable, used Piper instead`);
+    if (existsSync(join(ttsDir, 'VOICE_FALLBACK.txt'))) console.warn(`  ⚠ ${spec.id}: premium voice unavailable, used the free Piper voice instead`);
   }
   if (story) {
     const ttsDir = join(dir, 'tts'); mkdirSync(ttsDir, { recursive: true });
@@ -75,7 +76,7 @@ async function renderOne(browser, file) {
     writeFileSync(job, JSON.stringify({ voice: spec.voice?.model || 'azure:es-ES-AlvaroNeural', speed: spec.voice?.speed ?? 1.1, beats: spec.beats.map(b => ({ say: b.say, pad: b.pad || 0 })), fallback: spec.voice?.fallback }));
     await run('python3', [join(HERE, 'tts.py'), job, ttsDir]);
     timings = JSON.parse(readFileSync(join(ttsDir, 'timings.json'), 'utf8'));
-    if (existsSync(join(ttsDir, 'VOICE_FALLBACK.txt'))) console.warn(`  ⚠ ${spec.id}: Azure voice unavailable, used Piper instead (see ${join(ttsDir, 'VOICE_FALLBACK.txt')})`);
+    if (existsSync(join(ttsDir, 'VOICE_FALLBACK.txt'))) console.warn(`  ⚠ ${spec.id}: premium voice unavailable, used the free Piper voice instead (see ${join(ttsDir, 'VOICE_FALLBACK.txt')})`);
   }
 
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
