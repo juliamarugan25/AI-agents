@@ -2,3 +2,7 @@ out/
 node_modules/
 renderer/node_modules/
 .DS_Store
+# Local secrets written by `elevenlabs onboard`
+/.env
+.env
+.env.*
