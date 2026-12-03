@@ -1,0 +1,540 @@
+{
+  "id": "toon-06-tractor",
+  "title": "Marchas Toons #6 · ¿Adelantar a un tractor con línea continua?",
+  "format": "toon",
+  "episode": "Ep. 6 · El tractor",
+  "cover": {
+    "tag": "Marchas Toons · Ep. 6",
+    "lines": [
+      {
+        "text": "Tractor delante y"
+      },
+      {
+        "text": "línea continua",
+        "hl": true
+      },
+      {
+        "text": "¿puedes adelantar?",
+        "size": "s"
+      }
+    ],
+    "icon": "sign:R-305",
+    "stamp": "¿SÍ o NO?",
+    "footer": "Tiene trampa"
+  },
+  "cast": {
+    "paco": {
+      "kind": "car",
+      "color": "#F6C445",
+      "name": "Paco",
+      "plate": "PACO",
+      "endExpr": "love"
+    },
+    "ramon": {
+      "kind": "tractor",
+      "color": "#3FA34D",
+      "name": "Ramón",
+      "trailer": true
+    },
+    "lola": {
+      "kind": "car",
+      "color": "#36C2A0",
+      "name": "Lola",
+      "plate": "LOLA"
+    }
+  },
+  "shots": [
+    {
+      "dur": 5.6,
+      "view": "map",
+      "map": "carretera",
+      "line": "continua",
+      "cam": {
+        "follow": "paco",
+        "dy": -380,
+        "x": 560,
+        "zoom": 1.05
+      },
+      "say": "Paco lleva ==diez minutos== detrás de un tractor… y hay línea continua.",
+      "items": [
+        {
+          "type": "sign",
+          "code": "R-305",
+          "x": 920,
+          "y": 150,
+          "size": 130
+        }
+      ],
+      "actors": [
+        {
+          "id": "ramon",
+          "at": [
+            660,
+            -200,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                5.6
+              ],
+              "to": [
+                660,
+                -1040
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "happy"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              5.6,
+              "notes"
+            ]
+          ]
+        },
+        {
+          "id": "paco",
+          "at": [
+            660,
+            340,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                5.6
+              ],
+              "to": [
+                660,
+                -500
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "tired"
+            ],
+            [
+              3.0,
+              "sad"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              2.8,
+              "zzz"
+            ]
+          ]
+        }
+      ],
+      "bubbles": [
+        {
+          "who": "paco",
+          "at": 2.9,
+          "text": "Ya me sé su matrícula de memoria 😩",
+          "name": "PACO",
+          "dx": -150,
+          "dy": -40,
+          "tail": 85
+        }
+      ],
+      "sfx": [
+        [
+          0.2,
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "dur": 7.6,
+      "view": "map",
+      "map": "carretera",
+      "line": "continua",
+      "dim": true,
+      "cam": {
+        "x": 560,
+        "y": -200,
+        "zoom": 1.05
+      },
+      "actors": [
+        {
+          "id": "ramon",
+          "at": [
+            660,
+            -560,
+            0
+          ],
+          "expr": [
+            [
+              0,
+              "happy"
+            ]
+          ]
+        },
+        {
+          "id": "paco",
+          "at": [
+            660,
+            -20,
+            0
+          ],
+          "expr": [
+            [
+              0,
+              "sad"
+            ]
+          ]
+        }
+      ],
+      "quiz": {
+        "tag": "Línea continua",
+        "question": "Un ==tractor lento== delante: ¿puede Paco adelantarlo?",
+        "options": [
+          "Nunca: la continua no se cruza",
+          "Sí, si va lento y no hay peligro",
+          "Sí, pero pitando antes"
+        ],
+        "countdown": 5
+      }
+    },
+    {
+      "dur": 2.5,
+      "view": "face",
+      "face": {
+        "id": "paco",
+        "expr": [
+          [
+            0,
+            "shock"
+          ]
+        ]
+      },
+      "bubbles": [
+        {
+          "who": "face",
+          "at": 0.3,
+          "text": "Espera… ¿¡se puede!?",
+          "style": "shout"
+        }
+      ],
+      "sfx": [
+        [
+          0.2,
+          "boing"
+        ]
+      ]
+    },
+    {
+      "dur": 6.2,
+      "view": "map",
+      "map": "carretera",
+      "line": "continua",
+      "cam": {
+        "keys": [
+          [
+            0,
+            560,
+            -100,
+            0.95
+          ],
+          [
+            6.2,
+            560,
+            -1500,
+            0.85
+          ]
+        ]
+      },
+      "say": "Paco espera a que no venga nadie… y adelanta ==sin peligro==.",
+      "actors": [
+        {
+          "id": "ramon",
+          "at": [
+            660,
+            -200,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                6.2
+              ],
+              "to": [
+                660,
+                -1130
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "happy"
+            ],
+            [
+              4.6,
+              "love"
+            ]
+          ],
+          "props": [
+            [
+              4.6,
+              6.2,
+              "hearts"
+            ]
+          ]
+        },
+        {
+          "id": "paco",
+          "at": [
+            660,
+            340,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                2.4
+              ],
+              "to": [
+                660,
+                -20
+              ],
+              "ease": "linear"
+            },
+            {
+              "t": [
+                2.4,
+                3.4
+              ],
+              "to": [
+                420,
+                -500
+              ],
+              "ease": "inout",
+              "ey": "linear"
+            },
+            {
+              "t": [
+                3.4,
+                4.6
+              ],
+              "to": [
+                420,
+                -1300
+              ],
+              "ease": "linear"
+            },
+            {
+              "t": [
+                4.6,
+                5.6
+              ],
+              "to": [
+                660,
+                -1750
+              ],
+              "ease": "inout",
+              "ey": "linear"
+            },
+            {
+              "t": [
+                5.6,
+                6.2
+              ],
+              "to": [
+                660,
+                -2050
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ],
+            [
+              2.3,
+              "happy"
+            ]
+          ],
+          "look": [
+            [
+              0,
+              [
+                -0.8,
+                -0.3
+              ]
+            ],
+            [
+              2.0,
+              [
+                0,
+                -0.6
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "lola",
+          "at": [
+            420,
+            -1500,
+            180
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                2.2
+              ],
+              "to": [
+                420,
+                1300
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "happy"
+            ]
+          ]
+        }
+      ],
+      "bubbles": [
+        {
+          "who": "ramon",
+          "at": 4.7,
+          "text": "¡Buen viaje! 👋",
+          "name": "RAMÓN",
+          "dx": -180,
+          "dy": -60,
+          "tail": 80
+        }
+      ],
+      "sfx": [
+        [
+          0.9,
+          "whoosh"
+        ],
+        [
+          2.5,
+          "whoosh"
+        ],
+        [
+          4.8,
+          "ding"
+        ]
+      ]
+    },
+    {
+      "dur": 8.2,
+      "view": "burst",
+      "bg": [
+        "#D3F2DF",
+        "#BFEBCF"
+      ],
+      "say": "La respuesta del examen:",
+      "reveal": {
+        "verdict": "¡Sí se puede!",
+        "options": [
+          "Nunca: la continua no se cruza",
+          "Sí, si va lento y no hay peligro",
+          "Sí, pero pitando antes"
+        ],
+        "correct": 1,
+        "explain": "Con línea continua puedes adelantar a ==vehículos agrícolas== (y a bicis, ciclomotores, peatones o animales) si van tan lentos que lo haces sin riesgo, tras comprobar que no hay peligro.",
+        "source": "Reglamento General de Circulación, art. 88.2 · BOE"
+      }
+    },
+    {
+      "dur": 2.4,
+      "view": "face",
+      "face": {
+        "id": "paco",
+        "expr": [
+          [
+            0,
+            "love"
+          ]
+        ]
+      },
+      "bubbles": [
+        {
+          "who": "face",
+          "at": 0.3,
+          "text": "Gracias, BOE ❤️",
+          "name": "PACO"
+        }
+      ],
+      "sfx": [
+        [
+          0.3,
+          "pop"
+        ]
+      ]
+    },
+    {
+      "dur": 4.6,
+      "view": "burst",
+      "bg": [
+        "#FFE6B3",
+        "#FFDA94"
+      ],
+      "cast": [
+        "paco",
+        "ramon"
+      ],
+      "cta": {
+        "text": "Sígueme y ==apruebas== el teórico a la primera",
+        "next": "💬 ¿Lo sabías? Comenta"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "claim": "En un tramo con adelantamiento prohibido se puede adelantar, ocupando el sentido contrario tras cerciorarse de que no hay peligro, a bicicletas y demás ciclos, ciclomotores, VMP, peatones, animales, vehículos de tracción animal y vehículos especiales agrícolas cuando por su velocidad puedan ser adelantados sin riesgo",
+      "ref": "RGC, art. 88.2 (redacción en vigor desde 01/10/2026, RD 518/2026)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a88",
+      "checked": "2026-12-03"
+    },
+    {
+      "claim": "La marca longitudinal continua no debe atravesarse, salvo en los casos establecidos en el Reglamento General de Circulación",
+      "ref": "Catálogo de señales (RD 465/2025), marcas M-2.1 a M-2.3",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "checked": "2026-12-03"
+    }
+  ],
+  "kit": {
+    "title": "Tractor delante y línea continua: ¿puedes adelantar? 🚜 Comenta A, B o C",
+    "hashtags": [
+      "carnetdeconducir",
+      "teoricoalaprimera",
+      "examenteorico",
+      "testteorico",
+      "carnet",
+      "autoescuela",
+      "tractor",
+      "adelantar"
+    ],
+    "pinned_comment": "✅ Respuesta: B. A vehículos agrícolas (y bicis, ciclomotores, peatones, animales…) que vayan lentos se les puede adelantar aunque haya línea continua, si se hace sin riesgo y tras comprobar que no hay peligro (RGC art. 88.2). Síguenos para más episodios 🚗",
+    "post_time": "domingo 18:30"
+  }
+}

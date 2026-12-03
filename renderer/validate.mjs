@@ -62,7 +62,7 @@ function validateToon(s) {
     const at = `shot ${i + 1}`;
     if (!(sh.dur > 0)) p.push(`${at}: needs "dur" (seconds)`);
     if (!['map', 'face', 'burst'].includes(sh.view)) p.push(`${at}: view must be map, face or burst`);
-    if (sh.view === 'map' && !['autovia', 'rotonda'].includes(sh.map)) p.push(`${at}: map must be autovia or rotonda`);
+    if (sh.view === 'map' && !['autovia', 'rotonda', 'carretera', 'tunel'].includes(sh.map)) p.push(`${at}: map must be autovia, rotonda, carretera or tunel`);
     (sh.actors || []).forEach(a => { if (!cast[a.id]) p.push(`${at}: actor ${a.id} is not in "cast"`); });
     if (sh.face && !cast[sh.face.id]) p.push(`${at}: face ${sh.face.id} is not in "cast"`);
     (sh.bubbles || []).forEach(b => { if (b.who && b.who !== 'face' && !(sh.actors || []).some(a => a.id === b.who)) p.push(`${at}: bubble speaker ${b.who} is not on screen`); if ((b.text || '').split(/\s+/).length > 12) p.push(`${at}: bubble ≤ 12 words`); });

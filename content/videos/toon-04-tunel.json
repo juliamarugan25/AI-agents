@@ -1,0 +1,491 @@
+{
+  "id": "toon-04-tunel",
+  "title": "Marchas Toons #4 · Túnel a mediodía: ¿qué luces?",
+  "format": "toon",
+  "episode": "Ep. 4 · El túnel",
+  "cover": {
+    "tag": "Marchas Toons · Ep. 4",
+    "lines": [
+      {
+        "text": "Túnel a mediodía:"
+      },
+      {
+        "text": "¿qué luces?",
+        "hl": true
+      },
+      {
+        "text": "¿ninguna, cortas o antiniebla?",
+        "size": "s"
+      }
+    ],
+    "icon": "sign:S-5",
+    "stamp": "¡OJO!",
+    "footer": "Casi todo el mundo duda"
+  },
+  "cast": {
+    "manolo": {
+      "kind": "car",
+      "color": "#E8604C",
+      "name": "Manolo",
+      "plate": "MANOLO",
+      "endExpr": "cool"
+    },
+    "lola": {
+      "kind": "car",
+      "color": "#36C2A0",
+      "name": "Lola",
+      "plate": "LOLA"
+    }
+  },
+  "shots": [
+    {
+      "dur": 5.4,
+      "view": "map",
+      "map": "tunel",
+      "cam": {
+        "follow": "manolo",
+        "dy": -120,
+        "x": 540,
+        "zoom": 1.2
+      },
+      "say": "Mediodía, sol a tope. Manolo entra en ==un túnel==…",
+      "items": [
+        {
+          "type": "sign",
+          "code": "S-5",
+          "x": 900,
+          "y": 520,
+          "size": 140
+        }
+      ],
+      "actors": [
+        {
+          "id": "manolo",
+          "at": [
+            640,
+            1300,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                5.4
+              ],
+              "to": [
+                640,
+                -1400
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "cool"
+            ],
+            [
+              3.1,
+              "shock"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              5.4,
+              "sunglasses"
+            ],
+            [
+              0,
+              2.8,
+              "notes"
+            ],
+            [
+              3.4,
+              5.4,
+              "sweat"
+            ]
+          ],
+          "lights": [
+            [
+              0,
+              "off"
+            ]
+          ]
+        },
+        {
+          "id": "lola",
+          "at": [
+            440,
+            1700,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                5.4
+              ],
+              "to": [
+                440,
+                -1000
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "happy"
+            ]
+          ],
+          "lights": [
+            [
+              0,
+              "cruce"
+            ]
+          ]
+        }
+      ],
+      "bubbles": [
+        {
+          "who": "manolo",
+          "at": 3.3,
+          "text": "¿¡Quién ha apagado el sol!? 😱",
+          "style": "shout",
+          "dx": -60,
+          "dy": -150,
+          "tail": 60
+        }
+      ],
+      "sfx": [
+        [
+          0.2,
+          "whoosh"
+        ],
+        [
+          3.2,
+          "boing"
+        ]
+      ]
+    },
+    {
+      "dur": 2.7,
+      "view": "face",
+      "face": {
+        "id": "manolo",
+        "expr": [
+          [
+            0,
+            "panic"
+          ]
+        ],
+        "props": [
+          [
+            0,
+            2.7,
+            "sunglasses"
+          ],
+          [
+            0,
+            2.7,
+            "sweat"
+          ]
+        ]
+      },
+      "bubbles": [
+        {
+          "who": "face",
+          "at": 0.3,
+          "text": "¡No veo NADA!",
+          "style": "shout"
+        }
+      ],
+      "sfx": [
+        [
+          0.2,
+          "buzz"
+        ]
+      ]
+    },
+    {
+      "dur": 7.6,
+      "view": "map",
+      "map": "tunel",
+      "dim": true,
+      "cam": {
+        "x": 540,
+        "y": -700,
+        "zoom": 1.2
+      },
+      "actors": [
+        {
+          "id": "manolo",
+          "at": [
+            640,
+            -700,
+            0
+          ],
+          "expr": [
+            [
+              0,
+              "panic"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              9,
+              "sunglasses"
+            ]
+          ],
+          "lights": [
+            [
+              0,
+              "off"
+            ]
+          ]
+        },
+        {
+          "id": "lola",
+          "at": [
+            440,
+            -300,
+            0
+          ],
+          "expr": [
+            [
+              0,
+              "happy"
+            ]
+          ],
+          "lights": [
+            [
+              0,
+              "cruce"
+            ]
+          ]
+        }
+      ],
+      "quiz": {
+        "tag": "Túnel · 12:00 h",
+        "question": "Túnel a mediodía: ¿qué ==luces== llevas?",
+        "options": [
+          "Ninguna, que es de día",
+          "Posición y cruce (cortas)",
+          "Solo las antiniebla"
+        ],
+        "countdown": 5
+      }
+    },
+    {
+      "dur": 5.4,
+      "view": "map",
+      "map": "tunel",
+      "cam": {
+        "follow": "manolo",
+        "dy": -200,
+        "x": 540,
+        "zoom": 1.2
+      },
+      "say": "Manolo se quita las gafas, enciende ==las cortas==… ¡y se hace la luz!",
+      "actors": [
+        {
+          "id": "manolo",
+          "at": [
+            640,
+            -700,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                5.4
+              ],
+              "to": [
+                640,
+                -3400
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "shock"
+            ],
+            [
+              1.3,
+              "happy"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              0.9,
+              "sunglasses"
+            ],
+            [
+              1.3,
+              5.4,
+              "stars"
+            ]
+          ],
+          "lights": [
+            [
+              0,
+              "off"
+            ],
+            [
+              1.2,
+              "cruce"
+            ]
+          ]
+        },
+        {
+          "id": "lola",
+          "at": [
+            440,
+            -300,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                5.4
+              ],
+              "to": [
+                440,
+                -3000
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "happy"
+            ],
+            [
+              1.6,
+              "love"
+            ]
+          ],
+          "lights": [
+            [
+              0,
+              "cruce"
+            ]
+          ]
+        }
+      ],
+      "bubbles": [
+        {
+          "who": "manolo",
+          "at": 1.6,
+          "text": "¡Hágase la luz! 💡",
+          "name": "MANOLO",
+          "dx": -40,
+          "dy": -150,
+          "tail": 60
+        }
+      ],
+      "fx": [
+        {
+          "type": "flash",
+          "at": 1.2
+        },
+        {
+          "type": "zoom",
+          "at": 1.2,
+          "amount": 0.06
+        }
+      ],
+      "sfx": [
+        [
+          1.2,
+          "ding"
+        ]
+      ]
+    },
+    {
+      "dur": 7.8,
+      "view": "burst",
+      "bg": [
+        "#D3F2DF",
+        "#BFEBCF"
+      ],
+      "say": "La respuesta del examen:",
+      "reveal": {
+        "verdict": "¡Cortas puestas!",
+        "options": [
+          "Ninguna, que es de día",
+          "Posición y cruce (cortas)",
+          "Solo las antiniebla"
+        ],
+        "correct": 1,
+        "explain": "En túneles, ==a cualquier hora==: posición y cruce. Si el túnel está mal iluminado puedes llevar largas, pero nunca si deslumbras.",
+        "source": "Reglamento General de Circulación, arts. 99, 100 y 101 · BOE"
+      }
+    },
+    {
+      "dur": 4.6,
+      "view": "burst",
+      "bg": [
+        "#FFE6B3",
+        "#FFDA94"
+      ],
+      "cast": [
+        "lola",
+        "manolo"
+      ],
+      "cta": {
+        "text": "Sígueme y ==apruebas== el teórico a la primera",
+        "next": "Ep. 5: ¿cañas y ==bici==?"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "claim": "En túneles, pasos inferiores y tramos con señal S-5 hay que llevar encendidas las luces de posición",
+      "ref": "RGC, art. 99.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a99",
+      "checked": "2026-12-03"
+    },
+    {
+      "claim": "A cualquier hora, en túneles suficientemente iluminados: posición + corto alcance o cruce",
+      "ref": "RGC, art. 101.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a101",
+      "checked": "2026-12-03"
+    },
+    {
+      "claim": "En túneles insuficientemente iluminados, luz de largo alcance salvo que haya que usar la de cruce (p. ej., para no deslumbrar); si no, cruce",
+      "ref": "RGC, arts. 100.1, 101.2 y 102",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a100",
+      "checked": "2026-12-03"
+    },
+    {
+      "claim": "La antiniebla delantera solo en condiciones que disminuyen la visibilidad o vías estrechas con muchas curvas",
+      "ref": "RGC, art. 106.2",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a106",
+      "checked": "2026-12-03"
+    }
+  ],
+  "kit": {
+    "title": "Túnel a mediodía: ¿qué luces llevas? 💡 Comenta A, B o C",
+    "hashtags": [
+      "carnetdeconducir",
+      "teoricoalaprimera",
+      "examenteorico",
+      "testteorico",
+      "carnet",
+      "autoescuela",
+      "luces",
+      "tunel"
+    ],
+    "pinned_comment": "✅ Respuesta: B. En los túneles, a cualquier hora: posición + cruce (RGC arts. 99 y 101). Si está mal iluminado puedes llevar largas, salvo que deslumbres. Síguenos para el Ep. 5 🚲",
+    "post_time": "martes 19:30"
+  }
+}

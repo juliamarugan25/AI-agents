@@ -8,11 +8,13 @@ Story recipe (25–45 s): **setup** (character + situation, 4–6 s) → **confl
 {
   "id": "toon-04-…", "format": "toon", "title": "Marchas Toons #4 · …", "episode": "Ep. 4 · …",
   "cover": { "tag": "Marchas Toons · Ep. 4", "lines": [ … ], "icon": "sign:R-1", "stamp": "…", "footer": "…" },
-  "cast": { "pepe": { "kind": "car|ambulance|truck", "color": "#F09264", "name": "Pepe", "plate": "PEPE", "endExpr": "love" } },
+  "cast": { "pepe": { "kind": "car|ambulance|police|truck|bike|tractor", "color": "#F09264", "name": "Pepe", "plate": "PEPE", "endExpr": "love" } },
   "shots": [ {
     "dur": 5.5,
     "view": "map" | "face" | "burst",
-    "map": "autovia" | "rotonda",              // map view only
+    "map": "autovia" | "rotonda" | "carretera" | "tunel",   // map view only
+    "line": "continua" | "discontinua",          // carretera centre line
+    "items": [ { "type": "cone", "x", "y" }, { "type": "sign", "code": "R-305", "x", "y", "size" } ],
     "cam": { "keys": [[t, x, y, zoom], …] } | { "follow": "pepe", "dy": -170, "x": 540, "zoom": 1.3 },
     "say": "narration with ==highlight==",       // ≤ 22 words; shown as a card now, read by the voice later
     "actors": [ { "id": "pepe", "at": [x, y, headingDeg],
@@ -20,7 +22,9 @@ Story recipe (25–45 s): **setup** (character + situation, 4–6 s) → **confl
                               { "t": [t0, t1], "orbit": [cx, cy, r, a0, a1] } ],
                   "expr": [[t, "happy|neutral|smug|cool|shock|panic|angry|sad|dizzy|love"]],
                   "props": [[t0, t1, "sunglasses|notes|steam|sweat|hearts|stars|alert|zzz|blush|flash|shake"]],
-                  "brake": [[t0, t1]], "skid": [[t0, t1]] } ],
+                  "brake": [[t0, t1]], "skid": [[t0, t1]],
+                  "lights": [[t, "off|pos|cruce|largo"]],   // visible in the tunnel darkness
+                  "look": [[t, [x, y]]] } ],
     "face": { "id": "pepe", "expr": [[0, "shock"]], "props": [[0, 2, "sweat"]] },   // face view
     "cast": ["pepe", "rosa"],                     // burst view: faces along the bottom
     "bubbles": [ { "who": "pepe" | "face", "at": 1, "to": 3, "text": "…", "name": "PEPE", "style": "shout|think", "dx": 0, "dy": -180, "tail": 50, "down": false } ],
@@ -35,6 +39,9 @@ Story recipe (25–45 s): **setup** (character + situation, 4–6 s) → **confl
 
 World coordinates are screen pixels at zoom 1 (1080×1920); y grows downwards, heading 0 = up.
 - **autovia**: lanes at x = 340 (left), 540, 740 (right). Traffic goes up (y decreasing). About 600–750 px/s reads as motorway speed. Each shot starts again at y = 0.
+- **carretera**: two-way rural road with fields. Our lane x = 660 going up, oncoming lane x = 420 (heading 180), hard shoulder for bikes around x = 815. Set the `line` per shot.
+- **tunel**: two lanes (x = 440 and 640) going up. The portal is at y ≈ -40: everything above is dark, so use `lights` (headlight cones, wall lamps).
+- Cast extras: `bike` (a cyclist with a helmet; its close-up is the rider's face; props `hic`, `blush`), `tractor` (`trailer: true` adds hay bales), `police` (blue lights).
 - **rotonda**: centre (540, 960), circulating lane radius 290. Traffic goes anticlockwise on screen, so the angle *decreases*: the bottom of the ring is a = 90 and the east exit is a = 0. Arms are 300 px wide. Entry lanes are on the right-hand side: the south arm enters at x = 615 and stops around y = 1480. Exits leave on the right-hand side too: east at y = 1035.
 
 Check `--preview` (contact sheet) and spot frames before the full render: bubbles must not leave the screen, cars must not overlap, and nothing important may sit under the TikTok UI (right edge x > 900 from y 700–1500, bottom 350 px). The voice (ElevenLabs Luca) is not wired into toons yet: the `say` lines are written so they can be voiced later.

@@ -1,0 +1,414 @@
+{
+  "id": "toon-05-bici-canas",
+  "title": "Marchas Toons #5 · ¿Cañas y bici?",
+  "format": "toon",
+  "episode": "Ep. 5 · Cañas y bici",
+  "cover": {
+    "tag": "Marchas Toons · Ep. 5",
+    "lines": [
+      {
+        "text": "Unas cañas y"
+      },
+      {
+        "text": "¿a la bici?",
+        "hl": true
+      },
+      {
+        "text": "¿te pueden multar?",
+        "size": "s"
+      }
+    ],
+    "icon": "🚲",
+    "stamp": "500 €",
+    "footer": "Casi nadie lo sabe"
+  },
+  "cast": {
+    "toni": {
+      "kind": "bike",
+      "color": "#FF7A59",
+      "helmet": "#FFD43B",
+      "name": "Toni"
+    },
+    "poli": {
+      "kind": "police",
+      "name": "Policía",
+      "plate": "POLICIA"
+    }
+  },
+  "shots": [
+    {
+      "dur": 3.4,
+      "view": "face",
+      "face": {
+        "id": "toni",
+        "expr": [
+          [
+            0,
+            "happy"
+          ]
+        ],
+        "props": [
+          [
+            0,
+            3.4,
+            "hic"
+          ]
+        ]
+      },
+      "say": "Toni sale de la terraza ==muy contento==.",
+      "bubbles": [
+        {
+          "who": "face",
+          "at": 0.6,
+          "text": "Unas cañas… pero voy en BICI 😎",
+          "name": "TONI"
+        }
+      ],
+      "sfx": [
+        [
+          0.2,
+          "slide"
+        ]
+      ]
+    },
+    {
+      "dur": 5.4,
+      "view": "map",
+      "map": "carretera",
+      "line": "discontinua",
+      "cam": {
+        "follow": "toni",
+        "dy": -300,
+        "x": 600,
+        "zoom": 1.25
+      },
+      "say": "…hasta que se encuentra un ==control de alcoholemia==.",
+      "items": [
+        {
+          "type": "cone",
+          "x": 770,
+          "y": -560
+        },
+        {
+          "type": "cone",
+          "x": 770,
+          "y": -680
+        },
+        {
+          "type": "cone",
+          "x": 770,
+          "y": -800
+        }
+      ],
+      "actors": [
+        {
+          "id": "toni",
+          "at": [
+            815,
+            650,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                1
+              ],
+              "to": [
+                795,
+                400
+              ]
+            },
+            {
+              "t": [
+                1,
+                2
+              ],
+              "to": [
+                832,
+                150
+              ]
+            },
+            {
+              "t": [
+                2,
+                3
+              ],
+              "to": [
+                800,
+                -100
+              ]
+            },
+            {
+              "t": [
+                3,
+                3.8
+              ],
+              "to": [
+                818,
+                -300
+              ]
+            },
+            {
+              "t": [
+                3.8,
+                4.5
+              ],
+              "to": [
+                815,
+                -420
+              ],
+              "ease": "out"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "happy"
+            ],
+            [
+              3.6,
+              "shock"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              3.4,
+              "notes"
+            ],
+            [
+              3.8,
+              5.4,
+              "sweat"
+            ]
+          ]
+        },
+        {
+          "id": "poli",
+          "at": [
+            818,
+            -760,
+            0
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        }
+      ],
+      "bubbles": [
+        {
+          "who": "poli",
+          "at": 4.0,
+          "text": "Control de alcoholemia. ¡Sople aquí!",
+          "name": "POLICÍA",
+          "dx": -260,
+          "dy": -40,
+          "tail": 90
+        }
+      ],
+      "sfx": [
+        [
+          0.2,
+          "whoosh"
+        ],
+        [
+          3.9,
+          "boing"
+        ]
+      ]
+    },
+    {
+      "dur": 7.6,
+      "view": "map",
+      "map": "carretera",
+      "line": "discontinua",
+      "dim": true,
+      "cam": {
+        "x": 600,
+        "y": -500,
+        "zoom": 1.25
+      },
+      "items": [
+        {
+          "type": "cone",
+          "x": 770,
+          "y": -560
+        },
+        {
+          "type": "cone",
+          "x": 770,
+          "y": -680
+        },
+        {
+          "type": "cone",
+          "x": 770,
+          "y": -800
+        }
+      ],
+      "actors": [
+        {
+          "id": "toni",
+          "at": [
+            815,
+            -420,
+            0
+          ],
+          "expr": [
+            [
+              0,
+              "shock"
+            ]
+          ]
+        },
+        {
+          "id": "poli",
+          "at": [
+            818,
+            -760,
+            0
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        }
+      ],
+      "quiz": {
+        "tag": "Ciclista · control",
+        "question": "¿Puede Toni dar positivo yendo en ==bici==?",
+        "options": [
+          "No: la bici no tiene motor",
+          "Sí: tasa máxima 0,25 mg/l en aire",
+          "Solo si va por autovía"
+        ],
+        "countdown": 5
+      }
+    },
+    {
+      "dur": 2.5,
+      "view": "face",
+      "face": {
+        "id": "toni",
+        "expr": [
+          [
+            0,
+            "shock"
+          ]
+        ],
+        "props": [
+          [
+            0,
+            2.5,
+            "sweat"
+          ]
+        ]
+      },
+      "bubbles": [
+        {
+          "who": "face",
+          "at": 0.3,
+          "text": "¿¡En BICI también!?",
+          "style": "shout"
+        }
+      ],
+      "fx": [
+        {
+          "type": "zoom",
+          "at": 0.3,
+          "amount": 0.1
+        }
+      ]
+    },
+    {
+      "dur": 7.8,
+      "view": "burst",
+      "bg": [
+        "#D3F2DF",
+        "#BFEBCF"
+      ],
+      "say": "La respuesta del examen:",
+      "reveal": {
+        "verdict": "¡Sí, también!",
+        "options": [
+          "No: la bici no tiene motor",
+          "Sí: tasa máxima 0,25 mg/l en aire",
+          "Solo si va por autovía"
+        ],
+        "correct": 1,
+        "explain": "Los ciclistas tienen ==la tasa general==: 0,5 g/l en sangre o 0,25 mg/l en aire espirado. Y están obligados a hacer la prueba.",
+        "source": "Reglamento General de Circulación, arts. 20 y 21 · BOE"
+      }
+    },
+    {
+      "dur": 4.4,
+      "view": "burst",
+      "bg": [
+        "#FBDDE6",
+        "#F7C7D6"
+      ],
+      "fine": {
+        "why": "Circular en bici por encima de la ==tasa permitida==",
+        "amount": 500,
+        "stamp": "MUY GRAVE",
+        "law": "Ley de Tráfico, arts. 77.c y 80 · 1.000 € si duplicas la tasa o reincides"
+      }
+    },
+    {
+      "dur": 4.6,
+      "view": "burst",
+      "bg": [
+        "#FFE6B3",
+        "#FFDA94"
+      ],
+      "cast": [
+        "toni",
+        "poli"
+      ],
+      "cta": {
+        "text": "Sígueme y ==apruebas== el teórico a la primera",
+        "next": "Ep. 6: ¿adelantar a un ==tractor== con línea continua?"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "claim": "No pueden circular los conductores de vehículos ni los de bicicletas con más de 0,5 g/l en sangre o 0,25 mg/l en aire espirado",
+      "ref": "RGC, art. 20",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a20",
+      "checked": "2026-12-03"
+    },
+    {
+      "claim": "Los conductores de bicicletas están obligados a someterse a las pruebas de alcoholemia",
+      "ref": "RGC, art. 21",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a21",
+      "checked": "2026-12-03"
+    },
+    {
+      "claim": "Conducir con tasa de alcohol superior a la permitida es infracción muy grave (500 €); 1.000 € si se supera el doble o hay reincidencia en el año anterior",
+      "ref": "LSV (RDL 6/2015), arts. 77.c, 80.1 y 80.2.a",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a80",
+      "checked": "2026-12-03"
+    }
+  ],
+  "kit": {
+    "title": "¿Puedes dar positivo yendo en bici? 🚲🍺 Comenta A, B o C",
+    "hashtags": [
+      "carnetdeconducir",
+      "teoricoalaprimera",
+      "examenteorico",
+      "testteorico",
+      "carnet",
+      "autoescuela",
+      "bici",
+      "alcoholemia"
+    ],
+    "pinned_comment": "✅ Respuesta: B. Los ciclistas tienen la misma tasa general: 0,5 g/l en sangre o 0,25 mg/l en aire (RGC art. 20), y deben hacer la prueba. Multa: 500 € (1.000 € si duplicas o reincides). Síguenos para el Ep. 6 🚜",
+    "post_time": "jueves 19:30"
+  }
+}
