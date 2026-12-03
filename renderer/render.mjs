@@ -28,7 +28,7 @@ const FPS = Number(opt('--fps', 30));
 const PREVIEW = flag('--preview');
 const SFX = !flag('--no-sfx');
 const brand = JSON.parse(readFileSync(join(HERE, 'brand.json'), 'utf8'));
-if (brand.elevenVoiceId && !process.env.ELEVENLABS_VOICE_ID) process.env.ELEVENLABS_VOICE_ID = brand.elevenVoiceId;   // ElevenLabs voice (brand.json)
+if (brand.elevenVoiceId && brand.elevenEnabled !== false && !process.env.ELEVENLABS_VOICE_ID) process.env.ELEVENLABS_VOICE_ID = brand.elevenVoiceId;   // ElevenLabs voice (brand.json)
 const signs = Object.fromEntries(JSON.parse(readFileSync(join(HERE, 'signs/es/catalog.json'), 'utf8')).map(x => [x.code, x]));
 
 if (!files.length) { console.error('Usage: node renderer/render.mjs <spec.json>... [--out out] [--preview] [--no-sfx]'); process.exit(1); }
@@ -48,6 +48,7 @@ async function renderOne(browser, file) {
   if (problems.length) throw new Error(`${file} is not valid:\n - ${problems.join('\n - ')}`);
   const dir = join(OUT, spec.id); mkdirSync(dir, { recursive: true });
   if (spec.format === 'carrusel') return renderCarousel(browser, spec, dir);
+  if (spec.format === 'toon') return renderToon(browser, spec, dir);
 
   // Cover screen: light template videos open with a cover in Julia's style (tag, 3-line title with
   // the yellow band, icon, stamp, red footer). It is frame 0, so TikTok uses it as the thumbnail.
@@ -180,6 +181,49 @@ async function renderCarousel(browser, spec, dir) {
     '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', '-t', total.toFixed(3), mp4]);
   rmSync(audio);
   console.log(`  ${spec.id}: ${count} slides + ${total.toFixed(1)}s slideshow → ${dir}`);
+}
+
+// «Marchas Toons»: cartoon episode (toon.html) opened by Julia's cover screen (template.html).
+async function renderToon(browser, spec, dir) {
+  const newPage = async file => { const p = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 }); p.on('pageerror', e => console.error('  page error:', e.message)); await p.goto(pathToFileURL(join(HERE, file)).href); return p; };
+  const toon = await newPage('toon.html');
+  const info = await toon.evaluate(([s, b, g]) => window.build(s, b, g), [spec, brand, signs]);
+  let cover = null, C = 0;
+  if (spec.cover) {
+    cover = await newPage('template.html'); C = spec.cover.duration ?? 1.0;
+    await cover.evaluate(([s, b, g]) => window.build(s, b, g), [{ id: spec.id, theme: 'light', header: spec.header, scenes: [{ type: 'hook', instant: true, ...spec.cover, duration: C }] }, brand, signs]);
+  }
+  const total = C + info.duration;
+  const shot = async (t, path) => {
+    const pg = t < C ? cover : toon; await pg.evaluate(x => window.seek(x), t < C ? t : t - C);
+    return pg.screenshot(path ? { path, type: 'jpeg', quality: 92 } : { type: 'jpeg', quality: 92 });
+  };
+  await shot(cover ? 0.4 : 0.6, join(dir, 'cover.jpg'));
+  const stills = [];
+  const marks = [...(cover ? [C - 0.2] : []), ...info.scenes.map(s => C + Math.max(s.start + 0.5, s.end - 0.5))];
+  for (const [i, t] of marks.entries()) { const p = join(dir, `still-${i + 1}.jpg`); await shot(t, p); stills.push(p); }
+  await run('ffmpeg', ['-y', '-loglevel', 'error', ...stills.flatMap(p => ['-i', p]), '-filter_complex',
+    `${stills.map((_, i) => `[${i}]scale=270:480[s${i}]`).join(';')};${stills.map((_, i) => `[s${i}]`).join('')}hstack=inputs=${stills.length}`, '-q:v', '3', join(dir, 'contact.jpg')]);
+  stills.forEach(p => rmSync(p));
+  writeFileSync(join(dir, 'kit.md'), kit(spec, total));
+  if (PREVIEW) { console.log(`  ${spec.id}: preview (${total.toFixed(1)}s) → ${join(dir, 'contact.jpg')}`); await toon.close(); return; }
+  const audio = join(dir, 'sfx.wav');
+  if (SFX) writeFileSync(audio, synthSfx([...(cover ? [{ t: 0.05, kind: 'stamp' }] : []), ...info.sfx.map(e => ({ ...e, t: e.t + C }))], total));
+  const mp4 = join(dir, `${spec.id}.mp4`), frames = Math.round(total * FPS), t0 = Date.now();
+  await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
+    ...(SFX ? ['-i', audio, '-c:a', 'aac', '-b:a', '160k'] : []),
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-movflags', '+faststart', '-t', total.toFixed(3), mp4],
+  async stdin => {
+    for (let f = 0; f < frames; f++) {
+      const buf = await shot(f / FPS);
+      if (!stdin.write(buf)) await new Promise(r => stdin.once('drain', r));
+      if (f % (FPS * 5) === 0) process.stdout.write(`  ${spec.id}: ${Math.round((f / frames) * 100)}%\r`);
+    }
+    stdin.end();
+  });
+  if (SFX) rmSync(audio);
+  console.log(`  ${spec.id}: ${total.toFixed(1)}s toon in ${((Date.now() - t0) / 1000).toFixed(0)}s → ${mp4}`);
+  await toon.close(); if (cover) await cover.close();
 }
 
 function kit(spec, total) {

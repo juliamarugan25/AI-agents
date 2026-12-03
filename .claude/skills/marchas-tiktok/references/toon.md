@@ -1,0 +1,40 @@
+# «Marchas Toons» (format `toon`)
+
+Cartoon episodes: character cars with faces and moods, painted top-down worlds, close-up reaction shots, speech bubbles, then a quiz, the reveal (with the BOE reference), the fine and the CTA. Rendered by `renderer/toon.html`; the first second is Julia's cover screen (`cover`, same fields as a template hook), so it is the thumbnail. Julia loved this look (2026-12-03): use it for funny explainers of everyday rules.
+
+Story recipe (25–45 s): **setup** (character + situation, 4–6 s) → **conflict / gag** (honk, skid, panic) → **quiz** (dimmed frozen scene, 5 s countdown) → **consequence or right way** → **reveal** → optional **fine** → **cta** with the cast. One rule per episode. Characters keep their names and colours across episodes (Pepe orange, Rosa blue, Carlos purple with sunglasses, Lola teal, Paco yellow, Lucía green).
+
+```jsonc
+{
+  "id": "toon-04-…", "format": "toon", "title": "Marchas Toons #4 · …", "episode": "Ep. 4 · …",
+  "cover": { "tag": "Marchas Toons · Ep. 4", "lines": [ … ], "icon": "sign:R-1", "stamp": "…", "footer": "…" },
+  "cast": { "pepe": { "kind": "car|ambulance|truck", "color": "#F09264", "name": "Pepe", "plate": "PEPE", "endExpr": "love" } },
+  "shots": [ {
+    "dur": 5.5,
+    "view": "map" | "face" | "burst",
+    "map": "autovia" | "rotonda",              // map view only
+    "cam": { "keys": [[t, x, y, zoom], …] } | { "follow": "pepe", "dy": -170, "x": 540, "zoom": 1.3 },
+    "say": "narration with ==highlight==",       // ≤ 22 words; shown as a card now, read by the voice later
+    "actors": [ { "id": "pepe", "at": [x, y, headingDeg],
+                  "motion": [ { "t": [t0, t1], "to": [x, y], "ease": "inout|linear|in|out|back", "ey": "linear" },
+                              { "t": [t0, t1], "orbit": [cx, cy, r, a0, a1] } ],
+                  "expr": [[t, "happy|neutral|smug|cool|shock|panic|angry|sad|dizzy|love"]],
+                  "props": [[t0, t1, "sunglasses|notes|steam|sweat|hearts|stars|alert|zzz|blush|flash|shake"]],
+                  "brake": [[t0, t1]], "skid": [[t0, t1]] } ],
+    "face": { "id": "pepe", "expr": [[0, "shock"]], "props": [[0, 2, "sweat"]] },   // face view
+    "cast": ["pepe", "rosa"],                     // burst view: faces along the bottom
+    "bubbles": [ { "who": "pepe" | "face", "at": 1, "to": 3, "text": "…", "name": "PEPE", "style": "shout|think", "dx": 0, "dy": -180, "tail": 50, "down": false } ],
+    "quiz": { "tag", "question", "options": [2–3], "countdown": 5, "prompt" },  "dim": true,
+    "reveal": { "verdict", "options", "correct", "explain", "source" },
+    "fine": { "why", "amount", "stamp", "law" },
+    "cta": { "text", "next" },
+    "fx": [ { "type": "shake|flash|zoom", "at": 1.1 } ], "sfx": [[t, "honk|skid|siren|boing|slide|ding|pop|whoosh|stamp|tada|buzz"]]
+  } ]
+}
+```
+
+World coordinates are screen pixels at zoom 1 (1080×1920); y grows downwards, heading 0 = up.
+- **autovia**: lanes at x = 340 (left), 540, 740 (right). Traffic goes up (y decreasing). About 600–750 px/s reads as motorway speed. Each shot starts again at y = 0.
+- **rotonda**: centre (540, 960), circulating lane radius 290. Traffic goes anticlockwise on screen, so the angle *decreases*: the bottom of the ring is a = 90 and the east exit is a = 0. Arms are 300 px wide. Entry lanes are on the right-hand side: the south arm enters at x = 615 and stops around y = 1480. Exits leave on the right-hand side too: east at y = 1035.
+
+Check `--preview` (contact sheet) and spot frames before the full render: bubbles must not leave the screen, cars must not overlap, and nothing important may sit under the TikTok UI (right edge x > 900 from y 700–1500, bottom 350 px). The voice (ElevenLabs Luca) is not wired into toons yet: the `say` lines are written so they can be voiced later.

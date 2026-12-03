@@ -1,0 +1,629 @@
+{
+  "id": "toon-01-glorieta",
+  "title": "Marchas Toons #1 · La glorieta: ¿quién pasa primero?",
+  "format": "toon",
+  "episode": "Ep. 1 · La glorieta",
+  "cover": {
+    "tag": "Marchas Toons · Ep. 1",
+    "lines": [
+      {
+        "text": "La glorieta:"
+      },
+      {
+        "text": "¿quién pasa?",
+        "hl": true
+      },
+      {
+        "text": "¿derecha o el de dentro?",
+        "size": "s"
+      }
+    ],
+    "icon": "sign:R-402",
+    "stamp": "¡OJO!",
+    "footer": "Tiene trampa"
+  },
+  "cast": {
+    "pepe": {
+      "kind": "car",
+      "color": "#F09264",
+      "name": "Pepe",
+      "plate": "PEPE"
+    },
+    "rosa": {
+      "kind": "car",
+      "color": "#6FA8FF",
+      "name": "Rosa",
+      "plate": "ROSA",
+      "endExpr": "love"
+    }
+  },
+  "shots": [
+    {
+      "dur": 5.5,
+      "view": "map",
+      "map": "rotonda",
+      "cam": {
+        "keys": [
+          [
+            0,
+            540,
+            1300,
+            1.2
+          ],
+          [
+            5.5,
+            540,
+            1180,
+            1.05
+          ]
+        ]
+      },
+      "say": "Pepe llega a su primera glorieta. Viene ==por la derecha==…",
+      "actors": [
+        {
+          "id": "pepe",
+          "at": [
+            615,
+            2150,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                2.8
+              ],
+              "to": [
+                615,
+                1480
+              ],
+              "ease": "out"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "happy"
+            ],
+            [
+              2.8,
+              "smug"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              2.8,
+              "notes"
+            ]
+          ]
+        },
+        {
+          "id": "rosa",
+          "motion": [
+            {
+              "t": [
+                0,
+                5.5
+              ],
+              "orbit": [
+                540,
+                960,
+                290,
+                330,
+                150
+              ]
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "happy"
+            ]
+          ]
+        }
+      ],
+      "bubbles": [
+        {
+          "who": "pepe",
+          "at": 2.9,
+          "text": "Vengo por la derecha… ¡paso yo! 😎",
+          "name": "PEPE",
+          "tail": 70
+        }
+      ],
+      "sfx": [
+        [
+          0.2,
+          "whoosh"
+        ],
+        [
+          2.6,
+          "skid"
+        ]
+      ]
+    },
+    {
+      "dur": 7.5,
+      "view": "map",
+      "map": "rotonda",
+      "dim": true,
+      "cam": {
+        "x": 540,
+        "y": 1180,
+        "zoom": 1.05
+      },
+      "actors": [
+        {
+          "id": "pepe",
+          "at": [
+            615,
+            1480,
+            0
+          ],
+          "expr": [
+            [
+              0,
+              "smug"
+            ]
+          ]
+        },
+        {
+          "id": "rosa",
+          "at": [
+            289,
+            1105,
+            150
+          ],
+          "expr": [
+            [
+              0,
+              "happy"
+            ]
+          ]
+        }
+      ],
+      "quiz": {
+        "tag": "¿Quién pasa primero?",
+        "question": "Pepe quiere entrar. Rosa ==ya está dentro==.",
+        "options": [
+          "Pepe: viene por la derecha",
+          "Rosa: ya circula por la glorieta"
+        ],
+        "countdown": 5,
+        "prompt": "💬 Comenta A o B antes de que acabe"
+      }
+    },
+    {
+      "dur": 4.6,
+      "view": "map",
+      "map": "rotonda",
+      "cam": {
+        "keys": [
+          [
+            0,
+            540,
+            1200,
+            1.2
+          ],
+          [
+            1.2,
+            520,
+            1260,
+            1.55
+          ],
+          [
+            4.6,
+            520,
+            1250,
+            1.6
+          ]
+        ]
+      },
+      "actors": [
+        {
+          "id": "pepe",
+          "at": [
+            615,
+            1480,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                1.1
+              ],
+              "to": [
+                615,
+                1385
+              ],
+              "ease": "in"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "smug"
+            ],
+            [
+              1.1,
+              "shock"
+            ]
+          ],
+          "props": [
+            [
+              1.3,
+              4.6,
+              "sweat"
+            ]
+          ],
+          "brake": [
+            [
+              1.0,
+              2.0
+            ]
+          ]
+        },
+        {
+          "id": "rosa",
+          "motion": [
+            {
+              "t": [
+                0,
+                1.25
+              ],
+              "orbit": [
+                540,
+                960,
+                290,
+                150,
+                116
+              ],
+              "ease": "out"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "happy"
+            ],
+            [
+              1.0,
+              "angry"
+            ]
+          ],
+          "props": [
+            [
+              1.3,
+              4.6,
+              "steam"
+            ]
+          ],
+          "skid": [
+            [
+              0.55,
+              1.25
+            ]
+          ],
+          "brake": [
+            [
+              0.5,
+              2.2
+            ]
+          ]
+        }
+      ],
+      "bubbles": [
+        {
+          "who": "rosa",
+          "at": 0.85,
+          "to": 2.0,
+          "text": "¡PIIIII!",
+          "style": "shout",
+          "dy": -150
+        },
+        {
+          "who": "rosa",
+          "at": 2.1,
+          "text": "¡Que yo ya estaba DENTRO! 😤",
+          "name": "ROSA",
+          "dy": -150,
+          "tail": 30
+        }
+      ],
+      "fx": [
+        {
+          "type": "shake",
+          "at": 1.15,
+          "dur": 0.6,
+          "amp": 22
+        },
+        {
+          "type": "zoom",
+          "at": 1.15,
+          "amount": 0.08
+        }
+      ],
+      "sfx": [
+        [
+          0.6,
+          "skid"
+        ],
+        [
+          0.85,
+          "honk"
+        ],
+        [
+          1.15,
+          "stamp"
+        ]
+      ]
+    },
+    {
+      "dur": 2.6,
+      "view": "face",
+      "face": {
+        "id": "pepe",
+        "expr": [
+          [
+            0,
+            "shock"
+          ]
+        ],
+        "props": [
+          [
+            0.3,
+            2.6,
+            "sweat"
+          ]
+        ]
+      },
+      "bubbles": [
+        {
+          "who": "face",
+          "at": 0.35,
+          "text": "¿¡No era el de la derecha!?",
+          "style": "shout"
+        }
+      ],
+      "fx": [
+        {
+          "type": "zoom",
+          "at": 0.3,
+          "amount": 0.1
+        }
+      ]
+    },
+    {
+      "dur": 7.4,
+      "view": "burst",
+      "bg": [
+        "#D3F2DF",
+        "#BFEBCF"
+      ],
+      "say": "Trampa clásica del examen:",
+      "reveal": {
+        "verdict": "¡Pasa Rosa!",
+        "options": [
+          "Pepe: viene por la derecha",
+          "Rosa: ya circula por la glorieta"
+        ],
+        "correct": 1,
+        "explain": "En las glorietas tiene preferencia ==quien ya está dentro==, aunque te venga por la izquierda. La «derecha» aquí no cuenta.",
+        "source": "Reglamento General de Circulación, art. 57.1.c · BOE"
+      }
+    },
+    {
+      "dur": 6.2,
+      "view": "map",
+      "map": "rotonda",
+      "cam": {
+        "keys": [
+          [
+            0,
+            540,
+            1150,
+            1.1
+          ],
+          [
+            2.2,
+            540,
+            1030,
+            1.0
+          ]
+        ]
+      },
+      "say": "Ahora sí: Pepe espera, entra… y ==no encuentra su salida==.",
+      "actors": [
+        {
+          "id": "pepe",
+          "at": [
+            615,
+            1385,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                1.9,
+                2.4
+              ],
+              "to": [
+                600,
+                1252
+              ]
+            },
+            {
+              "t": [
+                2.4,
+                6.2
+              ],
+              "orbit": [
+                540,
+                960,
+                290,
+                78,
+                -620
+              ],
+              "ease": "in"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "happy"
+            ],
+            [
+              3.6,
+              "dizzy"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              1.9,
+              "blush"
+            ],
+            [
+              3.8,
+              6.2,
+              "stars"
+            ]
+          ]
+        },
+        {
+          "id": "rosa",
+          "motion": [
+            {
+              "t": [
+                0,
+                1.7
+              ],
+              "orbit": [
+                540,
+                960,
+                290,
+                116,
+                0
+              ],
+              "ease": "in"
+            },
+            {
+              "t": [
+                1.7,
+                3.0
+              ],
+              "to": [
+                1300,
+                1035
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "love"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              3.0,
+              "hearts"
+            ]
+          ]
+        }
+      ],
+      "bubbles": [
+        {
+          "who": "pepe",
+          "at": 4.1,
+          "text": "¿Cuál era mi salida? 😵‍💫",
+          "style": "think",
+          "dy": -170
+        }
+      ],
+      "sfx": [
+        [
+          0.3,
+          "ding"
+        ],
+        [
+          2.5,
+          "whoosh"
+        ],
+        [
+          4.0,
+          "slide"
+        ]
+      ]
+    },
+    {
+      "dur": 4.2,
+      "view": "burst",
+      "bg": [
+        "#FBDDE6",
+        "#F7C7D6"
+      ],
+      "fine": {
+        "why": "No respetar la ==preferencia de paso==",
+        "amount": 200,
+        "stamp": "GRAVE",
+        "law": "Infracción grave · Ley de Tráfico, art. 76.c y 80.1"
+      }
+    },
+    {
+      "dur": 4.6,
+      "view": "burst",
+      "bg": [
+        "#FFE6B3",
+        "#FFDA94"
+      ],
+      "cast": [
+        "pepe",
+        "rosa"
+      ],
+      "cta": {
+        "text": "Sígueme y ==apruebas== el teórico a la primera",
+        "next": "Ep. 2: el ==okupa== del carril izquierdo"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "claim": "En las glorietas, los que se hallen dentro de la vía circular tienen preferencia de paso sobre los que pretendan acceder",
+      "ref": "RGC (RD 1428/2003), art. 57.1.c",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a57",
+      "checked": "2026-12-03"
+    },
+    {
+      "claim": "Incumplir las normas de preferencia de paso es infracción grave",
+      "ref": "RDL 6/2015 (Ley de Tráfico), art. 76.c",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a76",
+      "checked": "2026-12-03"
+    },
+    {
+      "claim": "Las infracciones graves se sancionan con multa de 200 euros",
+      "ref": "RDL 6/2015, art. 80.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a80",
+      "checked": "2026-12-03"
+    }
+  ],
+  "kit": {
+    "title": "¿Quién pasa primero en la glorieta? 🌀 Comenta A o B",
+    "hashtags": [
+      "carnetdeconducir",
+      "teoricoalaprimera",
+      "examenteorico",
+      "testteorico",
+      "carnet",
+      "autoescuela",
+      "glorieta",
+      "rotonda"
+    ],
+    "pinned_comment": "✅ Respuesta: B. En la glorieta tiene preferencia quien ya está dentro (RGC art. 57.1.c), aunque te venga por la izquierda. Síguenos para el Ep. 2 🚗",
+    "post_time": "martes 19:30"
+  }
+}

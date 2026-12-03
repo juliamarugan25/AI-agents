@@ -50,6 +50,9 @@ Never use invented percentages in hooks (e.g. «el 80 % falla»), even if a plan
 8. **Log it.** Append a row to `content/catalog.csv` with `status=draft` and empty views, and bump the series number.
 9. **Report.** For each video, give the hook, the correct answer, the sources checked, the Drive link and the path to `out/<id>/`. Say plainly if anything was dropped and why.
 
+## Marchas Toons (2026-12-03)
+For funny episodes with character cars (Disney/Pixar-level polish was the brief), use the `toon` format: [references/toon.md](references/toon.md). The cover is still Julia's template.
+
 ## Visual rule (updated 2026-11-30 from Julia's own covers)
 Every light video and card carousel uses the **«Marchas.» template**: logo icon + «Marchas.» wordmark at the top, «Teórico carnet B» with the orange underline and «● A tu ritmo. Sin coste.» with the green dot, a pink tag pill with an offset ink shadow, **Space Grotesk** titles (the key line on a full-width yellow band), red Space Grotesk stamps on white, **Inter** for small text, and the red footer line. This is built into `renderer/template.html` (`theme: "light"`) and `renderer/cards.html`. Never change fonts or styles on your own; propose changes first.
 **Every light video gets a `cover`** (Julia: «hazlo con una pantalla cover chula»): `{tag, lines: [line, {hl: true}, {size: "s"}], icon, stamp, footer}`, exactly like her covers: 3 short lines (each fits on one line automatically), the key 2–4 words on the yellow band, a big icon (`sign:…`, `speed:…`, `cerveza`, `ciclista`, `examen`…), a short stamp (≤ 9 characters looks best) and a red footer CTA. It becomes frame 0 (0.8 s), so TikTok uses it as the thumbnail, and `out/<id>/cover.jpg` is saved too. Example: `content/videos/alcohol-01-cuantas-canas.json`.

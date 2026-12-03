@@ -1,0 +1,592 @@
+{
+  "id": "toon-02-okupa",
+  "title": "Marchas Toons #2 · El okupa del carril izquierdo",
+  "format": "toon",
+  "episode": "Ep. 2 · El okupa",
+  "cover": {
+    "tag": "Marchas Toons · Ep. 2",
+    "lines": [
+      {
+        "text": "El okupa del"
+      },
+      {
+        "text": "carril izquierdo",
+        "hl": true
+      },
+      {
+        "text": "¿conoces a alguno?",
+        "size": "s"
+      }
+    ],
+    "icon": "coche",
+    "stamp": "200 €",
+    "footer": "Etiqueta a tu Carlos"
+  },
+  "cast": {
+    "carlos": {
+      "kind": "car",
+      "color": "#8B6CF0",
+      "name": "Carlos",
+      "plate": "CARLOS",
+      "endExpr": "cool"
+    },
+    "lola": {
+      "kind": "car",
+      "color": "#36C2A0",
+      "name": "Lola",
+      "plate": "LOLA"
+    },
+    "paco": {
+      "kind": "car",
+      "color": "#F6C445",
+      "name": "Paco",
+      "plate": "PACO"
+    }
+  },
+  "shots": [
+    {
+      "dur": 5.6,
+      "view": "map",
+      "map": "autovia",
+      "cam": {
+        "follow": "carlos",
+        "dy": -170,
+        "x": 540,
+        "zoom": 1.3
+      },
+      "say": "Este es Carlos. Carlos ==ama== el carril izquierdo.",
+      "actors": [
+        {
+          "id": "carlos",
+          "at": [
+            340,
+            0,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                5.6
+              ],
+              "to": [
+                340,
+                -3920
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "cool"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              5.6,
+              "sunglasses"
+            ],
+            [
+              0,
+              5.6,
+              "notes"
+            ]
+          ]
+        },
+        {
+          "id": "lola",
+          "at": [
+            340,
+            330,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                5.6
+              ],
+              "to": [
+                340,
+                -3590
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ],
+            [
+              2.0,
+              "angry"
+            ]
+          ],
+          "props": [
+            [
+              2.2,
+              5.6,
+              "steam"
+            ]
+          ]
+        },
+        {
+          "id": "paco",
+          "at": [
+            340,
+            660,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                5.6
+              ],
+              "to": [
+                340,
+                -3260
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "sad"
+            ],
+            [
+              3.0,
+              "angry"
+            ]
+          ],
+          "props": [
+            [
+              3.0,
+              5.6,
+              "flash"
+            ]
+          ]
+        }
+      ],
+      "bubbles": [
+        {
+          "who": "lola",
+          "at": 2.6,
+          "text": "¡Carlos, que el derecho está VACÍO!",
+          "name": "LOLA",
+          "dx": 210,
+          "dy": -40,
+          "tail": 20
+        }
+      ],
+      "sfx": [
+        [
+          0.2,
+          "whoosh"
+        ],
+        [
+          3.1,
+          "honk"
+        ],
+        [
+          4.2,
+          "honk"
+        ]
+      ]
+    },
+    {
+      "dur": 2.8,
+      "view": "face",
+      "face": {
+        "id": "carlos",
+        "expr": [
+          [
+            0,
+            "cool"
+          ]
+        ],
+        "props": [
+          [
+            0,
+            2.8,
+            "sunglasses"
+          ]
+        ]
+      },
+      "bubbles": [
+        {
+          "who": "face",
+          "at": 0.3,
+          "text": "Yo voy dentro del límite 😎",
+          "name": "CARLOS"
+        }
+      ],
+      "sfx": [
+        [
+          0.1,
+          "slide"
+        ]
+      ]
+    },
+    {
+      "dur": 7.6,
+      "view": "map",
+      "map": "autovia",
+      "dim": true,
+      "cam": {
+        "x": 540,
+        "y": 120,
+        "zoom": 1.3
+      },
+      "actors": [
+        {
+          "id": "carlos",
+          "at": [
+            340,
+            0,
+            0
+          ],
+          "expr": [
+            [
+              0,
+              "cool"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              9,
+              "sunglasses"
+            ]
+          ]
+        },
+        {
+          "id": "lola",
+          "at": [
+            340,
+            330,
+            0
+          ],
+          "expr": [
+            [
+              0,
+              "angry"
+            ]
+          ]
+        },
+        {
+          "id": "paco",
+          "at": [
+            340,
+            660,
+            0
+          ],
+          "expr": [
+            [
+              0,
+              "angry"
+            ]
+          ]
+        }
+      ],
+      "quiz": {
+        "tag": "Autovía · derecho libre",
+        "question": "¿Puede Carlos seguir por el ==carril izquierdo==?",
+        "options": [
+          "Sí, si respeta el límite",
+          "No: se circula por el de la derecha",
+          "Solo con gafas de sol 😎"
+        ],
+        "countdown": 5
+      }
+    },
+    {
+      "dur": 5.2,
+      "view": "map",
+      "map": "autovia",
+      "cam": {
+        "follow": "carlos",
+        "dy": -170,
+        "x": 540,
+        "zoom": 1.3
+      },
+      "say": "Carlos por fin se pasa ==a la derecha==… y todos respiran.",
+      "actors": [
+        {
+          "id": "carlos",
+          "at": [
+            340,
+            0,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                0.5
+              ],
+              "to": [
+                340,
+                -350
+              ],
+              "ease": "linear"
+            },
+            {
+              "t": [
+                0.5,
+                2.7
+              ],
+              "to": [
+                740,
+                -1890
+              ],
+              "ease": "inout",
+              "ey": "linear"
+            },
+            {
+              "t": [
+                2.7,
+                5.2
+              ],
+              "to": [
+                740,
+                -3640
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "smug"
+            ],
+            [
+              2.4,
+              "happy"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              5.2,
+              "sunglasses"
+            ]
+          ]
+        },
+        {
+          "id": "lola",
+          "at": [
+            340,
+            330,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                2.0
+              ],
+              "to": [
+                340,
+                -1070
+              ],
+              "ease": "linear"
+            },
+            {
+              "t": [
+                2.0,
+                5.2
+              ],
+              "to": [
+                340,
+                -4900
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "angry"
+            ],
+            [
+              2.0,
+              "love"
+            ]
+          ],
+          "props": [
+            [
+              2.2,
+              5.2,
+              "hearts"
+            ]
+          ]
+        },
+        {
+          "id": "paco",
+          "at": [
+            340,
+            660,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                2.3
+              ],
+              "to": [
+                340,
+                -950
+              ],
+              "ease": "linear"
+            },
+            {
+              "t": [
+                2.3,
+                5.2
+              ],
+              "to": [
+                340,
+                -4500
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "angry"
+            ],
+            [
+              2.3,
+              "happy"
+            ]
+          ],
+          "props": [
+            [
+              2.6,
+              5.2,
+              "notes"
+            ]
+          ]
+        }
+      ],
+      "bubbles": [
+        {
+          "who": "carlos",
+          "at": 2.6,
+          "text": "Vaaale… 😅",
+          "name": "CARLOS",
+          "dx": -120,
+          "dy": -60,
+          "tail": 80
+        }
+      ],
+      "sfx": [
+        [
+          0.6,
+          "whoosh"
+        ],
+        [
+          2.4,
+          "ding"
+        ],
+        [
+          3.0,
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "dur": 7.6,
+      "view": "burst",
+      "bg": [
+        "#D3F2DF",
+        "#BFEBCF"
+      ],
+      "say": "La respuesta del examen:",
+      "reveal": {
+        "verdict": "¡Por la derecha!",
+        "options": [
+          "Sí, si respeta el límite",
+          "No: se circula por el de la derecha",
+          "Solo con gafas de sol 😎"
+        ],
+        "correct": 1,
+        "explain": "Fuera de poblado, con varios carriles por sentido, circula ==por el de la derecha==. Los otros, cuando el tráfico lo aconseje y sin entorpecer al que viene detrás.",
+        "source": "Reglamento General de Circulación, art. 31.1 · BOE"
+      }
+    },
+    {
+      "dur": 4.2,
+      "view": "burst",
+      "bg": [
+        "#FBDDE6",
+        "#F7C7D6"
+      ],
+      "fine": {
+        "why": "Incumplir las normas de ==uso de carriles==",
+        "amount": 200,
+        "stamp": "GRAVE",
+        "law": "Infracción grave · Ley de Tráfico, art. 76.c y 80.1"
+      }
+    },
+    {
+      "dur": 4.6,
+      "view": "burst",
+      "bg": [
+        "#FFE6B3",
+        "#FFDA94"
+      ],
+      "cast": [
+        "lola",
+        "carlos",
+        "paco"
+      ],
+      "cta": {
+        "text": "Sígueme y ==apruebas== el teórico a la primera",
+        "next": "Ep. 3: ¡una ==ambulancia== detrás!"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Fuera de poblado, en calzadas con más de un carril para su sentido, se circula normalmente por el situado más a la derecha; el resto, cuando las circunstancias lo aconsejen y sin entorpecer al que sigue",
+      "ref": "RGC (RD 1428/2003), art. 31.1 (redacción en vigor desde 01/10/2026, RD 518/2026)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a31",
+      "checked": "2026-12-03"
+    },
+    {
+      "claim": "Incumplir las normas sobre utilización de carriles es infracción grave",
+      "ref": "RDL 6/2015 (Ley de Tráfico), art. 76.c",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a76",
+      "checked": "2026-12-03"
+    },
+    {
+      "claim": "Las infracciones graves se sancionan con multa de 200 euros",
+      "ref": "RDL 6/2015, art. 80.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a80",
+      "checked": "2026-12-03"
+    }
+  ],
+  "kit": {
+    "title": "¿Conoces a algún Carlos? 😎 Etiquétalo y comenta A, B o C",
+    "hashtags": [
+      "carnetdeconducir",
+      "teoricoalaprimera",
+      "examenteorico",
+      "testteorico",
+      "carnet",
+      "autoescuela",
+      "autovia",
+      "carrilizquierdo"
+    ],
+    "pinned_comment": "✅ Respuesta: B. Fuera de poblado, con varios carriles por sentido, se circula normalmente por el de la derecha (RGC art. 31.1). Infracción grave: 200 €. Síguenos para el Ep. 3 🚑",
+    "post_time": "jueves 19:30"
+  }
+}

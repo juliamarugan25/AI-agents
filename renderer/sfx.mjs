@@ -8,6 +8,13 @@ const VOICES = {
   ding:   { dur: 0.80, amp: 0.26, fn: (t) => (Math.sin(2 * Math.PI * 1047 * t) + 0.6 * Math.sin(2 * Math.PI * 1568 * t)) * Math.exp(-t * 5) },
   stamp:  { dur: 0.16, amp: 0.45, fn: (t, r) => (Math.sin(2 * Math.PI * 110 * t) + 0.5 * r()) * Math.exp(-t * 28) },
   check:  { dur: 0.14, amp: 0.20, fn: (t) => Math.sin(2 * Math.PI * (t < 0.06 ? 1320 : 1760) * t) * Math.exp(-t * 22) },
+  boing:  { dur: 0.45, amp: 0.22, fn: (t) => Math.sin(2 * Math.PI * (220 + 160 * Math.sin(t * 38) * Math.exp(-t * 6)) * t) * Math.exp(-t * 6) },
+  honk:   { dur: 0.40, amp: 0.16, fn: (t) => Math.tanh(3 * (Math.sin(2 * Math.PI * 392 * t) + Math.sin(2 * Math.PI * 494 * t))) * Math.min(1, t * 60) * Math.min(1, (0.4 - t) * 30) },
+  tada:   { dur: 1.00, amp: 0.20, fn: (t) => [523, 659, 784, 1047].reduce((s, f, i) => s + (t > i * 0.07 ? Math.sin(2 * Math.PI * f * (t - i * 0.07)) * Math.exp(-(t - i * 0.07) * 3.5) : 0), 0) * 0.5 },
+  buzz:   { dur: 0.45, amp: 0.14, fn: (t) => Math.sign(Math.sin(2 * Math.PI * 140 * t)) * Math.exp(-t * 3) },
+  skid:   { dur: 0.70, amp: 0.12, noise: true, fn: (t, r) => r() * Math.sin(Math.PI * t / 0.7) * (0.6 + 0.4 * Math.sin(2 * Math.PI * 30 * t)) },
+  siren:  { dur: 2.40, amp: 0.10, fn: (t) => Math.sin(2 * Math.PI * (Math.floor(t * 2.5) % 2 ? 960 : 720) * t) * Math.min(1, t * 2) * Math.min(1, (2.4 - t) * 3) },
+  slide:  { dur: 0.60, amp: 0.14, fn: (t) => Math.sin(2 * Math.PI * (500 * t + 900 * t * t)) * Math.sin(Math.PI * t / 0.6) },
   whoosh: { dur: 0.30, amp: 0.10, noise: true, fn: (t, r) => r() * Math.sin(Math.PI * (t / 0.30)) },
 };
 

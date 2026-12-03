@@ -52,7 +52,38 @@ function validateCarousel(s, signs) {
   return p;
 }
 
+function validateToon(s) {
+  const p = [];
+  if (!/^[a-z0-9-]+$/.test(s.id || '')) p.push('id must be lowercase-kebab-case');
+  if (!s.cover?.lines?.length) p.push('cover (tag, lines, icon, stamp, footer) is required: it is the thumbnail');
+  if (!Array.isArray(s.shots) || s.shots.length < 4) return [...p, 'shots: at least 4'];
+  const cast = s.cast || {};
+  s.shots.forEach((sh, i) => {
+    const at = `shot ${i + 1}`;
+    if (!(sh.dur > 0)) p.push(`${at}: needs "dur" (seconds)`);
+    if (!['map', 'face', 'burst'].includes(sh.view)) p.push(`${at}: view must be map, face or burst`);
+    if (sh.view === 'map' && !['autovia', 'rotonda'].includes(sh.map)) p.push(`${at}: map must be autovia or rotonda`);
+    (sh.actors || []).forEach(a => { if (!cast[a.id]) p.push(`${at}: actor ${a.id} is not in "cast"`); });
+    if (sh.face && !cast[sh.face.id]) p.push(`${at}: face ${sh.face.id} is not in "cast"`);
+    (sh.bubbles || []).forEach(b => { if (b.who && b.who !== 'face' && !(sh.actors || []).some(a => a.id === b.who)) p.push(`${at}: bubble speaker ${b.who} is not on screen`); if ((b.text || '').split(/\s+/).length > 12) p.push(`${at}: bubble ≤ 12 words`); });
+    if (sh.say && sh.say.split(/\s+/).length > 22) p.push(`${at}: "say" ≤ 22 words (it must be read in the shot)`);
+    if (sh.say && sh.say.split(/\s+/).length / 3.2 > sh.dur + 0.5) p.push(`${at}: "say" is too long for ${sh.dur}s (≈ 3 words/s)`);
+    if (sh.quiz && (sh.quiz.options?.length < 2 || sh.quiz.options?.length > 3)) p.push(`${at}: quiz needs 2–3 options`);
+    if (sh.quiz && sh.dur < (sh.quiz.countdown ?? 5) + 1.5) p.push(`${at}: quiz shot must last ≥ countdown + 1.5 s`);
+    if (sh.reveal && (!Number.isInteger(sh.reveal.correct) || !sh.reveal.explain)) p.push(`${at}: reveal needs "correct" and "explain"`);
+  });
+  if (!s.shots.some(x => x.quiz)) p.push('add a quiz shot: comments are the engagement engine');
+  if (!s.shots.at(-1).cta) p.push('last shot must be the cta');
+  const total = s.shots.reduce((n, x) => n + (x.dur || 0), 0);
+  if (total < 15 || total > 60) p.push(`total ${total.toFixed(1)} s; aim for 25–45 s`);
+  if (!Array.isArray(s.sources) || !s.sources.length) p.push('sources: list at least one official source (BOE/DGT)');
+  if (!s.kit?.title) p.push('kit.title is required');
+  if (!s.kit?.hashtags?.length) p.push('kit.hashtags is required');
+  return p;
+}
+
 export function validate(s, signs = loadSigns()) {
+  if (s.format === 'toon') return validateToon(s);
   if (s.format === 'historia') return validateStory(s, signs);
   if (s.format === 'carrusel') return validateCarousel(s, signs);
   if (s.cover && s.scenes) s = { ...s, scenes: [{ type: 'hook', duration: s.cover.duration ?? 0.8, ...s.cover }, ...s.scenes] };   // cover screen counts as the hook

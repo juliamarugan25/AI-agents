@@ -1,0 +1,477 @@
+{
+  "id": "toon-03-ambulancia",
+  "title": "Marchas Toons #3 · ¡Una ambulancia detrás!",
+  "format": "toon",
+  "episode": "Ep. 3 · La ambulancia",
+  "cover": {
+    "tag": "Marchas Toons · Ep. 3",
+    "lines": [
+      {
+        "text": "Ambulancia detrás:"
+      },
+      {
+        "text": "¿qué haces?",
+        "hl": true
+      },
+      {
+        "text": "¿frenar, apartarte, acelerar?",
+        "size": "s"
+      }
+    ],
+    "icon": "🚑",
+    "stamp": "¡RÁPIDO!",
+    "footer": "Tienes 5 segundos"
+  },
+  "cast": {
+    "lucia": {
+      "kind": "car",
+      "color": "#4CC97F",
+      "name": "Lucía",
+      "plate": "LUCIA"
+    },
+    "amb": {
+      "kind": "ambulance",
+      "name": "Ambulancia",
+      "plate": "112"
+    }
+  },
+  "shots": [
+    {
+      "dur": 4.6,
+      "view": "map",
+      "map": "autovia",
+      "cam": {
+        "follow": "lucia",
+        "dy": -120,
+        "x": 540,
+        "zoom": 1.3
+      },
+      "say": "Lucía va por la autovía cantando su ==canción favorita==…",
+      "actors": [
+        {
+          "id": "lucia",
+          "at": [
+            540,
+            0,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                4.6
+              ],
+              "to": [
+                540,
+                -2760
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "happy"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              4.6,
+              "notes"
+            ]
+          ]
+        }
+      ],
+      "bubbles": [
+        {
+          "who": "lucia",
+          "at": 1.2,
+          "text": "♪ La la laaa ♪",
+          "name": "LUCÍA",
+          "dx": 120,
+          "dy": -60,
+          "tail": 20
+        }
+      ],
+      "sfx": [
+        [
+          0.2,
+          "whoosh"
+        ]
+      ]
+    },
+    {
+      "dur": 3.6,
+      "view": "map",
+      "map": "autovia",
+      "cam": {
+        "follow": "lucia",
+        "dy": 120,
+        "x": 540,
+        "zoom": 1.3
+      },
+      "say": "…cuando de repente: ==¡una ambulancia!==",
+      "actors": [
+        {
+          "id": "lucia",
+          "at": [
+            540,
+            0,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                3.6
+              ],
+              "to": [
+                540,
+                -2160
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "happy"
+            ],
+            [
+              1.2,
+              "shock"
+            ]
+          ],
+          "props": [
+            [
+              0,
+              1.2,
+              "notes"
+            ],
+            [
+              1.2,
+              3.6,
+              "alert"
+            ],
+            [
+              1.6,
+              3.6,
+              "sweat"
+            ]
+          ]
+        },
+        {
+          "id": "amb",
+          "at": [
+            540,
+            1250,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                3.6
+              ],
+              "to": [
+                540,
+                -1740
+              ],
+              "ease": "out"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "zoom",
+          "at": 1.2,
+          "amount": 0.07
+        }
+      ],
+      "sfx": [
+        [
+          0.1,
+          "siren"
+        ],
+        [
+          1.2,
+          "boing"
+        ]
+      ]
+    },
+    {
+      "dur": 2.7,
+      "view": "face",
+      "face": {
+        "id": "lucia",
+        "expr": [
+          [
+            0,
+            "panic"
+          ]
+        ],
+        "props": [
+          [
+            0,
+            2.7,
+            "sweat"
+          ],
+          [
+            0,
+            2.7,
+            "shake"
+          ]
+        ]
+      },
+      "bubbles": [
+        {
+          "who": "face",
+          "at": 0.3,
+          "text": "¡¿QUÉ HAGO, QUÉ HAGO?!",
+          "style": "shout"
+        }
+      ],
+      "sfx": [
+        [
+          0.0,
+          "siren"
+        ]
+      ]
+    },
+    {
+      "dur": 7.6,
+      "view": "map",
+      "map": "autovia",
+      "dim": true,
+      "cam": {
+        "x": 540,
+        "y": 260,
+        "zoom": 1.3
+      },
+      "actors": [
+        {
+          "id": "lucia",
+          "at": [
+            540,
+            0,
+            0
+          ],
+          "expr": [
+            [
+              0,
+              "panic"
+            ]
+          ]
+        },
+        {
+          "id": "amb",
+          "at": [
+            540,
+            400,
+            0
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ]
+          ]
+        }
+      ],
+      "quiz": {
+        "tag": "Ambulancia con sirena",
+        "question": "¿Qué tiene que hacer ==Lucía==?",
+        "options": [
+          "Frenar en seco donde está",
+          "Apartarse a la derecha y dejarla pasar",
+          "Acelerar para que no la alcance"
+        ],
+        "countdown": 5
+      }
+    },
+    {
+      "dur": 5.2,
+      "view": "map",
+      "map": "autovia",
+      "cam": {
+        "follow": "lucia",
+        "dy": -60,
+        "x": 540,
+        "zoom": 1.3
+      },
+      "say": "Lucía se aparta ==a la derecha== y la ambulancia pasa.",
+      "actors": [
+        {
+          "id": "lucia",
+          "at": [
+            540,
+            0,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                1.4
+              ],
+              "to": [
+                740,
+                -700
+              ],
+              "ease": "inout",
+              "ey": "linear"
+            },
+            {
+              "t": [
+                1.4,
+                5.2
+              ],
+              "to": [
+                740,
+                -1960
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "shock"
+            ],
+            [
+              1.5,
+              "happy"
+            ]
+          ],
+          "props": [
+            [
+              2.6,
+              5.2,
+              "blush"
+            ]
+          ]
+        },
+        {
+          "id": "amb",
+          "at": [
+            540,
+            430,
+            0
+          ],
+          "motion": [
+            {
+              "t": [
+                0,
+                5.2
+              ],
+              "to": [
+                540,
+                -2900
+              ],
+              "ease": "linear"
+            }
+          ],
+          "expr": [
+            [
+              0,
+              "neutral"
+            ],
+            [
+              1.8,
+              "happy"
+            ]
+          ]
+        }
+      ],
+      "bubbles": [
+        {
+          "who": "amb",
+          "at": 1.9,
+          "to": 3.6,
+          "text": "¡Gracias! 💙",
+          "name": "112",
+          "dx": -60,
+          "dy": -150,
+          "tail": 60
+        }
+      ],
+      "sfx": [
+        [
+          0.0,
+          "siren"
+        ],
+        [
+          2.0,
+          "ding"
+        ]
+      ]
+    },
+    {
+      "dur": 7.6,
+      "view": "burst",
+      "bg": [
+        "#D3F2DF",
+        "#BFEBCF"
+      ],
+      "say": "La respuesta del examen:",
+      "reveal": {
+        "verdict": "¡Apártate!",
+        "options": [
+          "Frenar en seco donde está",
+          "Apartarse a la derecha y dejarla pasar",
+          "Acelerar para que no la alcance"
+        ],
+        "correct": 1,
+        "explain": "En cuanto oigas o veas sus señales, facilítale el paso: ==apártate a la derecha== o detente si hace falta, con precaución.",
+        "source": "Reglamento General de Circulación, art. 69 · BOE"
+      }
+    },
+    {
+      "dur": 4.6,
+      "view": "burst",
+      "bg": [
+        "#FFE6B3",
+        "#FFDA94"
+      ],
+      "cast": [
+        "lucia",
+        "amb"
+      ],
+      "cta": {
+        "text": "Sígueme y ==apruebas== el teórico a la primera",
+        "next": "💬 ¿Te ha pasado alguna vez?"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Al percibir las señales especiales de un vehículo prioritario, los demás conductores le facilitan el paso, apartándose normalmente a su derecha o deteniéndose si fuera preciso",
+      "ref": "RGC (RD 1428/2003), art. 69 (redacción en vigor desde 01/10/2026, RD 518/2026)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a69",
+      "checked": "2026-12-03"
+    }
+  ],
+  "kit": {
+    "title": "Ambulancia detrás: ¿qué haces? 🚑 Comenta A, B o C",
+    "hashtags": [
+      "carnetdeconducir",
+      "teoricoalaprimera",
+      "examenteorico",
+      "testteorico",
+      "carnet",
+      "autoescuela",
+      "ambulancia",
+      "dgt"
+    ],
+    "pinned_comment": "✅ Respuesta: B. Facilítale el paso: apártate a la derecha o detente si hace falta (RGC art. 69). Síguenos para más episodios 🚗",
+    "post_time": "domingo 18:30"
+  }
+}
