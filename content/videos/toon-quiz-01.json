@@ -79,7 +79,8 @@
           0.2,
           "slide"
         ]
-      ]
+      ],
+      "vo": "Cuatro preguntas trampa. Cuatro segundos cada una. ¿Te atreves?"
     },
     {
       "dur": 6.6,
@@ -105,7 +106,8 @@
         "rosa",
         "carlos",
         "lucia"
-      ]
+      ],
+      "vo": "Pregunta uno. Vas en moto de día: ¿qué luces llevas?"
     },
     {
       "dur": 4.6,
@@ -125,7 +127,8 @@
         "explain": "Las motos llevan ==la luz de cruce== encendida también de día, en cualquier vía.",
         "source": "RGC, art. 104.a · BOE",
         "top": 400
-      }
+      },
+      "vo": "¡Las cortas! Las motos llevan la luz de cruce encendida también de día."
     },
     {
       "dur": 6.6,
@@ -151,7 +154,8 @@
         "rosa",
         "carlos",
         "lucia"
-      ]
+      ],
+      "vo": "Pregunta dos. Llevas un año de carnet: ¿cuál es tu tasa máxima en aire?"
     },
     {
       "dur": 4.6,
@@ -171,7 +175,8 @@
         "explain": "Durante los ==2 primeros años== de carnet: 0,15 mg/l en aire (0,3 g/l en sangre).",
         "source": "RGC, art. 20 · BOE",
         "top": 400
-      }
+      },
+      "vo": "Cero coma quince miligramos por litro. Durante los dos primeros años de carnet, la tasa es más baja."
     },
     {
       "dur": 6.6,
@@ -197,7 +202,8 @@
         "rosa",
         "carlos",
         "lucia"
-      ]
+      ],
+      "vo": "Pregunta tres. Adelantas a un coche averiado en tu carril: ¿qué separación mínima dejas?"
     },
     {
       "dur": 4.6,
@@ -217,7 +223,8 @@
         "explain": "Deja ==al menos 1,5 m== y reduce la velocidad al menos 20 km/h respecto al límite.",
         "source": "RGC, art. 88.1 · BOE",
         "top": 400
-      }
+      },
+      "vo": "Metro y medio. Y además, reduce al menos veinte kilómetros por hora."
     },
     {
       "dur": 6.6,
@@ -243,7 +250,8 @@
         "rosa",
         "carlos",
         "lucia"
-      ]
+      ],
+      "vo": "Última. ¿Cuándo enciendes la antiniebla trasera?"
     },
     {
       "dur": 4.6,
@@ -263,7 +271,8 @@
         "explain": "Solo con condiciones ==especialmente desfavorables==: niebla espesa, lluvia muy intensa, fuerte nevada o nubes densas de polvo o humo.",
         "source": "RGC, art. 106.2 · BOE",
         "top": 400
-      }
+      },
+      "vo": "Solo con niebla espesa, lluvia muy intensa, nevada fuerte, o mucho polvo o humo."
     },
     {
       "dur": 5.0,
@@ -281,7 +290,8 @@
       "cta": {
         "text": "¿Cuántas has acertado? Comenta tu ==nota /4==",
         "next": "Si aciertas las 4, ==guárdalo== y repásalo antes del examen"
-      }
+      },
+      "vo": "¿Cuántas has acertado? Comenta tu nota. Y sígueme para aprobar el teórico a la primera."
     }
   ],
   "sources": [
@@ -324,5 +334,10 @@
     ],
     "pinned_comment": "✅ Respuestas: 1-B (cortas, RGC 104) · 2-A (0,15 mg/l, RGC 20) · 3-C (1,5 m, RGC 88.1) · 4-A (RGC 106.2). ¿Cuántas has sacado? 👇",
     "post_time": "martes 20:00"
+  },
+  "voice": {
+    "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+    "speed": 1.08,
+    "fallback": "es_ES-sharvard-medium#1"
   }
 }
