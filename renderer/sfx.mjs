@@ -15,6 +15,7 @@ const VOICES = {
   skid:   { dur: 0.70, amp: 0.12, noise: true, fn: (t, r) => r() * Math.sin(Math.PI * t / 0.7) * (0.6 + 0.4 * Math.sin(2 * Math.PI * 30 * t)) },
   siren:  { dur: 2.40, amp: 0.10, fn: (t) => Math.sin(2 * Math.PI * (Math.floor(t * 2.5) % 2 ? 960 : 720) * t) * Math.min(1, t * 2) * Math.min(1, (2.4 - t) * 3) },
   slide:  { dur: 0.60, amp: 0.14, fn: (t) => Math.sin(2 * Math.PI * (500 * t + 900 * t * t)) * Math.sin(Math.PI * t / 0.6) },
+  thud:   { dur: 0.40, amp: 0.50, fn: (t, r) => (Math.sin(2 * Math.PI * (75 - 45 * t) * t) + 0.35 * r()) * Math.exp(-t * 13) },
   whoosh: { dur: 0.30, amp: 0.10, noise: true, fn: (t, r) => r() * Math.sin(Math.PI * (t / 0.30)) },
 };
 

@@ -1,0 +1,373 @@
+{
+ "id": "toon-luz-interior",
+ "title": "¿Qué pasa REALMENTE si enciendes la luz de dentro del coche?",
+ "format": "toon",
+ "style": "pro",
+ "episode": "Mitos al volante",
+ "cover": {
+  "tag": "Mitos al volante",
+  "lines": [
+   {
+    "text": "¿Qué pasa si enciendo"
+   },
+   {
+    "text": "la luz de dentro?",
+    "hl": true
+   },
+   {
+    "text": "conduciendo de noche",
+    "size": "s"
+   }
+  ],
+  "icon": "💡",
+  "stamp": "¿Multa?",
+  "footer": "Respuesta al final"
+ },
+ "cast": {
+  "yo": {
+   "kind": "car",
+   "color": "#2F6FD6",
+   "name": "Tú"
+  },
+  "bici": {
+   "kind": "bike",
+   "color": "#E4572E",
+   "helmet": "#F2F4F7"
+  }
+ },
+ "shots": [
+  {
+   "dur": 4.4,
+   "view": "map",
+   "map": "carretera",
+   "line": "discontinua",
+   "night": true,
+   "cam": {
+    "follow": "yo",
+    "dy": -330,
+    "x": 600,
+    "zoom": 1.0
+   },
+   "say": "De noche, con las cortas, ==ves al ciclista== a tiempo.",
+   "actors": [
+    {
+     "id": "bici",
+     "at": [
+      815,
+      -1000,
+      0
+     ],
+     "motion": [
+      {
+       "t": [
+        0,
+        4.4
+       ],
+       "to": [
+        815,
+        -1660.0
+       ],
+       "ease": "linear"
+      }
+     ],
+     "lights": [
+      [
+       0,
+       "pos"
+      ]
+     ]
+    },
+    {
+     "id": "yo",
+     "at": [
+      660,
+      0,
+      0
+     ],
+     "motion": [
+      {
+       "t": [
+        0,
+        4.4
+       ],
+       "to": [
+        660,
+        -2288.0
+       ],
+       "ease": "linear"
+      }
+     ],
+     "lights": [
+      [
+       0,
+       "cruce"
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "type": "ring",
+     "who": "bici",
+     "r": 110,
+     "at": 0.9,
+     "to": 2.5,
+     "color": "#F09264"
+    }
+   ],
+   "sfx": [
+    [
+     0.1,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "dur": 4.8,
+   "view": "map",
+   "map": "carretera",
+   "line": "discontinua",
+   "night": true,
+   "cam": {
+    "follow": "yo",
+    "dy": -330,
+    "x": 600,
+    "zoom": 1.0
+   },
+   "say": "Enciendes la luz de dentro… y ==fuera ves mucho menos==.",
+   "actors": [
+    {
+     "id": "bici",
+     "at": [
+      815,
+      -1000,
+      0
+     ],
+     "motion": [
+      {
+       "t": [
+        0,
+        4.8
+       ],
+       "to": [
+        815,
+        -1720.0
+       ],
+       "ease": "linear"
+      }
+     ],
+     "lights": [
+      [
+       0,
+       "pos"
+      ]
+     ]
+    },
+    {
+     "id": "yo",
+     "at": [
+      660,
+      0,
+      0
+     ],
+     "motion": [
+      {
+       "t": [
+        0,
+        4.8
+       ],
+       "to": [
+        660,
+        -2496.0
+       ],
+       "ease": "linear"
+      }
+     ],
+     "lights": [
+      [
+       0,
+       "cruce"
+      ]
+     ],
+     "cabin": [
+      [
+       0.5,
+       99
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "type": "ring",
+     "who": "bici",
+     "r": 110,
+     "at": 1.4,
+     "to": 3.0,
+     "color": "#D43A4A"
+    }
+   ],
+   "sfx": [
+    [
+     0.5,
+     "tick"
+    ]
+   ]
+  },
+  {
+   "dur": 7.5,
+   "view": "map",
+   "map": "carretera",
+   "line": "discontinua",
+   "night": true,
+   "dim": true,
+   "cam": {
+    "x": 600,
+    "y": -330,
+    "zoom": 1.0
+   },
+   "actors": [
+    {
+     "id": "yo",
+     "at": [
+      660,
+      0,
+      0
+     ],
+     "lights": [
+      [
+       0,
+       "cruce"
+      ]
+     ],
+     "cabin": [
+      [
+       0,
+       99
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "tag": "Mitos al volante",
+    "question": "¿Te pueden multar por llevar la ==luz interior== encendida?",
+    "options": [
+     "No, nunca",
+     "Sí, siempre: 200 €",
+     "Sí, si te quita visión"
+    ],
+    "countdown": 5,
+    "prompt": "💬 Comenta A, B o C",
+    "top": 520
+   }
+  },
+  {
+   "dur": 7.4,
+   "view": "board",
+   "reveal": {
+    "verdict": "Depende",
+    "options": [
+     "No, nunca",
+     "Sí, siempre: 200 €",
+     "Sí, si te quita visión"
+    ],
+    "correct": 2,
+    "explain": "Ningún artículo la prohíbe expresamente. Pero si te quita visión, incumples la obligación de mantener el ==campo necesario de visión==: es **grave**.",
+    "source": "RGC arts. 18.1 y 18.4",
+    "top": 330
+   },
+   "vo": "Respuesta C. Ningún artículo la prohíbe como tal. Pero tienes que mantener el campo necesario de visión, y si la luz te lo quita, es una infracción grave."
+  },
+  {
+   "dur": 4.4,
+   "view": "board",
+   "fine": {
+    "why": "Conducir sin mantener el campo necesario de visión",
+    "amount": 200,
+    "stamp": "GRAVE",
+    "law": "RGC art. 18.1 y 18.4 · Ley de Tráfico, art. 80.1"
+   },
+   "vo": "Doscientos euros."
+  },
+  {
+   "dur": 6.2,
+   "view": "board",
+   "list": {
+    "title": "Por qué ves menos",
+    "top": 420,
+    "step": 0.9,
+    "items": [
+     {
+      "text": "La DGT avisa: una luz muy brillante en el habitáculo ==no deja que la vista se adapte== a la oscuridad",
+      "mark": "x"
+     },
+     {
+      "text": "Por eso recomienda **bajar el brillo** del panel y las pantallas de noche",
+      "mark": "ok"
+     },
+     {
+      "text": "¿Buscas algo? Enciéndela ==con el coche parado==",
+      "mark": "ok"
+     }
+    ]
+   },
+   "vo": "La DGT avisa: una luz brillante dentro del coche no deja que tu vista se adapte a la oscuridad. Por eso, de noche, baja el brillo y, si buscas algo, para primero."
+  },
+  {
+   "dur": 4.5,
+   "view": "board",
+   "cta": {
+    "text": "Sígueme: más ==mitos al volante==",
+    "next": "¿Qué mito quieres que desmonte? 👇"
+   },
+   "vo": "Sígueme para más mitos al volante."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "El conductor está obligado a mantener su propia libertad de movimientos, el campo necesario de visión y la atención permanente a la conducción",
+   "ref": "RGC (RD 1428/2003), art. 18.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a18",
+   "checked": "2026-12-04"
+  },
+  {
+   "claim": "Las infracciones al art. 18 tienen la consideración de graves",
+   "ref": "RGC (RD 1428/2003), art. 18.4",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a18",
+   "checked": "2026-12-04"
+  },
+  {
+   "claim": "El RGC consolidado (actualización 26/06/2026) no contiene ninguna norma sobre la luz de alumbrado interior del habitáculo (búsqueda en el texto completo)",
+   "ref": "RGC (RD 1428/2003), texto consolidado",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-04"
+  },
+  {
+   "claim": "Las infracciones graves se sancionan con multa de 200 euros",
+   "ref": "RDL 6/2015, art. 80.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a80",
+   "checked": "2026-12-04"
+  },
+  {
+   "claim": "Una segunda fuente de luz en el habitáculo demasiado brillante impide que la vista se adapte correctamente a la oscuridad; hay que atenuar el brillo del panel y las pantallas",
+   "ref": "Revista DGT, 'Conducir seguro con el cambio de hora' (23/10/2026), punto 4",
+   "url": "https://revista.dgt.es/es/noticias/nacional/2026/10OCTUBRE/1023-cambio-hora-invierno-26.shtml",
+   "checked": "2026-12-04"
+  }
+ ],
+ "kit": {
+  "title": "¿Te multan por llevar la luz de dentro encendida? 💡 Comenta A, B o C",
+  "hashtags": [
+   "carnetdeconducir",
+   "teoricoalaprimera",
+   "examenteorico",
+   "testteorico",
+   "carnet",
+   "autoescuela",
+   "conducirdenoche",
+   "mitosalvolante"
+  ],
+  "pinned_comment": "✅ Respuesta: C. Ninguna norma la prohíbe como tal, pero hay que mantener el campo necesario de visión (RGC art. 18.1): si te lo quita, es grave (art. 18.4), 200 €. Consejo DGT: de noche, baja el brillo dentro del coche.",
+  "post_time": "domingo 20:00"
+ }
+}

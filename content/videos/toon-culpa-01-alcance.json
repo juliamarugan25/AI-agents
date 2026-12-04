@@ -1,0 +1,1693 @@
+{
+ "id": "toon-culpa-01-alcance",
+ "title": "¿Quién tiene la culpa? · Caso 1: el alcance",
+ "format": "toon",
+ "style": "pro",
+ "episode": "Caso 1 · Alcance",
+ "cover": {
+  "tag": "¿Quién tiene la culpa? · Caso 1",
+  "lines": [
+   {
+    "text": "A frena de golpe."
+   },
+   {
+    "text": "B se lo come.",
+    "hl": true
+   },
+   {
+    "text": "¿De quién es la culpa?",
+    "size": "s"
+   }
+  ],
+  "icon": "coche",
+  "stamp": "Caso 1",
+  "footer": "Comenta A o B"
+ },
+ "cast": {
+  "a": {
+   "kind": "car",
+   "color": "#2F6FD6",
+   "name": "A"
+  },
+  "b": {
+   "kind": "car",
+   "color": "#E4E7EC",
+   "name": "B"
+  },
+  "c": {
+   "kind": "car",
+   "color": "#8A919C"
+  },
+  "d": {
+   "kind": "truck",
+   "color": "#5B6472"
+  }
+ },
+ "shots": [
+  {
+   "dur": 3.8,
+   "view": "map",
+   "map": "autovia",
+   "cam": {
+    "follow": "b",
+    "dy": -300,
+    "x": 540,
+    "zoom": 1.15
+   },
+   "say": "Autovía. ==B va pegado== al coche A.",
+   "actors": [
+    {
+     "id": "a",
+     "badge": "A",
+     "at": [
+      540,
+      0,
+      0
+     ],
+     "motion": [
+      {
+       "t": [
+        0,
+        3.8
+       ],
+       "to": [
+        540,
+        -2470.0
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "badge": "B",
+     "at": [
+      540,
+      440,
+      0
+     ],
+     "motion": [
+      {
+       "t": [
+        0,
+        3.8
+       ],
+       "to": [
+        540,
+        -2030.0
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "at": [
+      740,
+      -700,
+      0
+     ],
+     "motion": [
+      {
+       "t": [
+        0,
+        3.8
+       ],
+       "to": [
+        740,
+        -2676.0
+       ],
+       "ease": "linear"
+      }
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "type": "gap",
+     "a": {
+      "who": "a",
+      "dy": 122
+     },
+     "b": {
+      "who": "b",
+      "dy": -122
+     },
+     "at": 1.2,
+     "label": "Muy poco espacio",
+     "lx": 250,
+     "color": "#D43A4A"
+    }
+   ],
+   "sfx": [
+    [
+     0.1,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "dur": 2.67,
+   "view": "map",
+   "map": "autovia",
+   "cam": {
+    "follow": "b",
+    "dy": -300,
+    "x": 540,
+    "zoom": 1.15
+   },
+   "say": "Un atasco de repente: ==A frena a fondo==.",
+   "actors": [
+    {
+     "id": "c",
+     "at": [
+      540,
+      -1100,
+      0
+     ]
+    },
+    {
+     "id": "a",
+     "badge": "A",
+     "at": [
+      540,
+      0,
+      0
+     ],
+     "motion": [
+      {
+       "t": [
+        0,
+        0.08
+       ],
+       "to": [
+        540,
+        -52.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.08,
+        0.16
+       ],
+       "to": [
+        540,
+        -104.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.16,
+        0.24
+       ],
+       "to": [
+        540,
+        -156.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.24,
+        0.32
+       ],
+       "to": [
+        540,
+        -208.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.32,
+        0.4
+       ],
+       "to": [
+        540,
+        -260.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.4,
+        0.48
+       ],
+       "to": [
+        540,
+        -312.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.48,
+        0.56
+       ],
+       "to": [
+        540,
+        -364.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.56,
+        0.64
+       ],
+       "to": [
+        540,
+        -413.6
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.64,
+        0.72
+       ],
+       "to": [
+        540,
+        -459.5
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.72,
+        0.8
+       ],
+       "to": [
+        540,
+        -501.9
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.8,
+        0.88
+       ],
+       "to": [
+        540,
+        -540.8
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.88,
+        0.96
+       ],
+       "to": [
+        540,
+        -576.5
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.96,
+        1.04
+       ],
+       "to": [
+        540,
+        -609.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.04,
+        1.12
+       ],
+       "to": [
+        540,
+        -638.6
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.12,
+        1.2
+       ],
+       "to": [
+        540,
+        -665.3
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.2,
+        1.28
+       ],
+       "to": [
+        540,
+        -689.3
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.28,
+        1.36
+       ],
+       "to": [
+        540,
+        -710.8
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.36,
+        1.44
+       ],
+       "to": [
+        540,
+        -729.8
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.44,
+        1.475
+       ],
+       "to": [
+        540,
+        -737.4
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.475,
+        1.775
+       ],
+       "to": [
+        540,
+        -759.4
+       ],
+       "ease": "out"
+      }
+     ],
+     "brake": [
+      [
+       0.55,
+       9
+      ]
+     ]
+    },
+    {
+     "id": "b",
+     "badge": "B",
+     "at": [
+      540,
+      440,
+      0
+     ],
+     "motion": [
+      {
+       "t": [
+        0,
+        0.08
+       ],
+       "to": [
+        540,
+        388.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.08,
+        0.16
+       ],
+       "to": [
+        540,
+        336.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.16,
+        0.24
+       ],
+       "to": [
+        540,
+        284.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.24,
+        0.32
+       ],
+       "to": [
+        540,
+        232.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.32,
+        0.4
+       ],
+       "to": [
+        540,
+        180.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.4,
+        0.48
+       ],
+       "to": [
+        540,
+        128.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.48,
+        0.56
+       ],
+       "to": [
+        540,
+        76.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.56,
+        0.64
+       ],
+       "to": [
+        540,
+        24.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.64,
+        0.72
+       ],
+       "to": [
+        540,
+        -28.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.72,
+        0.8
+       ],
+       "to": [
+        540,
+        -80.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.8,
+        0.88
+       ],
+       "to": [
+        540,
+        -132.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.88,
+        0.96
+       ],
+       "to": [
+        540,
+        -184.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.96,
+        1.04
+       ],
+       "to": [
+        540,
+        -236.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.04,
+        1.12
+       ],
+       "to": [
+        540,
+        -288.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.12,
+        1.2
+       ],
+       "to": [
+        540,
+        -339.6
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.2,
+        1.28
+       ],
+       "to": [
+        540,
+        -389.4
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.28,
+        1.36
+       ],
+       "to": [
+        540,
+        -437.2
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.36,
+        1.44
+       ],
+       "to": [
+        540,
+        -483.1
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.44,
+        1.475
+       ],
+       "to": [
+        540,
+        -502.7
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.475,
+        1.725
+       ],
+       "to": [
+        540,
+        -514.7
+       ],
+       "ease": "out"
+      }
+     ],
+     "brake": [
+      [
+       1.15,
+       9
+      ]
+     ],
+     "skid": [
+      [
+       1.2,
+       1.4749999999999905
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "type": "impact",
+     "x": 540,
+     "y": -620.0,
+     "at": 1.47,
+     "label": "ALCANCE",
+     "lx": 230
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "at": 1.47,
+     "dur": 0.4,
+     "amp": 14
+    }
+   ],
+   "sfx": [
+    [
+     0.55,
+     "skid"
+    ],
+    [
+     1.47,
+     "thud"
+    ]
+   ]
+  },
+  {
+   "dur": 7.5,
+   "view": "map",
+   "map": "autovia",
+   "cam": {
+    "x": 540,
+    "y": -814.7,
+    "zoom": 1.15
+   },
+   "dim": true,
+   "actors": [
+    {
+     "id": "c",
+     "at": [
+      540,
+      -1100,
+      0
+     ]
+    },
+    {
+     "id": "a",
+     "badge": "A",
+     "at": [
+      540,
+      -759.4335273978382,
+      0
+     ],
+     "brake": [
+      [
+       0,
+       99
+      ]
+     ]
+    },
+    {
+     "id": "b",
+     "badge": "B",
+     "at": [
+      540,
+      -514.652707136626,
+      0
+     ],
+     "brake": [
+      [
+       0,
+       99
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "tag": "¿Quién tiene la culpa?",
+    "question": "¿Quién ==incumple la norma==?",
+    "options": [
+     "A, por frenar de golpe",
+     "B, por ir pegado",
+     "Los dos, a medias"
+    ],
+    "countdown": 5,
+    "prompt": "💬 Comenta A, B o C",
+    "top": 520
+   }
+  },
+  {
+   "dur": 3.82,
+   "view": "map",
+   "map": "autovia",
+   "cam": {
+    "follow": "b",
+    "dy": -470,
+    "x": 540,
+    "zoom": 0.95
+   },
+   "say": "Con espacio delante, ==B frena a tiempo==.",
+   "actors": [
+    {
+     "id": "c",
+     "at": [
+      540,
+      -1100,
+      0
+     ]
+    },
+    {
+     "id": "a",
+     "badge": "A",
+     "at": [
+      540,
+      0,
+      0
+     ],
+     "motion": [
+      {
+       "t": [
+        0,
+        0.08
+       ],
+       "to": [
+        540,
+        -52.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.08,
+        0.16
+       ],
+       "to": [
+        540,
+        -104.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.16,
+        0.24
+       ],
+       "to": [
+        540,
+        -156.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.24,
+        0.32
+       ],
+       "to": [
+        540,
+        -208.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.32,
+        0.4
+       ],
+       "to": [
+        540,
+        -260.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.4,
+        0.48
+       ],
+       "to": [
+        540,
+        -312.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.48,
+        0.56
+       ],
+       "to": [
+        540,
+        -364.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.56,
+        0.64
+       ],
+       "to": [
+        540,
+        -413.6
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.64,
+        0.72
+       ],
+       "to": [
+        540,
+        -459.5
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.72,
+        0.8
+       ],
+       "to": [
+        540,
+        -501.9
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.8,
+        0.88
+       ],
+       "to": [
+        540,
+        -540.8
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.88,
+        0.96
+       ],
+       "to": [
+        540,
+        -576.5
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.96,
+        1.04
+       ],
+       "to": [
+        540,
+        -609.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.04,
+        1.12
+       ],
+       "to": [
+        540,
+        -638.6
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.12,
+        1.2
+       ],
+       "to": [
+        540,
+        -665.3
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.2,
+        1.28
+       ],
+       "to": [
+        540,
+        -689.3
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.28,
+        1.36
+       ],
+       "to": [
+        540,
+        -710.8
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.36,
+        1.44
+       ],
+       "to": [
+        540,
+        -729.8
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.44,
+        1.52
+       ],
+       "to": [
+        540,
+        -746.6
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.52,
+        1.6
+       ],
+       "to": [
+        540,
+        -761.3
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.6,
+        1.68
+       ],
+       "to": [
+        540,
+        -774.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.68,
+        1.76
+       ],
+       "to": [
+        540,
+        -784.8
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.76,
+        1.84
+       ],
+       "to": [
+        540,
+        -794.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.84,
+        1.92
+       ],
+       "to": [
+        540,
+        -801.6
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.92,
+        2.0
+       ],
+       "to": [
+        540,
+        -807.8
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.0,
+        2.08
+       ],
+       "to": [
+        540,
+        -812.7
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.08,
+        2.16
+       ],
+       "to": [
+        540,
+        -816.5
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.16,
+        2.24
+       ],
+       "to": [
+        540,
+        -819.4
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.24,
+        2.32
+       ],
+       "to": [
+        540,
+        -821.4
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.32,
+        2.4
+       ],
+       "to": [
+        540,
+        -822.7
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.4,
+        2.48
+       ],
+       "to": [
+        540,
+        -823.5
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.48,
+        2.56
+       ],
+       "to": [
+        540,
+        -823.9
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.56,
+        2.64
+       ],
+       "to": [
+        540,
+        -824.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.64,
+        2.703
+       ],
+       "to": [
+        540,
+        -824.0
+       ],
+       "ease": "linear"
+      }
+     ],
+     "brake": [
+      [
+       0.55,
+       99
+      ]
+     ]
+    },
+    {
+     "id": "b",
+     "badge": "B",
+     "at": [
+      540,
+      700,
+      0
+     ],
+     "motion": [
+      {
+       "t": [
+        0,
+        0.08
+       ],
+       "to": [
+        540,
+        648.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.08,
+        0.16
+       ],
+       "to": [
+        540,
+        596.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.16,
+        0.24
+       ],
+       "to": [
+        540,
+        544.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.24,
+        0.32
+       ],
+       "to": [
+        540,
+        492.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.32,
+        0.4
+       ],
+       "to": [
+        540,
+        440.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.4,
+        0.48
+       ],
+       "to": [
+        540,
+        388.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.48,
+        0.56
+       ],
+       "to": [
+        540,
+        336.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.56,
+        0.64
+       ],
+       "to": [
+        540,
+        284.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.64,
+        0.72
+       ],
+       "to": [
+        540,
+        232.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.72,
+        0.8
+       ],
+       "to": [
+        540,
+        180.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.8,
+        0.88
+       ],
+       "to": [
+        540,
+        128.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.88,
+        0.96
+       ],
+       "to": [
+        540,
+        76.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        0.96,
+        1.04
+       ],
+       "to": [
+        540,
+        24.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.04,
+        1.12
+       ],
+       "to": [
+        540,
+        -28.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.12,
+        1.2
+       ],
+       "to": [
+        540,
+        -80.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.2,
+        1.28
+       ],
+       "to": [
+        540,
+        -132.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.28,
+        1.36
+       ],
+       "to": [
+        540,
+        -184.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.36,
+        1.44
+       ],
+       "to": [
+        540,
+        -232.7
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.44,
+        1.52
+       ],
+       "to": [
+        540,
+        -276.5
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.52,
+        1.6
+       ],
+       "to": [
+        540,
+        -315.5
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.6,
+        1.68
+       ],
+       "to": [
+        540,
+        -350.1
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.68,
+        1.76
+       ],
+       "to": [
+        540,
+        -380.5
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.76,
+        1.84
+       ],
+       "to": [
+        540,
+        -407.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.84,
+        1.92
+       ],
+       "to": [
+        540,
+        -429.9
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        1.92,
+        2.0
+       ],
+       "to": [
+        540,
+        -449.3
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.0,
+        2.08
+       ],
+       "to": [
+        540,
+        -465.7
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.08,
+        2.16
+       ],
+       "to": [
+        540,
+        -479.3
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.16,
+        2.24
+       ],
+       "to": [
+        540,
+        -490.2
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.24,
+        2.32
+       ],
+       "to": [
+        540,
+        -498.9
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.32,
+        2.4
+       ],
+       "to": [
+        540,
+        -505.6
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.4,
+        2.48
+       ],
+       "to": [
+        540,
+        -510.4
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.48,
+        2.56
+       ],
+       "to": [
+        540,
+        -513.9
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.56,
+        2.64
+       ],
+       "to": [
+        540,
+        -516.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.64,
+        2.72
+       ],
+       "to": [
+        540,
+        -517.3
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.72,
+        2.8
+       ],
+       "to": [
+        540,
+        -517.8
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.8,
+        2.88
+       ],
+       "to": [
+        540,
+        -518.0
+       ],
+       "ease": "linear"
+      },
+      {
+       "t": [
+        2.88,
+        2.922
+       ],
+       "to": [
+        540,
+        -518.0
+       ],
+       "ease": "linear"
+      }
+     ],
+     "brake": [
+      [
+       1.35,
+       99
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "type": "gap",
+     "a": {
+      "who": "a",
+      "dy": 122
+     },
+     "b": {
+      "who": "b",
+      "dy": -122
+     },
+     "at": 0.3,
+     "label": "Espacio para frenar",
+     "lx": 250,
+     "color": "#2E8B4E"
+    },
+    {
+     "type": "check",
+     "who": "b",
+     "dx": 150,
+     "at": 2.92
+    }
+   ],
+   "sfx": [
+    [
+     2.92,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "dur": 7.0,
+   "view": "board",
+   "reveal": {
+    "verdict": "Incumple B",
+    "options": [
+     "A, por frenar de golpe",
+     "B, por ir pegado",
+     "Los dos, a medias"
+    ],
+    "correct": 1,
+    "explain": "A frenó ante un ==peligro inminente==: eso está permitido. B debía dejar espacio para **detenerse sin chocar** si el de delante frena de golpe.",
+    "source": "RGC arts. 53.1 y 54.1",
+    "top": 330
+   },
+   "vo": "Respuesta B. A frenó ante un peligro inminente, y eso está permitido. B tenía que dejar espacio suficiente para detenerse sin chocar, aunque el de delante frene de golpe."
+  },
+  {
+   "dur": 4.4,
+   "view": "board",
+   "fine": {
+    "why": "No mantener la distancia de seguridad",
+    "amount": 200,
+    "stamp": "GRAVE",
+    "law": "Ley de Tráfico, arts. 76.ñ y 80.1 · Resta 4 puntos (anexo II)"
+   },
+   "vo": "No mantener la distancia de seguridad es infracción grave: doscientos euros y cuatro puntos."
+  },
+  {
+   "dur": 4.5,
+   "view": "board",
+   "cta": {
+    "text": "Sígueme para el ==caso 2==",
+    "next": "Caso 2: cambio de carril con intermitente"
+   },
+   "vo": "Sígueme para el caso dos: el cambio de carril."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Para reducir considerablemente la velocidad no se puede frenar de forma brusca, salvo en caso de inminente peligro",
+   "ref": "RGC (RD 1428/2003), art. 53.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a53",
+   "checked": "2026-12-04"
+  },
+  {
+   "claim": "Quien circula detrás de otro debe dejar un espacio libre que le permita detenerse, en caso de frenado brusco, sin colisionar con él",
+   "ref": "RGC (RD 1428/2003), art. 54.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a54",
+   "checked": "2026-12-04"
+  },
+  {
+   "claim": "No mantener la distancia de seguridad con el vehículo precedente es infracción grave",
+   "ref": "RDL 6/2015 (Ley de Tráfico), art. 76.ñ",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a76",
+   "checked": "2026-12-04"
+  },
+  {
+   "claim": "Las infracciones graves se sancionan con multa de 200 euros",
+   "ref": "RDL 6/2015, art. 80.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a80",
+   "checked": "2026-12-04"
+  },
+  {
+   "claim": "No mantener la distancia de seguridad con el vehículo que le precede: 4 puntos",
+   "ref": "RDL 6/2015, anexo II, 14",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#an-2",
+   "checked": "2026-12-04"
+  }
+ ],
+ "kit": {
+  "title": "¿Quién tiene la culpa? 🚗💥 Caso 1. Comenta A, B o C",
+  "hashtags": [
+   "carnetdeconducir",
+   "teoricoalaprimera",
+   "examenteorico",
+   "testteorico",
+   "carnet",
+   "autoescuela",
+   "quientienelaculpa",
+   "distanciadeseguridad"
+  ],
+  "pinned_comment": "✅ Respuesta: B. A frenó ante un peligro inminente (permitido, RGC art. 53.1). El que va detrás debe dejar espacio para detenerse sin chocar (RGC art. 54.1). Grave: 200 € y 4 puntos. Caso 2 mañana 👀",
+  "post_time": "martes 19:30"
+ }
+}

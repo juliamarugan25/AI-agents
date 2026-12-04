@@ -49,3 +49,25 @@ Check `--preview` (contact sheet) and spot frames before the full render: bubble
 Other shot fields: `notif` `{at, app, from, text, icon}` slides a phone notification in. The prop `phone` puts a glowing phone in the character's hand (top-down and close-up).
 
 **More (eps 8–9):** `night: true` on a map shot darkens the whole world, so only headlights show (`lights`, with long `largo` beams). The fx `{type: "glare", at, dur, pts: [[x, y], …]}` is a blinding flash (the «two suns» gag). A face shot can set `bg` (e.g. night colours). The map `parking` has a one-way road at x = 420 going up and battery bays on the right (centres x = 700, y = k·180 + 90; park with heading 90). The prop `crown` is for the self-important driver. A fine can take `prefix: "hasta"` for minor fines.
+
+## Style `pro` (2026-12-04) — the default from now on
+
+Julia asked for no faces, eyes or kids' animation: "more professional". Add `"style": "pro"` to the spec:
+- Cars are realistic top-down bodies (glass, roof, mirrors, real head/tail lights). Expressions and cute props (`expr`, `props` except `shake`/`flash`) are ignored; there are no `face` shots (the validator rejects them).
+- Bubbles become dark callout labels (`shout` = red, `think` = white). Cards have soft shadows, the verdict is Grotesk, and there's no confetti. Motion is a short slide and fade with no overshoot, and view changes use a quick fade instead of the iris.
+- `view: "board"` is a light grid backdrop for quiz/reveal/fine/cta/list shots. `view: "title"` with `title: {kicker, text, sub, top}` is a chapter or hook card.
+- `list: {title, top, at, step, items: [{text, mark: "x"|"ok"|"1"}]}`: rows appear one by one (1–6 items).
+- Annotations on map shots:
+  - actor `badge: "A"` (letter on the roof);
+  - actor `blink: [[t0, t1, "left"|"right"|"both"]]` (indicators);
+  - actor `cabin: [[t0, t1]]` (interior light on: the outside goes darker and the cabin glows);
+  - `paths: [{pts, at, dur, to, color}]` (dashed trajectory arrow);
+  - `marks`: `{type: "ring", who|x,y, r, at, to, color}`, `{type: "impact", x, y, at, label, lx, ly}`, `{type: "gap", a, b, at, to, label, lx, color}` (a/b are `[x, y]` or `{who, dx, dy}`, so it follows the cars), `{type: "cross"|"check", who|x,y, dx, dy, at}`.
+- sfx `thud` for impacts.
+
+Formats built with it:
+- **¿Quién tiene la culpa?** (`toon-culpa-*`): setup with badges A/B → the incident → frozen dimmed quiz "¿Quién incumple la norma?" → the right way (check) → reveal → fine → cta. Say "incumple la norma", never insurance liability.
+- **Mitos al volante** (`toon-luz-interior`): sourced myth-busting.
+- **Más falladas** (`toon-mas-falladas-*`): title + 4 quiz/reveal pairs (countdown 4) taken from an official or DGT-published list, each answer re-verified in the BOE.
+
+Generators for the culpa specs (motion sampled from a braking model) can be rebuilt quickly. Keep collisions physically plausible: the car behind reacts about 0.6 s late, and nothing overlaps before the impact.

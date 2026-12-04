@@ -52,6 +52,7 @@ Never use invented percentages in hooks (e.g. «el 80 % falla»), even if a plan
 
 ## Marchas Toons (2026-12-03)
 For funny episodes with character cars (Disney/Pixar-level polish was the brief), use the `toon` format: [references/toon.md](references/toon.md). The cover is still Julia's template.
+**Since 2026-12-04, use `"style": "pro"`** (Julia: no faces or eyes, nothing childish; a professional explainer look). It adds the «¿Quién tiene la culpa?», «Mitos al volante» and «Más falladas» formats; see the pro section of toon.md.
 
 ## Visual rule (updated 2026-11-30 from Julia's own covers)
 Every light video and card carousel uses the **«Marchas.» template**: logo icon + «Marchas.» wordmark at the top, «Teórico carnet B» with the orange underline and «● A tu ritmo. Sin coste.» with the green dot, a pink tag pill with an offset ink shadow, **Space Grotesk** titles (the key line on a full-width yellow band), red Space Grotesk stamps on white, **Inter** for small text, and the red footer line. This is built into `renderer/template.html` (`theme: "light"`) and `renderer/cards.html`. Never change fonts or styles on your own; propose changes first.

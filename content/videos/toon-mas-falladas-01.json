@@ -1,0 +1,269 @@
+{
+ "id": "toon-mas-falladas-01",
+ "title": "Las 4 preguntas más falladas del teórico",
+ "format": "toon",
+ "style": "pro",
+ "episode": "Más falladas #1",
+ "cover": {
+  "tag": "Teórico · Más falladas",
+  "lines": [
+   {
+    "text": "Las 4 preguntas"
+   },
+   {
+    "text": "MÁS FALLADAS",
+    "hl": true
+   },
+   {
+    "text": "del examen teórico",
+    "size": "s"
+   }
+  ],
+  "icon": "sign:R-301",
+  "stamp": "4/4?",
+  "footer": "¿Cuántas aciertas?"
+ },
+ "cast": {},
+ "shots": [
+  {
+   "dur": 3.4,
+   "view": "title",
+   "title": {
+    "kicker": "Estudio PONS · 750.000 tests",
+    "text": "Las 4 preguntas ==más falladas== del teórico",
+    "sub": "¿Cuántas aciertas tú?",
+    "top": 500
+   },
+   "vo": "Las cuatro preguntas que más se fallan en el teórico. ¿Cuántas aciertas?",
+   "sfx": [
+    [
+     0.1,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "dur": 6.6,
+   "view": "board",
+   "quiz": {
+    "tag": "Pregunta 1/4 · muy fallada",
+    "question": "Un tractor con remolque, fuera de poblado: ¿velocidad máxima?",
+    "options": [
+     "25 km/h",
+     "40 km/h",
+     "70 km/h"
+    ],
+    "countdown": 4,
+    "prompt": "💬 Comenta tus respuestas",
+    "top": 470
+   }
+  },
+  {
+   "dur": 4.6,
+   "view": "board",
+   "trans": "cut",
+   "reveal": {
+    "verdict": "Correcta: A",
+    "options": [
+     "25 km/h",
+     "40 km/h",
+     "70 km/h"
+    ],
+    "correct": 0,
+    "explain": "Es un vehículo especial con remolque: ==25 km/h== fuera de poblado.",
+    "source": "RGC art. 48.1.c",
+    "top": 380
+   },
+   "vo": "Respuesta A: veinticinco kilómetros por hora. Con remolque, el tractor no pasa de veinticinco."
+  },
+  {
+   "dur": 6.6,
+   "view": "board",
+   "quiz": {
+    "tag": "Pregunta 2/4 · muy fallada",
+    "question": "Usas el móvil en la mano parado en un semáforo en rojo. ¿Sanción?",
+    "options": [
+     "6 puntos y 500 €",
+     "6 puntos y 200 €",
+     "3 puntos y 200 €"
+    ],
+    "countdown": 4,
+    "prompt": "💬 Comenta tus respuestas",
+    "top": 470
+   }
+  },
+  {
+   "dur": 4.6,
+   "view": "board",
+   "trans": "cut",
+   "reveal": {
+    "verdict": "Correcta: B",
+    "options": [
+     "6 puntos y 500 €",
+     "6 puntos y 200 €",
+     "3 puntos y 200 €"
+    ],
+    "correct": 1,
+    "explain": "En el semáforo **sigues conduciendo**. Móvil en la mano: ==200 € y 6 puntos==.",
+    "source": "Ley de Tráfico art. 76.g, 80.1 y anexo II",
+    "top": 380
+   },
+   "vo": "Respuesta B: doscientos euros y seis puntos. En el semáforo sigues conduciendo."
+  },
+  {
+   "dur": 6.6,
+   "view": "board",
+   "quiz": {
+    "tag": "Pregunta 3/4 · muy fallada",
+    "question": "Calle con plataforma única de calzada y acera: ¿velocidad máxima de un turismo?",
+    "options": [
+     "45 km/h",
+     "50 km/h",
+     "20 km/h"
+    ],
+    "countdown": 4,
+    "prompt": "💬 Comenta tus respuestas",
+    "top": 470
+   }
+  },
+  {
+   "dur": 4.6,
+   "view": "board",
+   "trans": "cut",
+   "reveal": {
+    "verdict": "Correcta: C",
+    "options": [
+     "45 km/h",
+     "50 km/h",
+     "20 km/h"
+    ],
+    "correct": 2,
+    "explain": "Si calzada y acera están ==al mismo nivel==, el límite genérico es **20 km/h**.",
+    "source": "RGC art. 50.1.a",
+    "top": 380
+   },
+   "vo": "Respuesta C: veinte kilómetros por hora."
+  },
+  {
+   "dur": 6.6,
+   "view": "board",
+   "quiz": {
+    "tag": "Pregunta 4/4 · muy fallada",
+    "question": "Una moto en una carretera convencional: ¿a qué velocidad máxima puede adelantar?",
+    "options": [
+     "100 km/h",
+     "90 km/h",
+     "110 km/h"
+    ],
+    "countdown": 4,
+    "prompt": "💬 Comenta tus respuestas",
+    "top": 470
+   }
+  },
+  {
+   "dur": 4.6,
+   "view": "board",
+   "trans": "cut",
+   "reveal": {
+    "verdict": "Correcta: B",
+    "options": [
+     "100 km/h",
+     "90 km/h",
+     "110 km/h"
+    ],
+    "correct": 1,
+    "explain": "Desde 2022 ya ==no hay margen de +20== para adelantar: el límite sigue siendo **90**.",
+    "source": "RGC art. 48.1.a · art. 51 derogado (Ley 18/2021)",
+    "top": 380
+   },
+   "vo": "Respuesta B: noventa. Desde dos mil veintidós ya no puedes pasarte veinte para adelantar."
+  },
+  {
+   "dur": 4.6,
+   "view": "board",
+   "list": {
+    "title": "Ojo al dato",
+    "top": 520,
+    "items": [
+     {
+      "text": "En un simulacro, el ==92 %== de los conductores suspendió el teórico",
+      "mark": "x"
+     },
+     {
+      "text": "Lo que más se falló: **motos y ciclomotores**",
+      "mark": "x"
+     }
+    ]
+   },
+   "vo": "Y ojo: en un simulacro, el noventa y dos por ciento de los conductores suspendió. Lo que más falló: motos y ciclomotores."
+  },
+  {
+   "dur": 4.5,
+   "view": "board",
+   "cta": {
+    "text": "Sígueme y ==apruebas== a la primera",
+    "next": "¿Cuántas acertaste? 👇"
+   },
+   "vo": "Sígueme y apruebas a la primera. ¿Cuántas acertaste?"
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Top 10 de preguntas más falladas (PONS Seguridad Vial, 750.000 tests online, enero-junio 2022), incluidas: tractor con remolque fuera de poblado (25 km/h), móvil en la mano en semáforo en rojo (6 puntos y 200 €), plataforma única (20 km/h) y velocidad máxima para adelantar una moto (90 km/h)",
+   "ref": "Revista DGT, '¿Qué preguntas se fallan más en los tests?' (07/07/2022)",
+   "url": "https://revista.dgt.es/es/noticias/nacional/2022/07JULIO/0707_Errores_tests_Pons.shtml",
+   "checked": "2026-12-04"
+  },
+  {
+   "claim": "Vehículos especiales que llevan remolque: 25 km/h fuera de poblado",
+   "ref": "RGC (RD 1428/2003), art. 48.1.c.1º",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a48",
+   "checked": "2026-12-04"
+  },
+  {
+   "claim": "Turismos y motocicletas en carretera convencional: 90 km/h (100 solo si el titular lo fija en convencionales con separación física)",
+   "ref": "RGC art. 48.1.a",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a48",
+   "checked": "2026-12-04"
+  },
+  {
+   "claim": "El art. 51 (velocidades máximas en adelantamientos, +20 km/h) está derogado desde el 21/03/2022",
+   "ref": "RGC art. 51, derogado por Ley 18/2021",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a51",
+   "checked": "2026-12-04"
+  },
+  {
+   "claim": "Límite genérico de 20 km/h en vías urbanas con plataforma única de calzada y acera",
+   "ref": "RGC art. 50.1.a",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50",
+   "checked": "2026-12-04"
+  },
+  {
+   "claim": "Utilizar, sujetándolo con la mano, el móvil mientras se conduce es infracción grave (200 €) y resta 6 puntos",
+   "ref": "RDL 6/2015, arts. 76.g y 80.1; anexo II, 8",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a76",
+   "checked": "2026-12-04"
+  },
+  {
+   "claim": "Simulacro de 30 preguntas a 1.700 conductores: el 92 % suspendió; lo más fallado, motos y ciclomotores (63 %)",
+   "ref": "Revista DGT, '¿Aprobaría hoy el carné de conducir?' (18/09/2026), estudio Fundación Línea Directa",
+   "url": "https://revista.dgt.es/es/noticias/nacional/2026/09SEPTIEMBRE/suspenso-examen.shtml",
+   "checked": "2026-12-04"
+  }
+ ],
+ "kit": {
+  "title": "Las 4 preguntas MÁS FALLADAS del teórico 😱 ¿Cuántas aciertas? Comenta tus respuestas",
+  "hashtags": [
+   "carnetdeconducir",
+   "teoricoalaprimera",
+   "examenteorico",
+   "testteorico",
+   "carnet",
+   "autoescuela",
+   "preguntastrampa",
+   "dgt"
+  ],
+  "pinned_comment": "✅ Respuestas: 1A (25 km/h, RGC 48.1.c) · 2B (200 € y 6 puntos) · 3C (20 km/h, RGC 50.1.a) · 4B (90: ya no hay +20 para adelantar). Fuente de la lista: estudio PONS publicado en la revista de la DGT. ¿Cuántas acertaste?",
+  "post_time": "miércoles 19:30"
+ }
+}

@@ -61,7 +61,10 @@ function validateToon(s) {
   s.shots.forEach((sh, i) => {
     const at = `shot ${i + 1}`;
     if (!(sh.dur > 0)) p.push(`${at}: needs "dur" (seconds)`);
-    if (!['map', 'face', 'burst'].includes(sh.view)) p.push(`${at}: view must be map, face or burst`);
+    if (!['map', 'face', 'burst', 'title', 'board'].includes(sh.view)) p.push(`${at}: view must be map, face, burst, title or board`);
+    if (s.style === 'pro' && sh.view === 'face') p.push(`${at}: style "pro" has no face close-ups; use a title or board shot`);
+    if (sh.view === 'title' && !sh.title?.text) p.push(`${at}: a title shot needs title.text`);
+    if (sh.list && !(sh.list.items?.length >= 1 && sh.list.items.length <= 6)) p.push(`${at}: list needs 1–6 items`);
     if (sh.view === 'map' && !['autovia', 'rotonda', 'carretera', 'tunel', 'parking'].includes(sh.map)) p.push(`${at}: map must be autovia, rotonda, carretera, tunel or parking`);
     (sh.actors || []).forEach(a => { if (!cast[a.id]) p.push(`${at}: actor ${a.id} is not in "cast"`); });
     if (sh.face && !cast[sh.face.id]) p.push(`${at}: face ${sh.face.id} is not in "cast"`);
