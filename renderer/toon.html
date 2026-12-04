@@ -136,12 +136,30 @@ body.pro .notif .ic { border: 0; }
 .lrow:first-of-type { border-top: 0; }
 .lrow .m { flex: 0 0 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 38px; background: #EEF1F5; }
 .lrow .m.x { background: var(--red); color: #fff; } .lrow .m.ok { background: var(--green); color: #fff; } .lrow .m.n { background: var(--ink); color: #fff; }
+/* ===== scene cover: a frozen frame of the episode + a big hook (spec.cover.scene) ===== */
+body.covering #ui .el { visibility: hidden; }
+body.covering.keepui #ui .el { visibility: visible; }
+#cov { position: absolute; inset: 0; z-index: 6; display: none; }
+body.covering #cov { display: block; }
+#cov .shade { position: absolute; inset: 0; }
+#cov .box { position: absolute; left: 60px; right: 60px; }
+#cov .kick { display: inline-block; background: var(--orange); color: #fff; font-weight: 800; font-size: 34px; letter-spacing: 2px; text-transform: uppercase; padding: 10px 22px; border-radius: 12px; margin-bottom: 26px; }
+#cov .ln { font-family: "Grotesk"; font-weight: 700; font-size: 124px; line-height: 1.02; letter-spacing: -3px; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.55); }
+#cov .ln.s { font-size: 64px; letter-spacing: -1px; margin-top: 18px; }
+#cov .ln.hl span { background: var(--yellow); color: var(--ink); padding: 0 18px; border-radius: 14px; text-shadow: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.16; }
+#cov .ln.red span { background: var(--red); color: #fff; padding: 0 18px; border-radius: 14px; text-shadow: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.16; }
+#cov.ink .ln { color: var(--ink); text-shadow: none; }
+#cov .stamp { position: absolute; font-family: "Grotesk"; font-weight: 700; font-size: 76px; color: #fff; background: var(--red); border-radius: 22px; padding: 6px 30px 12px; box-shadow: 0 14px 40px rgba(0,0,0,.4); transform: rotate(-6deg); white-space: nowrap; }
+#cov .chips { display: flex; gap: 26px; margin-top: 34px; }
+#cov .chip { width: 150px; height: 150px; border-radius: 50%; background: var(--ink); color: #fff; border: 8px solid #fff; font-family: "Grotesk"; font-weight: 700; font-size: 90px; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+#cov .chip.q { background: var(--orange); }
 </style>
 </head>
 <body>
 <div id="cam"><canvas id="cv" width="1080" height="1920"></canvas></div>
 <div id="ui"></div>
 <canvas id="fx" width="1080" height="1920"></canvas>
+<div id="cov"></div>
 <script src="icons.js"></script>
 <script>
 {   // block scope: icons.js already declares INK/RED as globals
@@ -1189,7 +1207,19 @@ function drawFx(sh, t, T) {
     fx.strokeStyle = ORANGE; fx.lineWidth = 18; fx.beginPath(); fx.arc(540, 980, Math.max(0.1, r), 0, Math.PI * 2); fx.stroke();
   }
 }
-window.build = build; window.seek = seek;
+// cover = { scene: <toon time>, top, kicker, lines: [{text, hl|red, size:'s'}], chips: ['A','?','B'], stamp, stampAt: [x, y],
+//           shade: 'top'|'bottom'|'full'|'none', ui: true (keep cards visible), blur: px, ink: true (dark text) }
+function coverAt(cv) {
+  document.body.classList.add('covering'); document.body.classList.toggle('keepui', !!cv.ui);
+  const el = document.getElementById('cov'); el.className = cv.ink ? 'ink' : '';
+  const sh = { top: 'linear-gradient(180deg, rgba(8,12,24,.86) 0%, rgba(8,12,24,.55) 38%, rgba(8,12,24,0) 62%)', bottom: 'linear-gradient(0deg, rgba(8,12,24,.86) 0%, rgba(8,12,24,.5) 40%, rgba(8,12,24,0) 65%)', full: 'rgba(8,12,24,.55)', none: 'none' }[cv.shade || 'top'];
+  el.innerHTML = `<div class="shade" style="background:${sh}"></div><div class="box" style="top:${cv.top ?? 300}px">${cv.kicker ? `<div class="kick">${esc(cv.kicker)}</div>` : ''}${(cv.lines || []).map(l => `<div class="ln ${l.hl ? 'hl' : ''} ${l.red ? 'red' : ''} ${l.size || ''}"><span>${esc(l.text)}</span></div>`).join('')}${cv.chips ? `<div class="chips">${cv.chips.map(c => `<div class="chip ${c === '?' ? 'q' : ''}">${esc(c)}</div>`).join('')}</div>` : ''}</div>${cv.stamp ? `<div class="stamp" style="left:${(cv.stampAt || [600, 1450])[0]}px;top:${(cv.stampAt || [600, 1450])[1]}px">${esc(cv.stamp)}</div>` : ''}`;
+  // scene: seconds on the toon timeline, or {shot: i, t} (survives voice-stretched shots)
+  seek(typeof cv.scene === 'object' ? SHOTS[cv.scene.shot].start + (cv.scene.t ?? 0) : cv.scene);
+  const f = cv.blur ? `blur(${cv.blur}px)` : '';
+  if (f) { CAM.style.filter = (CAM.style.filter === 'none' ? '' : CAM.style.filter + ' ') + f; UI.style.filter = f; }
+}
+window.build = build; window.seek = seek; window.coverAt = coverAt;
 }
 </script>
 </body>

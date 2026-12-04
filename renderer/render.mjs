@@ -202,7 +202,11 @@ async function renderToon(browser, spec, dir) {
   const toon = await newPage('toon.html');
   const info = await toon.evaluate(([s, b, g, tm]) => window.build(s, b, g, tm), [spec, brand, signs, timings]);
   let cover = null, C = 0;
-  if (spec.cover) {
+  if (spec.cover?.scene != null) {   // scene cover: a frozen frame of the episode with a big hook on top
+    cover = await newPage('toon.html'); C = spec.cover.duration ?? 1.0;
+    await cover.evaluate(([s, b, g, tm]) => window.build(s, b, g, tm), [spec, brand, signs, timings]);
+    await cover.evaluate(cv => { window.__cv = cv; window.seek = () => window.coverAt(window.__cv); }, spec.cover);
+  } else if (spec.cover) {
     cover = await newPage('template.html'); C = spec.cover.duration ?? 1.0;
     await cover.evaluate(([s, b, g]) => window.build(s, b, g), [{ id: spec.id, theme: 'light', header: spec.header, scenes: [{ type: 'hook', instant: true, ...spec.cover, duration: C }] }, brand, signs]);
   }
