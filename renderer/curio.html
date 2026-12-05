@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Marchas curio render</title>
+<!--
+  «Curiosidades»: 2.5D illustrated explainer driven by the voice-over. The spec's beats are read by
+  the TTS (renderer/tts.py), which returns word timings; each beat names a scene drawn by a scene
+  pack (renderer/curio/<pack>.js). Consecutive beats with the same scene form one continuous group.
+  Scenes are pure functions of time, so every frame is deterministic. Captions sit in the top third,
+  1–4 words at a time, revealed word by word; ==keywords== are yellow with a small bounce.
+  Spec shape: .claude/skills/marchas-tiktok/references/curio.md
+-->
+<style>
+@font-face { font-family: "Grotesk"; src: url("fonts/SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-SemiBold.otf"); font-weight: 600; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Bold.otf"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-ExtraBold.otf"); font-weight: 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F4EEE6; font-family: "Inter", sans-serif; }
+canvas { position: absolute; left: 0; top: 0; }
+#cap { position: absolute; left: 50px; right: 50px; top: 380px; height: 300px; display: flex; align-items: center; justify-content: center; text-align: center; z-index: 5; }
+#cap .ln { font-family: "Inter"; font-weight: 800; font-size: 104px; line-height: 1.08; letter-spacing: -1px; color: #fff; -webkit-text-stroke: 18px #0B0E16; paint-order: stroke fill; text-transform: uppercase; }
+#cap .w { display: inline-block; opacity: 0; transform-origin: 50% 70%; }
+#cap .w.k { color: #FFD233; }
+#brand { position: absolute; top: 230px; left: 50px; display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.92); border-radius: 16px; padding: 7px 16px 7px 8px; box-shadow: 0 6px 18px rgba(0,0,0,.18); z-index: 4; }
+#brand svg { width: 42px; height: 42px; }
+#brand span { font-family: "Grotesk"; font-weight: 700; font-size: 30px; letter-spacing: -.5px; color: #121725; }
+#brand i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #F09264; margin-left: 3px; }
+</style>
+</head>
+<body>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="brand"></div>
+<div id="cap"></div>
+<script src="icons.js"></script>
+<script>
+{
+const W = 1080, H = 1920;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const A = document.createElement('canvas'); A.width = W; A.height = H; const actx = A.getContext('2d');
+const B = document.createElement('canvas'); B.width = W; B.height = H; const bctx = B.getContext('2d');
+const CAP = document.getElementById('cap');
+
+/* ================= shared library for scene packs (window.CU) ================= */
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const E = {
+  lin: u => u, io: u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2,
+  out: u => 1 - Math.pow(1 - u, 3), in: u => u * u * u,
+  back: u => { const c = 1.7; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); },
+  sine: u => 0.5 - 0.5 * Math.cos(Math.PI * u),
+};
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+// keyframes [[t, a, b, …], …] → eased (io) interpolation of the values
+function keys(t, ks, ease = E.io) {
+  if (t <= ks[0][0]) return ks[0].slice(1);
+  for (let i = 0; i < ks.length - 1; i++) { const a = ks[i], b = ks[i + 1]; if (t < b[0]) { const u = ease((t - a[0]) / (b[0] - a[0])); return a.slice(1).map((v, j) => lerp(v, b[j + 1], u)); } }
+  return ks[ks.length - 1].slice(1);
+}
+function shade(hex, k) { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255; const f = c => Math.round(k >= 0 ? c + (255 - c) * k : c * (1 + k)); return `rgb(${f(r)},${f(g)},${f(b)})`; }
+function rr(c, x, y, w, h, r) { if (w < 0) { x += w; w = -w; } if (h < 0) { y += h; h = -h; } r = Math.max(0, Math.min(r, w / 2, h / 2)); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function lg(c, x0, y0, x1, y1, stops) { const g = c.createLinearGradient(x0, y0, x1, y1); stops.forEach((s, i) => g.addColorStop(Array.isArray(s) ? s[0] : i / (stops.length - 1), Array.isArray(s) ? s[1] : s)); return g; }
+function rg(c, x, y, r0, r1, stops) { const g = c.createRadialGradient(x, y, r0, x, y, r1); stops.forEach((s, i) => g.addColorStop(Array.isArray(s) ? s[0] : i / (stops.length - 1), Array.isArray(s) ? s[1] : s)); return g; }
+
+/* 2.5D oblique camera: world x → right, y → towards the viewer, z → up.
+   screen = (ox + s·((x−cx) + k·(y−cy)), oy + s·(q·(y−cy) − zf·z)). k < 0 shows the east (+x) faces. */
+function cam(cx, cy, s, o = {}) { return { cx, cy, s, ox: o.ox ?? 540, oy: o.oy ?? 1150, k: o.k ?? -0.3, q: o.q ?? 0.56, zf: o.zf ?? 0.95 }; }
+const P = (m, x, y, z = 0) => [m.ox + m.s * ((x - m.cx) + m.k * (y - m.cy)), m.oy + m.s * (m.q * (y - m.cy) - m.zf * z)];
+// planes: draw in world units after calling these (remember c.save()/restore())
+const planeXY = (c, m, z = 0) => c.setTransform(m.s, 0, m.s * m.k, m.s * m.q, m.ox - m.s * (m.cx + m.k * m.cy), m.oy - m.s * (m.q * m.cy + m.zf * z));
+const planeXZ = (c, m, y) => c.setTransform(m.s, 0, 0, -m.s * m.zf, m.ox - m.s * m.cx + m.s * m.k * (y - m.cy), m.oy + m.s * m.q * (y - m.cy));
+const planeYZ = (c, m, x) => c.setTransform(m.s * m.k, m.s * m.q, 0, -m.s * m.zf, m.ox + m.s * (x - m.cx) - m.s * m.k * m.cy, m.oy - m.s * m.q * m.cy);
+function poly(c, m, pts, fill, stroke, lw = 2) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.beginPath(); pts.forEach((p, i) => { const [X, Y] = P(m, ...p); i ? c.lineTo(X, Y) : c.moveTo(X, Y); }); c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); } c.restore(); }
+// rounded box with visible top, south (+y) and east (+x) faces
+function box(c, m, x0, x1, y0, y1, z0, z1, col, r = 10, o = {}) {
+  c.save();
+  planeYZ(c, m, x1); rr(c, y0, z0, y1 - y0, z1 - z0, r); c.fillStyle = o.east || shade(col, -0.22); c.fill();
+  planeXZ(c, m, y1); rr(c, x0, z0, x1 - x0, z1 - z0, r); c.fillStyle = o.south || lg(c, 0, z1, 0, z0, [shade(col, -0.02), shade(col, -0.14)]); c.fill();
+  planeXY(c, m, z1); rr(c, x0, y0, x1 - x0, y1 - y0, r); c.fillStyle = o.top || lg(c, x0, y0, x1, y1, [shade(col, 0.22), shade(col, 0.06)]); c.fill();
+  c.restore();
+}
+function softShadow(c, m, x, y, w, d, blur = 18, a = 0.32, r = 40) { c.save(); planeXY(c, m, 0); c.filter = `blur(${blur}px)`; rr(c, x - w / 2, y - d / 2, w, d, r); c.fillStyle = `rgba(25,30,55,${a})`; c.fill(); c.restore(); }
+
+// label pill in screen space; pops in at t0 (back ease), fades after t1
+function label(c, text, x, y, t, t0, t1 = 1e9, o = {}) {
+  if (t < t0 || t > t1 + 0.25) return;
+  const u = E.back(seg(t, t0, t0 + 0.35)), f = clamp(1 - (t - t1) / 0.25), sz = o.size || 40;
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = clamp(u * 2) * f; c.translate(x, y); c.rotate(o.rot || 0); c.scale(lerp(0.5, 1, u), lerp(0.5, 1, u));
+  c.font = `800 ${sz}px Inter`; const w = c.measureText(text).width + sz * 1.1, h = sz * 1.75;
+  c.shadowColor = 'rgba(0,0,0,.3)'; c.shadowBlur = 20; c.shadowOffsetY = 8;
+  rr(c, -w / 2, -h / 2, w, h, o.round ?? 16); c.fillStyle = o.bg || '#121725'; c.fill(); c.shadowColor = 'transparent';
+  if (o.border) { c.lineWidth = 6; c.strokeStyle = o.border; c.stroke(); }
+  c.fillStyle = o.fg || '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 0, 2);
+  c.restore();
+}
+// rubber stamp (rotated, slams in)
+function stamp(c, text, x, y, t, t0, col = '#E0393E', size = 120, rot = -0.14) {
+  if (t < t0) return; const u = seg(t, t0, t0 + 0.22), s = lerp(2.2, 1, E.out(u));
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = clamp(u * 1.5); c.translate(x, y); c.rotate(rot); c.scale(s, s);
+  c.font = `700 ${size}px Grotesk`; const w = c.measureText(text).width + size * 0.6, h = size * 1.15;
+  c.lineWidth = size * 0.09; c.strokeStyle = col; rr(c, -w / 2, -h / 2, w, h, size * 0.16); c.stroke();
+  c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 0, size * 0.05);
+  c.restore();
+}
+// pulsing highlight ring in screen space
+function ring(c, x, y, r, t, t0, t1 = 1e9, col = '#FFD233') {
+  if (t < t0 || t > t1 + 0.3) return;
+  const u = E.out(seg(t, t0, t0 + 0.4)), f = clamp(1 - (t - t1) / 0.3), pulse = 1 + 0.06 * Math.sin((t - t0) * 7);
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = f;
+  c.strokeStyle = col; c.lineWidth = 10; c.shadowColor = col; c.shadowBlur = 24;
+  c.beginPath(); c.arc(x, y, r * pulse, -Math.PI / 2, -Math.PI / 2 + u * Math.PI * 2); c.stroke(); c.restore();
+}
+function sky(c, top = '#BFE3F2', bot = '#F4EEE6') { c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = lg(c, 0, 0, 0, H, [top, bot]); c.fillRect(0, 0, W, H); }
+function vignette(c, a = 0.28) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = rg(c, 540, 1000, 600, 1300, ['rgba(0,0,0,0)', `rgba(10,14,30,${a})`]); c.fillRect(0, 0, W, H); c.restore(); }
+
+window.CU = { W, H, clamp, lerp, E, seg, rnd, keys, shade, rr, lg, rg, cam, P, planeXY, planeXZ, planeYZ, poly, box, softShadow, label, stamp, ring, sky, vignette };
+window.SCENES = {};
+
+/* ================= timeline ================= */
+let SPEC, GROUPS = [], TOTAL = 0, CHUNKS = [], SFX = [], lastChunk = -1;
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ%]/g, '');
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('cannot load ' + src)); document.head.append(s); }); }
+
+async function build(spec, brand, timings) {
+  SPEC = spec; window.__BRAND__ = brand;
+  document.getElementById('brand').innerHTML = window.ICONS.logo + '<span>Marchas<i></i></span>';
+  await loadScript(`curio/${spec.pack}.js`);
+  // beats → groups of consecutive beats sharing a scene (+ mode)
+  const beats = spec.beats.map((b, i) => ({ ...b, i, start: timings.beats[i].start, end: timings.beats[i].end, words: timings.beats[i].words }));
+  TOTAL = timings.duration ?? beats[beats.length - 1].end;
+  GROUPS = [];
+  for (const b of beats) {
+    const g = GROUPS[GROUPS.length - 1];
+    if (g && g.scene === b.scene && (g.mode || '') === (b.mode || '')) { g.beats.push(b); g.end = b.end; }
+    else GROUPS.push({ scene: b.scene, mode: b.mode, start: b.start, end: b.end, beats: [b], gi: GROUPS.length });
+  }
+  GROUPS.forEach((g, i) => { g.end = GROUPS[i + 1] ? GROUPS[i + 1].start : TOTAL; g.words = g.beats.flatMap(b => b.words.map(w => ({ ...w, t: w.start - g.start }))); });
+  // word finder for scenes: w('flechita') or w('depósito', 2) → seconds since the group started
+  for (const g of GROUPS) g.w = (word, nth = 1) => { const n = norm(word); let k = 0; for (const x of g.words) if (norm(x.w).startsWith(n) && ++k === nth) return x.t; console.warn(`cue "${word}" not found in ${g.scene}`); return 0; };
+  // sound effects: beat.sfx [[word|seconds, kind]] + a whoosh at each scene change
+  SFX = [];
+  for (const g of GROUPS) {
+    if (g.gi > 0) SFX.push({ t: Math.max(0, g.start - 0.12), kind: 'whoosh' });
+    for (const b of g.beats) for (const [at, kind] of b.sfx || []) SFX.push({ t: g.start + (typeof at === 'number' ? at : g.w(at)), kind });
+  }
+  // captions: 1–3 words per chunk (4 if the last one is tiny), split after punctuation
+  CHUNKS = [];
+  for (const b of beats) {
+    let cur = [];
+    const flush = () => { if (cur.length) CHUNKS.push(cur); cur = []; };
+    b.words.forEach((w, j) => {
+      cur.push(w);
+      const next = b.words[j + 1], punct = /[.,:;?!…]$/.test(w.w);
+      if (punct || cur.length >= 3 && !(next && next.w.length <= 2 && !/[.,:;?!…]$/.test(next.w) && cur.length < 4) || (cur.length >= 2 && next && next.hl && !w.hl)) flush();
+    });
+    flush();
+  }
+  CHUNKS.forEach((ch, i) => { ch.t0 = ch[0].start - 0.04; ch.t1 = CHUNKS[i + 1] ? Math.min(CHUNKS[i + 1][0].start - 0.04, ch[ch.length - 1].end + 0.6) : ch[ch.length - 1].end + 0.5; });
+  await document.fonts.ready;
+  if (window.PACK_READY) await window.PACK_READY();
+  seek(0);
+  return { duration: TOTAL, groups: GROUPS.map(g => ({ scene: g.scene, mode: g.mode, start: g.start, end: g.end })), sfx: SFX.sort((a, b) => a.t - b.t), chunks: CHUNKS.map(c => ({ t0: c.t0, t1: c.t1, text: c.map(w => w.w).join(' ') })) };
+}
+
+function drawGroup(c, g, T) {
+  const fn = window.SCENES[g.scene]; if (!fn) throw new Error('unknown scene ' + g.scene);
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = 'none'; c.clearRect(0, 0, W, H);
+  fn(c, { t: T - g.start, d: g.end - g.start, T, mode: g.mode, w: g.w, g, beats: g.beats });
+}
+
+function seek(T) {
+  const gi = GROUPS.findIndex(g => T >= g.start && T < g.end), g = GROUPS[gi >= 0 ? gi : T < 0 ? 0 : GROUPS.length - 1];
+  const prev = GROUPS[g.gi - 1], D = 0.42, u = seg(T, g.start, g.start + D);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none';
+  if (prev && u < 1) {   // smooth push transition: old scene zooms away and fades, new one settles in
+    drawGroup(actx, prev, T); drawGroup(bctx, g, T);
+    const e = E.io(u);
+    ctx.fillStyle = '#0B0E16'; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate(540, 960); ctx.scale(1 + 0.12 * e, 1 + 0.12 * e); ctx.translate(-540, -960); ctx.globalAlpha = 1; ctx.drawImage(A, 0, 0); ctx.restore();
+    ctx.save(); ctx.translate(540, 960); ctx.scale(lerp(0.9, 1, e), lerp(0.9, 1, e)); ctx.translate(-540, -960); ctx.globalAlpha = e; ctx.drawImage(B, 0, 0); ctx.restore();
+  } else { drawGroup(bctx, g, T); ctx.drawImage(B, 0, 0); }
+  // captions
+  const ci = CHUNKS.findIndex(ch => T >= ch.t0 && T < ch.t1);
+  if (ci !== lastChunk) {
+    lastChunk = ci;
+    CAP.innerHTML = ci < 0 ? '' : `<div class="ln">${CHUNKS[ci].map(w => `<span class="w${w.hl ? ' k' : ''}">${w.w.replace(/</g, '&lt;')}</span>`).join(' ')}</div>`;
+  }
+  if (ci >= 0) [...CAP.querySelectorAll('.w')].forEach((el, j) => {
+    const w = CHUNKS[ci][j], a = T - (w.start - 0.03);
+    if (a < 0) { el.style.opacity = 0; return; }
+    el.style.opacity = clamp(a / 0.08);
+    const s = w.hl ? 1 + 0.32 * Math.exp(-a * 7) * Math.cos(a * 22) : lerp(0.86, 1, E.out(clamp(a / 0.12)));
+    el.style.transform = `scale(${s.toFixed(3)}) translateY(${w.hl ? (-10 * Math.exp(-a * 8) * Math.abs(Math.sin(a * 16))).toFixed(1) : 0}px)`;
+  });
+}
+window.build = build; window.seek = seek;
+}
+</script>
+</body>
+</html>

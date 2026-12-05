@@ -1,6 +1,6 @@
 // Checks a video spec before rendering. Returns a list of problems (empty = OK).
 // Run on its own: node renderer/validate.mjs content/videos/*.json
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -86,8 +86,31 @@ function validateToon(s) {
   return p;
 }
 
+// «Curiosidades»: beats of voice-over, each drawn by a scene of the pack (renderer/curio/<pack>.js).
+function validateCurio(s) {
+  const p = [];
+  if (!/^[a-z0-9-]+$/.test(s.id || '')) p.push('id must be lowercase-kebab-case');
+  if (!/^[a-z0-9-]+$/.test(s.pack || '') || !existsSync(new URL(`./curio/${s.pack}.js`, import.meta.url))) p.push(`pack: renderer/curio/${s.pack}.js not found`);
+  if (!s.voice?.model) p.push('voice.model is required (Piper model or eleven:<voiceId>)');
+  if (!Array.isArray(s.beats) || s.beats.length < 3) return [...p, 'beats: at least 3'];
+  const kinds = ['tick', 'pop', 'ding', 'stamp', 'check', 'boing', 'honk', 'tada', 'buzz', 'skid', 'siren', 'slide', 'thud', 'whoosh'];
+  s.beats.forEach((b, i) => {
+    const at = `beat ${i + 1}`;
+    if (!b.scene) p.push(`${at}: needs "scene"`);
+    if (!b.say?.trim()) p.push(`${at}: needs "say"`);
+    (b.sfx || []).forEach(x => { if (!kinds.includes(x[1])) p.push(`${at}: unknown sfx ${x[1]}`); });
+  });
+  const words = s.beats.map(b => b.say || '').join(' ').replace(/==/g, '').split(/\s+/).filter(Boolean).length;
+  if (words < 100 || words > 190) p.push(`script has ${words} words; aim for 140–170 (50–65 s)`);
+  if (!Array.isArray(s.sources) || !s.sources.length) p.push('sources: list the pages that verify every fact');
+  if (!s.kit?.title) p.push('kit.title is required');
+  if (!s.kit?.hashtags?.length) p.push('kit.hashtags is required');
+  return p;
+}
+
 export function validate(s, signs = loadSigns()) {
   if (s.format === 'toon') return validateToon(s);
+  if (s.format === 'curio') return validateCurio(s);
   if (s.format === 'historia') return validateStory(s, signs);
   if (s.format === 'carrusel') return validateCarousel(s, signs);
   if (s.cover && s.scenes) s = { ...s, scenes: [{ type: 'hook', duration: s.cover.duration ?? 0.8, ...s.cover }, ...s.scenes] };   // cover screen counts as the hook
