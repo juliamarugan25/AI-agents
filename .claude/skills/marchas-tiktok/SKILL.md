@@ -54,6 +54,14 @@ Never use invented percentages in hooks (e.g. «el 80 % falla»), even if a plan
 For funny episodes with character cars (Disney/Pixar-level polish was the brief), use the `toon` format: [references/toon.md](references/toon.md). The cover is still Julia's template.
 **Since 2026-12-04, use `"style": "pro"`** (Julia: no faces or eyes, nothing childish; a professional explainer look). It adds the «¿Quién tiene la culpa?», «Mitos al volante» and «Más falladas» formats; see the pro section of toon.md.
 
+## «¡Oye, oye, oye! ¿Sabías que…?» hook (Julia, 2026-12-05): EVERY video
+Julia: «Tienes 5 segundos para captar la atención». Every new video opens with this hook:
+- **Covers** (template.html): `"tag": "¡Oye, oye, oye!", "tagHook": true` (big red shout) and the first cover line as a «¿Sabías…?» question.
+- **Curio videos** (voice): the first beat starts «¡Oye, oye, oye! ¿Sabías que…?», the shout/«¿SABÍAS QUE…?» badge is on screen at frame 0, and the visual gag lands before second 5. The last line loops back into the hook.
+
+## Curiosidades (`curio` format, 2026-12-05)
+50–65 s voiced 2.5D explainers drawn in code: `renderer/curio.html` (engine: beats → scene groups, word-synced captions, transitions, SFX, generated music bed in `renderer/music.mjs`) + a scene pack `renderer/curio/<pack>.js`. A spec lists `beats: [{scene, mode?, say, sfx: [[word|sec, kind]]}]`; scenes cue animations on spoken words with `p.w('word')`. `uses: ["flecha"]` borrows the coral car, clouds and dashboard from another pack. Examples: `curio-flecha-deposito`, `curio-chanclas`. Process: script approval → 3 sample frames → render. Voice is the free Piper placeholder until Julia approves Luca per video.
+
 ## Visual rule (updated 2026-11-30 from Julia's own covers)
 Every light video and card carousel uses the **«Marchas.» template**: logo icon + «Marchas.» wordmark at the top, «Teórico carnet B» with the orange underline and «● A tu ritmo. Sin coste.» with the green dot, a pink tag pill with an offset ink shadow, **Space Grotesk** titles (the key line on a full-width yellow band), red Space Grotesk stamps on white, **Inter** for small text, and the red footer line. This is built into `renderer/template.html` (`theme: "light"`) and `renderer/cards.html`. Never change fonts or styles on your own; propose changes first.
 **Every light video gets a `cover`** (Julia: «hazlo con una pantalla cover chula»): `{tag, lines: [line, {hl: true}, {size: "s"}], icon, stamp, footer}`, exactly like her covers: 3 short lines (each fits on one line automatically), the key 2–4 words on the yellow band, a big icon (`sign:…`, `speed:…`, `cerveza`, `ciclista`, `examen`…), a short stamp (≤ 9 characters looks best) and a red footer CTA. It becomes frame 0 (0.8 s), so TikTok uses it as the thumbnail, and `out/<id>/cover.jpg` is saved too. Example: `content/videos/alcohol-01-cuantas-canas.json`.

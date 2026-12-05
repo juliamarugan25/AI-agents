@@ -5,23 +5,24 @@
  "style": "pro",
  "episode": "Caso 2 · Cambio de carril",
  "cover": {
-  "tag": "¿Quién tiene la culpa? · Caso 2",
+  "tag": "¡Oye, oye, oye!",
   "lines": [
    {
-    "text": "Puso el intermitente"
+    "text": "¿Sabías quién paga"
    },
    {
-    "text": "y se cambió.",
+    "text": "este golpe?",
     "hl": true
    },
    {
-    "text": "¿Quién paga el golpe?",
+    "text": "puso el intermitente y se cambió",
     "size": "s"
    }
   ],
   "icon": "coche",
   "stamp": "Caso 2",
-  "footer": "Comenta A, B o C"
+  "footer": "Comenta A, B o C",
+  "tagHook": true
  },
  "cast": {
   "a": {

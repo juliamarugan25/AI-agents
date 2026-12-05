@@ -91,6 +91,7 @@ function validateCurio(s) {
   const p = [];
   if (!/^[a-z0-9-]+$/.test(s.id || '')) p.push('id must be lowercase-kebab-case');
   if (!/^[a-z0-9-]+$/.test(s.pack || '') || !existsSync(new URL(`./curio/${s.pack}.js`, import.meta.url))) p.push(`pack: renderer/curio/${s.pack}.js not found`);
+  (s.uses || []).forEach(u => { if (!existsSync(new URL(`./curio/${u}.js`, import.meta.url))) p.push(`uses: renderer/curio/${u}.js not found`); });
   if (!s.voice?.model) p.push('voice.model is required (Piper model or eleven:<voiceId>)');
   if (!Array.isArray(s.beats) || s.beats.length < 3) return [...p, 'beats: at least 3'];
   const kinds = ['tick', 'pop', 'ding', 'stamp', 'check', 'boing', 'honk', 'tada', 'buzz', 'skid', 'siren', 'slide', 'thud', 'whoosh'];

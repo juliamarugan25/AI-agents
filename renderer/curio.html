@@ -126,7 +126,7 @@ function loadScript(src) { return new Promise((res, rej) => { const s = document
 async function build(spec, brand, timings) {
   SPEC = spec; window.__BRAND__ = brand;
   document.getElementById('brand').innerHTML = window.ICONS.logo + '<span>Marchas<i></i></span>';
-  await loadScript(`curio/${spec.pack}.js`);
+  for (const pk of [...(spec.uses || []), spec.pack]) await loadScript(`curio/${pk}.js`);   // uses: packs whose helpers this one borrows
   // beats → groups of consecutive beats sharing a scene (+ mode)
   const beats = spec.beats.map((b, i) => ({ ...b, i, start: timings.beats[i].start, end: timings.beats[i].end, words: timings.beats[i].words }));
   TOTAL = timings.duration ?? beats[beats.length - 1].end;
@@ -158,6 +158,7 @@ async function build(spec, brand, timings) {
     flush();
   }
   CHUNKS.forEach((ch, i) => { ch.t0 = ch[0].start - 0.04; ch.t1 = CHUNKS[i + 1] ? Math.min(CHUNKS[i + 1][0].start - 0.04, ch[ch.length - 1].end + 0.6) : ch[ch.length - 1].end + 0.5; });
+  await Promise.all([...['600', '700', '800'].map(w => document.fonts.load(`${w} 40px Inter`)), document.fonts.load('700 40px Grotesk')]);   // canvas text doesn't trigger font loading
   await document.fonts.ready;
   if (window.PACK_READY) await window.PACK_READY();
   seek(0);

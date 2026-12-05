@@ -1,0 +1,222 @@
+{
+ "id": "curio-chanclas",
+ "format": "curio",
+ "pack": "chanclas",
+ "uses": [
+  "flecha"
+ ],
+ "title": "¿Se puede conducir en chanclas?",
+ "voice": {
+  "model": "es_ES-sharvard-medium#1",
+  "speed": 1.12
+ },
+ "coverAt": 1.2,
+ "beats": [
+  {
+   "scene": "street",
+   "say": "¡Oye, oye, oye! ¿Sabías que conducir en ==chanclas== no está ==prohibido==?",
+   "sfx": [
+    [
+     0.02,
+     "honk"
+    ],
+    [
+     "sabias",
+     "pop"
+    ],
+    [
+     "chanclas",
+     "boing"
+    ],
+    [
+     "prohibido",
+     "stamp"
+    ]
+   ]
+  },
+  {
+   "scene": "search",
+   "say": "Ni en chanclas, ni ==descalzo==. En el Reglamento no aparece ==ninguna== de las dos palabras.",
+   "sfx": [
+    [
+     "descalzo",
+     "tick"
+    ],
+    [
+     "ninguna",
+     "stamp"
+    ]
+   ]
+  },
+  {
+   "scene": "search",
+   "mode": "law",
+   "say": "Pero ojo: tienes que mantener tu ==libertad de movimientos==. Lo dice el artículo dieciocho.",
+   "sfx": [
+    [
+     "libertad",
+     "slide"
+    ],
+    [
+     "articulo",
+     "pop"
+    ]
+   ]
+  },
+  {
+   "scene": "pedals",
+   "say": "Y si la chancla se dobla, se sale o se engancha bajo el ==freno==… ya no la mantienes.",
+   "sfx": [
+    [
+     "dobla",
+     "pop"
+    ],
+    [
+     "sale",
+     "slide"
+    ],
+    [
+     "engancha",
+     "thud"
+    ],
+    [
+     "freno",
+     "buzz"
+    ]
+   ]
+  },
+  {
+   "scene": "ticket",
+   "say": "Ahí el agente sí te puede ==multar==. No por la chancla: por ==cómo conduces== con ella.",
+   "sfx": [
+    [
+     0.05,
+     "slide"
+    ],
+    [
+     "multar",
+     "stamp"
+    ],
+    [
+     "chancla",
+     "buzz"
+    ],
+    [
+     "conduces",
+     "ding"
+    ]
+   ]
+  },
+  {
+   "scene": "shoes",
+   "say": "Lo más seguro: calzado ==cerrado==, que sujete bien el pie y te deje sentir los pedales. Y ==nunca== dejes la chancla suelta debajo.",
+   "sfx": [
+    [
+     "cerrado",
+     "check"
+    ],
+    [
+     "sujete",
+     "pop"
+    ],
+    [
+     "nunca",
+     "buzz"
+    ]
+   ]
+  },
+  {
+   "scene": "moto",
+   "say": "Ahora, en moto es otra historia: aquí sí hay norma. Desde el uno de octubre de 2026, el calzado cerrado es ==obligatorio==.",
+   "sfx": [
+    [
+     "octubre",
+     "pop"
+    ],
+    [
+     "calzado",
+     "whoosh"
+    ],
+    [
+     "obligatorio",
+     "stamp"
+    ]
+   ]
+  },
+  {
+   "scene": "moto",
+   "say": "En moto y ciclomotor, en cualquier vía. Sin él: infracción grave y ==200 euros==.",
+   "sfx": [
+    [
+     "ciclomotor",
+     "pop"
+    ],
+    [
+     "via",
+     "pop"
+    ],
+    [
+     "grave",
+     "buzz"
+    ],
+    [
+     "200",
+     "tada"
+    ]
+   ]
+  },
+  {
+   "scene": "street",
+   "mode": "loop",
+   "say": "Así que si alguien te dice que en coche está prohibido… ==enséñale esto==:",
+   "sfx": [
+    [
+     "ensenale",
+     "ding"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "claim": "El conductor debe mantener su propia libertad de movimientos (no hay norma que mencione chanclas ni ir descalzo)",
+   "ref": "RGC art. 18.1 (RD 1428/2003, texto consolidado) y LSV art. 13.2 (RDL 6/2015)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a18",
+   "checked": "2026-12-05"
+  },
+  {
+   "claim": "No mantener la libertad de movimientos no figura entre las graves (art. 76) ni muy graves (art. 77): es leve, multa de hasta 100 € (art. 75.c y 80.1). La cuantía no se dice en el vídeo.",
+   "ref": "LSV arts. 75, 76, 77 y 80",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a75",
+   "checked": "2026-12-05"
+  },
+  {
+   "claim": "Desde el 1/10/2026, conductores y pasajeros de motocicleta, ciclomotor, tres ruedas, cuadriciclo y quad deben llevar calzado cerrado que cubra todo el pie en todo tipo de vías",
+   "ref": "RGC art. 118.1.c, redacción del RD 518/2026 (BOE-A-2026-13889), efectos 1/10/2026",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a118",
+   "checked": "2026-12-05"
+  },
+  {
+   "claim": "No usar los elementos de protección obligatorios es infracción grave: 200 €",
+   "ref": "LSV art. 76.h y 80.1; nota de prensa DGT 23/06/2026",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a76",
+   "checked": "2026-12-05"
+  }
+ ],
+ "kit": {
+  "title": "¡Oye, oye, oye! ¿Sabías que conducir en chanclas NO está prohibido? 🩴🚗",
+  "hashtags": [
+   "carnetdeconducir",
+   "teoricoalaprimera",
+   "examenteorico",
+   "testteorico",
+   "carnet",
+   "autoescuela",
+   "dgt",
+   "chanclas",
+   "moto"
+  ],
+  "pinned_comment": "En coche: no hay norma que prohíba chanclas, pero debes mantener tu libertad de movimientos (art. 18.1 RGC). En moto y ciclomotor: calzado cerrado obligatorio desde el 1/10/2026. ¿Lo sabías? 👇",
+  "post_time": "domingo 12:30"
+ }
+}

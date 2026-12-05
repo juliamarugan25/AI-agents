@@ -5,13 +5,13 @@
  "style": "pro",
  "episode": "Mitos al volante",
  "cover": {
-  "tag": "Mitos al volante",
+  "tag": "¡Oye, oye, oye!",
   "lines": [
    {
-    "text": "¿Qué pasa si enciendo"
+    "text": "¿Sabías qué pasa si"
    },
    {
-    "text": "la luz de dentro?",
+    "text": "enciendes la luz de dentro?",
     "hl": true
    },
    {
@@ -21,7 +21,8 @@
   ],
   "icon": "💡",
   "stamp": "¿Multa?",
-  "footer": "Respuesta al final"
+  "footer": "Respuesta al final",
+  "tagHook": true
  },
  "cast": {
   "yo": {

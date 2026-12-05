@@ -5,23 +5,24 @@
  "style": "pro",
  "episode": "Caso 1 · Alcance",
  "cover": {
-  "tag": "¿Quién tiene la culpa? · Caso 1",
+  "tag": "¡Oye, oye, oye!",
   "lines": [
    {
-    "text": "A frena de golpe."
+    "text": "¿Sabías quién paga"
    },
    {
-    "text": "B se lo come.",
+    "text": "si A frena de golpe?",
     "hl": true
    },
    {
-    "text": "¿De quién es la culpa?",
+    "text": "y B se lo come",
     "size": "s"
    }
   ],
   "icon": "coche",
   "stamp": "Caso 1",
-  "footer": "Comenta A o B"
+  "footer": "Comenta A o B",
+  "tagHook": true
  },
  "cast": {
   "a": {

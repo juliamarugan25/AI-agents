@@ -5,13 +5,13 @@
  "style": "pro",
  "episode": "Más falladas #1",
  "cover": {
-  "tag": "Teórico · Más falladas",
+  "tag": "¡Oye, oye, oye!",
   "lines": [
    {
-    "text": "Las 4 preguntas"
+    "text": "¿Sabías cuáles son"
    },
    {
-    "text": "MÁS FALLADAS",
+    "text": "las 4 MÁS FALLADAS?",
     "hl": true
    },
    {
@@ -21,7 +21,8 @@
   ],
   "icon": "sign:R-301",
   "stamp": "4/4?",
-  "footer": "¿Cuántas aciertas?"
+  "footer": "¿Cuántas aciertas?",
+  "tagHook": true
  },
  "cast": {},
  "shots": [

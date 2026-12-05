@@ -392,4 +392,6 @@ SC.sketch = (c, p) => {
 };
 
 window.PACK_READY = () => Promise.resolve();
+// shared with other packs (spec.uses: ["flecha"])
+window.FLECHA = { car3, CAR, cloud, person, rain, dashboard, fuelGauge, CORAL, INK, MINT, YEL, CREAM, RED };
 }

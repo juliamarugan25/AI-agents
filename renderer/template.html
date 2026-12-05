@@ -150,6 +150,7 @@ body { font-family: "Lexend", "Inter", sans-serif; color: var(--ink); background
 .theme-light .verdict { font-family: "Grotesk"; font-weight: 700; font-size: 96px; transform: rotate(-3deg); }
 .theme-light .opt, .theme-light .item, .theme-light .explain, .theme-light .prompt, .theme-light .source, .theme-light .next, .theme-light .follow, .theme-light .handle { font-family: "Inter"; }
 .theme-light .opt .k, .theme-light .item .n, .theme-light .timer .num { font-family: "Grotesk"; }
+.tag.hook, .theme-light .tag.hook { font-family: "Inter"; font-weight: 800; font-size: 72px; letter-spacing: -1px; background: #E0393E; color: #fff; padding: 18px 48px; border-radius: 22px; box-shadow: 8px 10px 0 var(--ink); transform: rotate(-3deg); }
 .theme-light .tag, .theme-light .qcard, .theme-light .opt, .theme-light .item, .theme-light .explain { border-color: var(--ink); }
 .theme-light .qcard { box-shadow: 6px 10px 0 var(--ink); } .theme-light .opt, .theme-light .item { box-shadow: 5px 8px 0 var(--ink); }
 
@@ -234,7 +235,7 @@ let lastQuestion = null;
 const B = {
   hook(sc, s, t0) {
     if (s.instant) t0 -= 3;   // cover: everything already in place at frame 0
-    if (s.tag) { const tg = h('div', 'tag', esc(s.tag)); sc.append(tg); anim(tg, 'pop', t0 + 0.05, 0.45, 'pop'); }
+    if (s.tag) { const tg = h('div', s.tagHook ? 'tag hook' : 'tag', esc(s.tag)); sc.append(tg); anim(tg, 'pop', t0 + 0.05, 0.45, 'pop'); }   // tagHook: big red «¡Oye, oye, oye!» shout
     const L = h('div', 'lines'); sc.append(L);
     (s.lines || []).forEach((ln, i) => {
       const o = typeof ln === 'string' ? { text: ln } : ln;
