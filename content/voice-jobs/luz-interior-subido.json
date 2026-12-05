@@ -1,0 +1,107 @@
+{
+ "voice": "eleven:tPj27q4aRdkqwcZ2tKGY",
+ "speed": 1.18,
+ "fallback": "es_ES-sharvard-medium#1",
+ "beats": [
+  {
+   "say": "¡Apaga esa luz!",
+   "pad": 0.08
+  },
+  {
+   "say": "Seguro que te lo han gritado en el coche.",
+   "pad": 0.08
+  },
+  {
+   "say": "Y tenían razón.",
+   "pad": 0.08
+  },
+  {
+   "say": "Pero no por lo que crees.",
+   "pad": 0.08
+  },
+  {
+   "say": "Ah, y lo de los aviones te lo cuento al final.",
+   "pad": 0.08
+  },
+  {
+   "say": "Primero: de noche, fuera está oscuro.",
+   "pad": 0.08
+  },
+  {
+   "say": "Y el parabrisas se convierte en un espejo.",
+   "pad": 0.08
+  },
+  {
+   "say": "Ves el coche por dentro, reflejado justo encima de la carretera.",
+   "pad": 0.08
+  },
+  {
+   "say": "Y la curva que viene...",
+   "pad": 0.08
+  },
+  {
+   "say": "ni la ves.",
+   "pad": 0.08
+  },
+  {
+   "say": "Segundo: tus ojos.",
+   "pad": 0.08
+  },
+  {
+   "say": "Con poca luz, la pupila se abre a tope, como una cámara.",
+   "pad": 0.08
+  },
+  {
+   "say": "Enciendes la luz y se cierra de golpe.",
+   "pad": 0.08
+  },
+  {
+   "say": "Y entra mucha menos luz de fuera.",
+   "pad": 0.08
+  },
+  {
+   "say": "Y al apagarla, no vuelves a ver bien al instante.",
+   "pad": 0.08
+  },
+  {
+   "say": "Adaptarse a la oscuridad es lento.",
+   "pad": 0.08
+  },
+  {
+   "say": "Muy lento.",
+   "pad": 0.08
+  },
+  {
+   "say": "Para hacerlo del todo, más de media hora.",
+   "pad": 0.08
+  },
+  {
+   "say": "¿Multa?",
+   "pad": 0.08
+  },
+  {
+   "say": "La ley no lo prohíbe claramente.",
+   "pad": 0.08
+  },
+  {
+   "say": "Pero si te quita visibilidad, hasta doscientos euros.",
+   "pad": 0.08
+  },
+  {
+   "say": "¿Y los aviones?",
+   "pad": 0.08
+  },
+  {
+   "say": "Por eso bajan las luces al despegar y aterrizar: si hay que evacuar, tus ojos ya están listos para la oscuridad.",
+   "pad": 0.08
+  },
+  {
+   "say": "Así que la próxima vez que alguien la encienda, ya sabes qué gritar.",
+   "pad": 0.08
+  },
+  {
+   "say": "¡Apaga esa luz!",
+   "pad": 0.08
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+# Generates a voice-over (voice.wav + word timings.json) for a job in content/voice-jobs/ with
+# renderer/tts.py, e.g. Luca (ElevenLabs) for a video made outside the spec pipeline, and pushes
+# the result to the branch voice/<name> so it can be fetched with git.
+name: Voice-over
+
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Job name (content/voice-jobs/<name>.json)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-renderer
+      - name: Generate voice
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          mkdir -p voice-out
+          python3 renderer/tts.py "content/voice-jobs/${{ inputs.job }}.json" voice-out
+          python3 -c "import json;t=json.load(open('voice-out/timings.json'));print('engine',t['engine'],'duration',t['duration'])"
+          ffmpeg -y -loglevel error -i voice-out/voice.wav -c:a flac voice-out/voice.flac && rm voice-out/voice.wav
+      - name: Push to voice/<name>
+        run: |
+          cd voice-out && git init -q && git checkout -q -b "voice/${{ inputs.job }}"
+          git add . && git -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Voice-over for ${{ inputs.job }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "voice/${{ inputs.job }}"
