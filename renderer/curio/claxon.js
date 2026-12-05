@@ -213,5 +213,6 @@ SC.fine = (c, p) => {
   vignette(c, 0.15);
 };
 
+window.CLAXON = { honk, hornIcon, card, check, city, trafficLight, BLUE };
 window.PACK_READY = () => Promise.resolve();
 }

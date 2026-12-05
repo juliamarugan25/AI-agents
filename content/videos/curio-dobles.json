@@ -1,0 +1,45 @@
+{
+ "id": "curio-dobles",
+ "format": "curio",
+ "pack": "dobles",
+ "uses": ["flecha", "claxon"],
+ "title": "Los dobles no te dejan aparcar donde quieras",
+ "voice": { "model": "eleven:tPj27q4aRdkqwcZ2tKGY", "speed": 1.08, "fallback": "es_ES-sharvard-medium#1" },
+ "coverAt": 1.2,
+ "beats": [
+  { "scene": "street", "say": "¡Oye, oye, oye! ¿Sabías que poner ==los dobles== no te deja aparcar ==donde quieras==?",
+    "sfx": [[0.02, "skid"], ["sabias", "pop"], ["dobles", "tick"], ["donde", "stamp"]] },
+  { "scene": "street", "mode": "shield", "say": "Mucha gente los pone, se baja y se va tan tranquila, como si fuera un ==escudo mágico==. Pues ==no==.",
+    "sfx": [["escudo", "tada"], ["no", "buzz"]] },
+  { "scene": "button", "say": "Los dobles son la ==luz de emergencia==. Sirven para avisar de un ==peligro==: una avería, un accidente o que te has quedado ==inmovilizado== en la autovía.",
+    "sfx": [[0.15, "tick"], ["averia", "pop"], ["accidente", "pop"], ["inmovilizado", "pop"]] },
+  { "scene": "button", "mode": "not", "say": "Pero no convierten un sitio prohibido en ==permitido==.",
+    "sfx": [["permitido", "buzz"]] },
+  { "scene": "double", "say": "En doble fila está prohibido ==estacionar==. Y ojo: si te bajas del coche, ya no es una ==parada==.",
+    "sfx": [["estacionar", "honk"], ["parada", "ding"]] },
+  { "scene": "ticket", "say": "Si lo dejas ahí sin conductor, es infracción ==grave==: ==200 euros==.",
+    "sfx": [[0.05, "slide"], ["grave", "stamp"], ["200", "buzz"]] },
+  { "scene": "bus", "say": "Y en el carril bus, en un paso de peatones o en una plaza para personas con discapacidad, ni siquiera puedes ==parar==.",
+    "sfx": [["bus", "honk"], ["parar", "stamp"]] },
+  { "scene": "grua", "say": "Y si estorbas, la grúa se lo puede ==llevar==… con los dobles todavía ==puestos==.",
+    "sfx": [[0.1, "siren"], ["llevar", "thud"], ["puestos", "boing"]] },
+  { "scene": "cta", "say": "Sigue a ==Marchas== para aprobar el ==teórico==.",
+    "sfx": [["marchas", "pop"], ["teorico", "tada"]] },
+  { "scene": "street", "mode": "loop", "say": "Y cuando veas a alguien con los dobles en doble fila… ya sabes ==qué decirle==:",
+    "sfx": [["dobles", "tick"], ["decirle", "ding"]] }
+ ],
+ "sources": [
+  { "claim": "La luz de emergencia sirve para señalizar la presencia del vehículo inmovilizado en autopista/autovía o con visibilidad reducida (además del intermitente si es para parar o estacionar), y en inmovilizaciones por avería o accidente. Ningún precepto permite parar o estacionar en un lugar prohibido por llevarla encendida.", "ref": "RGC arts. 109.2.c y 130.4", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a109", "checked": "2026-12-05" },
+  { "claim": "Parada: inmovilización inferior a dos minutos sin que el conductor pueda abandonar el vehículo; estacionamiento: inmovilización que no es detención ni parada", "ref": "LSV anexo I, puntos 81 y 82", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722", "checked": "2026-12-05" },
+  { "claim": "Prohibido estacionar en doble fila", "ref": "RGC art. 94.2.g (LSV art. 39)", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a94", "checked": "2026-12-05" },
+  { "claim": "El estacionamiento en doble fila sin conductor es estacionamiento en lugar peligroso u que obstaculiza gravemente la circulación: infracción grave, multa de 200 €", "ref": "RGC art. 91.2.h y 91.3; LSV arts. 76.d y 80.1", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a91", "checked": "2026-12-05" },
+  { "claim": "Prohibido parar (y por tanto estacionar) en pasos para peatones, carriles reservados al transporte público urbano y zonas señalizadas para uso exclusivo de personas con discapacidad", "ref": "RGC art. 94.1.b, h, j y 94.2.a", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a94", "checked": "2026-12-05" },
+  { "claim": "La autoridad puede retirar el vehículo con grúa si constituye peligro, obstaculiza la circulación o está estacionado en carriles reservados o carga y descarga; los gastos los paga el titular", "ref": "LSV art. 105.1.a, f, h y 105.2", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a105", "checked": "2026-12-05" }
+ ],
+ "kit": {
+  "title": "¡Oye, oye, oye! ¿Sabías que poner los dobles NO te deja aparcar donde quieras? 🚨🚗",
+  "hashtags": ["carnetdeconducir", "teoricoalaprimera", "examenteorico", "testteorico", "carnet", "autoescuela", "dgt", "doblefila", "curiosidades"],
+  "pinned_comment": "Los dobles (luz de emergencia) avisan de un peligro: avería, accidente o vehículo inmovilizado en autovía. NO legalizan aparcar en doble fila, carril bus o paso de peatones. Doble fila sin conductor = grave, 200 € (art. 91 RGC). Sigue a @marchasteorico para aprobar el teórico 💪",
+  "post_time": "miércoles 19:30"
+ }
+}
