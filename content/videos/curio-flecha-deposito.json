@@ -10,28 +10,28 @@
  "beats": [
   {
    "scene": "station",
-   "say": "Llegas a la gasolinera… y el depósito está ==al otro lado==. Otra vez.",
+   "say": "¿Sabías que tu coche te dice ==en qué lado== está el depósito? Para no quedarte nunca más ==al otro lado==.",
    "sfx": [
     [
      0.05,
      "whoosh"
     ],
     [
-     "otro",
-     "boing"
+     "sabias",
+     "pop"
     ],
     [
-     "otra",
-     "buzz"
+     "quedarte",
+     "boing"
     ]
    ]
   },
   {
    "scene": "dash",
-   "say": "Tranquilo: tu coche te lo lleva ==diciendo== desde siempre.",
+   "say": "Y casi nadie se ha ==fijado==.",
    "sfx": [
     [
-     "diciendo",
+     "fijado",
      "pop"
     ]
    ]
@@ -163,8 +163,13 @@
   {
    "scene": "station",
    "mode": "loop",
-   "say": "Así que la próxima vez que llegues a la ==gasolinera==…",
-   "sfx": []
+   "say": "Ahora, cuando alguien pare en el lado equivocado, ya sabes ==qué decirle==:",
+   "sfx": [
+    [
+     "decirle",
+     "ding"
+    ]
+   ]
   }
  ],
  "sources": [
@@ -206,7 +211,7 @@
   }
  ],
  "kit": {
-  "title": "¿De qué lado está el depósito? Tu coche te lo dice 👀⛽",
+  "title": "¿Sabías que tu coche te dice de qué lado está el depósito? 👀⛽",
   "hashtags": [
    "carnetdeconducir",
    "teoricoalaprimera",

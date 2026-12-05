@@ -211,20 +211,20 @@ SC.station = (c, p) => {
   const { t, d, T, mode } = p, retro = mode === 'retro';
   let carX, cm;
   if (mode === 'loop') {   // ends exactly where the hook starts (seamless loop)
-    carX = -760 - 2280 * (d - t);
+    carX = -400 - 1000 * (d - t);
     const [s, cx] = keys(t, [[0, 1.2, -20], [d, 1.12, -40]]); cm = cam(cx, -60, s, { oy: 1180 });
   } else if (retro) {
     carX = 0; const [s, cx] = keys(t, [[0, 0.98, 0], [d, 1.1, -30]], E.sine); cm = cam(cx, -40, s, { oy: 1200 });
   } else {
-    carX = -760 + 760 * E.out(seg(t, 0, 1.0));
-    const [s, cx] = keys(t, [[0, 1.12, -40], [1.0, 1.12, -40], [d, 1.26, -70]], E.sine); cm = cam(cx, -60, s, { oy: 1180 });
+    carX = -400 + 400 * E.out(seg(t, 0, 1.0));
+    const [s, cx] = keys(t, [[0, 1.3, -40], [0.9, 1.12, -40], [d, 1.26, -70]], E.out); cm = cam(cx, -60, s, { oy: 1180 });
   }
   c.save(); if (retro) c.filter = 'sepia(.45) saturate(.75) brightness(.92)';
   station(c, cm, T, { retro });
   const car = car3(c, cm, { x: carX, y: 0, retro, color: retro ? '#6F87A9' : CORAL, doorOpen: 0 });
   // the hose tries to reach the door on the other side… and doesn't
   if (mode !== 'loop' && !retro) {
-    const ta = p.w('otro'), reach = t < ta ? 0 : t < ta + 1.6 ? 0.66 * E.back(seg(t, ta, ta + 0.5)) + 0.03 * Math.sin((t - ta) * 18) * Math.exp(-(t - ta) * 3) : 0.66 * (1 - E.io(seg(t, ta + 1.6, ta + 2.1)));
+    const ta = p.w('quedarte'), reach = t < ta ? 0 : t < ta + 1.6 ? 0.66 * E.back(seg(t, ta, ta + 0.5)) + 0.03 * Math.sin((t - ta) * 18) * Math.exp(-(t - ta) * 3) : 0.66 * (1 - E.io(seg(t, ta + 1.6, ta + 2.1)));
     const S = [PUMP.x1, -235, 150], D = [-170, 130, 46], Eend = [lerp(S[0], D[0], reach), lerp(S[1], D[1], reach), lerp(S[2], 210, Math.sin(Math.PI * reach * 0.75))];
     const tip = hose(c, cm, S, Eend, 90);
     ring(c, car.door[0], car.door[1], 46 * cm.s, t, ta + 0.2, d, YEL);
@@ -246,6 +246,8 @@ SC.station = (c, p) => {
     label(c, '1986', 185, 800, t, 0.15, d, { bg: YEL, fg: INK, size: 64, rot: -0.05 });
     label(c, 'JIM MOYLAN · FORD', 255, 905, t, p.w('jim'), d, { bg: INK, size: 32 });
   }
+  // hook: the «¿sabías que…?» badge is already on screen in frame 1 (TikTok decides in ~1 s)
+  if (!retro && mode !== 'loop') label(c, '¿SABÍAS QUE…?', 540, 770, t, -1, p.w('quedarte') - 0.1, { bg: YEL, fg: INK, size: 78, rot: -0.04 });
   vignette(c, 0.22);
 };
 
@@ -270,7 +272,7 @@ SC.dash = (c, p) => {
   } else {
     ring(c, A[0], A[1], 34 * s, t, tf, d, YEL);
     label(c, '◀ DEPÓSITO', A[0] + 30, A[1] - 130, t, tf + 0.15, d, { bg: YEL, fg: INK, size: 42 });
-    label(c, '¡AQUÍ!', 540, 820, t, p.w('diciendo') - 0.05, p.w('mira') + 0.3, { bg: RED, size: 54, rot: -0.05 });
+    label(c, '¡AQUÍ!', 540, 820, t, p.w('fijado') - 0.05, p.w('mira') + 0.3, { bg: RED, size: 54, rot: -0.05 });
     // a mini car appears below: the arrow points at its side
     const ta = p.w('apunta');
     if (t > ta) {
