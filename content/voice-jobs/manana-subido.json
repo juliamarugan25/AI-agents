@@ -1,0 +1,71 @@
+{
+ "voice": "eleven:tPj27q4aRdkqwcZ2tKGY",
+ "speed": 1.15,
+ "fallback": "es_ES-sharvard-medium#1",
+ "beats": [
+  {
+   "say": "¿Tienes el teórico mañana?",
+   "pad": 0.08
+  },
+  {
+   "say": "Haz esto.",
+   "pad": 0.08
+  },
+  {
+   "say": "Y el paso cinco no lo hace nadie.",
+   "pad": 0.08
+  },
+  {
+   "say": "Uno: nada de temario nuevo.",
+   "pad": 0.08
+  },
+  {
+   "say": "Solo tests de examen: treinta preguntas, treinta minutos.",
+   "pad": 0.08
+  },
+  {
+   "say": "Dos: apunta solo tus fallos... y entiende por qué.",
+   "pad": 0.08
+  },
+  {
+   "say": "La norma, no la foto.",
+   "pad": 0.08
+  },
+  {
+   "say": "Tres: repaso exprés de lo que más cae: señales, velocidades y alcohol.",
+   "pad": 0.08
+  },
+  {
+   "say": "Cuatro, en el examen: lee la pregunta entera.",
+   "pad": 0.08
+  },
+  {
+   "say": "Ojo con «siempre» y «salvo».",
+   "pad": 0.08
+  },
+  {
+   "say": "Y cinco, el que nadie hace...",
+   "pad": 0.08
+  },
+  {
+   "say": "...dormir.",
+   "pad": 0.08
+  },
+  {
+   "say": "Dormir después de estudiar ayuda a fijar lo aprendido.",
+   "pad": 0.08
+  },
+  {
+   "say": "Pasar la noche empollando, lo contrario.",
+   "pad": 0.08
+  },
+  {
+   "say": "Ah, y lleva el DNI.",
+   "pad": 0.08
+  },
+  {
+   "say": "Porque mañana...",
+   "pad": 0.08
+  }
+ ]
+}
