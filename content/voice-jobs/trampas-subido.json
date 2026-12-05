@@ -1,0 +1,75 @@
+{
+ "voice": "eleven:tPj27q4aRdkqwcZ2tKGY",
+ "speed": 1.15,
+ "fallback": "es_ES-sharvard-medium#1",
+ "beats": [
+  {
+   "say": "La forma más cara de suspender el teórico.",
+   "pad": 0.08
+  },
+  {
+   "say": "Te enseño tres trampas... y cómo acaban.",
+   "pad": 0.08
+  },
+  {
+   "say": "Uno: el pinganillo.",
+   "pad": 0.08
+  },
+  {
+   "say": "Alguien fuera te dicta las respuestas.",
+   "pad": 0.08
+  },
+  {
+   "say": "¿El problema? A veces... no sale.",
+   "pad": 0.08
+  },
+  {
+   "say": "En Bilbao, Salamanca o Écija, hubo aspirantes que acabaron en urgencias para sacárselo.",
+   "pad": 0.08
+  },
+  {
+   "say": "Dos: la cámara en un botón de la camisa.",
+   "pad": 0.08
+  },
+  {
+   "say": "Graba la pantalla... y la ven desde la calle.",
+   "pad": 0.08
+  },
+  {
+   "say": "Pero los agentes ya saben dónde mirar: en Bizkaia cazaron a nueve en un solo operativo.",
+   "pad": 0.08
+  },
+  {
+   "say": "Tres, el giro: pagar a una red.",
+   "pad": 0.08
+  },
+  {
+   "say": "Llegan a cobrar hasta tres mil quinientos euros.",
+   "pad": 0.08
+  },
+  {
+   "say": "Y la red también cae: treinta detenidos.",
+   "pad": 0.08
+  },
+  {
+   "say": "Haz la cuenta: quinientos euros de multa, suspenso seguro... y seis meses sin examinarte.",
+   "pad": 0.08
+  },
+  {
+   "say": "La única trampa que funciona: hacer tests.",
+   "pad": 0.08
+  },
+  {
+   "say": "Aburrida... pero gratis.",
+   "pad": 0.08
+  },
+  {
+   "say": "Treinta preguntas, máximo tres fallos. Se puede.",
+   "pad": 0.08
+  },
+  {
+   "say": "Porque esto es...",
+   "pad": 0.08
+  }
+ ]
+}
