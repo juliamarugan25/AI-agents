@@ -4,26 +4,6 @@
  "format": "toon",
  "style": "pro",
  "episode": "Más falladas #1",
- "cover": {
-  "tag": "¡Oye, oye, oye!",
-  "lines": [
-   {
-    "text": "¿Sabías cuáles son"
-   },
-   {
-    "text": "las 4 MÁS FALLADAS?",
-    "hl": true
-   },
-   {
-    "text": "del examen teórico",
-    "size": "s"
-   }
-  ],
-  "icon": "sign:R-301",
-  "stamp": "4/4?",
-  "footer": "¿Cuántas aciertas?",
-  "tagHook": true
- },
  "cast": {},
  "shots": [
   {
@@ -33,7 +13,7 @@
     "kicker": "Estudio PONS · 750.000 tests",
     "text": "Las 4 preguntas ==más falladas== del teórico",
     "sub": "¿Cuántas aciertas tú?",
-    "top": 500
+    "top": 1060
    },
    "vo": "Las cuatro preguntas que más se fallan en el teórico. ¿Cuántas aciertas?",
    "sfx": [
@@ -266,5 +246,10 @@
   ],
   "pinned_comment": "✅ Respuestas: 1A (25 km/h, RGC 48.1.c) · 2B (200 € y 6 puntos) · 3C (20 km/h, RGC 50.1.a) · 4B (90: ya no hay +20 para adelantar). Fuente de la lista: estudio PONS publicado en la revista de la DGT. ¿Cuántas acertaste?",
   "post_time": "miércoles 19:30"
+ },
+ "hook": {
+  "shout": "¡Oye, oye, oye!",
+  "ask": "¿Sabías cuáles son las 4 ==más falladas==?",
+  "until": 3.1
  }
 }

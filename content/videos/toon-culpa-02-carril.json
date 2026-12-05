@@ -4,26 +4,6 @@
  "format": "toon",
  "style": "pro",
  "episode": "Caso 2 · Cambio de carril",
- "cover": {
-  "tag": "¡Oye, oye, oye!",
-  "lines": [
-   {
-    "text": "¿Sabías quién paga"
-   },
-   {
-    "text": "este golpe?",
-    "hl": true
-   },
-   {
-    "text": "puso el intermitente y se cambió",
-    "size": "s"
-   }
-  ],
-  "icon": "coche",
-  "stamp": "Caso 2",
-  "footer": "Comenta A, B o C",
-  "tagHook": true
- },
  "cast": {
   "a": {
    "kind": "car",
@@ -1623,5 +1603,9 @@
   ],
   "pinned_comment": "✅ Respuesta: B. El intermitente avisa, pero no da prioridad: al cambiar de carril hay que respetar al que ya circula por él (RGC art. 74.2). Infracción grave: 200 €.",
   "post_time": "jueves 19:30"
+ },
+ "hook": {
+  "shout": "¡Oye, oye, oye!",
+  "ask": "¿Sabías quién paga ==este golpe==?"
  }
 }

@@ -55,7 +55,8 @@ function validateCarousel(s, signs) {
 function validateToon(s) {
   const p = [];
   if (!/^[a-z0-9-]+$/.test(s.id || '')) p.push('id must be lowercase-kebab-case');
-  if (!s.cover?.lines?.length) p.push('cover (tag, lines, icon, stamp, footer) is required: it is the thumbnail');
+  if (!s.cover?.lines?.length && !s.hook?.ask) p.push('needs a hook ({shout, ask}) over the first shot, or a cover screen');
+  if (s.hook && s.cover) p.push('use either hook or cover, not both (Julia removed the cover screens on 2026-12-05)');
   if (!Array.isArray(s.shots) || s.shots.length < 4) return [...p, 'shots: at least 4'];
   const cast = s.cast || {};
   s.shots.forEach((sh, i) => {

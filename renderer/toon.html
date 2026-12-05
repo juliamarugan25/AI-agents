@@ -139,6 +139,12 @@ body.pro .notif .ic { border: 0; }
 /* ===== scene cover: a frozen frame of the episode + a big hook (spec.cover.scene) ===== */
 body.covering #ui .el { visibility: hidden; }
 body.covering.keepui #ui .el { visibility: visible; }
+/* spec.hook: «¡Oye, oye, oye!» shout + «¿Sabías…?» question over the first shot (no cover screen) */
+.hk { left: 0; right: 0; display: flex; justify-content: center; z-index: 4; }
+.hk.shout { top: 590px; } .hk.ask { top: 790px; padding: 0 50px; }
+.hk.shout div { background: #E0393E; color: #fff; font-family: "Inter"; font-weight: 800; font-size: 86px; letter-spacing: -1px; padding: 14px 46px 18px; border-radius: 24px; transform: rotate(-3deg); box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+.hk.ask div { font-family: "Grotesk"; font-weight: 700; font-size: 92px; line-height: 1.04; letter-spacing: -2px; text-align: center; color: #fff; -webkit-text-stroke: 16px #121725; paint-order: stroke fill; }
+.hk.ask .hlw { color: #FFD233; }
 #cov { position: absolute; inset: 0; z-index: 6; display: none; }
 body.covering #cov { display: block; }
 #cov .shade { position: absolute; inset: 0; }
@@ -1001,6 +1007,12 @@ function build(spec, brand, signs, timings) {
     if (i > 0 && transOf(s, prev) !== 'cut') SFX.push({ t: sh.start - 0.2, kind: 'whoosh' });
   });
   TOTAL = t;
+  if (spec.hook) {   // the hook sits on the first shot: frame 0 is already the shout (TikTok decides in ~1 s)
+    const until = spec.hook.until ?? Math.min(SHOTS[0].end - 0.3, 2.4);
+    const sh = h('div', 'el hk shout', `<div>${esc(spec.hook.shout || '¡Oye, oye, oye!')}</div>`); UI.append(sh); anim(sh, 'pop', -0.25, 0.35, until, 0.25);
+    const ak = h('div', 'el hk ask', `<div>${md(spec.hook.ask)}</div>`); UI.append(ak); anim(ak, 'pop', spec.hook.askAt ?? 0.45, 0.35, until, 0.25);
+    SFX.push({ t: 0.02, kind: 'honk' }, { t: spec.hook.askAt ?? 0.45, kind: 'pop' });
+  }
   const imgs = spec.shots.flatMap(x => (x.items || []).filter(i => i.type === 'sign').map(i => signImg(i.code)));
   return Promise.all(imgs.map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; }))).then(() => document.fonts.ready).then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))).then(() => {
     seek(0);

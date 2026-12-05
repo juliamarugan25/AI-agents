@@ -264,7 +264,7 @@ async function renderToon(browser, spec, dir) {
     const pg = t < C ? cover : toon; await pg.evaluate(x => window.seek(x), t < C ? t : t - C);
     return pg.screenshot(path ? { path, type: 'jpeg', quality: 92 } : { type: 'jpeg', quality: 92 });
   };
-  await shot(cover ? 0.4 : 0.6, join(dir, 'cover.jpg'));
+  await shot(cover ? 0.4 : spec.hook ? 1.2 : 0.6, join(dir, 'cover.jpg'));
   const stills = [];
   const marks = [...(cover ? [C - 0.2] : []), ...info.scenes.map(s => C + Math.max(s.start + 0.5, s.end - 0.5))];
   for (const [i, t] of marks.entries()) { const p = join(dir, `still-${i + 1}.jpg`); await shot(t, p); stills.push(p); }

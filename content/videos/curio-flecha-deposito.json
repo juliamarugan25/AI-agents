@@ -10,11 +10,11 @@
  "beats": [
   {
    "scene": "station",
-   "say": "¿Sabías que tu coche te dice ==en qué lado== está el depósito? Para no quedarte nunca más ==al otro lado==.",
+   "say": "¡Oye, oye, oye! ¿Sabías que tu coche te dice ==en qué lado== está el depósito? Para no quedarte ==al otro lado==.",
    "sfx": [
     [
-     0.05,
-     "whoosh"
+     0.02,
+     "honk"
     ],
     [
      "sabias",
@@ -211,7 +211,7 @@
   }
  ],
  "kit": {
-  "title": "¿Sabías que tu coche te dice de qué lado está el depósito? 👀⛽",
+  "title": "¡Oye, oye, oye! ¿Sabías que tu coche te dice de qué lado está el depósito? 👀⛽",
   "hashtags": [
    "carnetdeconducir",
    "teoricoalaprimera",

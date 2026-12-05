@@ -1,0 +1,201 @@
+{
+ "id": "curio-claxon",
+ "format": "curio",
+ "pack": "claxon",
+ "uses": [
+  "flecha"
+ ],
+ "title": "¿Cuándo puedes tocar el claxon?",
+ "voice": {
+  "model": "es_ES-sharvard-medium#1",
+  "speed": 1.12
+ },
+ "coverAt": 1.2,
+ "beats": [
+  {
+   "scene": "city",
+   "say": "¡Oye, oye, oye! ¿Sabías que tocar el ==claxon== está ==prohibido==… salvo en tres casos?",
+   "sfx": [
+    [
+     0.02,
+     "honk"
+    ],
+    [
+     "sabias",
+     "pop"
+    ],
+    [
+     "claxon",
+     "honk"
+    ],
+    [
+     "prohibido",
+     "stamp"
+    ]
+   ]
+  },
+  {
+   "scene": "city",
+   "mode": "green",
+   "say": "¿Pitar al de delante porque no arranca en ==verde==? Prohibido. Aunque te pongas nervioso, es uso ==inmotivado==.",
+   "sfx": [
+    [
+     "pitar",
+     "honk"
+    ],
+    [
+     "verde",
+     "ding"
+    ],
+    [
+     "prohibido",
+     "stamp"
+    ]
+   ]
+  },
+  {
+   "scene": "city",
+   "mode": "party",
+   "say": "¿Y para saludar a un amigo o celebrar que ha ganado tu equipo? ==Tampoco==.",
+   "sfx": [
+    [
+     "saludar",
+     "honk"
+    ],
+    [
+     "celebrar",
+     "tada"
+    ],
+    [
+     "tampoco",
+     "stamp"
+    ]
+   ]
+  },
+  {
+   "scene": "cases",
+   "say": "El Reglamento solo lo permite en tres casos, y sin un sonido estridente. Uno: para ==evitar un accidente==, sobre todo en vías estrechas con muchas curvas.",
+   "sfx": [
+    [
+     "tres",
+     "pop"
+    ],
+    [
+     "uno",
+     "ding"
+    ]
+   ]
+  },
+  {
+   "scene": "overtake",
+   "say": "Dos: fuera de poblado, para avisar de que vas a ==adelantar==. En ciudad, eso no vale.",
+   "sfx": [
+    [
+     "fuera",
+     "pop"
+    ],
+    [
+     "adelantar",
+     "honk"
+    ],
+    [
+     "ciudad",
+     "buzz"
+    ]
+   ]
+  },
+  {
+   "scene": "urgent",
+   "say": "Y tres: una urgencia muy grave, como llevar a un ==herido== al hospital sin poder recurrir a otro medio. Claxon intermitente y luz de emergencia… o agitando un ==pañuelo==.",
+   "sfx": [
+    [
+     "herido",
+     "siren"
+    ],
+    [
+     "intermitente",
+     "honk"
+    ],
+    [
+     "panuelo",
+     "boing"
+    ]
+   ]
+  },
+  {
+   "scene": "fine",
+   "say": "Y si pitas sin motivo, te pueden multar: infracción ==leve==, hasta ==100 euros==.",
+   "sfx": [
+    [
+     0.05,
+     "slide"
+    ],
+    [
+     "leve",
+     "stamp"
+    ],
+    [
+     "100",
+     "buzz"
+    ]
+   ]
+  },
+  {
+   "scene": "city",
+   "mode": "loop",
+   "say": "Así que la próxima vez que vayas a pitar al de delante… ==piensa en esto==:",
+   "sfx": [
+    [
+     "pitar",
+     "honk"
+    ],
+    [
+     "piensa",
+     "ding"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Las señales acústicas solo se usan excepcionalmente o cuando lo prevea una norma; prohibido su uso inmotivado o exagerado; sonido no estridente",
+   "ref": "RGC art. 110.1 y LSV art. 44.3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a110",
+   "checked": "2026-12-05"
+  },
+  {
+   "claim": "Los no prioritarios solo pueden pitar: a) para evitar un posible accidente, especialmente en vías estrechas con muchas curvas; b) fuera de poblado, para avisar a otro conductor de que vas a adelantarlo; c) en el caso del art. 70",
+   "ref": "RGC art. 110.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a110",
+   "checked": "2026-12-05"
+  },
+  {
+   "claim": "Art. 70: conductor no prioritario forzado por circunstancias especialmente graves a hacer un servicio de urgencia: avisador acústico de forma intermitente y luz de emergencia, o agitando un pañuelo o similar. El ejemplo de llevar a un herido es ilustrativo, no textual.",
+   "ref": "RGC art. 70.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a70",
+   "checked": "2026-12-05"
+  },
+  {
+   "claim": "El uso indebido del claxon no está entre las graves (LSV art. 76) ni las muy graves (art. 77): leve, multa de hasta 100 €",
+   "ref": "LSV arts. 75.c y 80.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a80",
+   "checked": "2026-12-05"
+  }
+ ],
+ "kit": {
+  "title": "¡Oye, oye, oye! ¿Sabías que tocar el claxon está prohibido… salvo en 3 casos? 📯🚗",
+  "hashtags": [
+   "carnetdeconducir",
+   "teoricoalaprimera",
+   "examenteorico",
+   "testteorico",
+   "carnet",
+   "autoescuela",
+   "dgt",
+   "claxon",
+   "curiosidades"
+  ],
+  "pinned_comment": "Solo puedes pitar: 1) para evitar un accidente, 2) fuera de poblado para avisar de que adelantas, 3) en una urgencia grave (art. 70). Todo lo demás es uso inmotivado (art. 110 RGC). ¿Lo sabías? 👇",
+  "post_time": "lunes 19:30"
+ }
+}

@@ -247,7 +247,10 @@ SC.station = (c, p) => {
     label(c, 'JIM MOYLAN · FORD', 255, 905, t, p.w('jim'), d, { bg: INK, size: 32 });
   }
   // hook: the «¿sabías que…?» badge is already on screen in frame 1 (TikTok decides in ~1 s)
-  if (!retro && mode !== 'loop') label(c, '¿SABÍAS QUE…?', 540, 770, t, -1, p.w('quedarte') - 0.1, { bg: YEL, fg: INK, size: 78, rot: -0.04 });
+  if (!retro && mode !== 'loop') {
+    label(c, '¡OYE, OYE, OYE!', 540, 770, t, -1, p.w('sabias') - 0.1, { bg: RED, size: 76, rot: -0.04 + 0.03 * Math.sin(t * 30) * Math.exp(-t * 3) });
+    label(c, '¿SABÍAS QUE…?', 540, 770, t, p.w('sabias') - 0.05, p.w('quedarte') - 0.1, { bg: YEL, fg: INK, size: 78, rot: -0.04 });
+  }
   vignette(c, 0.22);
 };
 

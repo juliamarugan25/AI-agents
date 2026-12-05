@@ -4,26 +4,6 @@
  "format": "toon",
  "style": "pro",
  "episode": "Caso 1 · Alcance",
- "cover": {
-  "tag": "¡Oye, oye, oye!",
-  "lines": [
-   {
-    "text": "¿Sabías quién paga"
-   },
-   {
-    "text": "si A frena de golpe?",
-    "hl": true
-   },
-   {
-    "text": "y B se lo come",
-    "size": "s"
-   }
-  ],
-  "icon": "coche",
-  "stamp": "Caso 1",
-  "footer": "Comenta A o B",
-  "tagHook": true
- },
  "cast": {
   "a": {
    "kind": "car",
@@ -1690,5 +1670,9 @@
   ],
   "pinned_comment": "✅ Respuesta: B. A frenó ante un peligro inminente (permitido, RGC art. 53.1). El que va detrás debe dejar espacio para detenerse sin chocar (RGC art. 54.1). Grave: 200 € y 4 puntos. Caso 2 mañana 👀",
   "post_time": "martes 19:30"
+ },
+ "hook": {
+  "shout": "¡Oye, oye, oye!",
+  "ask": "¿Sabías quién paga si ==A frena de golpe==?"
  }
 }

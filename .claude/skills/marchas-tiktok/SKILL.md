@@ -56,7 +56,7 @@ For funny episodes with character cars (Disney/Pixar-level polish was the brief)
 
 ## «¡Oye, oye, oye! ¿Sabías que…?» hook (Julia, 2026-12-05): EVERY video
 Julia: «Tienes 5 segundos para captar la atención». Every new video opens with this hook:
-- **Covers** (template.html): `"tag": "¡Oye, oye, oye!", "tagHook": true` (big red shout) and the first cover line as a «¿Sabías…?» question.
+- **No cover/thumbnail screen** (Julia, 2026-12-05: «quita el thumbnail»): the video starts straight in the action. Toons use `"hook": {"shout": "¡Oye, oye, oye!", "ask": "¿Sabías quién paga si ==A frena de golpe==?"}` (shown over the first shot for ~2.4 s; `until`, `askAt` optional) instead of `cover`. Older light videos may still use `cover` with `tagHook: true`.
 - **Curio videos** (voice): the first beat starts «¡Oye, oye, oye! ¿Sabías que…?», the shout/«¿SABÍAS QUE…?» badge is on screen at frame 0, and the visual gag lands before second 5. The last line loops back into the hook.
 
 ## Curiosidades (`curio` format, 2026-12-05)

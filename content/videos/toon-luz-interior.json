@@ -4,26 +4,6 @@
  "format": "toon",
  "style": "pro",
  "episode": "Mitos al volante",
- "cover": {
-  "tag": "¡Oye, oye, oye!",
-  "lines": [
-   {
-    "text": "¿Sabías qué pasa si"
-   },
-   {
-    "text": "enciendes la luz de dentro?",
-    "hl": true
-   },
-   {
-    "text": "conduciendo de noche",
-    "size": "s"
-   }
-  ],
-  "icon": "💡",
-  "stamp": "¿Multa?",
-  "footer": "Respuesta al final",
-  "tagHook": true
- },
  "cast": {
   "yo": {
    "kind": "car",
@@ -370,5 +350,9 @@
   ],
   "pinned_comment": "✅ Respuesta: C. Ninguna norma la prohíbe como tal, pero hay que mantener el campo necesario de visión (RGC art. 18.1): si te lo quita, es grave (art. 18.4), 200 €. Consejo DGT: de noche, baja el brillo dentro del coche.",
   "post_time": "domingo 20:00"
+ },
+ "hook": {
+  "shout": "¡Oye, oye, oye!",
+  "ask": "¿Sabías qué pasa si enciendes ==la luz de dentro==?"
  }
 }
