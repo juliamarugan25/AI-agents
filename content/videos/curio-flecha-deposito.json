@@ -1,0 +1,223 @@
+{
+ "id": "curio-flecha-deposito",
+ "format": "curio",
+ "pack": "flecha",
+ "title": "La flechita del depósito",
+ "voice": {
+  "model": "es_ES-sharvard-medium#1",
+  "speed": 1.12
+ },
+ "beats": [
+  {
+   "scene": "station",
+   "say": "Llegas a la gasolinera… y el depósito está ==al otro lado==. Otra vez.",
+   "sfx": [
+    [
+     0.05,
+     "whoosh"
+    ],
+    [
+     "otro",
+     "boing"
+    ],
+    [
+     "otra",
+     "buzz"
+    ]
+   ]
+  },
+  {
+   "scene": "dash",
+   "say": "Tranquilo: tu coche te lo lleva ==diciendo== desde siempre.",
+   "sfx": [
+    [
+     "diciendo",
+     "pop"
+    ]
+   ]
+  },
+  {
+   "scene": "dash",
+   "say": "Mira el indicador de gasolina. Al lado del surtidor hay una ==flechita==. Apunta al lado del ==depósito==.",
+   "sfx": [
+    [
+     "mira",
+     "whoosh"
+    ],
+    [
+     "flechita",
+     "ding"
+    ],
+    [
+     "apunta",
+     "pop"
+    ]
+   ]
+  },
+  {
+   "scene": "split",
+   "say": "¿Izquierda? Izquierda. ¿Derecha? Derecha. ==Así de fácil==.",
+   "sfx": [
+    [
+     "izquierda",
+     "pop"
+    ],
+    [
+     "derecha",
+     "pop"
+    ],
+    [
+     "fácil",
+     "ding"
+    ]
+   ]
+  },
+  {
+   "scene": "icon",
+   "say": "¿Y la manguera del dibujo? Eso es un ==mito==: en muchos coches no coincide.",
+   "sfx": [
+    [
+     "manguera",
+     "pop"
+    ],
+    [
+     "mito",
+     "stamp"
+    ],
+    [
+     "coincide",
+     "ding"
+    ]
+   ]
+  },
+  {
+   "scene": "xray",
+   "say": "¿Y por qué no están todos en el mismo lado? No hay un lado ==estándar==. La explicación más repetida: alejarlo del ==tubo de escape==.",
+   "sfx": [
+    [
+     "estándar",
+     "pop"
+    ],
+    [
+     "explicación",
+     "whoosh"
+    ],
+    [
+     "escape",
+     "pop"
+    ]
+   ]
+  },
+  {
+   "scene": "station",
+   "mode": "retro",
+   "say": "La flecha tiene inventor: ==Jim Moylan==, de Ford. En 1986 paró a repostar con un coche de la empresa… en el lado equivocado. Y, según contó, ==llovía==.",
+   "sfx": [
+    [
+     "jim",
+     "pop"
+    ],
+    [
+     "equivocado",
+     "buzz"
+    ],
+    [
+     "llovía",
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "scene": "sketch",
+   "say": "Así que propuso un dibujito: un coche con la tapa del depósito. Acabó convertido en ==esta flecha==.",
+   "sfx": [
+    [
+     "propuso",
+     "stamp"
+    ],
+    [
+     "tapa",
+     "pop"
+    ],
+    [
+     "convertido",
+     "whoosh"
+    ],
+    [
+     "flecha",
+     "ding"
+    ]
+   ]
+  },
+  {
+   "scene": "dash",
+   "mode": "today",
+   "say": "Moylan murió en 2025, con ochenta años. Su idea sigue ==en tu salpicadero==.",
+   "sfx": [
+    [
+     "salpicadero",
+     "ding"
+    ]
+   ]
+  },
+  {
+   "scene": "station",
+   "mode": "loop",
+   "say": "Así que la próxima vez que llegues a la ==gasolinera==…",
+   "sfx": []
+  }
+ ],
+ "sources": [
+  {
+   "claim": "La flecha junto al icono del surtidor indica el lado de la tapa del depósito; el lado de la manguera dibujada no es fiable",
+   "ref": "Snopes, 'Fuel Icon Foolery'; AAA citada por ABC7; Motor1",
+   "url": "https://www.snopes.com/autos/techno/icon.asp",
+   "checked": "2026-12-05"
+  },
+  {
+   "claim": "Los fabricantes no siguen un lado común para la tapa del depósito",
+   "ref": "Snopes",
+   "url": "https://www.snopes.com/autos/techno/icon.asp",
+   "checked": "2026-12-05"
+  },
+  {
+   "claim": "Jim Moylan, de Ford, propuso el indicador en 1986 tras parar con un coche de la empresa en el lado equivocado; su primer boceto era un coche con la tapa del depósito, luego simplificado en flecha",
+   "ref": "Fox News; Ford Authority",
+   "url": "https://www.foxnews.com/auto/motoring-mystery-solved-inventor-of-that-triangle-that-tells-you-what-side-to-fill-a-car-up-on-revealed",
+   "checked": "2026-12-05"
+  },
+  {
+   "claim": "Llovía aquel día (según su relato)",
+   "ref": "Fox News",
+   "url": "https://www.foxnews.com/auto/motoring-mystery-solved-inventor-of-that-triangle-that-tells-you-what-side-to-fill-a-car-up-on-revealed",
+   "checked": "2026-12-05"
+  },
+  {
+   "claim": "Moylan murió el 11/12/2025 a los 80 años",
+   "ref": "Ford Authority; Autoweek vía Yahoo",
+   "url": "https://fordauthority.com/2025/12/ford-engineer-that-designed-gas-tank-indicator-passes-away/",
+   "checked": "2026-12-05"
+  },
+  {
+   "claim": "Explicación más repetida (no norma): alejar la boca de llenado del tubo de escape",
+   "ref": "CarParts.com; Engineer Fix (blogs técnicos)",
+   "url": "https://www.carparts.com/blog/why-dont-all-vehicles-have-their-gas-tanks-on-the-same-side/",
+   "checked": "2026-12-05"
+  }
+ ],
+ "kit": {
+  "title": "¿De qué lado está el depósito? Tu coche te lo dice 👀⛽",
+  "hashtags": [
+   "carnetdeconducir",
+   "teoricoalaprimera",
+   "examenteorico",
+   "testteorico",
+   "carnet",
+   "autoescuela",
+   "curiosidades",
+   "gasolinera"
+  ],
+  "pinned_comment": "La flechita ◀ ▶ junto al surtidor del indicador te dice el lado del depósito (la manguera del dibujo NO). La inventó Jim Moylan, de Ford, en 1986. ¿Lo sabías? 👇",
+  "post_time": "sábado 12:30"
+ }
+}
