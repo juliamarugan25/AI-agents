@@ -147,8 +147,8 @@ SC.overtake = (c, p) => {
   sky(c, '#AFDDF0', '#EFE7DC');
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); for (let i = 0; i < 4; i++) cloud(c, ((rnd(i) * 1400 + T * (14 + i * 5)) % 1500) - 200, 140 + i * 70, 0.7 + rnd(i + 3) * 0.5); c.restore();
   const carX = T * 700, slow = T * 420;
-  const pass = E.io(seg(t, ta + 0.3, ta + 2.2));
-  const myX = slow - 520 + pass * 1100, myY = lerp(140, -140, clamp(Math.sin(Math.PI * pass) * 1.6));
+  const pass = E.io(seg(t, ta - 0.2, ta + 1.9));
+  const myX = slow - 520 + pass * 1400, myY = lerp(140, -140, clamp(Math.sin(Math.PI * pass) * 1.6));
   const vx0 = slow + 120, m = cam((myX + vx0) / 2, 0, 0.9, { oy: 1220 });
   c.save(); planeXY(c, m, 0); const X0 = m.cx - 3000;
   c.fillStyle = lg(c, 0, -900, 0, 900, ['#A7D7B5', '#8CC9A0']); c.fillRect(X0, -900, 6000, 2600);
@@ -157,13 +157,13 @@ SC.overtake = (c, p) => {
   for (let k = -16; k < 16; k++) c.fillRect(Math.floor(m.cx / 300) * 300 + k * 300, -4, 170, 10);
   c.restore();
   // the slow van ahead (a box truck) and our car
-  const vx = slow + 120; box(c, m, vx - 260, vx + 120, 40, 230, 20, 300, '#E9E4DA', 14); box(c, m, vx + 120, vx + 250, 50, 220, 20, 200, '#3E7CB1', 14);
-  car3(c, m, { x: myX, y: myY, color: CORAL });
+  const vx = slow + 120, van = () => car3(c, m, { x: vx, y: 140, color: BLUE });   // the slow car ahead
+  if (myY < 40) { car3(c, m, { x: myX, y: myY, color: CORAL }); van(); } else { van(); car3(c, m, { x: myX, y: myY, color: CORAL }); }   // far lane → behind the van
   const nose = P(m, myX + 230, myY + 20, 60);
   honk(c, nose[0], nose[1], t, ta - 0.1, ta + 0.8);
   label(c, 'FUERA DE POBLADO', 540, 800, t, p.w('fuera') - 0.05, tc - 0.15, { bg: MINT, size: 54, rot: -0.03 });
-  check(c, 860, 800, 44, true, t, ta);
-  if (t > tc - 0.1) { label(c, 'EN CIUDAD', 540, 800, t, tc - 0.1, d, { bg: INK, size: 54, rot: -0.03 }); check(c, 790, 800, 44, false, t, tc + 0.15); }
+  if (t < tc) check(c, 860, 800, 44, true, t, ta);
+  if (t > tc + 0.1) { label(c, 'EN CIUDAD', 540, 800, t, tc + 0.1, d, { bg: INK, size: 54, rot: -0.03 }); check(c, 760, 800, 44, false, t, tc + 0.35); }
   vignette(c, 0.16);
 };
 
