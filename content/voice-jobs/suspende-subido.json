@@ -1,0 +1,67 @@
+{
+ "voice": "eleven:tPj27q4aRdkqwcZ2tKGY",
+ "speed": 1.15,
+ "fallback": "es_ES-sharvard-medium#1",
+ "beats": [
+  {
+   "say": "La mitad suspende el teórico, y el fallo número uno no es de tráfico.",
+   "pad": 0.08
+  },
+  {
+   "say": "En dos mil dieciséis aprobaba el sesenta y tres por ciento.",
+   "pad": 0.08
+  },
+  {
+   "say": "Hoy, más o menos, uno de cada dos.",
+   "pad": 0.08
+  },
+  {
+   "say": "Razón tres: señales y velocidades.",
+   "pad": 0.08
+  },
+  {
+   "say": "Son de lo que más se falla.",
+   "pad": 0.08
+  },
+  {
+   "say": "Razón dos: memorizar respuestas.",
+   "pad": 0.08
+  },
+  {
+   "say": "Te sabes la foto... no la norma.",
+   "pad": 0.08
+  },
+  {
+   "say": "Cambian una palabra... y caes.",
+   "pad": 0.08
+  },
+  {
+   "say": "Tanto, que la DGT va a meter vídeos de riesgo para acabar con eso.",
+   "pad": 0.08
+  },
+  {
+   "say": "Y la razón número uno...",
+   "pad": 0.08
+  },
+  {
+   "say": "...es leer mal.",
+   "pad": 0.08
+  },
+  {
+   "say": "«Siempre», «salvo», «en general»: una palabra le da la vuelta a la respuesta.",
+   "pad": 0.08
+  },
+  {
+   "say": "Lee la pregunta entera.",
+   "pad": 0.08
+  },
+  {
+   "say": "Dos veces.",
+   "pad": 0.08
+  },
+  {
+   "say": "Porque la mitad suspende...",
+   "pad": 0.08
+  }
+ ]
+}
