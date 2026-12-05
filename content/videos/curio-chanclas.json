@@ -7,8 +7,9 @@
  ],
  "title": "¿Se puede conducir en chanclas?",
  "voice": {
-  "model": "es_ES-sharvard-medium#1",
-  "speed": 1.12
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.05,
+  "fallback": "es_ES-sharvard-medium#1"
  },
  "coverAt": 1.2,
  "beats": [
