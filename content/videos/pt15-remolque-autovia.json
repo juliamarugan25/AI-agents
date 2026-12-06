@@ -5,7 +5,7 @@
  "theme": "light",
  "series_no": 15,
  "voice": {
-  "model": "azure:es-ES-ElviraNeural",
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
   "speed": 1.1,
   "fallback": "es_ES-sharvard-medium#1"
  },
