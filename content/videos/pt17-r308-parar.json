@@ -1,0 +1,91 @@
+{
+ "id": "pt17-r308-parar",
+ "title": "Pregunta trampa #17 · ¿Puedes parar aquí?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 17,
+ "voice": {
+  "model": "azure:es-ES-ElviraNeural",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Puedes ==parar== aquí?",
+   "tag": "Pregunta trampa #17 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Hay esta señal. ¿Puedes **parar 1 minuto** para que se baje alguien, **sin bajarte tú**?",
+   "options": [
+    "Sí: solo prohíbe estacionar",
+    "No: prohíbe parar y estacionar",
+    "Solo con los dobles puestos"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Con esta señal, ¿puedes parar un minuto para que se baje alguien, sin bajarte tú? Comenta solo la letra.",
+   "icon": "sign:R-308"
+  },
+  {
+   "type": "reveal",
+   "correct": 0,
+   "verdict": "¡Sí!",
+   "explain": "Una sola barra es **estacionamiento prohibido** (R-308): **no prohíbe la parada**. Parada = menos de **2 minutos** sin que bajes tú.",
+   "source": "Catálogo de señales (RD 465/2025) · LSV anexo I",
+   "say": "La A. Con una sola barra está prohibido estacionar, pero no parar. Y parar es menos de dos minutos sin bajarte del coche."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Una barra o ==dos==",
+   "items": [
+    {
+     "text": "**R-308**, una barra: prohibido **estacionar**",
+     "mark": "ok"
+    },
+    {
+     "text": "**R-307**, aspa: prohibido **parar y estacionar**",
+     "mark": "x"
+    },
+    {
+     "text": "Los **dobles** no cambian nada",
+     "mark": "x"
+    }
+   ],
+   "source": "Catálogo de señales · LSV anexo I, 81–82",
+   "say": "Si la señal lleva aspa, la ere trescientos siete, entonces tampoco puedes parar. Y poner los dobles no cambia nada."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #18**",
+   "say": "Mañana, la pregunta trampa 18. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "R-308 Estacionamiento prohibido: no prohíbe la parada; R-307 Parada y estacionamiento prohibido",
+   "ref": "Catálogo oficial de señales (RD 465/2025), R-307 y R-308 (renderer/signs/es/catalog.json)",
+   "url": "renderer/signs/es/catalog.json (Catálogo oficial de señales, RD 465/2025)",
+   "checked": "2026-12-06"
+  },
+  {
+   "claim": "Parada: inmovilización inferior a dos minutos sin que el conductor pueda abandonar el vehículo; estacionamiento: la que no es detención ni parada",
+   "ref": "LSV anexo I, puntos 81 y 82",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+   "checked": "2026-12-06"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #17 del examen teórico DGT 2026: Hay esta señal. ¿Puedes parar 1 minuto para que se baje alguien, sin bajarte tú? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: A) Sí: solo prohíbe estacionar ✅ Una sola barra es estacionamiento prohibido (R-308): no prohíbe la parada. Parada = menos de 2 minutos sin que bajes tú. (Catálogo de señales (RD 465/2025) · LSV anexo I). Mañana, la pregunta #18. Sigue para no perderla 🔔",
+  "post_time": "ver calendario semana 1"
+ }
+}

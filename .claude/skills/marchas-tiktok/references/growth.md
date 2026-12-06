@@ -3,6 +3,9 @@
 ## Where the channel stands (snapshot 2026-11-28)
 81 followers · 517 likes · ~10,700 views across the 18 videos on the profile. That is roughly **1 follower per 130 views**, so the content gets watched but doesn't give people a reason to follow. The levers below target that.
 
+## Snapshot 2026-12-06 (188 followers, 26,969 views, 49 posts): Julia's account report
+Median views by format: photo carousels 1,151 · «guárdalo» videos 404 · quizzes 287 (best: «3 preguntas, 3 segundos» 2,992 and a single trap question 2,780) · facts/curiosities 68. Median per post fell from ~450 to ~105 as posting went up in bursts. Comments are 0.28 % of views. Full summary and the new weights: `content/strategy/informe-2026-12-06.md` (it replaces the weights below).
+
 ## What is working (rewrite this section after every `stats` update)
 | Rank | Video | Views | Why it worked |
 |---|---|---|---|

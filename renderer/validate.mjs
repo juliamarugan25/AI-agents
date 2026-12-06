@@ -110,7 +110,17 @@ function validateCurio(s) {
   return p;
 }
 
-export function validate(s, signs = loadSigns()) {
+// Kit rules from the 2026-12-06 account report: 3–5 specific hashtags, plain (no emojis or symbols).
+function validateKit(s) {
+  const p = [], h = s.kit?.hashtags || [];
+  if (h.length && (h.length < 3 || h.length > 5)) p.push(`kit.hashtags: use 3–5 specific tags (has ${h.length}); e.g. teoricodgt, examenteorico, dgt2026, carnetdeconducir, autoescuela`);
+  h.forEach(t => { if (!/^[a-z0-9ñ]+$/.test(t)) p.push(`kit.hashtags: "${t}" must be plain lowercase letters/digits, without # or emojis`); });
+  return p;
+}
+
+export function validate(s, signs = loadSigns()) { return [...validateFormat(s, signs), ...validateKit(s)]; }
+
+function validateFormat(s, signs) {
   if (s.format === 'toon') return validateToon(s);
   if (s.format === 'curio') return validateCurio(s);
   if (s.format === 'historia') return validateStory(s, signs);

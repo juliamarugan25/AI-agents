@@ -1,0 +1,89 @@
+{
+ "id": "pt13-ciclista-menos-20",
+ "title": "Pregunta trampa #13 · ¿A cuánto adelantas al ciclista?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 13,
+ "voice": {
+  "model": "azure:es-ES-ElviraNeural",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿A cuánto ==adelantas== al ciclista?",
+   "tag": "Pregunta trampa #13 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Carretera convencional a **90**. Vas a adelantar a un **ciclista**. ¿Velocidad máxima?",
+   "options": [
+    "A 90, el límite de la vía",
+    "A 70 como máximo",
+    "A 100, para acabar antes"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Carretera a noventa. Vas a adelantar a un ciclista. ¿A qué velocidad máxima? ¿A noventa, a setenta, o a cien? Comenta solo la letra.",
+   "icon": "speed:90"
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡A 70!",
+   "explain": "Desde el **1 de octubre de 2026**, fuera de poblado reduces **al menos 20 km/h** respecto al límite para adelantar a un ciclista.",
+   "source": "Art. 85.4 RGC (RD 518/2026)",
+   "say": "La B. Desde el uno de octubre, fuera de poblado tienes que ir al menos veinte kilómetros por hora por debajo del límite."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Y además, ==1,5 metros==",
+   "items": [
+    {
+     "text": "Reduce **20 km/h** o más bajo el límite",
+     "mark": "ok"
+    },
+    {
+     "text": "Deja **1,5 m** de separación como mínimo",
+     "mark": "ok"
+    },
+    {
+     "text": "Con 2+ carriles por sentido: **cambia de carril entero**",
+     "mark": "ok"
+    },
+    {
+     "text": "Un grupo de ciclistas = **una sola unidad**",
+     "mark": "ok"
+    }
+   ],
+   "source": "Art. 85.4 RGC · desde el 01/10/2026",
+   "say": "Además, deja al menos un metro y medio. Y si hay dos carriles por sentido, cambia de carril entero."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #14**",
+   "say": "Mañana, la pregunta trampa 14. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Al adelantar fuera de poblado a ciclistas (y peatones, VMP, ciclomotores…) hay que reducir la velocidad al menos 20 km/h respecto al límite de la vía antes y durante la maniobra; separación lateral mínima 1,5 m; cambio completo de carril si hay más de un carril por sentido; un grupo de ciclistas es una unidad",
+   "ref": "RGC art. 85.4, redacción del RD 518/2026 en vigor desde el 01/10/2026",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a85",
+   "checked": "2026-12-06"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #13 del examen teórico DGT 2026: Carretera convencional a 90. Vas a adelantar a un ciclista. ¿Velocidad máxima? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) A 70 como máximo ✅ Desde el 1 de octubre de 2026, fuera de poblado reduces al menos 20 km/h respecto al límite para adelantar a un ciclista. (Art. 85.4 RGC (RD 518/2026)). Mañana, la pregunta #14. Sigue para no perderla 🔔",
+  "post_time": "ver calendario semana 1"
+ }
+}

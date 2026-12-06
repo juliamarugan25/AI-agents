@@ -1,0 +1,88 @@
+{
+ "id": "pt18-camino-tierra",
+ "title": "Pregunta trampa #18 · ¿Pasa el de la derecha?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 18,
+ "voice": {
+  "model": "azure:es-ES-ElviraNeural",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Pasa el de la ==derecha==?",
+   "tag": "Pregunta trampa #18 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Cruce **sin señales**. Vas por **asfalto** y por tu **derecha** sale un coche de un **camino de tierra**.",
+   "options": [
+    "Él: viene por tu derecha",
+    "Tú: vas por vía pavimentada",
+    "El que vaya más rápido"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Cruce sin señales. Vas por asfalto y por tu derecha sale un coche de un camino de tierra. ¿Quién pasa? Comenta solo la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡Tú!",
+   "explain": "Sin señales cedes a la derecha, **salvo excepciones**: quien va por vía **pavimentada** tiene preferencia sobre quien sale de una **sin pavimentar**.",
+   "source": "Art. 57.1.a RGC",
+   "say": "La B, tú. La regla de la derecha tiene excepciones, y la vía asfaltada tiene preferencia sobre el camino de tierra."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Excepciones a ==la derecha==",
+   "items": [
+    {
+     "text": "Vía **pavimentada** frente a camino sin pavimentar",
+     "mark": "ok"
+    },
+    {
+     "text": "Vehículos que van **por raíles**",
+     "mark": "ok"
+    },
+    {
+     "text": "Los que están **dentro de la glorieta**",
+     "mark": "ok"
+    },
+    {
+     "text": "Los que van **por la autovía**",
+     "mark": "ok"
+    }
+   ],
+   "source": "Art. 57.1 RGC · infracción grave",
+   "say": "Las otras excepciones: los que van por raíles, los que están dentro de la glorieta y los que ya van por la autovía."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #19**",
+   "say": "Mañana, la pregunta trampa 19. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Intersección sin señalizar: ceder a los que vienen por la derecha, salvo: vía pavimentada frente a sin pavimentar, vehículos por raíles, dentro de la glorieta, autopista o autovía frente a quien accede. Infracción grave",
+   "ref": "RGC art. 57.1 y 57.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a57",
+   "checked": "2026-12-06"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #18 del examen teórico DGT 2026: Cruce sin señales. Vas por asfalto y por tu derecha sale un coche de un camino de tierra. ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) Tú: vas por vía pavimentada ✅ Sin señales cedes a la derecha, salvo excepciones: quien va por vía pavimentada tiene preferencia sobre quien sale de una sin pavimentar. (Art. 57.1.a RGC). Mañana, la pregunta #19. Sigue para no perderla 🔔",
+  "post_time": "ver calendario semana 1"
+ }
+}

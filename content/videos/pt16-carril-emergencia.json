@@ -1,0 +1,88 @@
+{
+ "id": "pt16-carril-emergencia",
+ "title": "Pregunta trampa #16 · ¿Dónde abres el hueco?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 16,
+ "voice": {
+  "model": "azure:es-ES-ElviraNeural",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Dónde abres el ==hueco==?",
+   "tag": "Pregunta trampa #16 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "**Atasco** en una autovía de **2 carriles**. Llega una **ambulancia**. ¿Dónde se abre el carril de emergencia?",
+   "options": [
+    "En el arcén derecho",
+    "Entre los dos carriles",
+    "En el carril izquierdo"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Atasco en una autovía de dos carriles y llega una ambulancia. ¿Dónde se abre el carril de emergencia? Comenta solo la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡En el centro!",
+   "explain": "Con **2 carriles**, el carril de emergencia va **entre los dos**: el de la izquierda se pega a la izquierda y el de la derecha, a la derecha.",
+   "source": "Art. 32.1 RGC (RD 518/2026)",
+   "say": "La B, entre los dos carriles. El de la izquierda se pega a la izquierda y el de la derecha, a la derecha."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Carril de emergencia",
+   "items": [
+    {
+     "text": "Cuando vais **a paso de peatón** o parados",
+     "mark": "ok"
+    },
+    {
+     "text": "**2 carriles**: hueco en el centro",
+     "mark": "ok"
+    },
+    {
+     "text": "**3 o más**: entre el de más a la izquierda y el siguiente",
+     "mark": "ok"
+    },
+    {
+     "text": "Esperar a oír la sirena para moverte",
+     "mark": "x"
+    }
+   ],
+   "source": "Art. 32.1 RGC · desde el 01/10/2026",
+   "say": "Con tres o más carriles, el hueco va entre el carril de más a la izquierda y el siguiente. Y se abre en cuanto vais a paso de peatón, no cuando oyes la sirena."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #17**",
+   "say": "Mañana, la pregunta trampa 17. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "En autopistas y autovías, con retención (a paso de peatón o detenidos) hay que orillarse para dejar un carril de emergencia: con dos carriles, en el centro; con tres o más, entre el más a la izquierda y el contiguo; los del carril izquierdo se mueven a la izquierda y el resto a la derecha",
+   "ref": "RGC art. 32.1, redacción del RD 518/2026 en vigor desde el 01/10/2026",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a32",
+   "checked": "2026-12-06"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #16 del examen teórico DGT 2026: Atasco en una autovía de 2 carriles. Llega una ambulancia. ¿Dónde se abre el carril de emergencia? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) Entre los dos carriles ✅ Con 2 carriles, el carril de emergencia va entre los dos: el de la izquierda se pega a la izquierda y el de la derecha, a la derecha. (Art. 32.1 RGC (RD 518/2026)). Mañana, la pregunta #17. Sigue para no perderla 🔔",
+  "post_time": "ver calendario semana 1"
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "id": "pt19-patinete-edad",
+ "title": "Pregunta trampa #19 · ¿Patinete con 14 años?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 19,
+ "voice": {
+  "model": "azure:es-ES-ElviraNeural",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Patinete con ==14 años==?",
+   "tag": "Pregunta trampa #19 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "¿Desde qué edad se puede conducir un **patinete eléctrico** (VMP)?",
+   "options": [
+    "12 años",
+    "15 años",
+    "16 años"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. ¿Desde qué edad se puede conducir un patinete eléctrico? ¿Doce, quince o dieciséis años? Comenta solo la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡15 años!",
+   "explain": "Desde el **1 de octubre de 2026**, los menores de **15 años** no pueden conducir un vehículo de movilidad personal.",
+   "source": "Art. 155.3 RGC (RD 518/2026)",
+   "say": "La B, quince años. Desde el uno de octubre, los menores de quince no pueden conducir un patinete eléctrico."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Patinete eléctrico (VMP)",
+   "items": [
+    {
+     "text": "**15 años** como mínimo",
+     "mark": "ok"
+    },
+    {
+     "text": "**Casco** abrochado, siempre",
+     "mark": "ok"
+    },
+    {
+     "text": "Alumbrado **siempre encendido**",
+     "mark": "ok"
+    },
+    {
+     "text": "Avisar de maniobras **con el brazo**",
+     "mark": "ok"
+    }
+   ],
+   "source": "Arts. 155 y 118.3 RGC · desde el 01/10/2026",
+   "say": "Además: casco siempre, el alumbrado siempre encendido y avisar de las maniobras con el brazo."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #20**",
+   "say": "Mañana, la pregunta trampa 20. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "No pueden conducir VMP los menores de quince años; deben señalizar maniobras con el brazo; alumbrado siempre encendido",
+   "ref": "RGC art. 155.3–5, añadido por el RD 518/2026 con efectos desde el 01/10/2026",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a1-8",
+   "checked": "2026-12-06"
+  },
+  {
+   "claim": "Los conductores de VMP deben usar casco homologado o certificado adecuadamente abrochado",
+   "ref": "RGC art. 118.3, redacción del RD 518/2026 (01/10/2026)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a118",
+   "checked": "2026-12-06"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #19 del examen teórico DGT 2026: ¿Desde qué edad se puede conducir un patinete eléctrico (VMP)? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) 15 años ✅ Desde el 1 de octubre de 2026, los menores de 15 años no pueden conducir un vehículo de movilidad personal. (Art. 155.3 RGC (RD 518/2026)). Mañana, la pregunta #20. Sigue para no perderla 🔔",
+  "post_time": "ver calendario semana 1"
+ }
+}

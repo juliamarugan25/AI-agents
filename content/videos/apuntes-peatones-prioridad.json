@@ -1,0 +1,136 @@
+{
+ "id": "apuntes-peatones-prioridad",
+ "title": "Apuntes · ¿Cuándo pasa primero el peatón? (carrusel libreta)",
+ "format": "carrusel",
+ "theme": "libreta",
+ "slides": [
+  {
+   "kicker": "examen teórico DGT",
+   "title": "PEATONES",
+   "sub": "¿cuándo pasan ((primero))?",
+   "items": [
+    {
+     "emoji": "🚶",
+     "text": "Los 5 casos de prioridad"
+    },
+    {
+     "emoji": "↪️",
+     "text": "La trampa de los giros"
+    },
+    {
+     "emoji": "📝",
+     "text": "Mini test al final"
+    }
+   ],
+   "doodles": [
+    {
+     "sign": "S-13",
+     "x": 830,
+     "y": 300,
+     "size": 170,
+     "rot": 8
+    }
+   ],
+   "note": {
+    "head": "¡GUÁRDALO!",
+    "text": "5 casos que caen en el teórico",
+    "x": 330,
+    "y": 1330
+   }
+  },
+  {
+   "kicker": "el peatón tiene prioridad",
+   "title": "Siempre que…",
+   "items": [
+    {
+     "n": 1,
+     "text": "Está en un ==paso de peatones==, acera o zona peatonal"
+    },
+    {
+     "n": 2,
+     "text": "==Giras== y él cruza esa calle",
+     "small": "aunque no haya paso de peatones"
+    },
+    {
+     "n": 3,
+     "text": "Cruzas un ==arcén== por el que camina"
+    },
+    {
+     "n": 4,
+     "text": "Sube o baja del ==autobús== en la parada"
+    },
+    {
+     "n": 5,
+     "text": "Pasan ==filas escolares==, comitivas o tropas a pie"
+    }
+   ]
+  },
+  {
+   "kicker": "y ojo",
+   "title": "Zonas peatonales",
+   "items": [
+    {
+     "emoji": "🚗",
+     "text": "Si las cruzas con el coche, ==dejas pasar== a los peatones"
+    },
+    {
+     "emoji": "⚠️",
+     "text": "No respetar su prioridad es ((infracción grave))"
+    }
+   ],
+   "note": {
+    "text": "Ojo con el caso ((2)): girar sin paso de peatones",
+    "x": 360,
+    "y": 1550,
+    "rot": 2
+   }
+  },
+  {
+   "kicker": "a ver si te lo sabes",
+   "title": "Mini test",
+   "sub": "respuestas en el ==comentario fijado== 👇",
+   "quiz": [
+    {
+     "q": "Giras a la derecha y un peatón cruza la calle sin paso de peatones. ¿Quién pasa?"
+    },
+    {
+     "q": "Un peatón camina por el arcén y tú lo cruzas para entrar en una gasolinera. ¿Quién pasa?"
+    },
+    {
+     "q": "Un pasajero acaba de bajar del autobús y cruza hacia la acera. ¿Paras?"
+    }
+   ]
+  },
+  {
+   "kicker": "mañana…",
+   "title": "Pregunta trampa",
+   "sub": "una nueva ((cada día))",
+   "note": {
+    "head": "Síguenos",
+    "text": "una pregunta trampa cada día para aprobar el teórico ‼️",
+    "x": 330,
+    "y": 1250
+   }
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Prioridad de los peatones: pasos y zonas peatonales; al girar para entrar en otra vía con peatones cruzando aunque no haya paso; al cruzar un arcén por el que circulan; al subir o bajar de transporte colectivo en parada; unidades militares, filas escolares y comitivas; en zonas peatonales dejarles pasar; infracción grave",
+   "ref": "RGC art. 65 (redacción RD 518/2026)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a65",
+   "checked": "2026-12-06"
+  }
+ ],
+ "kit": {
+  "title": "Prioridad de peatones en el examen teórico DGT 📒 5 casos en los que el peatón pasa primero. Guárdalo y haz el mini test 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuestas: 1) El peatón · 2) El peatón · 3) Sí, tiene prioridad hasta llegar a la acera o refugio. ¿Cuántas? 🔥 Mañana, nueva pregunta trampa",
+  "post_time": "ver calendario semana 1"
+ }
+}

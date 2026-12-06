@@ -1,0 +1,88 @@
+{
+ "id": "pt14-peaton-al-girar",
+ "title": "Pregunta trampa #14 · ¿Quién pasa primero?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 14,
+ "voice": {
+  "model": "azure:es-ES-ElviraNeural",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Quién pasa ==primero==?",
+   "tag": "Pregunta trampa #14 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Giras a la derecha para entrar en otra calle. Un **peatón** la está cruzando **sin paso de peatones**.",
+   "options": [
+    "Tú: no hay paso de peatones",
+    "El peatón",
+    "El que llegue antes"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Giras para entrar en otra calle y un peatón la está cruzando, pero no hay paso de peatones. ¿Quién pasa? Comenta solo la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡El peatón!",
+   "explain": "Si vas a **girar** para entrar en otra vía y hay peatones **cruzándola**, tienen prioridad **aunque no haya paso** para ellos.",
+   "source": "Art. 65.1.b RGC",
+   "say": "La B, el peatón. Al girar, los peatones que cruzan la calle tienen prioridad aunque no haya paso de peatones."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "El peatón pasa ==primero== si…",
+   "items": [
+    {
+     "text": "Está en un **paso de peatones** o zona peatonal",
+     "mark": "ok"
+    },
+    {
+     "text": "**Giras** y él cruza esa calle (sin paso)",
+     "mark": "ok"
+    },
+    {
+     "text": "Cruzas un **arcén** por el que camina",
+     "mark": "ok"
+    },
+    {
+     "text": "Sube o baja del **autobús** en la parada",
+     "mark": "ok"
+    }
+   ],
+   "source": "Art. 65.1 RGC · infracción grave",
+   "say": "Y también en el paso de peatones, en el arcén y al subir o bajar del autobús."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #15**",
+   "say": "Mañana, la pregunta trampa 15. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Los peatones tienen prioridad: en pasos y zonas peatonales; cuando un vehículo gira para entrar en otra vía y hay peatones cruzándola, aunque no exista paso; al cruzar un arcén por el que circulan; al subir o bajar del transporte colectivo en una parada; filas escolares y comitivas. Infracción grave",
+   "ref": "RGC art. 65.1 y 65.3 (redacción RD 518/2026)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a65",
+   "checked": "2026-12-06"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #14 del examen teórico DGT 2026: Giras a la derecha para entrar en otra calle. Un peatón la está cruzando sin paso de peatones. ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) El peatón ✅ Si vas a girar para entrar en otra vía y hay peatones cruzándola, tienen prioridad aunque no haya paso para ellos. (Art. 65.1.b RGC). Mañana, la pregunta #15. Sigue para no perderla 🔔",
+  "post_time": "ver calendario semana 1"
+ }
+}

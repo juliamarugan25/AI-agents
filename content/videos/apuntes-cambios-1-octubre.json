@@ -1,0 +1,204 @@
+{
+ "id": "apuntes-cambios-1-octubre",
+ "title": "Apuntes · Lo que cambió el 1 de octubre de 2026 (carrusel libreta)",
+ "format": "carrusel",
+ "theme": "libreta",
+ "slides": [
+  {
+   "kicker": "normas DGT 2026",
+   "title": "1 DE OCTUBRE",
+   "sub": "lo que ((cambió)) en el reglamento",
+   "items": [
+    {
+     "emoji": "🚴",
+     "text": "Ciclistas"
+    },
+    {
+     "emoji": "🚑",
+     "text": "Atascos en autovía"
+    },
+    {
+     "emoji": "🏍️",
+     "text": "Moto y ciclomotor"
+    },
+    {
+     "emoji": "🛴",
+     "text": "Patinetes (VMP)"
+    }
+   ],
+   "note": {
+    "head": "¡GUÁRDALO!",
+    "text": "Todo en una chuleta para el teórico",
+    "x": 330,
+    "y": 1330
+   }
+  },
+  {
+   "kicker": "adelantar a un ciclista",
+   "title": "Ciclistas",
+   "items": [
+    {
+     "emoji": "⬇️",
+     "text": "Fuera de poblado: ==20 km/h menos== que el límite",
+     "small": "antes y durante el adelantamiento"
+    },
+    {
+     "emoji": "↔️",
+     "text": "Separación lateral de ==1,5 m== como mínimo"
+    },
+    {
+     "emoji": "🛣️",
+     "text": "2+ carriles por sentido: ==cambio de carril entero=="
+    },
+    {
+     "emoji": "🚴‍♀️",
+     "text": "Un grupo de ciclistas = ((una sola unidad))"
+    },
+    {
+     "emoji": "📏",
+     "text": "Detrás de un ciclista: ==5 m== como mínimo"
+    }
+   ],
+   "note": {
+    "text": "Carretera a 90 → adelantas a ((70)) como máximo",
+    "x": 360,
+    "y": 1600,
+    "rot": 2
+   }
+  },
+  {
+   "kicker": "atasco en autopista o autovía",
+   "title": "Carril de emergencia",
+   "items": [
+    {
+     "emoji": "🐢",
+     "text": "Si vais ==a paso de peatón== o parados, ábrelo"
+    },
+    {
+     "emoji": "2️⃣",
+     "text": "2 carriles: hueco ==en el centro=="
+    },
+    {
+     "emoji": "3️⃣",
+     "text": "3 o más: entre el ==de más a la izquierda== y el siguiente"
+    },
+    {
+     "emoji": "❄️",
+     "text": "Con nieve: ((prohibido adelantar)) y por el carril derecho"
+    }
+   ]
+  },
+  {
+   "kicker": "motos, ciclomotores, quads",
+   "title": "Equipación",
+   "items": [
+    {
+     "emoji": "🪖",
+     "text": "==Casco== homologado, abrochado"
+    },
+    {
+     "emoji": "🧤",
+     "text": "==Guantes== en vías interurbanas"
+    },
+    {
+     "emoji": "👟",
+     "text": "==Calzado cerrado== que cubra el pie, siempre",
+     "small": "¿chanclas en moto? no"
+    }
+   ]
+  },
+  {
+   "kicker": "patinete eléctrico",
+   "title": "VMP",
+   "items": [
+    {
+     "emoji": "🔞",
+     "text": "Prohibido a ==menores de 15 años=="
+    },
+    {
+     "emoji": "🪖",
+     "text": "==Casco== siempre"
+    },
+    {
+     "emoji": "💡",
+     "text": "Alumbrado ==siempre encendido=="
+    },
+    {
+     "emoji": "✋",
+     "text": "Avisas las maniobras ==con el brazo=="
+    }
+   ]
+  },
+  {
+   "kicker": "a ver si te lo sabes",
+   "title": "Mini test",
+   "sub": "respuestas en el ==comentario fijado== 👇",
+   "quiz": [
+    {
+     "q": "Carretera a 90 y adelantas a un ciclista. ¿Velocidad máxima?"
+    },
+    {
+     "q": "Atasco en autovía de 2 carriles. ¿Dónde va el carril de emergencia?"
+    },
+    {
+     "q": "¿Con 14 años puedes llevar un patinete eléctrico?"
+    }
+   ]
+  },
+  {
+   "kicker": "mañana…",
+   "title": "Pregunta trampa",
+   "sub": "una nueva ((cada día))",
+   "note": {
+    "head": "Síguenos",
+    "text": "una pregunta trampa cada día para aprobar el teórico ‼️",
+    "x": 330,
+    "y": 1250
+   }
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Adelantar a ciclistas fuera de poblado: reducir al menos 20 km/h respecto al límite; 1,5 m; cambio completo de carril con más de un carril por sentido; grupo = unidad",
+   "ref": "RGC art. 85.4 (RD 518/2026, desde 01/10/2026)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a85",
+   "checked": "2026-12-06"
+  },
+  {
+   "claim": "Separación mínima de 5 m con los ciclistas que precedan en el mismo carril",
+   "ref": "RGC art. 153.4 (añadido por RD 518/2026, desde 01/10/2026)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a153",
+   "checked": "2026-12-06"
+  },
+  {
+   "claim": "Carril de emergencia en retenciones en autopista/autovía; con nieve prohibido adelantar y circular por el carril derecho",
+   "ref": "RGC art. 32.1 y 32.2 (RD 518/2026, desde 01/10/2026)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a32",
+   "checked": "2026-12-06"
+  },
+  {
+   "claim": "Motos, ciclomotores, tres ruedas, cuadriciclos y quads: casco UNECE R22, guantes en vías interurbanas y calzado cerrado en todo tipo de vías",
+   "ref": "RGC art. 118.1 (RD 518/2026, desde 01/10/2026)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a118",
+   "checked": "2026-12-06"
+  },
+  {
+   "claim": "VMP: prohibido a menores de 15 años, brazo para maniobras, alumbrado siempre encendido; casco obligatorio",
+   "ref": "RGC arts. 155.3–5 y 118.3 (RD 518/2026, desde 01/10/2026)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a118",
+   "checked": "2026-12-06"
+  }
+ ],
+ "kit": {
+  "title": "Nuevas normas DGT octubre 2026 📒 Lo que cambió el 1 de octubre en una chuleta: ciclistas, carril de emergencia, motos y patinetes. Guárdalo para repasar 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuestas: 1) A 70 (20 km/h menos que el límite) · 2) En el centro, entre los dos carriles · 3) No: mínimo 15 años. ¿Cuántas? 🔥 Mañana, nueva pregunta trampa: síguenos para no perderla",
+  "post_time": "ver calendario semana 1"
+ }
+}

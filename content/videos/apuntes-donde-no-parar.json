@@ -1,0 +1,231 @@
+{
+ "id": "apuntes-donde-no-parar",
+ "title": "Apuntes · Dónde NO puedes parar ni estacionar (carrusel libreta)",
+ "format": "carrusel",
+ "theme": "libreta",
+ "slides": [
+  {
+   "kicker": "dónde NO puedes",
+   "title": "PARAR",
+   "sub": "ni estacionar: ((la chuleta))",
+   "items": [
+    {
+     "emoji": "⏱️",
+     "text": "Parar vs estacionar"
+    },
+    {
+     "emoji": "🚫",
+     "text": "Dónde no puedes ni parar"
+    },
+    {
+     "emoji": "🅿️",
+     "text": "Dónde no puedes estacionar"
+    },
+    {
+     "emoji": "💸",
+     "text": "Cuándo son 200 €"
+    }
+   ],
+   "note": {
+    "head": "¡GUÁRDALO!",
+    "text": "Cae en el teórico y te ahorra multas",
+    "x": 330,
+    "y": 1330
+   },
+   "doodles": [
+    {
+     "sign": "R-307",
+     "x": 830,
+     "y": 300,
+     "size": 170,
+     "rot": 8
+    }
+   ]
+  },
+  {
+   "kicker": "primero, la diferencia",
+   "title": "Parar ≠ estacionar",
+   "items": [
+    {
+     "emoji": "⏱️",
+     "text": "==Parada==: menos de 2 min y ((sin bajarte))"
+    },
+    {
+     "emoji": "🅿️",
+     "text": "==Estacionamiento==: todo lo demás",
+     "small": "si te bajas, ya estacionas"
+    },
+    {
+     "sign": "R-308",
+     "text": "Una barra: prohibido ==estacionar==",
+     "small": "sí puedes parar"
+    },
+    {
+     "sign": "R-307",
+     "text": "Aspa: prohibido ==parar y estacionar=="
+    }
+   ]
+  },
+  {
+   "kicker": "aquí ni siquiera puedes",
+   "title": "Parar",
+   "items": [
+    {
+     "emoji": "↪️",
+     "text": "==Curvas y cambios de rasante== sin visibilidad, túneles"
+    },
+    {
+     "emoji": "🚶",
+     "text": "==Pasos de peatones==, de ciclistas y a nivel"
+    },
+    {
+     "emoji": "🚌",
+     "text": "==Carril bus==, carril bici y paradas de bus"
+    },
+    {
+     "emoji": "✖️",
+     "text": "==Cruces==, si dificultas el giro"
+    },
+    {
+     "emoji": "🛣️",
+     "text": "==Autopista y autovía== (salvo zonas habilitadas)"
+    },
+    {
+     "emoji": "♿",
+     "text": "Plazas de ==discapacidad=="
+    }
+   ]
+  },
+  {
+   "kicker": "aquí puedes parar, pero no",
+   "title": "Estacionar",
+   "items": [
+    {
+     "emoji": "🅿️",
+     "text": "==Zona azul== sin tique o pasado de tiempo"
+    },
+    {
+     "emoji": "📦",
+     "text": "==Carga y descarga=="
+    },
+    {
+     "emoji": "🚸",
+     "text": "==Aceras== y zonas peatonales"
+    },
+    {
+     "emoji": "🚗",
+     "text": "Delante de un ==vado=="
+    },
+    {
+     "emoji": "🚙",
+     "text": "En ==doble fila=="
+    }
+   ],
+   "note": {
+    "text": "¿Los dobles? ((No arreglan nada))",
+    "x": 360,
+    "y": 1600,
+    "rot": 2
+   }
+  },
+  {
+   "kicker": "la multa",
+   "title": "Grave: 200 €",
+   "items": [
+    {
+     "emoji": "🚙",
+     "text": "==Doble fila sin conductor=="
+    },
+    {
+     "emoji": "🚌",
+     "text": "Carril bus y paradas de bus"
+    },
+    {
+     "emoji": "↪️",
+     "text": "Curvas, túneles, cruces, pasos a nivel"
+    },
+    {
+     "emoji": "🛣️",
+     "text": "Autopista y autovía"
+    }
+   ],
+   "note": {
+    "text": "Y la ((grúa)) se lo puede llevar",
+    "x": 360,
+    "y": 1600,
+    "rot": -2
+   }
+  },
+  {
+   "kicker": "a ver si te lo sabes",
+   "title": "Mini test",
+   "sub": "respuestas en el ==comentario fijado== 👇",
+   "quiz": [
+    {
+     "q": "Señal de una barra (R-308): ¿puedes parar 1 minuto?"
+    },
+    {
+     "q": "Te bajas «un minutito» a por pan. ¿Parada o estacionamiento?"
+    },
+    {
+     "q": "¿Puedes parar en un paso de peatones con los dobles puestos?"
+    }
+   ]
+  },
+  {
+   "kicker": "mañana…",
+   "title": "Pregunta trampa",
+   "sub": "una nueva ((cada día))",
+   "note": {
+    "head": "Síguenos",
+    "text": "una pregunta trampa cada día para aprobar el teórico ‼️",
+    "x": 330,
+    "y": 1250
+   }
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Parada: inmovilización de menos de dos minutos sin que el conductor pueda abandonar el vehículo; estacionamiento: la que no es detención ni parada",
+   "ref": "LSV anexo I, puntos 81 y 82",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+   "checked": "2026-12-06"
+  },
+  {
+   "claim": "R-308 prohíbe estacionar y no prohíbe la parada; R-307 prohíbe parada y estacionamiento",
+   "ref": "Catálogo oficial de señales (RD 465/2025)",
+   "url": "renderer/signs/es/catalog.json",
+   "checked": "2026-12-06"
+  },
+  {
+   "claim": "Lugares donde se prohíbe parar (y por tanto estacionar) y donde se prohíbe estacionar",
+   "ref": "RGC art. 94.1 y 94.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a94",
+   "checked": "2026-12-06"
+  },
+  {
+   "claim": "Graves: paradas o estacionamientos en curvas, túneles, intersecciones, autopistas, paradas de bus, pasos a nivel y carriles bus; estacionamiento en doble fila sin conductor; multa de 200 €",
+   "ref": "RGC arts. 94.3 y 91.2.h–91.3; LSV arts. 76.d y 80.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a94",
+   "checked": "2026-12-06"
+  },
+  {
+   "claim": "Retirada del vehículo con grúa si obstaculiza o está en carriles reservados",
+   "ref": "LSV art. 105.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a105",
+   "checked": "2026-12-06"
+  }
+ ],
+ "kit": {
+  "title": "Dónde no puedes parar ni estacionar 📒 La chuleta del examen teórico DGT: parada vs estacionamiento, señales y multas. Guárdalo 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuestas: 1) Sí: la R-308 no prohíbe parar · 2) Estacionamiento: si te bajas, ya no es parada · 3) No: en un paso de peatones está prohibido parar, con o sin dobles. ¿Cuántas? 🔥",
+  "post_time": "ver calendario semana 1"
+ }
+}

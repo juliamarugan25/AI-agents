@@ -1,0 +1,85 @@
+{
+ "id": "pt15-remolque-autovia",
+ "title": "Pregunta trampa #15 · Con remolque, ¿a cuánto?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 15,
+ "voice": {
+  "model": "azure:es-ES-ElviraNeural",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "Con ==remolque==, ¿a cuánto?",
+   "tag": "Pregunta trampa #15 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Turismo **con remolque** por una **autovía**. ¿Velocidad máxima?",
+   "options": [
+    "120 km/h",
+    "100 km/h",
+    "90 km/h"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Vas en turismo con remolque por una autovía. ¿Velocidad máxima? ¿Ciento veinte, cien o noventa? Comenta solo la letra.",
+   "icon": "speed:120"
+  },
+  {
+   "type": "reveal",
+   "correct": 2,
+   "verdict": "¡90!",
+   "explain": "Un **automóvil con remolque** tiene el límite de los camiones: **90** en autopista y autovía, **80** en convencional.",
+   "source": "Art. 48.1.a RGC",
+   "say": "La C, noventa. Con remolque tienes el mismo límite que un camión: noventa en autovía y ochenta en carretera convencional."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Fuera de poblado, ==con remolque==",
+   "items": [
+    {
+     "text": "Autopista y autovía: **90**",
+     "mark": "ok"
+    },
+    {
+     "text": "Carretera convencional: **80**",
+     "mark": "ok"
+    },
+    {
+     "text": "El 120 es para turismos **sin** remolque",
+     "mark": "x"
+    }
+   ],
+   "source": "Art. 48.1.a RGC (tabla de velocidades)",
+   "say": "Y recuerda: el ciento veinte es solo para turismos sin remolque."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #16**",
+   "say": "Mañana, la pregunta trampa 16. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Automóviles con remolque: 90 km/h en autopista y autovía y 80 km/h en carretera convencional (columna de camiones, furgonetas, articulados, automóviles con remolque); turismos: 120 y 90",
+   "ref": "RGC art. 48.1.a",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a48",
+   "checked": "2026-12-06"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #15 del examen teórico DGT 2026: Turismo con remolque por una autovía. ¿Velocidad máxima? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: C) 90 km/h ✅ Un automóvil con remolque tiene el límite de los camiones: 90 en autopista y autovía, 80 en convencional. (Art. 48.1.a RGC). Mañana, la pregunta #16. Sigue para no perderla 🔔",
+  "post_time": "ver calendario semana 1"
+ }
+}

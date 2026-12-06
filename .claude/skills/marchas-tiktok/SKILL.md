@@ -24,7 +24,17 @@ The request can be free text. Map it to one of these:
 | `stats` + pasted numbers or screenshot | Update `views` in `content/catalog.csv`, then rewrite the "What is working" section of [references/growth.md](references/growth.md) |
 | `render <id>` | `node renderer/render.mjs content/videos/<id>.json` |
 
-## Julia's growth plan and 30-day calendar (2026-11-29): FOLLOW THEM
+## Account report 2026-12-06: READ FIRST, it overrides older guidance
+Read `content/strategy/informe-2026-12-06.md` and the current week plan (`content/plan-YYYY-WNN.md`). In short:
+- **Mix:** 1 «Pregunta trampa #N» a day (3 s timer, question at frame 0, A/B/C; generator example `content/videos/pt13-ciclista-menos-20.json`) + 2–3 «apuntes» notebook carousels a week + «Lo que cambia» posts on RD 518/2026; from week 3, risk perception («¿cuándo frenas?», own animation only) and «¿Aprobarías hoy?». **Curiosities only when tied to an exam question** (median 68 views).
+- **Search phrase first** in the voice, the on-screen tag and the caption («examen teórico DGT 2026», «preguntas trampa teórico», «nuevas normas DGT octubre 2026»…).
+- **Hashtags: 3–5 plain tags** (`teoricodgt, examenteorico, dgt2026, carnetdeconducir, autoescuela`); `validate.mjs` enforces this.
+- **Comment ask = one letter or word** («Comenta solo la letra: A, B o C»); the pinned comment holds the answer and the series promise («Mañana, la pregunta #N+1. Sigue para no perderla»).
+- **Cadence:** 1–2 posts a day, ≥ 4 h apart, never in batches; test 13:30 vs 20:30 for two weeks. `kit.post_time` points at the week plan.
+- **Keep/drop rule:** keep a format if its median beats 273 views after ≥ 8 posts, drop it if it stays under 100.
+- The «¡Oye, oye, oye!» opener stays for toon/curio videos; quizzes open on the question itself (the timer is the hook).
+
+## Julia's growth plan and 30-day calendar (2026-11-29), superseded where the 2026-12-06 report differs
 Read `content/strategy/plan-y-calendario.md` first. In short: ~80 % «¿la aciertas?» quizzes numbered from #11 on; the **question on screen at frame 0** (opening `question` scene with `instant: true` and a 3–5 word `headline` that is also the cover); a **voice-over** reading the question with the keywords «test DGT / examen teórico / permiso B» (`voice` + `say` on each scene); «¿A, B o C? Comenta antes de ver la respuesta»; the caption template and hashtags `testdgt, examenteorico, carnetdeconducir, permisob, autoescuela, dgt2026`; nothing important in the bottom 15 %. When asked for «more videos», produce the next calendar days. Example: `content/videos/cal02-pt12-margen-adelantar.json`.
 Never use invented percentages in hooks (e.g. «el 80 % falla»), even if a plan suggests them.
 
@@ -38,7 +48,7 @@ Never use invented percentages in hooks (e.g. «el 80 % falla»), even if a plan
    - Write each claim shown on screen into `sources[]` with `ref`, `url` and `checked` (today's date).
    - If you cannot reach or confirm the source, **drop the topic**. Do not render from memory.
    - Never invent statistics ("el 80 % falla"). Only use numbers from an official source, and cite it.
-4. **Write the spec** (with a short `title` for the sheet, and in `kit`: `title` = the TikTok description in Julia's style, a short question with 1–2 emojis and no hashtags; `hashtags` = 6–8 tags starting with her core set `carnetdeconducir, teoricoalaprimera, examenteorico, testteorico, carnet, autoescuela` plus 1–2 about the topic) in `content/videos/<id>.json`, following [references/spec.md](references/spec.md) and the format templates in [references/formats.md](references/formats.md). Ids follow the catalog convention: `pt10-…`, `reto-…`, `lista-…`, `exp-…`, `grid-…`, `senal-…`. For anything about signs, use the official images and names in `renderer/signs/es/catalog.json` (extracted from the BOE catalog). The catalog itself is the source: cite *Catálogo de señales, RD 465/2025* and still confirm that the sign hasn't changed since.
+4. **Write the spec** (with a short `title` for the sheet, and in `kit`: `title` = the TikTok description in Julia's style, a short question with 1–2 emojis and no hashtags; `hashtags` = 3–5 plain tags, default `teoricodgt, examenteorico, dgt2026, carnetdeconducir, autoescuela`, swapping one for a topic tag if useful; the `title` starts with the search phrase) in `content/videos/<id>.json`, following [references/spec.md](references/spec.md) and the format templates in [references/formats.md](references/formats.md). Ids follow the catalog convention: `pt10-…`, `reto-…`, `lista-…`, `exp-…`, `grid-…`, `senal-…`. For anything about signs, use the official images and names in `renderer/signs/es/catalog.json` (extracted from the BOE catalog). The catalog itself is the source: cite *Catálogo de señales, RD 465/2025* and still confirm that the sign hasn't changed since.
 5. **Validate and preview.** Run `node renderer/validate.mjs content/videos/<id>.json`, then `node renderer/render.mjs content/videos/<id>.json --preview`. **Look at** `out/<id>/contact.jpg` and `out/<id>/cover.jpg` with the Read tool. Check that:
    - the cover reads in under 1 second, with a big hook and the highlighted key phrase, because the profile grid shows it;
    - no text is clipped and nothing overlaps the stamp or icon;
