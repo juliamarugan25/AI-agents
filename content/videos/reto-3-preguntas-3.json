@@ -1,0 +1,159 @@
+{
+ "id": "reto-3-preguntas-3",
+ "title": "3 preguntas, 3 segundos #3",
+ "format": "reto",
+ "theme": "light",
+ "scenes": [
+  {
+   "type": "hook",
+   "duration": 3,
+   "tag": "Reto rápido · Teórico DGT 2026",
+   "lines": [
+    {
+     "text": "3 preguntas"
+    },
+    {
+     "text": "3 segundos",
+     "hl": true
+    },
+    {
+     "text": "¿cuántas sacas?",
+     "size": "s"
+    }
+   ],
+   "icon": "reloj",
+   "stamp": "¡YA!",
+   "footer": "Sin pausar, ¿eh?",
+   "say": "Tres preguntas del teórico DGT, tres segundos. ¡Ya!"
+  },
+  {
+   "type": "question",
+   "duration": 5,
+   "countdown": 3,
+   "tag": "1/3",
+   "text": "Camino **sin pavimentar**, sin señales. ¿Velocidad máxima?",
+   "options": [
+    "30 km/h",
+    "40 km/h",
+    "50 km/h"
+   ],
+   "prompt": "",
+   "say": "Camino sin pavimentar. ¿Máximo?"
+  },
+  {
+   "type": "reveal",
+   "duration": 4,
+   "correct": 0,
+   "explain": "En las **vías sin pavimentar**, el máximo es **30 km/h**.",
+   "source": "Art. 48.1.f RGC",
+   "say": "Treinta."
+  },
+  {
+   "type": "question",
+   "duration": 5,
+   "countdown": 3,
+   "tag": "2/3",
+   "text": "Ciclista **adulto** por la **ciudad**. ¿Casco obligatorio?",
+   "options": [
+    "Sí, siempre",
+    "No, en ciudad no es obligatorio"
+   ],
+   "prompt": "",
+   "say": "Ciclista adulto en ciudad. ¿Casco obligatorio?"
+  },
+  {
+   "type": "reveal",
+   "duration": 4,
+   "correct": 1,
+   "explain": "En ciudad solo es obligatorio para **menores de 16** y quien trabaja en bici. En **vías interurbanas**, para todos.",
+   "source": "Art. 118.2 RGC",
+   "say": "No. En ciudad, solo menores de dieciséis y profesionales."
+  },
+  {
+   "type": "question",
+   "duration": 5,
+   "countdown": 3,
+   "tag": "3/3",
+   "text": "**Glorieta** sin señales. ¿Quién pasa primero?",
+   "options": [
+    "El que ya está dentro",
+    "El que entra por tu derecha",
+    "El que vaya más rápido"
+   ],
+   "prompt": "",
+   "say": "Glorieta. ¿Quién pasa?"
+  },
+  {
+   "type": "reveal",
+   "duration": 4,
+   "correct": 0,
+   "explain": "En las glorietas, quien está **dentro** tiene preferencia sobre quien quiere **entrar**.",
+   "source": "Art. 57.1.c RGC",
+   "say": "El que ya está dentro."
+  },
+  {
+   "type": "explain",
+   "duration": 5,
+   "title": "¿Cuántas ==sacaste==?",
+   "numbered": false,
+   "items": [
+    {
+     "text": "**3/3** → estás listo 🔥",
+     "mark": "ok"
+    },
+    {
+     "text": "**2/3** → casi, casi"
+    },
+    {
+     "text": "**0–1** → guarda el vídeo y repite 😅",
+     "mark": "x"
+    }
+   ],
+   "say": "¿Cuántas sacaste?"
+  },
+  {
+   "type": "cta",
+   "duration": 4,
+   "text": "Sígueme: cada día ==una pregunta trampa==",
+   "next": "Comenta tu nota: **3/3, 2/3…**",
+   "say": "Comenta tu nota y sígueme."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "En las vías sin pavimentar el límite de velocidad máximo es de 30 km/h",
+   "ref": "RGC art. 48.1.f",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a48",
+   "checked": "2026-12-07"
+  },
+  {
+   "claim": "Ciclistas: casco obligatorio en vías interurbanas; en todo tipo de vías para menores de 16 años; en vías urbanas y travesías para quien circula en bici por su actividad profesional",
+   "ref": "RGC art. 118.2 (redacción RD 518/2026)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a118",
+   "checked": "2026-12-07"
+  },
+  {
+   "claim": "En las glorietas, los que se hallen dentro tienen preferencia de paso sobre los que pretendan acceder",
+   "ref": "RGC art. 57.1.c",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a57",
+   "checked": "2026-12-07"
+  }
+ ],
+ "kit": {
+  "title": "Examen teórico DGT 2026: 3 preguntas, 3 segundos ⏱️ ¿Cuántas sacas sin pausar? Comenta tu nota 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuestas: 1) 30 km/h (art. 48 RGC) · 2) No: en ciudad solo menores de 16 y profesionales; en interurbanas, todos (art. 118.2) · 3) El que ya está dentro de la glorieta (art. 57.1.c). ¿3/3? 🔥 Cada día una pregunta trampa: síguenos para no perderla",
+  "post_time": "ver calendario de la semana"
+ },
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ }
+}
