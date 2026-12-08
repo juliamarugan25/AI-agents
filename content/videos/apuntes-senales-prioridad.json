@@ -1,0 +1,134 @@
+{
+ "id": "apuntes-senales-prioridad",
+ "title": "Apuntes · Señales de prioridad (carrusel libreta)",
+ "format": "carrusel",
+ "theme": "libreta",
+ "slides": [
+  {
+   "kicker": "examen teórico DGT",
+   "title": "PRIORIDAD",
+   "sub": "6 señales que ((no debes confundir))",
+   "items": [
+    {
+     "sign": "R-1",
+     "text": "Ceda el paso y STOP"
+    },
+    {
+     "sign": "R-3",
+     "text": "Calzada con prioridad"
+    },
+    {
+     "sign": "R-5",
+     "text": "Pasos estrechos"
+    }
+   ],
+   "note": {
+    "head": "¡GUÁRDALO!",
+    "text": "Las señales de prioridad en una chuleta",
+    "x": 330,
+    "y": 1330
+   }
+  },
+  {
+   "kicker": "en el cruce",
+   "title": "Cedes tú",
+   "items": [
+    {
+     "sign": "R-1",
+     "text": "==Ceda el paso==",
+     "small": "cedes a los de la vía a la que llegas"
+    },
+    {
+     "sign": "R-2",
+     "text": "==STOP==: te detienes y cedes",
+     "small": "en la línea de detención, aunque no venga nadie"
+    }
+   ]
+  },
+  {
+   "kicker": "en el cruce",
+   "title": "Pasas tú",
+   "items": [
+    {
+     "sign": "R-3",
+     "text": "==Calzada con prioridad==",
+     "small": "tienes prioridad en los cruces"
+    },
+    {
+     "sign": "R-4",
+     "text": "==Fin de prioridad==",
+     "small": "tu calzada la pierde más adelante"
+    }
+   ]
+  },
+  {
+   "kicker": "paso estrecho",
+   "title": "¿Quién pasa?",
+   "items": [
+    {
+     "sign": "R-5",
+     "text": "Redonda: ==cedes al que viene==",
+     "small": "prioridad del sentido contrario"
+    },
+    {
+     "sign": "R-6",
+     "text": "Cuadrada azul: ==pasas tú==",
+     "small": "prioridad respecto al sentido contrario"
+    }
+   ],
+   "note": {
+    "text": "Las dos son de ((paso estrecho)): fíjate en la forma",
+    "x": 360,
+    "y": 1550,
+    "rot": 2
+   }
+  },
+  {
+   "kicker": "a ver si te lo sabes",
+   "title": "Mini test",
+   "sub": "respuestas en el ==comentario fijado== 👇",
+   "quiz": [
+    {
+     "q": "STOP y no viene nadie. ¿Tienes que pararte?"
+    },
+    {
+     "q": "Paso estrecho con señal redonda de flechas. ¿Quién pasa?"
+    },
+    {
+     "q": "¿Qué te dice la señal de rombo amarillo tachado?"
+    }
+   ]
+  },
+  {
+   "kicker": "mañana…",
+   "title": "Pregunta trampa",
+   "sub": "una nueva ((cada día))",
+   "note": {
+    "head": "Síguenos",
+    "text": "una pregunta trampa cada día para aprobar el teórico ‼️",
+    "x": 330,
+    "y": 1250
+   }
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Definiciones oficiales de R-1 Ceda el paso, R-2 Detención obligatoria o stop, R-3 Calzada con prioridad, R-4 Fin de prioridad, R-5 Prioridad del sentido contrario y R-6 Prioridad respecto al sentido contrario",
+   "ref": "Catálogo oficial de señales (RD 465/2025)",
+   "url": "renderer/signs/es/catalog.json",
+   "checked": "2026-12-08"
+  }
+ ],
+ "kit": {
+  "title": "Señales de prioridad del examen teórico DGT 📒 Ceda, STOP, calzada con prioridad y pasos estrechos en una chuleta. Guárdalo 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuestas: 1) Sí: el STOP obliga a detenerse siempre · 2) El que viene de frente (R-5) · 3) Fin de prioridad (R-4): tu calzada la pierde más adelante. ¿Cuántas? 🔥",
+  "post_time": "ver calendario de la semana"
+ }
+}

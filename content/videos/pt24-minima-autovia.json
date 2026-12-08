@@ -1,0 +1,85 @@
+{
+ "id": "pt24-minima-autovia",
+ "title": "Pregunta trampa #24 · ¿Hay velocidad mínima?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 24,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Hay ==velocidad mínima==?",
+   "tag": "Pregunta trampa #24 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Autovía **sin tráfico** y sin señales. ¿Puedes ir a **50 km/h**?",
+   "options": [
+    "Sí, si vas por la derecha",
+    "No, el mínimo es 60",
+    "Sí, no hay mínimo"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Autovía sin tráfico. ¿Puedes ir a cincuenta? Comenta solo la letra.",
+   "icon": "speed:60"
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡No!",
+   "explain": "En **autopistas y autovías** está prohibido circular a **menos de 60 km/h**, aunque no haya nadie más, salvo causa justificada.",
+   "source": "Art. 49.1 RGC",
+   "say": "La B. En autopistas y autovías, el mínimo es sesenta, aunque no venga nadie."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Velocidad ==mínima==",
+   "items": [
+    {
+     "text": "Autopista y autovía: **60 km/h**",
+     "mark": "ok"
+    },
+    {
+     "text": "Resto de vías: **la mitad** del límite genérico",
+     "mark": "ok"
+    },
+    {
+     "text": "¿No llegas y hay peligro? **Luz de emergencia**",
+     "mark": "ok"
+    }
+   ],
+   "source": "Art. 49 RGC · infracción grave",
+   "say": "En las demás vías, el mínimo es la mitad del límite genérico. Y si no puedes llegar y hay peligro de alcance, pon la luz de emergencia."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #25**",
+   "say": "Mañana, la pregunta trampa 25. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Prohibido circular en autopistas y autovías por debajo de 60 km/h y en el resto de vías por debajo de la mitad de la velocidad genérica, aunque no circulen otros vehículos; salvo causa justificada; luz de emergencia si no se alcanza la mínima y hay peligro de alcance; infracción grave",
+   "ref": "RGC art. 49.1, 49.3 y 49.4",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a49",
+   "checked": "2026-12-08"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #24 del examen teórico DGT 2026: Autovía sin tráfico y sin señales. ¿Puedes ir a 50 km/h? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) No, el mínimo es 60 ✅ En autopistas y autovías está prohibido circular a menos de 60 km/h, aunque no haya nadie más, salvo causa justificada. (Art. 49.1 RGC). Mañana, la pregunta #25. Sigue para no perderla 🔔",
+  "post_time": "ver calendario semana 1"
+ }
+}

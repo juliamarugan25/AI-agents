@@ -1,0 +1,88 @@
+{
+ "id": "pt23-alcohol-novel",
+ "title": "Pregunta trampa #23 · ¿Cuánto puede soplar un novel?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 23,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Cuánto puede ==soplar un novel==?",
+   "tag": "Pregunta trampa #23 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Tienes el carnet **desde hace 1 año**. ¿Tasa máxima de alcohol en **aire espirado**?",
+   "options": [
+    "0,25 mg/l",
+    "0,15 mg/l",
+    "0,0: nada"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Tienes el carnet desde hace un año. ¿Tasa máxima de alcohol en aire espirado? Comenta solo la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡0,15!",
+   "explain": "Los **dos primeros años** con el permiso, el máximo es **0,15 mg/l** en aire (0,3 g/l en sangre). El resto, **0,25** (0,5 en sangre).",
+   "source": "Art. 20 RGC",
+   "say": "La B, cero quince. Los dos primeros años con el carnet, el máximo es cero quince en aire espirado."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Tasas en ==aire espirado==",
+   "items": [
+    {
+     "text": "General: **0,25 mg/l**",
+     "mark": "ok"
+    },
+    {
+     "text": "Noveles (2 primeros años): **0,15 mg/l**",
+     "mark": "ok"
+    },
+    {
+     "text": "Profesionales (camión, bus, taxi…): **0,15 mg/l**",
+     "mark": "ok"
+    },
+    {
+     "text": "Ciclistas: **0,25 mg/l**, como todos",
+     "mark": "ok"
+    }
+   ],
+   "source": "Art. 20 RGC",
+   "say": "Los profesionales también tienen cero quince. Y ojo: los ciclistas tienen la misma tasa general."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #24**",
+   "say": "Mañana, la pregunta trampa 24. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Tasa general 0,5 g/l en sangre o 0,25 mg/l en aire, también para ciclistas; 0,3 g/l o 0,15 mg/l para transporte de mercancías > 3.500 kg, viajeros > 9 plazas, servicio público, escolar, mercancías peligrosas, urgencias, transportes especiales, y para todos los conductores durante los dos años siguientes a obtener el permiso",
+   "ref": "RGC art. 20",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a20",
+   "checked": "2026-12-08"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #23 del examen teórico DGT 2026: Tienes el carnet desde hace 1 año. ¿Tasa máxima de alcohol en aire espirado? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) 0,15 mg/l ✅ Los dos primeros años con el permiso, el máximo es 0,15 mg/l en aire (0,3 g/l en sangre). El resto, 0,25 (0,5 en sangre). (Art. 20 RGC). Mañana, la pregunta #24. Sigue para no perderla 🔔",
+  "post_time": "ver calendario semana 1"
+ }
+}

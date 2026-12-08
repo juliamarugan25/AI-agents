@@ -1,0 +1,170 @@
+{
+ "id": "apuntes-alcohol-tasas",
+ "title": "Apuntes · Alcohol: tasas y pruebas (carrusel libreta)",
+ "format": "carrusel",
+ "theme": "libreta",
+ "slides": [
+  {
+   "kicker": "examen teórico DGT",
+   "title": "ALCOHOL",
+   "sub": "las tasas que ((caen)) en el examen",
+   "items": [
+    {
+     "emoji": "🍺",
+     "text": "Tasa general"
+    },
+    {
+     "emoji": "🔰",
+     "text": "Noveles y profesionales"
+    },
+    {
+     "emoji": "🚴",
+     "text": "¿Y en bici?"
+    },
+    {
+     "emoji": "🎈",
+     "text": "Quién tiene que soplar"
+    }
+   ],
+   "note": {
+    "head": "¡GUÁRDALO!",
+    "text": "Todas las tasas en una chuleta",
+    "x": 330,
+    "y": 1330
+   }
+  },
+  {
+   "kicker": "en aire espirado (en sangre)",
+   "title": "Tasas máximas",
+   "items": [
+    {
+     "emoji": "🚗",
+     "text": "General: ==0,25 mg/l== (0,5 g/l)"
+    },
+    {
+     "emoji": "🔰",
+     "text": "Noveles, 2 primeros años: ==0,15== (0,3)"
+    },
+    {
+     "emoji": "🚌",
+     "text": "Profesionales: ==0,15== (0,3)",
+     "small": "camiones > 3.500 kg, buses > 9 plazas, taxis, escolar, mercancías peligrosas, urgencias"
+    },
+    {
+     "emoji": "🚴",
+     "text": "Ciclistas: ==0,25== (0,5), como todos"
+    }
+   ],
+   "note": {
+    "text": "Novel = los ((2 primeros años)) con el permiso",
+    "x": 360,
+    "y": 1600,
+    "rot": 2
+   }
+  },
+  {
+   "kicker": "¿quién tiene que soplar?",
+   "title": "La prueba",
+   "items": [
+    {
+     "emoji": "🚗",
+     "text": "==Todos los conductores==, también de bici"
+    },
+    {
+     "emoji": "💥",
+     "text": "Cualquier usuario ==implicado en un accidente==",
+     "small": "también un peatón"
+    },
+    {
+     "emoji": "🥴",
+     "text": "Quien conduce con ==síntomas== de haber bebido"
+    }
+   ]
+  },
+  {
+   "kicker": "si da positivo…",
+   "title": "Segunda prueba",
+   "items": [
+    {
+     "emoji": "🔁",
+     "text": "El agente hace una ==segunda prueba== de contraste"
+    },
+    {
+     "emoji": "🩸",
+     "text": "Puedes pedir un ==análisis de sangre== u otro análogo"
+    }
+   ],
+   "note": {
+    "text": "Con ((síntomas)), segunda prueba aunque no pases la tasa",
+    "x": 360,
+    "y": 1550,
+    "rot": -2
+   }
+  },
+  {
+   "kicker": "a ver si te lo sabes",
+   "title": "Mini test",
+   "sub": "respuestas en el ==comentario fijado== 👇",
+   "quiz": [
+    {
+     "q": "Carnet desde hace 1 año. ¿Tasa máxima en aire?"
+    },
+    {
+     "q": "¿En bici te pueden hacer la prueba de alcohol?"
+    },
+    {
+     "q": "Un peatón implicado en un accidente, ¿tiene que soplar?"
+    }
+   ]
+  },
+  {
+   "kicker": "mañana…",
+   "title": "Pregunta trampa",
+   "sub": "una nueva ((cada día))",
+   "note": {
+    "head": "Síguenos",
+    "text": "una pregunta trampa cada día para aprobar el teórico ‼️",
+    "x": 330,
+    "y": 1250
+   }
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Tasas: general 0,5 g/l sangre o 0,25 mg/l aire (también ciclistas); 0,3 g/l o 0,15 mg/l para mercancías > 3.500 kg, viajeros > 9 plazas, servicio público, escolar y de menores, mercancías peligrosas, urgencias y transportes especiales, y para todos durante los dos años siguientes a obtener el permiso",
+   "ref": "RGC art. 20",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a20",
+   "checked": "2026-12-08"
+  },
+  {
+   "claim": "Obligados a las pruebas: todos los conductores de vehículos y bicicletas, y los demás usuarios implicados en un accidente; los agentes pueden someter a ellas a implicados en accidentes y a quien conduzca con síntomas",
+   "ref": "RGC art. 21",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a21",
+   "checked": "2026-12-08"
+  },
+  {
+   "claim": "Pruebas en aire espirado; a petición del interesado se pueden repetir a efectos de contraste (sangre, orina u otros análogos)",
+   "ref": "RGC art. 22.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a22",
+   "checked": "2026-12-08"
+  },
+  {
+   "claim": "Si se superan las tasas o hay síntomas evidentes aun sin alcanzarlas, segunda prueba de contraste",
+   "ref": "RGC art. 23.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a23",
+   "checked": "2026-12-08"
+  }
+ ],
+ "kit": {
+  "title": "Tasas de alcohol del examen teórico DGT 📒 General, noveles, profesionales y ciclistas en una chuleta. Guárdalo y haz el mini test 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuestas: 1) 0,15 mg/l (los 2 primeros años) · 2) Sí: los ciclistas también están obligados · 3) Sí: los usuarios implicados en un accidente también. ¿Cuántas? 🔥 Mañana, nueva pregunta trampa",
+  "post_time": "ver calendario de la semana"
+ }
+}

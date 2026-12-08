@@ -1,0 +1,88 @@
+{
+ "id": "pt20-nieve-autovia",
+ "title": "Pregunta trampa #20 · ¿Adelantar con nieve?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 20,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Adelantar con ==nieve==?",
+   "tag": "Pregunta trampa #20 · Normas 2026",
+   "countdown": 3,
+   "text": "Autovía de **2 carriles**, calzada con **nieve**. El de delante va muy lento. ¿Puedes adelantarlo?",
+   "options": [
+    "Sí, con precaución",
+    "No, prohibido adelantar",
+    "Solo si no viene nadie"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Nuevas normas DGT. Autovía con nieve y el de delante va muy lento. ¿Puedes adelantarlo? Comenta solo la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡Prohibido!",
+   "explain": "Desde el **1 de octubre de 2026**, si la nieve dificulta la circulación en autopista o autovía, **está prohibido adelantar** y vas por el **carril derecho**.",
+   "source": "Art. 32.2 RGC (RD 518/2026)",
+   "say": "La B. Desde el uno de octubre, con nieve en autopista o autovía está prohibido adelantar y vas por el carril derecho."
+  },
+  {
+   "type": "explain",
+   "tag": "Así te lo preguntan",
+   "title": "Con nieve en ==autovía==",
+   "items": [
+    {
+     "text": "**Prohibido adelantar**",
+     "mark": "x"
+    },
+    {
+     "text": "Por el **carril derecho**",
+     "mark": "ok"
+    },
+    {
+     "text": "3+ carriles: también vale **el de al lado**",
+     "mark": "ok"
+    },
+    {
+     "text": "Los de la izquierda, **libres** para emergencias y quitanieves",
+     "mark": "ok"
+    }
+   ],
+   "source": "Art. 32.2 RGC · desde el 01/10/2026",
+   "say": "Con tres o más carriles puedes usar también el de al lado. Los de la izquierda quedan libres para emergencias y quitanieves."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #21**",
+   "say": "Mañana, la pregunta trampa 21. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "En autopistas y autovías, cuando la nieve dificulte la circulación, prohibido adelantar y obligatorio circular por el carril de la derecha (o su contiguo con 3+ carriles), dejando libres los de la izquierda para emergencias y quitanieves",
+   "ref": "RGC art. 32.2, redacción del RD 518/2026 en vigor desde el 01/10/2026",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a32",
+   "checked": "2026-12-08"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #20 del examen teórico DGT 2026: Autovía de 2 carriles, calzada con nieve. El de delante va muy lento. ¿Puedes adelantarlo? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) No, prohibido adelantar ✅ Desde el 1 de octubre de 2026, si la nieve dificulta la circulación en autopista o autovía, está prohibido adelantar y vas por el carril derecho. (Art. 32.2 RGC (RD 518/2026)). Mañana, la pregunta #21. Sigue para no perderla 🔔",
+  "post_time": "ver calendario semana 1"
+ }
+}

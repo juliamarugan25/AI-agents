@@ -1,0 +1,88 @@
+{
+ "id": "pt25-travesia-50",
+ "title": "Pregunta trampa #25 · ¿Travesía a cuánto?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 25,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Travesía a ==cuánto==?",
+   "tag": "Pregunta trampa #25 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Atraviesas un **pueblo** por la carretera (una **travesía**), sin señales. ¿Límite?",
+   "options": [
+    "30 km/h",
+    "50 km/h",
+    "90 km/h"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Cruzas un pueblo por la carretera, una travesía, sin señales. ¿Límite? Comenta solo la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡50!",
+   "explain": "El límite genérico en **travesías** es **50 km/h** para todos los vehículos, salvo que una señal lo rebaje.",
+   "source": "Art. 50.5 RGC",
+   "say": "La B, cincuenta. En travesías, el límite genérico es cincuenta para todos."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Límites ==en poblado==",
+   "items": [
+    {
+     "text": "Plataforma única: **20**",
+     "mark": "ok"
+    },
+    {
+     "text": "Un carril por sentido: **30**",
+     "mark": "ok"
+    },
+    {
+     "text": "2+ carriles por sentido: **50**",
+     "mark": "ok"
+    },
+    {
+     "text": "Travesía: **50**",
+     "mark": "ok"
+    }
+   ],
+   "source": "Art. 50 RGC",
+   "say": "Y en ciudad: veinte en plataforma única, treinta con un carril por sentido y cincuenta con dos o más."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #26**",
+   "say": "Mañana, la pregunta trampa 26. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Límites genéricos urbanos: 20 km/h plataforma única, 30 un carril por sentido, 50 dos o más carriles; en travesías 50 km/h para todo tipo de vehículos",
+   "ref": "RGC art. 50.1 y 50.5",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50",
+   "checked": "2026-12-08"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #25 del examen teórico DGT 2026: Atraviesas un pueblo por la carretera (una travesía), sin señales. ¿Límite? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) 50 km/h ✅ El límite genérico en travesías es 50 km/h para todos los vehículos, salvo que una señal lo rebaje. (Art. 50.5 RGC). Mañana, la pregunta #26. Sigue para no perderla 🔔",
+  "post_time": "ver calendario semana 1"
+ }
+}
