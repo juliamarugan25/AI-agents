@@ -1,0 +1,88 @@
+{
+ "id": "pt28-agente-brazo-arriba",
+ "title": "Pregunta trampa #28 · ¿El agente levanta el brazo?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 28,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿El agente ==levanta el brazo==?",
+   "tag": "Pregunta trampa #28 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Ya estás **dentro del cruce** y el agente **levanta el brazo** en vertical. ¿Qué haces?",
+   "options": [
+    "Te paras en seco",
+    "Sigues y sales del cruce",
+    "Das marcha atrás"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Ya estás dentro del cruce y el agente levanta el brazo. ¿Qué haces? Comenta solo la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡Sigues!",
+   "explain": "El brazo levantado obliga a **detenerse**, pero **no** a quien **ya ha entrado** en la intersección.",
+   "source": "RGC, anexo I, 1.1.a",
+   "say": "La B. El brazo levantado obliga a parar, pero no a quien ya está dentro del cruce."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Señales del ==agente==",
+   "items": [
+    {
+     "text": "Brazo **levantado**: todos paran",
+     "mark": "ok"
+    },
+    {
+     "text": "Brazo **horizontal**: paran los que **cortan** su dirección",
+     "mark": "ok"
+    },
+    {
+     "text": "Brazo **arriba y abajo**: reduce la velocidad",
+     "mark": "ok"
+    },
+    {
+     "text": "**Luz roja o amarilla** balanceada: para",
+     "mark": "ok"
+    }
+   ],
+   "source": "RGC, anexo I, apdo. 1.1",
+   "say": "Brazo horizontal: paran los que cortan su dirección. Brazo de arriba abajo: reduces velocidad."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #29**",
+   "say": "Mañana, la pregunta trampa 29. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Brazo levantado verticalmente: obliga a detenerse a todos los que se acerquen al agente, salvo a quien no pueda hacerlo con seguridad; en una intersección no obliga a detenerse a los que ya hayan entrado en ella. Brazo horizontal: detenerse quienes se acerquen desde direcciones que corten la indicada. Brazo de arriba abajo: disminuir la velocidad. Balanceo de luz roja o amarilla: detenerse",
+   "ref": "RGC, anexo I, apartado 1.1 a)–d)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#A1",
+   "checked": "2026-12-09"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #28 del examen teórico DGT 2026: Ya estás dentro del cruce y el agente levanta el brazo en vertical. ¿Qué haces? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) Sigues y sales del cruce ✅ El brazo levantado obliga a detenerse, pero no a quien ya ha entrado en la intersección. (RGC, anexo I, 1.1.a). Mañana, la pregunta #29. Sigue para no perderla 🔔",
+  "post_time": "ver calendario semana 3 (content/plan-2026-W52.md)"
+ }
+}

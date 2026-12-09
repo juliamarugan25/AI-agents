@@ -1,0 +1,90 @@
+{
+ "id": "pt31-movil-puntos",
+ "title": "Pregunta trampa #31 · ¿Cuántos puntos el móvil?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 31,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Cuántos ==puntos== el móvil?",
+   "tag": "Pregunta trampa #31 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Te pillan conduciendo con el **móvil en la mano**. ¿Cuántos **puntos** pierdes?",
+   "options": [
+    "3 puntos",
+    "4 puntos",
+    "6 puntos"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Te pillan conduciendo con el móvil en la mano. ¿Cuántos puntos pierdes? Comenta solo la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 2,
+   "verdict": "¡6 puntos!",
+   "explain": "Usar el **móvil sujetándolo con la mano** mientras conduces quita **6 puntos**. Hablar **sin manos y sin auriculares** sí está permitido.",
+   "source": "LSV, anexo II",
+   "say": "La C, seis puntos. Solo puedes hablar sin manos y sin auriculares."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Lo que ==sí== y lo que no",
+   "items": [
+    {
+     "text": "Móvil **en la mano**: **6 puntos**",
+     "mark": "x"
+    },
+    {
+     "text": "**Auriculares** conectados: prohibido",
+     "mark": "x"
+    },
+    {
+     "text": "**Manos libres** sin cascos: permitido",
+     "mark": "ok"
+    }
+   ],
+   "source": "Art. 13.3 y anexo II LSV",
+   "say": "Los auriculares también están prohibidos. Manos libres sin cascos, sí."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #32**",
+   "say": "Mañana, la pregunta trampa 32. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Utilizar, sujetando con la mano, dispositivos de telefonía móvil mientras se conduce: 6 puntos",
+   "ref": "LSV (RDL 6/2015), anexo II, apartado 8",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+   "checked": "2026-12-09"
+  },
+  {
+   "claim": "Prohibido conducir con auriculares conectados a aparatos de sonido; prohibido usar el móvil salvo cuando la comunicación tenga lugar sin emplear las manos ni usar cascos, auriculares o similares",
+   "ref": "LSV art. 13.3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+   "checked": "2026-12-09"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #31 del examen teórico DGT 2026: Te pillan conduciendo con el móvil en la mano. ¿Cuántos puntos pierdes? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: C) 6 puntos ✅ Usar el móvil sujetándolo con la mano mientras conduces quita 6 puntos. Hablar sin manos y sin auriculares sí está permitido. (LSV, anexo II). Mañana, la pregunta #32. Sigue para no perderla 🔔",
+  "post_time": "ver calendario semana 3 (content/plan-2026-W52.md)"
+ }
+}

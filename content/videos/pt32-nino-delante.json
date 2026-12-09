@@ -1,0 +1,88 @@
+{
+ "id": "pt32-nino-delante",
+ "title": "Pregunta trampa #32 · ¿El niño delante?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 32,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿El niño ==delante==?",
+   "tag": "Pregunta trampa #32 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Tu hijo tiene **10 años** y mide **1,40 m**. ¿Puede ir **delante** con el cinturón?",
+   "options": [
+    "No, hasta los 12 años detrás",
+    "Sí, porque mide más de 135 cm",
+    "Solo con alzador"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Tu hijo tiene diez años y mide un metro cuarenta. ¿Puede ir delante con el cinturón? Comenta solo la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡Sí!",
+   "explain": "La norma va por **estatura**, no por edad: los menores de **135 cm o menos** usan sistema de retención infantil y van detrás. Con **1,40 m** puede ir delante con el **cinturón**.",
+   "source": "Art. 117 RGC",
+   "say": "La B. La norma va por altura, no por edad. Con un metro cuarenta puede ir delante con el cinturón."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Niños en el coche",
+   "items": [
+    {
+     "text": "**135 cm o menos**: silla o alzador homologado y **detrás**",
+     "mark": "ok"
+    },
+    {
+     "text": "Delante solo si **no hay** asientos traseros o están **ocupados** por otros niños",
+     "mark": "ok"
+    },
+    {
+     "text": "Silla **hacia atrás** delante: **airbag desactivado**",
+     "mark": "ok"
+    },
+    {
+     "text": "«Hasta los 12 años, detrás»",
+     "mark": "x"
+    }
+   ],
+   "source": "Art. 117 RGC",
+   "say": "Si mide ciento treinta y cinco o menos, silla y detrás, con pocas excepciones. Y si va hacia atrás delante, airbag desactivado."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #33**",
+   "say": "Mañana, la pregunta trampa 33. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Los menores de edad de estatura igual o inferior a 135 cm deben usar sistemas de retención infantil y situarse en los asientos traseros (vehículos de hasta 9 plazas), salvo excepciones: sin asientos traseros, traseros ya ocupados por estos menores, o imposible instalar todos los sistemas; en asiento delantero con airbag frontal, sistemas orientados hacia atrás solo con airbag desactivado",
+   "ref": "RGC art. 117.1 y 117.3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a117",
+   "checked": "2026-12-09"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #32 del examen teórico DGT 2026: Tu hijo tiene 10 años y mide 1,40 m. ¿Puede ir delante con el cinturón? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) Sí, porque mide más de 135 cm ✅ La norma va por estatura, no por edad: los menores de 135 cm o menos usan sistema de retención infantil y van detrás. Con 1,40 m puede ir delante con el cinturón. (Art. 117 RGC). Mañana, la pregunta #33. Sigue para no perderla 🔔",
+  "post_time": "ver calendario semana 3 (content/plan-2026-W52.md)"
+ }
+}

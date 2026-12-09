@@ -1,0 +1,88 @@
+{
+ "id": "pt33-moto-pasajero-nino",
+ "title": "Pregunta trampa #33 · ¿Tu sobrino de paquete?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 33,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Tu sobrino ==de paquete==?",
+   "tag": "Pregunta trampa #33 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Tu sobrino tiene **10 años**. ¿Puede ir **de pasajero** en tu moto?",
+   "options": [
+    "No, mínimo 12 años",
+    "Sí, si sus padres te autorizan y lleva casco",
+    "Sí, con casco, sin más"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Tu sobrino tiene diez años. ¿Puede ir de pasajero en tu moto? Comenta solo la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡Sí, con permiso!",
+   "explain": "Con **más de 7 años** puede ir si conduce su padre, madre o tutor, o un **adulto autorizado** por ellos, con **casco** homologado.",
+   "source": "Art. 12 RGC",
+   "say": "La B. Con más de siete años puede ir si conduce su padre, su madre, su tutor o un adulto autorizado por ellos, y con casco."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Pasajero en ==moto==",
+   "items": [
+    {
+     "text": "**Más de 12**: puede ir con cualquiera",
+     "mark": "ok"
+    },
+    {
+     "text": "**Más de 7**: con padres, tutor o adulto **autorizado**",
+     "mark": "ok"
+    },
+    {
+     "text": "Siempre **detrás**, a horcajadas, pies en los reposapiés",
+     "mark": "ok"
+    },
+    {
+     "text": "**Nunca** entre el conductor y el manillar",
+     "mark": "x"
+    }
+   ],
+   "source": "Art. 12 RGC",
+   "say": "Con más de doce, con cualquiera. Y siempre detrás, a horcajadas, nunca entre el conductor y el manillar."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #34**",
+   "say": "Mañana, la pregunta trampa 34. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "En ciclomotores y motocicletas puede viajar un pasajero mayor de 12 años con casco homologado, a horcajadas, pies en los reposapiés y detrás del conductor; nunca entre el conductor y el manillar. Excepcionalmente, mayores de 7 años con padre, madre, tutor o persona mayor de edad autorizada por ellos, con casco",
+   "ref": "RGC art. 12.1 y 12.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a12",
+   "checked": "2026-12-09"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #33 del examen teórico DGT 2026: Tu sobrino tiene 10 años. ¿Puede ir de pasajero en tu moto? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) Sí, si sus padres te autorizan y lleva casco ✅ Con más de 7 años puede ir si conduce su padre, madre o tutor, o un adulto autorizado por ellos, con casco homologado. (Art. 12 RGC). Mañana, la pregunta #34. Sigue para no perderla 🔔",
+  "post_time": "ver calendario semana 3 (content/plan-2026-W52.md)"
+ }
+}

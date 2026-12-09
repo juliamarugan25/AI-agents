@@ -1,0 +1,84 @@
+{
+ "id": "pt27-marcha-atras-15m",
+ "title": "Pregunta trampa #27 · ¿Cuánto marcha atrás?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 27,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Cuánto ==marcha atrás==?",
+   "tag": "Pregunta trampa #27 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Vas a **aparcar** y necesitas ir hacia atrás. ¿Recorrido **máximo**?",
+   "options": [
+    "10 metros",
+    "15 metros",
+    "20 metros"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Vas a aparcar y tienes que ir marcha atrás. ¿Cuántos metros como máximo? Comenta solo la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡15 metros!",
+   "explain": "La marcha atrás para **parar, estacionar o incorporarte** no puede superar **15 metros** ni invadir un cruce.",
+   "source": "Art. 80.2 RGC",
+   "say": "La B, quince metros. Y nunca invadiendo un cruce."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Marcha atrás: ==la trampa==",
+   "items": [
+    {
+     "text": "Máximo **15 m**",
+     "mark": "ok"
+    },
+    {
+     "text": "Sin **invadir un cruce**",
+     "mark": "ok"
+    },
+    {
+     "text": "En **autopista y autovía**: prohibida",
+     "mark": "x"
+    }
+   ],
+   "source": "Art. 80 RGC",
+   "say": "Y en autopistas y autovías, la marcha atrás está prohibida."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #28**",
+   "say": "Mañana, la pregunta trampa 28. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "La marcha atrás como maniobra complementaria de la parada, el estacionamiento o la incorporación no puede superar 15 metros ni invadir un cruce de vías; prohibida en autovías y autopistas",
+   "ref": "RGC art. 80.2 y 80.3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a80",
+   "checked": "2026-12-09"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #27 del examen teórico DGT 2026: Vas a aparcar y necesitas ir hacia atrás. ¿Recorrido máximo? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) 15 metros ✅ La marcha atrás para parar, estacionar o incorporarte no puede superar 15 metros ni invadir un cruce. (Art. 80.2 RGC). Mañana, la pregunta #28. Sigue para no perderla 🔔",
+  "post_time": "ver calendario semana 3 (content/plan-2026-W52.md)"
+ }
+}

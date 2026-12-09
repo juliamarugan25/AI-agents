@@ -1,0 +1,174 @@
+{
+ "id": "apuntes-agente-semaforo",
+ "title": "Apuntes · Agente, semáforo o señal: ¿a quién haces caso? (carrusel libreta)",
+ "format": "carrusel",
+ "theme": "libreta",
+ "slides": [
+  {
+   "kicker": "examen teórico DGT",
+   "title": "¿A QUIÉN HACES CASO?",
+   "sub": "agente, semáforo o señal: ((el orden)) que cae",
+   "items": [
+    {
+     "emoji": "👮",
+     "text": "Señales del agente"
+    },
+    {
+     "emoji": "🚦",
+     "text": "Semáforos: amarillo y rojo"
+    },
+    {
+     "emoji": "📋",
+     "text": "El orden de preferencia"
+    }
+   ],
+   "note": {
+    "head": "¡GUÁRDALO!",
+    "text": "El orden de las señales en una chuleta",
+    "x": 330,
+    "y": 1330
+   }
+  },
+  {
+   "kicker": "de más a menos importante",
+   "title": "El orden",
+   "items": [
+    {
+     "n": 1,
+     "text": "==Agentes== de tráfico"
+    },
+    {
+     "n": 2,
+     "text": "Señalización ==circunstancial== y balizamiento",
+     "small": "conos, paneles de obras…"
+    },
+    {
+     "n": 3,
+     "text": "==Semáforos=="
+    },
+    {
+     "n": 4,
+     "text": "Señales ==verticales=="
+    },
+    {
+     "n": 5,
+     "text": "==Marcas viales== (pintura del suelo)"
+    }
+   ],
+   "note": {
+    "text": "Si el agente te manda pasar con el semáforo en rojo, ((pasas))",
+    "x": 360,
+    "y": 1600,
+    "rot": 2
+   }
+  },
+  {
+   "kicker": "👮 el agente",
+   "title": "Sus señales",
+   "items": [
+    {
+     "emoji": "☝️",
+     "text": "Brazo ==levantado==: paran todos",
+     "small": "menos quien ya está dentro del cruce"
+    },
+    {
+     "emoji": "🫲",
+     "text": "Brazo ==horizontal==: paran los que cortan su dirección"
+    },
+    {
+     "emoji": "↕️",
+     "text": "Brazo de ==arriba abajo==: reduce la velocidad"
+    },
+    {
+     "emoji": "🔦",
+     "text": "Luz ==roja o amarilla== balanceada: para"
+    }
+   ]
+  },
+  {
+   "kicker": "🚦 el semáforo",
+   "title": "Amarillo y rojo",
+   "items": [
+    {
+     "emoji": "🟡",
+     "text": "Amarillo ==fijo==: para, como en rojo",
+     "small": "salvo que estés tan cerca que no puedas con seguridad"
+    },
+    {
+     "emoji": "💛",
+     "text": "Amarillo ==intermitente==: precaución y cede si toca"
+    },
+    {
+     "emoji": "🔴",
+     "text": "Rojo ==intermitente==: prohibido pasar",
+     "small": "paso a nivel, puente móvil, salida de bomberos, aeronave baja"
+    }
+   ],
+   "note": {
+    "text": "Mismo tipo de señal y se contradicen: gana la ((más restrictiva))",
+    "x": 360,
+    "y": 1560,
+    "rot": -2
+   }
+  },
+  {
+   "kicker": "a ver si te lo sabes",
+   "title": "Mini test",
+   "sub": "respuestas en el ==comentario fijado== 👇",
+   "quiz": [
+    {
+     "q": "Semáforo en verde y el agente levanta el brazo. ¿Qué haces?"
+    },
+    {
+     "q": "¿Qué manda más: una señal vertical o la pintura del suelo?"
+    },
+    {
+     "q": "Amarillo intermitente: ¿te da prioridad?"
+    }
+   ]
+  },
+  {
+   "kicker": "mañana…",
+   "title": "Pregunta trampa",
+   "sub": "una nueva ((cada día))",
+   "note": {
+    "head": "Síguenos",
+    "text": "una pregunta trampa cada día para aprobar el teórico ‼️",
+    "x": 330,
+    "y": 1250
+   }
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Orden de preferencia: agentes; señalización circunstancial y balizamiento; semáforos; señales verticales; marcas viales. En contradicción prevalece la preferente o, entre señales del mismo tipo, la más restrictiva",
+   "ref": "RGC art. 133",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a133",
+   "checked": "2026-12-09"
+  },
+  {
+   "claim": "Señales de los agentes: brazo levantado (detenerse todos, salvo quien ya entró en la intersección), brazo horizontal, brazo de arriba abajo (disminuir velocidad), balanceo de luz roja o amarilla (detenerse)",
+   "ref": "RGC, anexo I, apartado 1.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#A1",
+   "checked": "2026-12-09"
+  },
+  {
+   "claim": "Semáforos circulares: rojo intermitente prohíbe el paso ante paso a nivel, puente móvil, pontón, salida de vehículos de extinción de incendios o aeronave a escasa altura; amarillo fijo = detenerse como en rojo salvo que no se pueda con seguridad; amarillo intermitente = precaución y, en su caso, ceder el paso",
+   "ref": "RGC, anexo I, apartado 4.2 b)–d)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#A1",
+   "checked": "2026-12-09"
+  }
+ ],
+ "kit": {
+  "title": "Agente, semáforo o señal: ¿a quién haces caso en el examen teórico DGT? 📒 El orden de preferencia y las señales del agente en una chuleta. Guárdalo 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuestas: 1) Te paras: el agente manda más que el semáforo (salvo que ya estés dentro del cruce) · 2) La señal vertical · 3) No: precaución y ceder el paso si toca. ¿Cuántas? 🔥 Mañana, nueva pregunta trampa",
+  "post_time": "ver calendario de la semana"
+ }
+}

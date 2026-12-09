@@ -1,0 +1,84 @@
+{
+ "id": "pt30-antiniebla-trasera",
+ "title": "Pregunta trampa #30 · ¿Antiniebla trasera con lluvia?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 30,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Antiniebla ==trasera== con lluvia?",
+   "tag": "Pregunta trampa #30 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Llueve **normal**, sin más. ¿Puedes llevar la **antiniebla trasera** encendida?",
+   "options": [
+    "Sí, siempre que llueva",
+    "No, solo con lluvia muy intensa o niebla espesa",
+    "Sí, de noche"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Llueve normal. ¿Puedes llevar la antiniebla trasera encendida? Comenta solo la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡No!",
+   "explain": "La **antiniebla trasera** solo se enciende con condiciones **especialmente desfavorables**: niebla espesa, lluvia **muy intensa**, fuerte nevada o nubes densas de polvo o humo.",
+   "source": "Art. 106.2 RGC",
+   "say": "La B. La trasera, solo con niebla espesa, lluvia muy intensa, fuerte nevada o mucho polvo o humo. Con lluvia normal deslumbra al de atrás."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Antiniebla: ==no las confundas==",
+   "items": [
+    {
+     "text": "**Trasera**: solo condiciones **muy** desfavorables",
+     "mark": "ok"
+    },
+    {
+     "text": "**Delantera**: niebla, lluvia intensa, nevada, humo o polvo",
+     "mark": "ok"
+    },
+    {
+     "text": "Delantera también en vías **estrechas con muchas curvas** señalizadas",
+     "mark": "ok"
+    }
+   ],
+   "source": "Art. 106.2 RGC",
+   "say": "La delantera es más flexible: también vale en vías estrechas con muchas curvas señalizadas."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #31**",
+   "say": "Mañana, la pregunta trampa 31. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Antiniebla trasera: solamente con condiciones especialmente desfavorables (niebla espesa, lluvia muy intensa, fuerte nevada, nubes densas de polvo o humo). Antiniebla delantera: con condiciones que disminuyan sensiblemente la visibilidad o en vías estrechas (≤ 6,5 m) con muchas curvas señalizadas",
+   "ref": "RGC art. 106.1 y 106.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a106",
+   "checked": "2026-12-09"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #30 del examen teórico DGT 2026: Llueve normal, sin más. ¿Puedes llevar la antiniebla trasera encendida? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) No, solo con lluvia muy intensa o niebla espesa ✅ La antiniebla trasera solo se enciende con condiciones especialmente desfavorables: niebla espesa, lluvia muy intensa, fuerte nevada o nubes densas de polvo o humo. (Art. 106.2 RGC). Mañana, la pregunta #31. Sigue para no perderla 🔔",
+  "post_time": "ver calendario semana 3 (content/plan-2026-W52.md)"
+ }
+}

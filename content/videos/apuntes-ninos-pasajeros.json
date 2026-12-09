@@ -1,0 +1,175 @@
+{
+ "id": "apuntes-ninos-pasajeros",
+ "title": "Apuntes · Niños en el coche y en la moto (carrusel libreta)",
+ "format": "carrusel",
+ "theme": "libreta",
+ "slides": [
+  {
+   "kicker": "examen teórico DGT",
+   "title": "NIÑOS A BORDO",
+   "sub": "coche, taxi y moto: lo que ((cae)) en el examen",
+   "items": [
+    {
+     "emoji": "📏",
+     "text": "La regla de los 135 cm"
+    },
+    {
+     "emoji": "🚕",
+     "text": "¿Y en taxi?"
+    },
+    {
+     "emoji": "🏍️",
+     "text": "¿Desde qué edad en moto?"
+    }
+   ],
+   "note": {
+    "head": "¡GUÁRDALO!",
+    "text": "Todo sobre niños y pasajeros en una chuleta",
+    "x": 330,
+    "y": 1330
+   }
+  },
+  {
+   "kicker": "🚗 en el coche",
+   "title": "135 cm",
+   "items": [
+    {
+     "emoji": "📏",
+     "text": "==135 cm o menos==: silla o alzador homologado",
+     "small": "cuenta la estatura, no la edad"
+    },
+    {
+     "emoji": "💺",
+     "text": "Y van ==detrás=="
+    },
+    {
+     "emoji": "↩️",
+     "text": "¿Delante y hacia atrás? ==Airbag desactivado=="
+    }
+   ],
+   "note": {
+    "text": "«Hasta los 12 años, detrás» ((no es la norma))",
+    "x": 360,
+    "y": 1560,
+    "rot": 2
+   }
+  },
+  {
+   "kicker": "¿y si no caben detrás?",
+   "title": "Delante, solo si…",
+   "items": [
+    {
+     "n": 1,
+     "text": "El coche ==no tiene== asientos traseros"
+    },
+    {
+     "n": 2,
+     "text": "Los traseros ya van ==ocupados por otros niños== de 135 cm o menos"
+    },
+    {
+     "n": 3,
+     "text": "==No caben== todas las sillas detrás"
+    }
+   ],
+   "note": {
+    "text": "Siempre con su ((silla homologada))",
+    "x": 360,
+    "y": 1450,
+    "rot": -2
+   }
+  },
+  {
+   "kicker": "🚕 en taxi",
+   "title": "La excepción",
+   "items": [
+    {
+     "emoji": "🏙️",
+     "text": "En ==ciudad==, puede ir ==sin silla==",
+     "small": "tráfico urbano o áreas urbanas de grandes ciudades"
+    },
+    {
+     "emoji": "💺",
+     "text": "Pero siempre en un asiento ==trasero=="
+    }
+   ]
+  },
+  {
+   "kicker": "🏍️ en la moto",
+   "title": "Pasajero",
+   "items": [
+    {
+     "emoji": "1️⃣2️⃣",
+     "text": "==Más de 12 años==: con cualquiera"
+    },
+    {
+     "emoji": "7️⃣",
+     "text": "==Más de 7==: con padres, tutor o adulto autorizado por ellos"
+    },
+    {
+     "emoji": "⛑️",
+     "text": "Siempre ==casco==, detrás, a horcajadas",
+     "small": "nunca entre el conductor y el manillar"
+    }
+   ]
+  },
+  {
+   "kicker": "a ver si te lo sabes",
+   "title": "Mini test",
+   "sub": "respuestas en el ==comentario fijado== 👇",
+   "quiz": [
+    {
+     "q": "Niño de 9 años que mide 1,38 m. ¿Necesita silla?"
+    },
+    {
+     "q": "Taxi por la ciudad: ¿el niño puede ir sin silla delante?"
+    },
+    {
+     "q": "Tu hija de 8 años, ¿puede ir contigo en moto?"
+    }
+   ]
+  },
+  {
+   "kicker": "mañana…",
+   "title": "Pregunta trampa",
+   "sub": "una nueva ((cada día))",
+   "note": {
+    "head": "Síguenos",
+    "text": "una pregunta trampa cada día para aprobar el teórico ‼️",
+    "x": 330,
+    "y": 1250
+   }
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Menores de estatura igual o inferior a 135 cm: sistemas de retención infantil y asientos traseros en vehículos de hasta 9 plazas; delante solo si no hay asientos traseros, están ocupados por estos menores o no caben los sistemas; sistemas orientados hacia atrás delante solo con airbag frontal desactivado",
+   "ref": "RGC art. 117.1 y 117.3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a117",
+   "checked": "2026-12-09"
+  },
+  {
+   "claim": "Los taxis en tráfico urbano o áreas urbanas de grandes ciudades pueden transportar a personas de menos de 135 cm sin sistema de retención, siempre que ocupen un asiento trasero",
+   "ref": "RGC art. 119.2 (redacción RD 518/2026)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a119",
+   "checked": "2026-12-09"
+  },
+  {
+   "claim": "Pasajero en ciclomotor y motocicleta: mayor de 12 años con casco, a horcajadas, detrás del conductor, nunca entre conductor y manillar; excepcionalmente mayores de 7 años con padre, madre, tutor o adulto autorizado por ellos",
+   "ref": "RGC art. 12.1 y 12.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a12",
+   "checked": "2026-12-09"
+  }
+ ],
+ "kit": {
+  "title": "Niños en el coche, el taxi y la moto: lo que cae en el examen teórico DGT 📒 La regla de los 135 cm en una chuleta. Guárdalo 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuestas: 1) No: mide más de 135 cm, va con cinturón · 2) No: sin silla solo en un asiento trasero · 3) Sí: con más de 7 años puede ir con su padre o madre, con casco. ¿Cuántas? 🔥 Mañana, nueva pregunta trampa",
+  "post_time": "ver calendario de la semana"
+ }
+}

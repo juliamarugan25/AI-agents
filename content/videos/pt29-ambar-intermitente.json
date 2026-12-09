@@ -1,0 +1,84 @@
+{
+ "id": "pt29-ambar-intermitente",
+ "title": "Pregunta trampa #29 · ¿Ámbar intermitente?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 29,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Ámbar ==intermitente==?",
+   "tag": "Pregunta trampa #29 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "El semáforo está en **amarillo intermitente**. ¿Qué significa?",
+   "options": [
+    "Detente como en rojo",
+    "Precaución y, si toca, cede el paso",
+    "Paso libre con prioridad"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Semáforo en amarillo intermitente. ¿Qué significa? Comenta solo la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡Precaución!",
+   "explain": "El amarillo **intermitente** obliga a **extremar la precaución** y, en su caso, **ceder el paso**. No te exime de otras señales que obliguen a parar.",
+   "source": "RGC, anexo I, 4.2.d",
+   "say": "La B. Precaución y, si toca, ceder el paso. No te da prioridad."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "==Amarillo==: fijo o intermitente",
+   "items": [
+    {
+     "text": "**Fijo**: para, como en rojo (salvo que no puedas con seguridad)",
+     "mark": "ok"
+    },
+    {
+     "text": "**Intermitente**: precaución y cede si toca",
+     "mark": "ok"
+    },
+    {
+     "text": "Si hay un **STOP**, paras igual",
+     "mark": "ok"
+    }
+   ],
+   "source": "RGC, anexo I, apdo. 4.2 c) y d)",
+   "say": "El amarillo fijo es otra cosa: te paras como en rojo, salvo que estés tan cerca que no puedas hacerlo con seguridad."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #30**",
+   "say": "Mañana, la pregunta trampa 30. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Luz amarilla intermitente: extremar la precaución y, en su caso, ceder el paso; no exime de otras señales que obliguen a detenerse. Luz amarilla no intermitente: detenerse como con luz roja fija, salvo si el vehículo está tan cerca que no puede detenerse en condiciones de seguridad suficientes",
+   "ref": "RGC, anexo I, apartado 4.2 c) y d)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#A1",
+   "checked": "2026-12-09"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #29 del examen teórico DGT 2026: El semáforo está en amarillo intermitente. ¿Qué significa? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) Precaución y, si toca, cede el paso ✅ El amarillo intermitente obliga a extremar la precaución y, en su caso, ceder el paso. No te exime de otras señales que obliguen a parar. (RGC, anexo I, 4.2.d). Mañana, la pregunta #30. Sigue para no perderla 🔔",
+  "post_time": "ver calendario semana 3 (content/plan-2026-W52.md)"
+ }
+}

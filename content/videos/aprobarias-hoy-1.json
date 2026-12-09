@@ -1,0 +1,158 @@
+{
+ "id": "aprobarias-hoy-1",
+ "title": "¿Aprobarías hoy el teórico? #1",
+ "format": "reto",
+ "theme": "light",
+ "scenes": [
+  {
+   "type": "hook",
+   "duration": 3,
+   "tag": "Teórico DGT · si ya conduces",
+   "lines": [
+    {
+     "text": "¿Aprobarías"
+    },
+    {
+     "text": "hoy el teórico?",
+     "hl": true
+    },
+    {
+     "text": "3 preguntas, 3 segundos",
+     "size": "s"
+    }
+   ],
+   "icon": "reloj",
+   "stamp": "¡YA!",
+   "footer": "Llevas años conduciendo… ¿seguro?",
+   "say": "¿Aprobarías hoy el examen teórico DGT? Tres preguntas, tres segundos. ¡Ya!"
+  },
+  {
+   "type": "question",
+   "duration": 5,
+   "countdown": 3,
+   "tag": "1/3",
+   "text": "El semáforo está en **verde** y el agente **levanta el brazo**. ¿Qué haces?",
+   "options": [
+    "Paso: está en verde",
+    "Me paro"
+   ],
+   "prompt": "",
+   "say": "Semáforo en verde y el agente levanta el brazo."
+  },
+  {
+   "type": "reveal",
+   "duration": 4,
+   "correct": 1,
+   "explain": "El **agente** manda más que el semáforo: brazo levantado, **te paras** (salvo que ya estés dentro del cruce).",
+   "source": "Art. 133 RGC y anexo I",
+   "say": "Te paras. El agente manda más."
+  },
+  {
+   "type": "question",
+   "duration": 5,
+   "countdown": 3,
+   "tag": "2/3",
+   "text": "Carretera de **90**. Vas a **adelantar a un ciclista**. ¿Velocidad máxima?",
+   "options": [
+    "90 km/h",
+    "80 km/h",
+    "70 km/h"
+   ],
+   "prompt": "",
+   "say": "Carretera de noventa. Adelantas a un ciclista. ¿Máximo?"
+  },
+  {
+   "type": "reveal",
+   "duration": 4,
+   "correct": 2,
+   "explain": "Fuera de poblado reduces **al menos 20 km/h** respecto al límite y dejas **1,5 m**.",
+   "source": "Art. 85.4 RGC",
+   "say": "Setenta. Veinte menos que el límite."
+  },
+  {
+   "type": "question",
+   "duration": 5,
+   "countdown": 3,
+   "tag": "3/3",
+   "text": "¿Los **ciclistas** tienen tasa máxima de **alcohol**?",
+   "options": [
+    "No, en bici no",
+    "Sí, 0,25 mg/l como todos"
+   ],
+   "prompt": "",
+   "say": "¿Los ciclistas tienen tasa de alcohol?"
+  },
+  {
+   "type": "reveal",
+   "duration": 4,
+   "correct": 1,
+   "explain": "Los ciclistas tienen la **tasa general**: **0,25 mg/l** en aire (0,5 g/l en sangre).",
+   "source": "Art. 20 RGC",
+   "say": "Sí. La misma que todos."
+  },
+  {
+   "type": "explain",
+   "duration": 5,
+   "title": "¿Aprobarías ==hoy==?",
+   "numbered": false,
+   "items": [
+    {
+     "text": "**3/3** → apruebas 🔥",
+     "mark": "ok"
+    },
+    {
+     "text": "**2/3** → raspado"
+    },
+    {
+     "text": "**0–1** → a la autoescuela otra vez 😅",
+     "mark": "x"
+    }
+   ],
+   "say": "¿Cuántas sacaste?"
+  },
+  {
+   "type": "cta",
+   "duration": 4,
+   "text": "Mándaselo a quien ==lleva años conduciendo==",
+   "next": "Comenta tu nota: **3/3, 2/3…**",
+   "say": "Mándaselo a quien lleva años conduciendo y comenta tu nota."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Orden de preferencia: las señales de los agentes prevalecen sobre semáforos; brazo levantado obliga a detenerse salvo a quien ya ha entrado en la intersección",
+   "ref": "RGC art. 133 y anexo I, 1.1.a",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a133",
+   "checked": "2026-12-09"
+  },
+  {
+   "claim": "Al adelantar a ciclistas fuera de poblado, reducir la velocidad al menos 20 km/h respecto al límite de la vía y dejar al menos 1,5 m de separación lateral",
+   "ref": "RGC art. 85.4 (redacción RD 518/2026)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a85",
+   "checked": "2026-12-09"
+  },
+  {
+   "claim": "Tasa general 0,5 g/l en sangre o 0,25 mg/l en aire espirado, también para ciclistas",
+   "ref": "RGC art. 20",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a20",
+   "checked": "2026-12-09"
+  }
+ ],
+ "kit": {
+  "title": "¿Aprobarías hoy el examen teórico DGT? 3 preguntas, 3 segundos para los que ya conducen ⏱️ Comenta tu nota y mándaselo a quien lleva años al volante 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuestas: 1) Te paras: el agente manda más que el semáforo (anexo I y art. 133 RGC) · 2) 70 km/h: fuera de poblado, 20 menos que el límite y 1,5 m (art. 85.4) · 3) Sí: 0,25 mg/l, como todos (art. 20). ¿3/3? 🔥",
+  "post_time": "ver calendario de la semana"
+ },
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ }
+}
