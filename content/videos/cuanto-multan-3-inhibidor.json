@@ -1,0 +1,96 @@
+{
+ "id": "cuanto-multan-3-inhibidor",
+ "title": "¿Cuánto te multan? #3",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 3,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Cuánto te ==multan==?",
+   "tag": "¿Cuánto te multan? #3 · DGT 2026",
+   "countdown": 3,
+   "text": "Llevas un **inhibidor de radar** en el coche. ¿Cuánto te cae?",
+   "options": [
+    "200 € y 3 puntos",
+    "500 € y 6 puntos",
+    "6.000 € y 6 puntos"
+   ],
+   "prompt": "💬 ¿Cuánto dirías? Comenta A, B o C",
+   "say": "¿Cuánto te multan por llevar un inhibidor de radar? Comenta la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 2,
+   "verdict": "¡6.000 €!",
+   "explain": "Conducir con un **inhibidor** (bloquea el radar) es **muy grave**: **6.000 €** y **6 puntos**.",
+   "source": "Arts. 77.h y 80.2.c LSV, anexo II",
+   "say": "La C. Seis mil euros y seis puntos."
+  },
+  {
+   "type": "explain",
+   "tag": "Lo que sorprende",
+   "title": "Detector ==no es== inhibidor",
+   "items": [
+    {
+     "text": "**Detector** (avisa del radar): **200 € y 3 puntos**",
+     "mark": "x"
+    },
+    {
+     "text": "**Inhibidor** (lo bloquea): **6.000 € y 6 puntos**",
+     "mark": "x"
+    },
+    {
+     "text": "**Instalarlo**: de **3.000 a 20.000 €**",
+     "mark": "x"
+    }
+   ],
+   "source": "LSV arts. 76.g, 77.h, 77.p, 80 y anexo II",
+   "say": "El detector, que solo avisa, son doscientos euros y tres puntos. Y a quien lo instala, hasta veinte mil."
+  },
+  {
+   "type": "cta",
+   "text": "Sígueme: la siguiente ==sorprende más==",
+   "next": "Próximo: **¿Cuánto te multan? #4**",
+   "say": "La siguiente te va a sorprender más. Sígueme."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Llevar mecanismos de detección de radares: infracción grave (200 €) y 3 puntos",
+   "ref": "LSV arts. 76.g, 80.1 y anexo II apdo. 21",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a76",
+   "checked": "2026-12-11"
+  },
+  {
+   "claim": "Conducir con inhibidores de radar: muy grave, 6.000 € y 6 puntos",
+   "ref": "LSV arts. 77.h, 80.2.c y anexo II apdo. 5",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a77",
+   "checked": "2026-12-11"
+  },
+  {
+   "claim": "Instalar inhibidores: muy grave, multa de 3.000 a 20.000 €",
+   "ref": "LSV arts. 77.p y 80.2.d",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a80",
+   "checked": "2026-12-11"
+  }
+ ],
+ "kit": {
+  "title": "¿Cuánto te multan? Multas DGT 2026 para el examen teórico: Llevas un inhibidor de radar en el coche. ¿Cuánto te cae? Comenta A, B o C 👇",
+  "hashtags": [
+   "multasdgt",
+   "dgt2026",
+   "teoricodgt",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "C) 6.000 € y 6 puntos ✅ (arts. 77.h y 80.2.c LSV; anexo II). Un detector, que solo avisa: 200 € y 3 puntos. Instalar un inhibidor: de 3.000 a 20.000 €. ¿Qué multa quieres que miremos ahora? 👇",
+  "post_time": "ver calendario de la semana"
+ }
+}

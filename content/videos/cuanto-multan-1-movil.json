@@ -1,0 +1,102 @@
+{
+ "id": "cuanto-multan-1-movil",
+ "title": "¿Cuánto te multan? #1",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 1,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Cuánto te ==multan==?",
+   "tag": "¿Cuánto te multan? #1 · DGT 2026",
+   "countdown": 3,
+   "text": "Conduces con el **móvil en la mano**. Te para la Guardia Civil. ¿Cuánto te cae?",
+   "options": [
+    "100 € y 0 puntos",
+    "200 € y 3 puntos",
+    "200 € y 6 puntos"
+   ],
+   "prompt": "💬 ¿Cuánto dirías? Comenta A, B o C",
+   "say": "¿Cuánto te multan por conducir con el móvil en la mano? Comenta la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 2,
+   "verdict": "¡6 puntos!",
+   "explain": "Es infracción **grave**: **200 €** y **6 puntos** de golpe.",
+   "source": "Arts. 76.g y 80.1 LSV, anexo II",
+   "say": "La C. Doscientos euros y seis puntos de golpe."
+  },
+  {
+   "type": "explain",
+   "tag": "Lo que sorprende",
+   "title": "Lo que ==sorprende==",
+   "items": [
+    {
+     "text": "Móvil **en la mano**: **200 € y 6 puntos**",
+     "mark": "x"
+    },
+    {
+     "text": "**Auriculares**: **200 € y 3 puntos**",
+     "mark": "x"
+    },
+    {
+     "text": "**Manos libres** sin cascos: **0 €**",
+     "mark": "ok"
+    }
+   ],
+   "source": "LSV arts. 13.3, 76.f–g, 80.1 y anexo II",
+   "say": "Con auriculares, doscientos euros y tres puntos. Con manos libres y sin cascos, nada."
+  },
+  {
+   "type": "cta",
+   "text": "Sígueme: la siguiente ==sorprende más==",
+   "next": "Próximo: **¿Cuánto te multan? #2**",
+   "say": "La siguiente te va a sorprender más. Sígueme."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Utilizar sujetando con la mano el móvil mientras se conduce y conducir con auriculares son infracciones graves",
+   "ref": "LSV art. 76.f y 76.g",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a76",
+   "checked": "2026-12-11"
+  },
+  {
+   "claim": "Las infracciones graves se sancionan con multa de 200 €",
+   "ref": "LSV art. 80.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a80",
+   "checked": "2026-12-11"
+  },
+  {
+   "claim": "Móvil sujeto con la mano: 6 puntos; auriculares: 3 puntos",
+   "ref": "LSV anexo II, apartados 8 y 20",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#anii",
+   "checked": "2026-12-11"
+  },
+  {
+   "claim": "Permitido usar el móvil si la comunicación tiene lugar sin emplear las manos ni usar cascos o auriculares",
+   "ref": "LSV art. 13.3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a13",
+   "checked": "2026-12-11"
+  }
+ ],
+ "kit": {
+  "title": "¿Cuánto te multan? Multas DGT 2026 para el examen teórico: Conduces con el móvil en la mano. Te para la Guardia Civil. ¿Cuánto te cae? Comenta A, B o C 👇",
+  "hashtags": [
+   "multasdgt",
+   "dgt2026",
+   "teoricodgt",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "C) 200 € y 6 puntos ✅ Es grave (arts. 76.g y 80.1 LSV) y quita 6 puntos (anexo II). Con auriculares: 200 € y 3 puntos. Con manos libres y sin cascos: permitido. ¿Qué multa quieres que miremos ahora? 👇",
+  "post_time": "ver calendario de la semana"
+ }
+}

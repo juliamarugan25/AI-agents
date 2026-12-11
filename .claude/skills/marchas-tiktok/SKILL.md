@@ -26,6 +26,8 @@ The request can be free text. Map it to one of these:
 
 ## Performance review 2026-12-11: READ FIRST, it adds to the 2026-12-06 report
 Read `content/strategy/revision-2026-12-11.md`. In short: likes are fine, but profile visits (0.7 %), comments (0.2 %) and shares (0.45 %) leak. Use **opinion comment asks on half the posts** («¿Multa o no? Comenta MULTA o NO»), the weekly **«¿Multa o no?»** series (`content/videos/multa-o-no-1-manos-libres.json`), CTAs that give **a reason to follow** («Próximo: …»), remakes of proven winners («¿La aciertas a la primera?», «Límites en ciudad»), 2–3 variations of any spike within 72 h, and no invented statistics on screen. The style stays.
+- **«¿Cuánto te multan?»** (Julia, 11 Dec): surprising fines and points, 3 options with euros + points, explain scene «Lo que sorprende» comparing nearby cases. Example `content/videos/cuanto-multan-1-movil.json`. Fines come from LSV arts. 76, 77, 80, anexo II (points) and anexo IV (speed): verify each one in the consolidated BOE text, and never put «solo» on a speeding fine without the next band.
+- **Dark footer band** (Julia, 11 Dec): the light template has a navy band with an orange top edge on the bottom 370 px, so the white view count on the profile grid stays readable. Keep content above it; the comment prompt is a white pill so it reads on either ground.
 
 ## Account report 2026-12-06: READ FIRST, it overrides older guidance
 Read `content/strategy/informe-2026-12-06.md` and the current week plan (`content/plan-YYYY-WNN.md`). In short:

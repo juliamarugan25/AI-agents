@@ -120,6 +120,12 @@ body { font-family: "Lexend", "Inter", sans-serif; color: var(--ink); background
 .theme-light, .theme-light body { font-family: "Inter", sans-serif; }
 .theme-light #stage { font-family: "Inter", sans-serif; }
 .theme-light #stage::after { display: none; }
+/* Dark footer band (Julia, 2026-12-11): the profile grid prints the view count in white at the bottom left
+   of each 3:4 thumbnail (≈ y 1560–1680 of the 9:16 frame); on a white ground it was unreadable. */
+.theme-light #stage::before { content: "@marchasteorico"; position: absolute; left: 0; right: 0; bottom: 0; height: 370px;
+  background: var(--ink); border-top: 12px solid var(--orange); color: #fff; font: 700 34px "Inter", sans-serif;
+  display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 70px 52px; box-sizing: border-box; }
+.theme-light .prompt { color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 999px; padding: 8px 30px; }
 #brandbar { display: none; }
 .theme-light #brandbar { display: flex; position: absolute; top: 88px; left: 70px; align-items: center; gap: 26px; z-index: 5; }
 #brandbar svg { width: 108px; height: 108px; }

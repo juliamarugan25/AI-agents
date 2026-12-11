@@ -1,0 +1,87 @@
+{
+ "id": "cuanto-multan-4-calle-30",
+ "title": "¿Cuánto te multan? #4",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 4,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Cuánto te ==multan==?",
+   "tag": "¿Cuánto te multan? #4 · DGT 2026",
+   "countdown": 3,
+   "text": "Calle con **límite de 30**. El radar te pilla a **61 km/h**. ¿Cuánto te cae?",
+   "options": [
+    "100 € sin puntos",
+    "300 € y 2 puntos",
+    "400 € y 4 puntos"
+   ],
+   "prompt": "💬 ¿Cuánto dirías? Comenta A, B o C",
+   "say": "¿Cuánto te multan por ir a sesenta y uno en una calle de treinta? Comenta la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 2,
+   "verdict": "¡400 € y 4 puntos!",
+   "explain": "Con límite de **30**, de **61 a 70** km/h son **400 €** y **4 puntos**.",
+   "source": "LSV, anexo IV",
+   "say": "La C. Cuatrocientos euros y cuatro puntos."
+  },
+  {
+   "type": "explain",
+   "tag": "Lo que sorprende",
+   "title": "Límite ==30==: la tabla",
+   "items": [
+    {
+     "text": "**31–50**: 100 €, sin puntos"
+    },
+    {
+     "text": "**51–60**: 300 € y 2 puntos",
+     "mark": "x"
+    },
+    {
+     "text": "**61–70**: 400 € y 4 puntos",
+     "mark": "x"
+    },
+    {
+     "text": "**71–80**: 500 € y 6 · **81+**: 600 € y 6",
+     "mark": "x"
+    }
+   ],
+   "source": "LSV, anexo IV (exceso captado por cinemómetro)",
+   "say": "A partir de ochenta y uno, seiscientos euros y seis puntos."
+  },
+  {
+   "type": "cta",
+   "text": "Sígueme: la siguiente ==sorprende más==",
+   "next": "Próximo: **¿Cuánto te multan? #5**",
+   "say": "La siguiente te va a sorprender más. Sígueme."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Límite 30: 31–50 km/h, 100 €; 51–60, 300 € y 2 puntos; 61–70, 400 € y 4; 71–80, 500 € y 6; 81 o más, muy grave, 600 € y 6",
+   "ref": "LSV anexo IV",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#aniv",
+   "checked": "2026-12-11"
+  }
+ ],
+ "kit": {
+  "title": "¿Cuánto te multan? Multas DGT 2026 para el examen teórico: Calle con límite de 30. El radar te pilla a 61 km/h. ¿Cuánto te cae? Comenta A, B o C 👇",
+  "hashtags": [
+   "multasdgt",
+   "dgt2026",
+   "teoricodgt",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "C) 400 € y 4 puntos ✅ Con límite de 30, de 61 a 70 km/h (LSV, anexo IV). De 51 a 60: 300 € y 2 puntos. Desde 81: 600 € y 6. ¿Qué multa quieres que miremos ahora? 👇",
+  "post_time": "ver calendario de la semana"
+ }
+}

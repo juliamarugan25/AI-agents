@@ -1,0 +1,87 @@
+{
+ "id": "cuanto-multan-5-autovia-150",
+ "title": "¿Cuánto te multan? #5",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 5,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Cuánto te ==multan==?",
+   "tag": "¿Cuánto te multan? #5 · DGT 2026",
+   "countdown": 3,
+   "text": "Autovía de **120**. El radar te pilla a **150 km/h**. ¿Cuánto te cae?",
+   "options": [
+    "100 € sin puntos",
+    "300 € y 2 puntos",
+    "600 € y 6 puntos"
+   ],
+   "prompt": "💬 ¿Cuánto dirías? Comenta A, B o C",
+   "say": "¿Cuánto te multan por ir a ciento cincuenta en una autovía de ciento veinte? Comenta la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 0,
+   "verdict": "¡Solo 100 €!",
+   "explain": "Con límite de **120**, de **121 a 150** km/h son **100 €** y **ningún punto**. Pero a **151** ya son **300 € y 2 puntos**.",
+   "source": "LSV, anexo IV",
+   "say": "La A. Cien euros y ningún punto. Pero a ciento cincuenta y uno ya son trescientos y dos puntos."
+  },
+  {
+   "type": "explain",
+   "tag": "Lo que sorprende",
+   "title": "Límite ==120==: la tabla",
+   "items": [
+    {
+     "text": "**121–150**: 100 €, sin puntos"
+    },
+    {
+     "text": "**151–170**: 300 € y 2 puntos",
+     "mark": "x"
+    },
+    {
+     "text": "**171–180**: 400 € y 4 · **181–190**: 500 € y 6",
+     "mark": "x"
+    },
+    {
+     "text": "**191+**: 600 € y 6 puntos",
+     "mark": "x"
+    }
+   ],
+   "source": "LSV, anexo IV (exceso captado por cinemómetro)",
+   "say": "Y desde ciento noventa y uno, seiscientos euros y seis puntos."
+  },
+  {
+   "type": "cta",
+   "text": "Sígueme: la siguiente ==sorprende más==",
+   "next": "Próximo: **¿Cuánto te multan? #6**",
+   "say": "La siguiente te va a sorprender más. Sígueme."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Límite 120: 121–150 km/h, 100 € sin puntos; 151–170, 300 € y 2; 171–180, 400 € y 4; 181–190, 500 € y 6; 191 o más, muy grave, 600 € y 6",
+   "ref": "LSV anexo IV",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#aniv",
+   "checked": "2026-12-11"
+  }
+ ],
+ "kit": {
+  "title": "¿Cuánto te multan? Multas DGT 2026 para el examen teórico: Autovía de 120. El radar te pilla a 150 km/h. ¿Cuánto te cae? Comenta A, B o C 👇",
+  "hashtags": [
+   "multasdgt",
+   "dgt2026",
+   "teoricodgt",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "A) 100 € sin puntos ✅ Con límite de 120, de 121 a 150 km/h (LSV, anexo IV). Pero a 151 ya son 300 € y 2 puntos, y desde 191, 600 € y 6. ¿Qué multa quieres que miremos ahora? 👇",
+  "post_time": "ver calendario de la semana"
+ }
+}

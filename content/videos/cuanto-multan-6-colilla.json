@@ -1,0 +1,90 @@
+{
+ "id": "cuanto-multan-6-colilla",
+ "title": "¿Cuánto te multan? #6",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 6,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Cuánto te ==multan==?",
+   "tag": "¿Cuánto te multan? #6 · DGT 2026",
+   "countdown": 3,
+   "text": "Tiras una **colilla** encendida **por la ventanilla**. ¿Cuánto te cae?",
+   "options": [
+    "Nada, si no provoca un incendio",
+    "200 € sin puntos",
+    "500 € y 6 puntos"
+   ],
+   "prompt": "💬 ¿Cuánto dirías? Comenta A, B o C",
+   "say": "¿Cuánto te multan por tirar una colilla por la ventanilla? Comenta la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 2,
+   "verdict": "¡500 € y 6 puntos!",
+   "explain": "Arrojar objetos que **puedan** provocar un **incendio** es **muy grave**: **500 €** y **6 puntos**, aunque no pase nada.",
+   "source": "Arts. 12.4, 77.x y 80.1 LSV, anexo II",
+   "say": "La C. Quinientos euros y seis puntos, aunque no se queme nada."
+  },
+  {
+   "type": "explain",
+   "tag": "Lo que sorprende",
+   "title": "Lo mismo que ==el móvil==… o más",
+   "items": [
+    {
+     "text": "**Colilla** por la ventanilla: **500 € y 6 puntos**",
+     "mark": "x"
+    },
+    {
+     "text": "**Móvil** en la mano: **200 € y 6 puntos**",
+     "mark": "x"
+    },
+    {
+     "text": "Basta con que **pueda** provocar un incendio",
+     "mark": "x"
+    }
+   ],
+   "source": "LSV arts. 12.4, 76.g, 77.x, 80.1 y anexo II",
+   "say": "Los mismos puntos que el móvil en la mano, y más dinero."
+  },
+  {
+   "type": "cta",
+   "text": "Sígueme: la siguiente ==sorprende más==",
+   "next": "Comenta qué multa **quieres ver**",
+   "say": "Comenta qué multa quieres que miremos. Sígueme."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Prohibido arrojar a la vía o sus inmediaciones cualquier objeto que pueda dar lugar a incendios",
+   "ref": "LSV art. 12.4",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a12",
+   "checked": "2026-12-11"
+  },
+  {
+   "claim": "Arrojar objetos que puedan producir incendios o accidentes: infracción muy grave (500 €) y 6 puntos",
+   "ref": "LSV arts. 77.x, 80.1 y anexo II apdo. 9",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a77",
+   "checked": "2026-12-11"
+  }
+ ],
+ "kit": {
+  "title": "¿Cuánto te multan? Multas DGT 2026 para el examen teórico: Tiras una colilla encendida por la ventanilla. ¿Cuánto te cae? Comenta A, B o C 👇",
+  "hashtags": [
+   "multasdgt",
+   "dgt2026",
+   "teoricodgt",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "C) 500 € y 6 puntos ✅ Arrojar objetos que puedan provocar incendios es muy grave (arts. 12.4, 77.x y 80.1 LSV; anexo II), aunque no llegue a quemarse nada. ¿Qué multa quieres que miremos ahora? 👇",
+  "post_time": "ver calendario de la semana"
+ }
+}

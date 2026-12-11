@@ -1,0 +1,96 @@
+{
+ "id": "cuanto-multan-2-soplar",
+ "title": "¿Cuánto te multan? #2",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 2,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Cuánto te ==multan==?",
+   "tag": "¿Cuánto te multan? #2 · DGT 2026",
+   "countdown": 3,
+   "text": "Te paran en un control y **te niegas a soplar**. ¿Qué te cae?",
+   "options": [
+    "Nada: no es obligatorio",
+    "500 € y 4 puntos",
+    "1.000 € y 6 puntos"
+   ],
+   "prompt": "💬 ¿Cuánto dirías? Comenta A, B o C",
+   "say": "¿Cuánto te multan si te niegas a soplar en un control? Comenta la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 2,
+   "verdict": "¡1.000 €!",
+   "explain": "Negarte es **muy grave**: **1.000 €** y **6 puntos**. Más que dar positivo con 0,30 la primera vez.",
+   "source": "Arts. 77.d y 80.2.a LSV, anexo II",
+   "say": "La C. Mil euros y seis puntos. Te sale más caro que dar positivo con cero treinta."
+  },
+  {
+   "type": "explain",
+   "tag": "Lo que sorprende",
+   "title": "Negarte sale ==más caro==",
+   "items": [
+    {
+     "text": "Dar **0,26 a 0,50** (1.ª vez): **500 € y 4 puntos**",
+     "mark": "x"
+    },
+    {
+     "text": "Dar **más de 0,50**: **1.000 € y 6 puntos**",
+     "mark": "x"
+    },
+    {
+     "text": "**Negarte** a soplar: **1.000 € y 6 puntos**",
+     "mark": "x"
+    }
+   ],
+   "source": "LSV arts. 77.c–d, 80 y anexo II (tasa general)",
+   "say": "Dar entre cero veintiséis y cero cincuenta, quinientos euros y cuatro puntos. Negarte, el doble."
+  },
+  {
+   "type": "cta",
+   "text": "Sígueme: la siguiente ==sorprende más==",
+   "next": "Próximo: **¿Cuánto te multan? #3**",
+   "say": "La siguiente te va a sorprender más. Sígueme."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Conducir con tasa de alcohol superior a la permitida y no someterse a las pruebas son infracciones muy graves",
+   "ref": "LSV art. 77.c y 77.d",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a77",
+   "checked": "2026-12-11"
+  },
+  {
+   "claim": "Muy graves: multa de 500 €; las de 77.c y 77.d, 1.000 €, aunque por alcohol solo si se reincide en el año anterior o se supera el doble de la tasa permitida",
+   "ref": "LSV art. 80.1 y 80.2.a",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a80",
+   "checked": "2026-12-11"
+  },
+  {
+   "claim": "Puntos: más de 0,50 mg/l, 6; de más de 0,25 a 0,50, 4; negarse a las pruebas, 6 (tasas para conductores generales)",
+   "ref": "LSV anexo II, apartados 1 y 3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#anii",
+   "checked": "2026-12-11"
+  }
+ ],
+ "kit": {
+  "title": "¿Cuánto te multan? Multas DGT 2026 para el examen teórico: Te paran en un control y te niegas a soplar. ¿Qué te cae? Comenta A, B o C 👇",
+  "hashtags": [
+   "multasdgt",
+   "dgt2026",
+   "teoricodgt",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "C) 1.000 € y 6 puntos ✅ Negarse a las pruebas es muy grave (arts. 77.d y 80.2.a LSV; anexo II). Dar entre 0,26 y 0,50 la primera vez: 500 € y 4 puntos. Más de 0,50: 1.000 € y 6. ¿Qué multa quieres que miremos ahora? 👇",
+  "post_time": "ver calendario de la semana"
+ }
+}
