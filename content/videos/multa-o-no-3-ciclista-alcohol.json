@@ -1,0 +1,89 @@
+{
+ "id": "multa-o-no-3-ciclista-alcohol",
+ "title": "¿Multa o no? #3",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 3,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿==Multa== o no?",
+   "tag": "¿Multa o no? #3 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Un **ciclista** da **0,20 mg/l** en aire espirado en un control.",
+   "options": [
+    "🚨 Multa",
+    "✅ Sin multa"
+   ],
+   "prompt": "💬 ¿Tú qué dices? Comenta MULTA o NO",
+   "say": "¿Multa o no? Un ciclista da cero veinte en el control de alcohol. Comenta multa o no."
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡Sin multa!",
+   "explain": "Los ciclistas tienen la **tasa general**: hasta **0,25 mg/l** en aire. Con **0,20** no supera el límite.",
+   "source": "Art. 20 RGC",
+   "say": "Sin multa. Los ciclistas tienen la tasa general, cero veinticinco. Con cero veinte no la supera."
+  },
+  {
+   "type": "explain",
+   "tag": "Así te lo preguntan",
+   "title": "Alcohol en ==bici==",
+   "items": [
+    {
+     "text": "Ciclistas: **0,25 mg/l**, como todos",
+     "mark": "ok"
+    },
+    {
+     "text": "Tienen que **soplar** si se lo piden",
+     "mark": "ok"
+    },
+    {
+     "text": "**No** tienen la tasa de novel (0,15)",
+     "mark": "ok"
+    }
+   ],
+   "source": "Arts. 20 y 21 RGC",
+   "say": "Ojo: los ciclistas también tienen que soplar si se lo pide un agente."
+  },
+  {
+   "type": "cta",
+   "text": "Sígueme: cada semana, ==¿Multa o no?== y una pregunta trampa al día",
+   "next": "Próximo: **¿Multa o no? #4**",
+   "say": "¿Acertaste? Sígueme, que el próximo es más difícil."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Tasa general 0,5 g/l en sangre o 0,25 mg/l en aire espirado, también para los conductores de bicicletas",
+   "ref": "RGC art. 20",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a20",
+   "checked": "2026-12-11"
+  },
+  {
+   "claim": "Obligados a someterse a las pruebas de alcohol todos los conductores de vehículos y de bicicletas",
+   "ref": "RGC art. 21",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a21",
+   "checked": "2026-12-11"
+  }
+ ],
+ "kit": {
+  "title": "¿Multa o no? Examen teórico DGT 2026: Un ciclista da 0,20 mg/l en aire espirado en un control. ¿Tú qué dices? Comenta MULTA o NO 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Sin multa ✅ Los ciclistas tienen la tasa general: 0,25 mg/l en aire (art. 20 RGC). Con 0,20 no la supera. Y sí, también tienen que soplar (art. 21). Sígueme para el siguiente 🔔",
+  "post_time": "ver calendario de la semana"
+ }
+}

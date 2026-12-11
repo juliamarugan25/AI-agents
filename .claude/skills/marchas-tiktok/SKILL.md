@@ -24,6 +24,9 @@ The request can be free text. Map it to one of these:
 | `stats` + pasted numbers or screenshot | Update `views` in `content/catalog.csv`, then rewrite the "What is working" section of [references/growth.md](references/growth.md) |
 | `render <id>` | `node renderer/render.mjs content/videos/<id>.json` |
 
+## Performance review 2026-12-11: READ FIRST, it adds to the 2026-12-06 report
+Read `content/strategy/revision-2026-12-11.md`. In short: likes are fine, but profile visits (0.7 %), comments (0.2 %) and shares (0.45 %) leak. Use **opinion comment asks on half the posts** («¿Multa o no? Comenta MULTA o NO»), the weekly **«¿Multa o no?»** series (`content/videos/multa-o-no-1-manos-libres.json`), CTAs that give **a reason to follow** («Próximo: …»), remakes of proven winners («¿La aciertas a la primera?», «Límites en ciudad»), 2–3 variations of any spike within 72 h, and no invented statistics on screen. The style stays.
+
 ## Account report 2026-12-06: READ FIRST, it overrides older guidance
 Read `content/strategy/informe-2026-12-06.md` and the current week plan (`content/plan-YYYY-WNN.md`). In short:
 - **Mix:** 1 «Pregunta trampa #N» a day (3 s timer, question at frame 0, A/B/C; generator example `content/videos/pt13-ciclista-menos-20.json`) + 2–3 «apuntes» notebook carousels a week + «Lo que cambia» posts on RD 518/2026; from week 3, risk perception («¿cuándo frenas?», own animation only) and «¿Aprobarías hoy?». **Curiosities only when tied to an exam question** (median 68 views).

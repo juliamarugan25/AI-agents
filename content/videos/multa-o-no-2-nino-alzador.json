@@ -1,0 +1,89 @@
+{
+ "id": "multa-o-no-2-nino-alzador",
+ "title": "¿Multa o no? #2",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 2,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿==Multa== o no?",
+   "tag": "¿Multa o no? #2 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Tu hijo mide **1,30 m** y va **detrás** con el **cinturón**, pero **sin alzador**.",
+   "options": [
+    "🚨 Multa",
+    "✅ Sin multa"
+   ],
+   "prompt": "💬 ¿Tú qué dices? Comenta MULTA o NO",
+   "say": "¿Multa o no? Tu hijo mide un metro treinta y va detrás con el cinturón, pero sin alzador. Comenta multa o no."
+  },
+  {
+   "type": "reveal",
+   "correct": 0,
+   "verdict": "¡Multa!",
+   "explain": "Con **135 cm o menos** necesita un **sistema de retención infantil** homologado. Es infracción **grave**: **200 €** y **4 puntos**, y la paga **el conductor**.",
+   "source": "Art. 117 RGC · arts. 76, 80 y 82 LSV",
+   "say": "Multa. Con ciento treinta y cinco centímetros o menos necesita silla o alzador. Doscientos euros y cuatro puntos, para el conductor."
+  },
+  {
+   "type": "explain",
+   "tag": "Así te lo preguntan",
+   "title": "La regla de los ==135 cm==",
+   "items": [
+    {
+     "text": "**135 cm o menos**: silla o alzador homologado",
+     "mark": "ok"
+    },
+    {
+     "text": "Cuenta la **estatura**, no la edad",
+     "mark": "ok"
+    },
+    {
+     "text": "Sin él: **200 €** y **4 puntos** al conductor",
+     "mark": "x"
+    }
+   ],
+   "source": "Art. 117 RGC · LSV arts. 76.h, 80.1, 82 y anexo II",
+   "say": "Cuenta la altura, no la edad. Y la multa se la ponen al conductor."
+  },
+  {
+   "type": "cta",
+   "text": "Sígueme: cada semana, ==¿Multa o no?== y una pregunta trampa al día",
+   "next": "Próximo: **¿Multa o no? #3**",
+   "say": "¿Acertaste? Sígueme, que el próximo es más difícil."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Los menores de estatura igual o inferior a 135 cm deben usar sistemas de retención infantil homologados adaptados a su talla y peso",
+   "ref": "RGC art. 117.1 y 117.3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a117",
+   "checked": "2026-12-11"
+  },
+  {
+   "claim": "No hacer uso, o no hacerlo de forma adecuada, de los sistemas de retención infantil es infracción grave (multa de 200 €) y resta 4 puntos; el conductor es responsable de su no utilización",
+   "ref": "LSV arts. 76.h, 80.1, 82 y anexo II apdo. 15",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+   "checked": "2026-12-11"
+  }
+ ],
+ "kit": {
+  "title": "¿Multa o no? Examen teórico DGT 2026: Tu hijo mide 1,30 m y va detrás con el cinturón, pero sin alzador. ¿Tú qué dices? Comenta MULTA o NO 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Multa 🚨 Con 135 cm o menos necesita silla o alzador homologado (art. 117 RGC). Es grave: 200 € y 4 puntos, para el conductor (arts. 76.h, 80.1 y 82 LSV, anexo II). Sígueme para el siguiente 🔔",
+  "post_time": "ver calendario de la semana"
+ }
+}

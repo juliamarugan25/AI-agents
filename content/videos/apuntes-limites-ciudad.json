@@ -1,0 +1,144 @@
+{
+ "id": "apuntes-limites-ciudad",
+ "title": "Apuntes · Límites de velocidad en ciudad (carrusel libreta)",
+ "format": "carrusel",
+ "theme": "libreta",
+ "slides": [
+  {
+   "kicker": "examen teórico DGT",
+   "title": "LÍMITES EN CIUDAD",
+   "sub": "20, 30 o 50: ((cómo saberlo)) sin señales",
+   "items": [
+    {
+     "emoji": "🚶",
+     "text": "Plataforma única"
+    },
+    {
+     "emoji": "🛣️",
+     "text": "Cuenta los carriles"
+    },
+    {
+     "emoji": "🏘️",
+     "text": "Travesías"
+    }
+   ],
+   "note": {
+    "head": "¡GUÁRDALO!",
+    "text": "Los límites urbanos en una chuleta",
+    "x": 330,
+    "y": 1330
+   }
+  },
+  {
+   "kicker": "sin señales, cuenta carriles",
+   "title": "20 · 30 · 50",
+   "items": [
+    {
+     "n": 1,
+     "text": "Calzada y acera ==al mismo nivel==: **20**",
+     "small": "plataforma única"
+    },
+    {
+     "n": 2,
+     "text": "==Un carril== por sentido: **30**"
+    },
+    {
+     "n": 3,
+     "text": "==Dos o más== carriles por sentido: **50**"
+    }
+   ],
+   "note": {
+    "text": "El carril ((bus)) o reservado ((no cuenta))",
+    "x": 360,
+    "y": 1560,
+    "rot": 2
+   }
+  },
+  {
+   "kicker": "más casos que caen",
+   "title": "Ojo con estos",
+   "items": [
+    {
+     "emoji": "🏘️",
+     "text": "==Travesía==: **50**, para todos"
+    },
+    {
+     "emoji": "🛣️",
+     "text": "Autopista o autovía ==dentro de poblado==: **80**"
+    },
+    {
+     "emoji": "☢️",
+     "text": "==Mercancías peligrosas==: máx. **40**",
+     "small": "en vías de 2+ carriles por sentido y travesías"
+    }
+   ]
+  },
+  {
+   "kicker": "¿y si hay señal?",
+   "title": "Lo que manda",
+   "items": [
+    {
+     "emoji": "⬇️",
+     "text": "El ayuntamiento puede ==bajar== cualquier límite con señal"
+    },
+    {
+     "emoji": "⬆️",
+     "text": "Una vía de ==un carril== puede subir ==hasta 50== con señal"
+    }
+   ],
+   "note": {
+    "text": "Si hay señal, ((manda la señal))",
+    "x": 360,
+    "y": 1450,
+    "rot": -2
+   }
+  },
+  {
+   "kicker": "a ver si te lo sabes",
+   "title": "Mini test",
+   "sub": "respuestas en el ==comentario fijado== 👇",
+   "quiz": [
+    {
+     "q": "Calle con un carril por sentido y otro carril bus. ¿Límite?"
+    },
+    {
+     "q": "Calle donde la acera y la calzada están al mismo nivel. ¿Límite?"
+    },
+    {
+     "q": "Cruzas un pueblo por la carretera. ¿Límite?"
+    }
+   ]
+  },
+  {
+   "kicker": "mañana…",
+   "title": "Pregunta trampa",
+   "sub": "una nueva ((cada día))",
+   "note": {
+    "head": "Síguenos",
+    "text": "una pregunta trampa cada día para aprobar el teórico ‼️",
+    "x": 330,
+    "y": 1250
+   }
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Límites genéricos urbanos: 20 km/h plataforma única, 30 un carril por sentido, 50 dos o más; los carriles reservados o de transporte público no cuentan; rebajables con señal; los de un carril pueden subir hasta 50 con señal; mercancías peligrosas máximo 40 en vías de 2+ carriles por sentido y travesías; travesías 50 para todos; autopistas y autovías dentro de poblado 80",
+   "ref": "RGC art. 50.1–50.6",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50",
+   "checked": "2026-12-11"
+  }
+ ],
+ "kit": {
+  "title": "Límites de velocidad en ciudad del examen teórico DGT 2026 📒 20, 30 o 50 sin señales: cuenta los carriles. Guárdalo y haz el mini test 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuestas: 1) 30: el carril bus no cuenta · 2) 20: plataforma única · 3) 50: travesía, para todos. ¿Cuántas? 🔥 Mañana, nueva pregunta trampa",
+  "post_time": "ver calendario de la semana"
+ }
+}

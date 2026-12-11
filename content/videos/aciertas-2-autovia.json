@@ -1,0 +1,88 @@
+{
+ "id": "aciertas-2-autovia",
+ "title": "¿La aciertas a la primera? #2",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 2,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿La aciertas ==a la primera==?",
+   "tag": "Examen teórico DGT 2026",
+   "countdown": 3,
+   "text": "Entras en la **autovía** por el carril de aceleración y viene un coche por el carril derecho. ¿Quién tiene preferencia?",
+   "options": [
+    "Tú, que vienes por su derecha",
+    "El que ya va por la autovía",
+    "El que vaya más rápido"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Examen teórico DGT. ¿La aciertas a la primera? Entras en la autovía y viene un coche por el carril derecho. ¿Quién pasa? Comenta la letra."
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡El de la autovía!",
+   "explain": "Quien circula por la **autopista o autovía** tiene preferencia sobre quien **quiere entrar**. Aquí **no** vale la regla de la derecha.",
+   "source": "Art. 57.1.d RGC",
+   "say": "La B. El que ya va por la autovía tiene preferencia. Aquí no vale la regla de la derecha."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Cuando ==no== pasa el de la derecha",
+   "items": [
+    {
+     "text": "**Glorieta**: el que ya está **dentro**",
+     "mark": "ok"
+    },
+    {
+     "text": "**Autovía**: el que ya **circula** por ella",
+     "mark": "ok"
+    },
+    {
+     "text": "Vía **pavimentada** frente a camino de tierra",
+     "mark": "ok"
+    },
+    {
+     "text": "Vehículos sobre **raíles**",
+     "mark": "ok"
+    }
+   ],
+   "source": "Art. 57.1 RGC",
+   "say": "Las cuatro excepciones a la derecha: glorieta, autovía, vía pavimentada y raíles."
+  },
+  {
+   "type": "cta",
+   "text": "Sígueme: cada día, ==una pregunta trampa==",
+   "next": "¿La acertaste? **Comenta SÍ o NO**",
+   "say": "¿La acertaste? Sígueme y mañana otra."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Sin señal, cesión a la derecha salvo: vía pavimentada frente a sin pavimentar; vehículos sobre raíles; en glorietas, los que están dentro; los que circulan por autopista o autovía frente a los que pretenden acceder",
+   "ref": "RGC art. 57.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a57",
+   "checked": "2026-12-11"
+  }
+ ],
+ "kit": {
+  "title": "¿La aciertas a la primera? Pregunta del examen teórico DGT 2026: entras en la autovía, ¿quién tiene preferencia? Comenta la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) El que ya va por la autovía ✅ Quien circula por autopista o autovía tiene preferencia sobre quien quiere entrar (art. 57.1.d RGC). Las 4 excepciones a la regla de la derecha: glorieta, autovía, vía pavimentada y raíles. Sígueme para la siguiente 🔔",
+  "post_time": "ver calendario de la semana"
+ }
+}

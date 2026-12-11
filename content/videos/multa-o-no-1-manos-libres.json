@@ -1,0 +1,89 @@
+{
+ "id": "multa-o-no-1-manos-libres",
+ "title": "¿Multa o no? #1",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 1,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿==Multa== o no?",
+   "tag": "¿Multa o no? #1 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Hablas por teléfono con el **manos libres** del coche, **sin tocar el móvil** ni llevar auriculares.",
+   "options": [
+    "🚨 Multa",
+    "✅ Sin multa"
+   ],
+   "prompt": "💬 ¿Tú qué dices? Comenta MULTA o NO",
+   "say": "¿Multa o no? Hablas por el manos libres del coche, sin tocar el móvil y sin auriculares. Comenta multa o no."
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡Sin multa!",
+   "explain": "Está permitido si la comunicación es **sin usar las manos** y **sin cascos ni auriculares**.",
+   "source": "Art. 13.3 LSV",
+   "say": "Sin multa. Sin manos y sin auriculares, está permitido."
+  },
+  {
+   "type": "explain",
+   "tag": "Así te lo preguntan",
+   "title": "Móvil al volante",
+   "items": [
+    {
+     "text": "**Manos libres** sin cascos: permitido",
+     "mark": "ok"
+    },
+    {
+     "text": "**Auriculares** conectados: prohibido",
+     "mark": "x"
+    },
+    {
+     "text": "Móvil **en la mano**: **6 puntos**",
+     "mark": "x"
+    }
+   ],
+   "source": "Art. 13.3 y anexo II LSV",
+   "say": "Pero con auriculares sí te multan. Y con el móvil en la mano, seis puntos."
+  },
+  {
+   "type": "cta",
+   "text": "Sígueme: cada semana, ==¿Multa o no?== y una pregunta trampa al día",
+   "next": "Próximo: **¿Multa o no? #2**",
+   "say": "¿Acertaste? Sígueme, que el próximo es más difícil."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Prohibido usar el móvil conduciendo excepto cuando la comunicación tenga lugar sin emplear las manos ni usar cascos, auriculares o similares; prohibido conducir con auriculares conectados a aparatos de sonido",
+   "ref": "LSV art. 13.3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+   "checked": "2026-12-11"
+  },
+  {
+   "claim": "Utilizar sujetando con la mano dispositivos de telefonía móvil mientras se conduce: 6 puntos",
+   "ref": "LSV anexo II, apartado 8",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+   "checked": "2026-12-11"
+  }
+ ],
+ "kit": {
+  "title": "¿Multa o no? Examen teórico DGT 2026: Hablas por teléfono con el manos libres del coche, sin tocar el móvil ni llevar auriculares. ¿Tú qué dices? Comenta MULTA o NO 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Sin multa ✅ Hablar con manos libres, sin tocar el móvil y sin auriculares, está permitido (art. 13.3 LSV). Con auriculares, sí hay multa; con el móvil en la mano, 6 puntos. Sígueme para el siguiente 🔔",
+  "post_time": "ver calendario de la semana"
+ }
+}
