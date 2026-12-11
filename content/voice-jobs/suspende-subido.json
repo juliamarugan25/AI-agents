@@ -16,11 +16,19 @@
    "pad": 0.08
   },
   {
+   "say": "En Cataluña, a la primera, solo el cuarenta y uno por ciento.",
+   "pad": 0.08
+  },
+  {
    "say": "Razón tres: señales y velocidades.",
    "pad": 0.08
   },
   {
    "say": "Son de lo que más se falla.",
+   "pad": 0.08
+  },
+  {
+   "say": "Y los límites cambian según la vía y el vehículo.",
    "pad": 0.08
   },
   {
@@ -40,6 +48,10 @@
    "pad": 0.08
   },
   {
+   "say": "Escenas reales de conducción, como en Reino Unido o Francia.",
+   "pad": 0.08
+  },
+  {
    "say": "Y la razón número uno...",
    "pad": 0.08
   },
@@ -52,6 +64,10 @@
    "pad": 0.08
   },
   {
+   "say": "Treinta preguntas, tres fallos como máximo: el cuarto, y fuera.",
+   "pad": 0.08
+  },
+  {
    "say": "Lee la pregunta entera.",
    "pad": 0.08
   },
@@ -60,7 +76,15 @@
    "pad": 0.08
   },
   {
-   "say": "Porque la mitad suspende...",
+   "say": "¿Aprobaste a la primera? Comenta sí o no.",
+   "pad": 0.08
+  },
+  {
+   "say": "Y sigue a Marchas Teórico para aprobarlo gratis.",
+   "pad": 0.08
+  },
+  {
+   "say": "Porque si no, ya sabes...",
    "pad": 0.08
   }
  ]
