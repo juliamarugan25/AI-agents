@@ -1,0 +1,111 @@
+{
+ "voice": "eleven:tPj27q4aRdkqwcZ2tKGY",
+ "speed": 1.15,
+ "fallback": "es_ES-sharvard-medium#1",
+ "beats": [
+  {
+   "say": "Todas las señales de la DGT en noventa segundos.",
+   "pad": 0.08
+  },
+  {
+   "say": "Truco: no te las aprendas una a una.",
+   "pad": 0.08
+  },
+  {
+   "say": "Fíjate en la forma... y en el color.",
+   "pad": 0.08
+  },
+  {
+   "say": "Triángulo con borde rojo: peligro.",
+   "pad": 0.08
+  },
+  {
+   "say": "Te avisa de algo: curva, peatones, niños, animales.",
+   "pad": 0.08
+  },
+  {
+   "say": "Si el fondo es amarillo, son de obras... y mandan sobre las normales.",
+   "pad": 0.08
+  },
+  {
+   "say": "Círculo con borde rojo: prohibición.",
+   "pad": 0.08
+  },
+  {
+   "say": "Velocidad máxima, no adelantar, no girar.",
+   "pad": 0.08
+  },
+  {
+   "say": "Y la roja con barra blanca: dirección prohibida.",
+   "pad": 0.08
+  },
+  {
+   "say": "Ojo, trampa: las de no aparcar son azules con borde rojo... y también prohíben.",
+   "pad": 0.08
+  },
+  {
+   "say": "Si está tachada en gris, se acabó la prohibición.",
+   "pad": 0.08
+  },
+  {
+   "say": "Círculo azul: obligación.",
+   "pad": 0.08
+  },
+  {
+   "say": "Sentido obligatorio, velocidad mínima, cadenas.",
+   "pad": 0.08
+  },
+  {
+   "say": "Redonda roja prohíbe. Redonda azul obliga.",
+   "pad": 0.08
+  },
+  {
+   "say": "Cuadrada o rectangular azul: indicación.",
+   "pad": 0.08
+  },
+  {
+   "say": "Te informa: paso de peatones, aparcamiento, autovía, hospital.",
+   "pad": 0.08
+  },
+  {
+   "say": "Y las de forma única son de prioridad.",
+   "pad": 0.08
+  },
+  {
+   "say": "Octógono: paras siempre.",
+   "pad": 0.08
+  },
+  {
+   "say": "Triángulo al revés: ceda el paso.",
+   "pad": 0.08
+  },
+  {
+   "say": "Rombo amarillo: tienes prioridad.",
+   "pad": 0.08
+  },
+  {
+   "say": "Tachado, se acabó.",
+   "pad": 0.08
+  },
+  {
+   "say": "El cartelito blanco de debajo te dice cuándo, dónde o para quién.",
+   "pad": 0.08
+  },
+  {
+   "say": "¿Y si se contradicen?",
+   "pad": 0.08
+  },
+  {
+   "say": "Manda el agente, luego las señales provisionales, el semáforo, la señal... y por último, lo pintado en el suelo.",
+   "pad": 0.08
+  },
+  {
+   "say": "¿Cuál confundes siempre? Dímelo en comentarios.",
+   "pad": 0.08
+  },
+  {
+   "say": "Y sigue a Marchas Teórico para aprobarlo gratis.",
+   "pad": 0.08
+  }
+ ]
+}
