@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Marchas photo Q&amp;A slides</title>
+<style>
+/* "foto" carousel theme (Julia, 2026-12-13): full-bleed scene + white TikTok-style
+   text stickers ("Pregunta:" / "Respuesta:"), modelled on the UK show-me/tell-me posts.
+   A slide uses `bg` (a photo path, relative to the repo) when Julia supplies one,
+   otherwise an illustrated `scene` drawn below. */
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Bold.otf"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-ExtraBold.otf"); font-weight: 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b1220; }
+.slide { position: absolute; inset: 0; display: none; overflow: hidden; font-family: "Inter", sans-serif; }
+.slide.on { display: block; }
+.bg { position: absolute; inset: -20px; }
+.bg svg, .bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bg { filter: saturate(1.25) contrast(1.08); }
+.shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,.38) 100%); }
+.blk { position: absolute; left: 60px; right: 60px; text-align: center; }
+.lbl, .txt { font-weight: 800; color: #111; }
+.lbl span, .txt span { background: #fff; box-decoration-break: clone; -webkit-box-decoration-break: clone; border-radius: 26px; padding: 6px 26px; }
+.lbl { font-size: 66px; line-height: 1.2; margin-bottom: 4px; }
+.txt { font-size: 70px; line-height: 1.38; letter-spacing: -.5px; }
+.txt.sm { font-size: 62px; }
+.txt b { color: #E0394B; white-space: nowrap; }
+.txt.big { font-size: 86px; line-height: 1.3; }
+.box { position: absolute; left: 70px; right: 70px; top: 330px; background: #fff; border-radius: 44px; padding: 64px 50px; text-align: center;
+  font-weight: 800; font-size: 88px; line-height: 1.16; color: #111; letter-spacing: -1px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.box b { color: #E0394B; }
+.handle { position: absolute; right: 60px; bottom: 120px; color: #fff; font: 700 36px "Inter", sans-serif; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+.num { position: absolute; left: 60px; bottom: 120px; color: #fff; font: 800 36px "Inter", sans-serif; background: #F28A30; border-radius: 999px; padding: 8px 26px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const SKY = (a, b) => `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#sky)"/>`;
+const cloud = (x, y, s) => `<g fill="#fff" opacity=".85" transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="90" ry="40"/><ellipse cx="70" cy="-20" rx="70" ry="50"/><ellipse cx="140" cy="5" rx="80" ry="35"/></g>`;
+const tree = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="0" width="16" height="120" fill="#4a3424"/><circle cx="0" cy="-20" r="70" fill="#2f7d3b"/><circle cx="-45" cy="10" r="50" fill="#2a6f34"/><circle cx="45" cy="10" r="55" fill="#358a42"/></g>`;
+const carRear = (x, y, s, col, roof) => `<g transform="translate(${x} ${y}) scale(${s})">
+  <ellipse cx="0" cy="250" rx="300" ry="26" fill="#000" opacity=".35"/>
+  <path d="M-250 120 Q-250 40 -200 30 L-170 -60 Q-160 -100 -110 -104 L110 -104 Q160 -100 170 -60 L200 30 Q250 40 250 120 L250 220 Q250 240 230 240 L-230 240 Q-250 240 -250 220 Z" fill="${col}"/>
+  <path d="M-150 -70 Q-145 -90 -110 -92 L110 -92 Q145 -90 150 -70 L172 22 L-172 22 Z" fill="#1b2635"/>
+  <path d="M-150 -70 L-60 -92 L-20 -92 L-170 15 Z" fill="#fff" opacity=".12"/>
+  <rect x="-245" y="50" width="90" height="42" rx="10" fill="#d22"/><rect x="155" y="50" width="90" height="42" rx="10" fill="#d22"/>
+  <rect x="-70" y="120" width="140" height="44" rx="6" fill="#f4f4f4" stroke="#1a3fa0" stroke-width="4"/><rect x="-70" y="120" width="22" height="44" fill="#1a3fa0"/>
+  <rect x="-260" y="205" width="520" height="40" rx="12" fill="#222"/>
+  <rect x="-200" y="240" width="70" height="40" rx="8" fill="#111"/><rect x="130" y="240" width="70" height="40" rx="8" fill="#111"/>
+  ${roof ? `<rect x="-70" y="-170" width="140" height="70" rx="8" fill="#1d4ed8" stroke="#fff" stroke-width="5"/><text x="0" y="-115" text-anchor="middle" font-family="Inter" font-weight="800" font-size="58" fill="#fff">L</text>` : ''}
+</g>`;
+const road = (h = 1080) => `<path d="M0 ${h} L430 ${h - 260} L650 ${h - 260} L1080 ${h} L1080 1920 L0 1920 Z" fill="#3b3f46"/>
+  <path d="M530 ${h - 250} L550 ${h - 250} L600 1920 L480 1920 Z" fill="#e9e3c8" opacity=".9" stroke-dasharray="80 70"/>
+  <path d="M0 ${h + 40} L430 ${h - 255} L440 ${h - 255} L40 ${h + 60} Z" fill="#ddd" opacity=".7"/>`;
+const building = (x, y, w, h, c, win) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>` +
+  Array.from({ length: Math.floor((h - 40) / 90) }, (_, r) => Array.from({ length: Math.floor((w - 30) / 70) }, (_, k) => `<rect x="${x + 25 + k * 70}" y="${y + 30 + r * 90}" width="38" height="52" fill="${win}"/>`).join('')).join('');
+
+const SCENES = {
+  // Driving-school car on a Spanish street, blue "L" roof sign
+  autoescuela: () => SKY('#3d8fe0', '#bfe0fb') + cloud(140, 260, 1.2) + cloud(720, 380, 1) +
+    building(-20, 620, 300, 560, '#e8d7b9', '#7b98b6') + building(260, 700, 220, 480, '#c98c6b', '#6b88a6') + building(780, 600, 320, 580, '#f1e6cf', '#7b98b6') +
+    tree(560, 900, 1.1) + road(1180) + carRear(540, 1350, 1.25, '#f4f6f8', true),
+  // Tyre close-up with a pressure gauge
+  rueda: () => SKY('#5b6b80', '#2a3340') + `<rect y="1250" width="1080" height="670" fill="#30343a"/>
+    <path d="M-40 380 L1120 380 L1120 900 Q900 820 540 820 Q180 820 -40 900 Z" fill="#b51f2b"/><path d="M-40 380 L1120 380 L1120 440 L-40 440 Z" fill="#d23a45"/>
+    <g transform="translate(540 1180)"><circle r="470" fill="#151515"/>
+      ${Array.from({ length: 36 }, (_, i) => `<rect x="-22" y="-470" width="44" height="70" fill="#262626" transform="rotate(${i * 10})"/>`).join('')}
+      <circle r="300" fill="#202020"/><circle r="270" fill="#bfc5cc"/><circle r="250" fill="#9aa2ab"/>
+      ${Array.from({ length: 5 }, (_, i) => `<path d="M-38 -60 L-70 -240 L70 -240 L38 -60 Z" fill="#c9cfd6" transform="rotate(${i * 72})"/>`).join('')}
+      <circle r="70" fill="#7c858f"/><circle r="40" fill="#c9cfd6"/></g>
+    <g transform="translate(790 900) rotate(28)"><rect x="-30" y="0" width="60" height="330" rx="20" fill="#222"/><circle cx="0" cy="-60" r="110" fill="#eee" stroke="#222" stroke-width="22"/>
+      <path d="M0 -60 L60 -120" stroke="#E0394B" stroke-width="10" stroke-linecap="round"/><text x="0" y="0" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="#222">bar</text></g>`,
+  // Tread depth close-up
+  dibujo: () => `<rect width="1080" height="1920" fill="#1a1a1a"/>
+    ${Array.from({ length: 12 }, (_, r) => `<g transform="translate(0 ${r * 170 - 40})">
+      <path d="M0 0 L240 0 L300 80 L240 160 L0 160 Z" fill="#2c2c2c"/><path d="M340 0 L740 0 L700 160 L380 160 Z" fill="#2c2c2c"/><path d="M840 0 L1080 0 L1080 160 L780 160 L840 80 Z" fill="#2c2c2c"/></g>`).join('')}
+    <rect x="300" y="0" width="34" height="1920" fill="#0d0d0d"/><rect x="746" y="0" width="34" height="1920" fill="#0d0d0d"/>
+    <g transform="translate(560 1000) rotate(-12)"><rect x="-60" y="-420" width="120" height="840" rx="16" fill="#d9b23a"/>
+      ${Array.from({ length: 16 }, (_, i) => `<rect x="-60" y="${-400 + i * 50}" width="${i % 2 ? 30 : 55}" height="6" fill="#3a2f10"/>`).join('')}</g>`,
+  // Driver's seat: headrest seen from the side
+  asiento: () => SKY('#2f3d52', '#151c27') + `<g transform="translate(-40 330)"><path d="M0 1500 L1080 1300 L1080 1920 L0 1920 Z" fill="#0e131b"/>
+    <path d="M560 700 Q640 690 660 760 L720 1400 Q725 1450 680 1460 L520 1460 Q480 1455 480 1410 L470 800 Q470 710 560 700 Z" fill="#2b2f36"/>
+    <rect x="520" y="470" width="190" height="200" rx="60" fill="#33373f"/><rect x="560" y="660" width="16" height="60" fill="#9aa2ab"/><rect x="650" y="660" width="16" height="60" fill="#9aa2ab"/>
+    <circle cx="440" cy="560" r="120" fill="#e9b48f"/><path d="M330 540 Q330 420 450 420 Q560 425 560 520 Q500 470 420 500 Q360 520 330 540 Z" fill="#3a2a1f"/>
+    <path d="M380 680 Q440 720 440 800 L470 1150 L330 1150 Q300 900 330 760 Z" fill="#2563eb"/>
+    <path d="M570 560 L720 560" stroke="#F28A30" stroke-width="8" stroke-dasharray="20 14"/><path d="M450 560 L520 560" stroke="#fff" stroke-width="8"/></g>`,
+  // Open bonnet with the three reservoirs
+  motor: () => `<rect width="1080" height="1920" fill="#262b33"/>
+    <path d="M-40 260 L1120 260 L1000 0 L80 0 Z" fill="#c1121f"/><path d="M60 300 L1020 300 L1080 1700 L0 1700 Z" fill="#14171c"/>
+    <rect x="170" y="620" width="740" height="440" rx="40" fill="#3a3f47"/><rect x="230" y="680" width="620" height="90" rx="20" fill="#4a505a"/>
+    <g transform="translate(420 940)"><circle r="78" fill="#f2c200"/><circle r="50" fill="#d9ad00"/><text y="16" text-anchor="middle" font-family="Inter" font-weight="800" font-size="44" fill="#222">🛢</text></g>
+    <g transform="translate(190 1180)"><rect x="-80" y="-60" width="200" height="260" rx="30" fill="#e9eef2" opacity=".92"/><rect x="-80" y="60" width="200" height="140" rx="20" fill="#ff7aa8" opacity=".8"/><circle cx="20" cy="-70" r="44" fill="#222"/></g>
+    <g transform="translate(860 1220)"><rect x="-110" y="-70" width="220" height="280" rx="30" fill="#e9eef2" opacity=".92"/><rect x="-110" y="40" width="220" height="170" rx="20" fill="#3fa9f5" opacity=".85"/><circle cx="0" cy="-80" r="50" fill="#1d4ed8"/></g>
+    <rect x="430" y="1250" width="240" height="160" rx="20" fill="#222"/><rect x="460" y="1230" width="40" height="30" fill="#c00"/><rect x="600" y="1230" width="40" height="30" fill="#333"/>`,
+  // Rear lights at dusk
+  luces: () => SKY('#1e2a4a', '#f08a5d') + building(-20, 700, 380, 600, '#2a2f45', '#f5c86b') + building(720, 640, 380, 660, '#262b40', '#f5c86b') +
+    road(1250) + carRear(540, 1380, 1.25, '#5a6474', false) +
+    `<g opacity=".55"><ellipse cx="290" cy="1460" rx="150" ry="70" fill="#ff3b3b" filter="url(#gl)"/><ellipse cx="790" cy="1460" rx="150" ry="70" fill="#ff3b3b"/></g>
+     <circle cx="200" cy="1460" r="40" fill="#ffb02e" opacity=".9"/>`,
+  // Generic street (closing slide)
+  calle: () => SKY('#ff9a62', '#ffd9a8') + building(-20, 640, 340, 640, '#b46f52', '#ffe7b0') + building(760, 580, 340, 700, '#8e5a4a', '#ffe7b0') +
+    tree(420, 1000, .9) + road(1280) + carRear(560, 1420, 1.0, '#2b4c7e', false),
+};
+
+function fmt(t) { return String(t).replace(/==(.+?)==/g, '<b>$1</b>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+const sticker = (cls, t) => `<div class="${cls}"><span>${fmt(t).replace(/\n/g, '</span><br><span>')}</span></div>`;
+
+window.setup = (spec) => {
+  const root = document.getElementById('root');
+  spec.slides.forEach((sl, i) => {
+    const d = document.createElement('div'); d.className = 'slide';
+    const bg = sl.bg ? `<img src="../${sl.bg}">` : `<svg viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">${(SCENES[sl.scene] || SCENES.calle)()}</svg>`;
+    let h = `<div class="bg">${bg}</div><div class="shade"></div>`;
+    if (sl.box) h += `<div class="box">${fmt(sl.box)}</div>`;
+    if (sl.q) h += `<div class="blk" style="top:${sl.qy ?? 190}px">${sticker('lbl', 'Pregunta:')}${sticker('txt' + (sl.q.length > 95 ? ' sm' : ''), sl.q)}</div>`;
+    if (sl.a) h += `<div class="blk" style="bottom:${sl.ay ?? 240}px">${sticker('lbl', 'Respuesta:')}${sticker('txt' + (sl.a.length > 110 ? ' sm' : ''), sl.a)}</div>`;
+    if (sl.lines) h += `<div class="blk" style="top:${sl.ly ?? 560}px">${sl.lines.map(l => sticker('txt big', l)).join('<div style="height:26px"></div>')}</div>`;
+    if (sl.n) h += `<div class="num">${sl.n}</div>`;
+    h += `<div class="handle">@marchasteorico</div>`;
+    d.innerHTML = h; root.appendChild(d);
+  });
+  return { count: spec.slides.length };
+};
+window.show = (k) => document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('on', i === k));
+</script>
+</body>
+</html>

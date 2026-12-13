@@ -1,0 +1,28 @@
+{
+ "id": "practico-revisa-coche-1",
+ "title": "Práctico · ¿Sabrías revisar el coche? Pregunta/respuesta (carrusel foto)",
+ "format": "carrusel",
+ "theme": "foto",
+ "slides": [
+  { "scene": "autoescuela", "box": "En el práctico te pueden pedir que ==revises el coche==. ¿Sabrías responderlas todas?" },
+  { "scene": "rueda", "n": "1/5", "q": "¿Dónde encuentras la presión recomendada de los neumáticos y cómo la compruebas?", "a": "En el manual, la puerta, la guantera o la tapa del depósito. Con manómetro, ==en frío==, una vez al mes." },
+  { "scene": "dibujo", "n": "2/5", "q": "¿Cuál es la profundidad mínima legal del dibujo del neumático?", "a": "==1,6 mm==. La DGT aconseja cambiarlos antes de bajar de 3 mm." },
+  { "scene": "asiento", "n": "3/5", "q": "¿Cómo colocas el reposacabezas para que te proteja en un choque?", "a": "El centro, a la altura de la parte de atrás de tu cabeza, a ==4-5\u00a0cm== y sin apoyarte. Es seguridad, no comodidad." },
+  { "scene": "motor", "n": "4/5", "q": "¿Qué líquidos te pueden pedir que compruebes bajo el capó?", "a": "==Aceite== del motor, líquido ==refrigerante== y líquido del ==lavaparabrisas==." },
+  { "scene": "luces", "n": "5/5", "q": "¿Qué luces revisas antes de salir?", "a": "Todas: faros, posición, intermitentes y freno. Llevar una fundida es ==infracción con multa==." },
+  { "scene": "calle", "lines": ["¿Cuántas sabías? 🤔", "Comenta tu nota\ndel 1 al 5 👇", "Guárdalo para\ntu práctico 📌"] }
+ ],
+ "sources": [
+  { "claim": "Antes de las maniobras, el aspirante al permiso B debe regular asiento, retrovisores, cinturón y reposacabezas, controlar las puertas y efectuar verificaciones aleatorias de neumáticos, dirección, frenos, líquidos (aceite del motor, refrigerante, lavaparabrisas), faros, catadióptricos, intermitentes y señal acústica", "ref": "Reglamento General de Conductores (RD 818/2009), anexo V, B), punto 3 a)–d)", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481", "checked": "2026-12-13" },
+  { "claim": "Presión recomendada por el fabricante: guantera, tapa del combustible, manual o interior de la puerta; verificar con manómetro calibrado una vez al mes y en frío; profundidad mínima 1,6 mm", "ref": "Revista DGT, «Las reglas de oro del mantenimiento del neumático» (13/06/2016)", "url": "https://revista.dgt.es/es/motor/noticias/2016/0613Consejos-mantenimiento-neumaticos.shtml", "checked": "2026-12-13" },
+  { "claim": "Límite legal 1,6 mm; aconsejable cambiarlos por debajo de 3 mm; presión siempre en frío", "ref": "Revista DGT, «Atención, revisar los neumáticos antes de viajar» (10/07/2020)", "url": "https://revista.dgt.es/es/motor/noticias/2020/07JULIO/0710-Revision-Neumaticos.shtml", "checked": "2026-12-13" },
+  { "claim": "Reposacabezas: la parte trasera de la cabeza sobre el centro del reposacabezas, a 4-5 cm, sin apoyar; es seguridad, no confort", "ref": "Revista DGT, «Conductor, un puesto a medida» (2019)", "url": "https://revista.dgt.es/es/educacion-formacion/conducir-mejor/2019/1001CM-Posicion-conductor.shtml", "checked": "2026-12-13" },
+  { "claim": "Revisar todas las luces (faros, posición, intermitentes, frenado); lo contrario es una infracción que conlleva multa", "ref": "Revista DGT, «El ABC de la seguridad: la puesta a punto» (06/2023)", "url": "https://revista.dgt.es/es/reportajes/2023/06JUNIO/0608-Como-preparar-el-coche.shtml", "checked": "2026-12-13" }
+ ],
+ "kit": {
+  "title": "En el práctico te pueden pedir que revises el coche 🚗 ¿Sabrías responder a estas 5? Comenta tu nota del 1 al 5 y guárdalo para el examen 👇",
+  "hashtags": ["examenpractico", "carnetdeconducir", "dgt2026", "autoescuela", "teoricodgt"],
+  "pinned_comment": "¿Cuál te pilló? 👀 ¿Hacemos parte 2 con más preguntas del práctico?",
+  "post_time": "ver calendario de la semana"
+ }
+}
