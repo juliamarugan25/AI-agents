@@ -48,11 +48,11 @@ for (let k = 0; k < tl.length; k++) {
 await browser.close();
 list.push(`file '${join(fr, `f${String(tl.length - 1).padStart(4, '0')}.png`)}'`); // concat demuxer needs the last file twice
 writeFileSync(join(out, 'frames.txt'), list.join('\n') + '\n');
-writeFileSync(join(out, 'music.wav'), synthMusic(t, { bpm: 92 }));
+writeFileSync(join(out, 'music.wav'), synthMusic(t, { bpm: 112, drums: true }));
 writeFileSync(join(out, 'fx.wav'), synthSfx(ev, t));
 const mp4 = join(out, `${spec.id}${limit < Infinity ? '-preview' : ''}.mp4`);
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', join(out, 'frames.txt'), '-i', join(out, 'music.wav'), '-i', join(out, 'fx.wav'),
-  '-filter_complex', '[1]volume=0.35[m];[2]volume=0.8[f];[m][f]amix=inputs=2:normalize=0,loudnorm=I=-16:TP=-1.5[a]', '-map', '0:v', '-map', '[a]',
+  '-filter_complex', '[1]volume=1.0[m];[2]volume=0.7[f];[m][f]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5[a]', '-map', '0:v', '-map', '[a]',
   '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-tune', 'stillimage', '-c:a', 'aac', '-b:a', '160k',
   '-movflags', '+faststart', '-t', t.toFixed(2), mp4]);
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(fr, 'f0000.png'), '-q:v', '2', join(out, 'cover.jpg')]);

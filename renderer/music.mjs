@@ -5,7 +5,7 @@ const SR = 44100;
 const midi = n => 440 * Math.pow(2, (n - 69) / 12);
 const PROG = [[48, 52, 55, 59], [45, 48, 52, 55], [41, 45, 48, 52], [43, 47, 50, 55]];   // Cmaj7 Am7 Fmaj7 G
 
-export function synthMusic(total, { bpm = 96, seed = 1 } = {}) {
+export function synthMusic(total, { bpm = 96, seed = 1, drums = false } = {}) {
   const n = Math.ceil(total * SR), out = new Float32Array(n);
   const beat = 60 / bpm, bar = beat * 4;
   let r = seed * 9301 + 49297; const rand = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
@@ -31,6 +31,15 @@ export function synthMusic(total, { bpm = 96, seed = 1 } = {}) {
   for (let s = 0; s * beat / 2 < total; s++) if (s % 2) { const i0 = Math.floor(s * beat / 2 * SR); for (let i = 0; i < SR * 0.06 && i0 + i < n; i++) out[i0 + i] += (rand() * 2 - 1) * 0.012 * Math.exp(-i / SR * 60); }
   // gentle one-pole low-pass for warmth
   let y = 0; for (let i = 0; i < n; i++) { y += 0.35 * (out[i] - y); out[i] = y; }
+  // optional upbeat kit (kick on every beat, clap on 2 and 4, closed hats on 8ths) for long quiz videos
+  if (drums) {
+    for (let k = 0; k * beat < total; k++) {
+      const i0 = Math.floor(k * beat * SR);
+      for (let i = 0; i < SR * 0.25 && i0 + i < n; i++) { const t = i / SR; out[i0 + i] += 0.32 * Math.sin(2 * Math.PI * (50 * t + 70 * (1 - Math.exp(-t * 30)) / 30)) * Math.exp(-t * 14); }
+      if (k % 2) for (let i = 0; i < SR * 0.12 && i0 + i < n; i++) { const t = i / SR; out[i0 + i] += 0.09 * (rand() * 2 - 1) * Math.exp(-t * 30); }
+      for (const off of [0, 0.5]) { const j0 = Math.floor((k + off) * beat * SR); for (let i = 0; i < SR * 0.03 && j0 + i < n; i++) out[j0 + i] += 0.025 * (rand() * 2 - 1) * Math.exp(-i / SR * 120); }
+    }
+  }
   const buf = Buffer.alloc(44 + n * 2);
   buf.write('RIFF', 0); buf.writeUInt32LE(36 + n * 2, 4); buf.write('WAVEfmt ', 8); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20); buf.writeUInt16LE(1, 22);
   buf.writeUInt32LE(SR, 24); buf.writeUInt32LE(SR * 2, 28); buf.writeUInt16LE(2, 32); buf.writeUInt16LE(16, 34); buf.write('data', 36); buf.writeUInt32LE(n * 2, 40);

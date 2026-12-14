@@ -14,14 +14,14 @@
 :root { --bg: #F2F4F7; --ink: #121725; --muted: #6B7280; --orange: #F28A30; --green: #2E9E5B; --yellow: #FCE7A6; --red: #E0394B; --line: #E3E6EC; --mint: #CDEFD9; --cream: #FBEBB7; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: "Inter", sans-serif; }
-#top { position: absolute; left: 0; right: 0; top: 0; height: 112px; background: var(--ink); display: flex; align-items: center; padding: 0 56px; gap: 22px; color: #fff; }
-#top svg { width: 70px; height: 70px; }
+#top { position: absolute; left: 0; right: 0; top: 0; height: 112px; background: #fff; border-bottom: 4px solid var(--ink); display: flex; align-items: center; padding: 0 56px; gap: 22px; color: var(--ink); }
+#top img { width: 84px; height: 84px; }
 #top .word { font: 700 46px "Grotesk"; letter-spacing: -1px; }
 #top .word i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #F09264; margin-left: 6px; }
 #top .pill { margin-left: 18px; background: var(--orange); color: var(--ink); font: 800 26px "Inter"; padding: 8px 22px; border-radius: 999px; letter-spacing: .5px; }
 #top .count { margin-left: auto; font: 700 40px "Grotesk"; }
-#top .count small { color: #9aa3b5; font-size: 30px; }
-#bar { position: absolute; left: 0; top: 112px; height: 10px; background: var(--orange); transition: none; }
+#top .count small { color: var(--muted); font-size: 30px; }
+#bar { position: absolute; left: 0; top: 116px; height: 10px; background: var(--orange); transition: none; }
 #handle { position: absolute; right: 56px; bottom: 30px; font: 700 28px "Inter"; color: var(--muted); }
 #cat { position: absolute; left: 90px; bottom: 34px; font: 700 26px "Inter"; color: var(--muted); }
 .scene { position: absolute; left: 0; right: 0; top: 122px; bottom: 0; display: none; }
@@ -49,8 +49,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
 .ring { position: absolute; right: 40px; top: 40px; width: 150px; height: 150px; }
 .panel.big .ring { position: static; width: 230px; height: 230px; }
 .ring circle { fill: none; stroke-width: 16; }
-.ring text { font: 700 70px "Grotesk"; fill: var(--ink); }
-.panel.big .ring text { font-size: 104px; }
+.ring text { font: 700 62px "Grotesk"; fill: var(--ink); dominant-baseline: central; }
 .explain { position: absolute; left: 90px; right: 760px; bottom: 96px; background: var(--yellow); border: 4px solid var(--ink); border-radius: 22px; padding: 20px 28px;
   font: 600 34px/1.25 "Inter"; display: flex; align-items: center; gap: 20px; }
 .explain .src { flex: none; margin-left: auto; background: var(--ink); color: #fff; font: 700 24px "Inter"; padding: 8px 16px; border-radius: 12px; white-space: nowrap; }
@@ -69,32 +68,32 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
 </head>
 <body>
 <div id="top">
-  <svg viewBox="0 0 112 112"><rect x="9" y="9" width="100" height="100" rx="24" fill="#000"/><rect x="3" y="3" width="100" height="100" rx="24" fill="#FBEBB7" stroke="#121725" stroke-width="5"/><circle cx="53" cy="53" r="20" fill="#F09264"/><circle cx="53" cy="53" r="8" fill="#fff"/></svg>
+  <img src="logo-marchas.svg" alt="">
   <div class="word">Marchas<i></i></div><div class="pill">TEST DGT · 100 PREGUNTAS</div>
   <div class="count" id="count"></div>
 </div>
 <div id="bar"></div>
 <div id="stage"></div>
 <div id="cat"></div>
-<div id="handle">@marchasteorico</div>
+<div id="handle">@marchasteorico · <b style="color:var(--orange)">Síguenos para aprobar el teórico</b></div>
 <script>
 let SPEC;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/==(.+?)==/g, '<span class="hl">$1</span>');
 const ring = (n, total = 3) => { const C = 2 * Math.PI * 60, f = n / total;
-  return `<svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="60" stroke="#E3E6EC"/><circle cx="75" cy="75" r="60" stroke="${n === 1 ? '#E0394B' : '#F28A30'}" stroke-dasharray="${C * f} ${C}" transform="rotate(-90 75 75)" stroke-linecap="round"/><text x="75" y="100" text-anchor="middle">${n}</text></svg>`; };
+  return `<svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="60" stroke="#E3E6EC"/><circle cx="75" cy="75" r="60" stroke="${n === 1 ? '#E0394B' : '#F28A30'}" stroke-dasharray="${C * f} ${C}" transform="rotate(-90 75 75)" stroke-linecap="round"/><text x="75" y="79" text-anchor="middle">${n}</text></svg>`; };
 window.setup = spec => { SPEC = spec; return { n: spec.questions.length }; };
 window.state = st => {
   const stage = document.getElementById('stage'), n = SPEC.questions.length;
   let h = '';
   document.getElementById('cat').textContent = '';
   if (st.kind === 'intro') {
-    h = `<div class="card"><div class="h1"><b>100</b></div><div class="h2">PREGUNTAS DEL TEÓRICO</div><div class="h3">3 segundos para cada una · ¿cuántas aciertas?</div><div class="chip">APUNTA TUS ACIERTOS ✍️</div></div>`;
+    h = `<div class="card"><div class="h1"><b>100</b></div><div class="h2">PREGUNTAS DEL TEÓRICO</div><div class="h3">3 segundos para cada una · ¿cuántas aciertas?</div><div class="chip">APUNTA TUS ACIERTOS ✍️</div><div class="h3" style="margin-top:22px">Síguenos para aprobar el teórico 🚗</div></div>`;
     document.getElementById('count').innerHTML = ''; document.getElementById('bar').style.width = '0';
   } else if (st.kind === 'check') {
-    h = `<div class="card"><div class="h3">LLEVAS</div><div class="h1"><b>${st.at}</b></div><div class="h2">¿Cuántas llevas bien?</div><div class="chip">COMÉNTALO 👇</div></div>`;
+    h = `<div class="card"><div class="h3">LLEVAS</div><div class="h1"><b>${st.at}</b></div><div class="h2">¿Cuántas llevas bien?</div><div class="chip">COMÉNTALO 👇</div><div class="h3" style="margin-top:22px">Síguenos para aprobar el teórico</div></div>`;
   } else if (st.kind === 'outro') {
-    h = `<div class="card"><div class="h2">¿Cuántas <span class="hl">acertaste</span>?</div><div class="rows"><div>🔥 90–100 → listo para el examen</div><div>👍 75–89 → repasa las que fallaste</div><div>📚 menos de 75 → guárdalo y repítelo</div></div><div class="chip">COMENTA TU NOTA Y SÍGUEME</div></div>`;
+    h = `<div class="card"><div class="h2">¿Cuántas <span class="hl">acertaste</span>?</div><div class="rows"><div>🔥 90–100 → listo para el examen</div><div>👍 75–89 → repasa las que fallaste</div><div>📚 menos de 75 → guárdalo y repítelo</div></div><div class="chip">SÍGUENOS PARA APROBAR EL TEÓRICO</div><div class="h3" style="margin-top:22px">Comenta tu nota 👇 · @marchasteorico</div></div>`;
     document.getElementById('count').innerHTML = `100<small>/100</small>`; document.getElementById('bar').style.width = '100%';
   } else {
     const q = SPEC.questions[st.i], rev = st.kind === 'reveal';
