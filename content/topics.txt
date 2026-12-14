@@ -1,0 +1,20 @@
+# Topic queue for the daily video agent (.claude/agents/ai-agent.md).
+# One topic per line. The agent takes the first line that is not a comment and
+# does not start with "DONE", makes the video, then prefixes the line with
+# "DONE YYYY-MM-DD <video-id> | ". Add new topics at the bottom.
+# Optional format hint after " :: " (pregunta-trampa, cuanto-multan, multa-o-no, carrusel-foto, carrusel-libreta).
+
+Práctico parte 2: frenos, dirección, claxon, catadióptricos e intermitentes que te pueden pedir revisar :: carrusel-foto
+¿Cuánto te multan por circular sin ITV en vigor? :: cuanto-multan
+¿Cuánto te multan por circular sin seguro obligatorio? :: cuanto-multan
+Rotondas: ¿quién tiene prioridad, el que está dentro o el que entra? :: pregunta-trampa
+Cómo ceder el paso a un vehículo de emergencia con la sirena puesta :: pregunta-trampa
+¿Multa o no? Aparcar en doble fila "solo un momento" :: multa-o-no
+Paso a nivel sin barreras: qué tienes que hacer :: pregunta-trampa
+Luces de cruce o de carretera: cuándo es obligatorio cambiar :: pregunta-trampa
+¿Cuánto te multan por no llevar el carnet encima? :: cuanto-multan
+Adelantamiento: distancia lateral mínima a un peatón o animal fuera de poblado :: pregunta-trampa
+¿Multa o no? Conducir en chanclas :: multa-o-no
+Señales de los agentes: brazo extendido horizontal, qué significa según de dónde vengas :: carrusel-libreta
+Distancia de seguridad: cuándo te la pueden pedir y qué dice la norma :: pregunta-trampa
+¿Cuánto te multan por llevar a alguien sin cinturón atrás? :: cuanto-multan
