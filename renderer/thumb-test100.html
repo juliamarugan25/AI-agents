@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Thumbnail test 100</title>
+<style>
+/* Thumbnail for the long test video. ?v=1 → vertical 1080x1920 (TikTok cover, grid-safe centre), default 1920x1080. */
+@font-face { font-family: "Lexend"; src: url("fonts/Lexend.ttf") format("truetype"); font-weight: 100 900; }
+@font-face { font-family: "Grotesk"; src: url("fonts/SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-ExtraBold.otf"); font-weight: 800; }
+:root { --bg: #F2F4F7; --ink: #121725; --orange: #F28A30; --yellow: #FCE7A6; --red: #E0394B; --green: #2E9E5B; --mint: #CDEFD9; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); overflow: hidden; position: relative; font-family: "Inter", sans-serif; }
+.h { width: 1920px; height: 1080px; }
+.v { width: 1080px; height: 1920px; }
+.rays { position: absolute; opacity: .10; }
+.logo { display: flex; align-items: center; gap: 20px; font: 700 64px "Grotesk"; letter-spacing: -1px; }
+.logo img { width: 110px; height: 110px; }
+.pill { display: inline-block; background: var(--ink); color: #fff; font: 800 44px "Inter"; padding: 12px 34px; border-radius: 999px; letter-spacing: 1px; }
+.big { font: 800 400px/0.82 "Lexend"; letter-spacing: -22px; color: var(--orange); -webkit-text-stroke: 12px var(--ink); paint-order: stroke fill; text-shadow: 16px 16px 0 var(--ink); }
+.word { font: 800 132px/0.95 "Lexend"; letter-spacing: -4px; }
+.ask { display: inline-block; background: var(--yellow); border: 6px solid var(--ink); border-radius: 26px; box-shadow: 10px 10px 0 var(--ink); font: 800 64px "Inter"; padding: 14px 34px; transform: rotate(-2deg); }
+.stamp { display: inline-block; background: var(--red); color: #fff; font: 800 46px "Inter"; padding: 14px 30px; border-radius: 18px; transform: rotate(4deg); }
+.signs { display: flex; gap: 26px; }
+.signs div { width: 190px; height: 190px; background: #fff; border: 6px solid var(--ink); border-radius: 30px; box-shadow: 8px 8px 0 var(--ink); display: flex; align-items: center; justify-content: center; }
+.signs img { width: 150px; height: 150px; object-fit: contain; }
+.signs .q { font: 800 120px "Lexend"; color: var(--orange); }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 330px; background: var(--ink); border-top: 12px solid var(--orange); color: #fff; display: flex; align-items: flex-start; justify-content: center; padding-top: 50px; font: 800 52px "Inter"; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const RAYS = `<svg viewBox="0 0 200 200"><path fill="#121725" d="${Array.from({ length: 12 }, (_, k) => { const a0 = k * 30 * Math.PI / 180, a1 = (k * 30 + 15) * Math.PI / 180, P = (r, a) => `${100 + r * Math.sin(a)} ${100 - r * Math.cos(a)}`; return `M${P(55, a0)}L${P(96, a0)}A96 96 0 0 1 ${P(96, a1)}L${P(55, a1)}Z`; }).join('')}"/></svg>`;
+const signs = `<div class="signs"><div><img src="signs/es/R-2.png"></div><div><img src="signs/es/R-307.png"></div><div class="q">?</div><div><img src="signs/es/P-4.png"></div></div>`;
+const v = new URLSearchParams(location.search).get('v');
+document.body.className = v ? 'v' : 'h';
+const root = document.getElementById('root');
+if (!v) {
+  root.innerHTML = `
+  <div class="rays" style="right:-260px;top:-260px;width:1000px;height:1000px">${RAYS}</div>
+  <div style="position:absolute;left:90px;top:70px" class="logo"><img src="logo-marchas.svg">Marchas</div>
+  <div style="position:absolute;right:90px;top:92px" class="pill">TEST DGT 2026</div>
+  <div style="position:absolute;left:80px;top:250px" class="big">100</div>
+  <div style="position:absolute;left:100px;top:625px" class="word">PREGUNTAS<br>DEL TEÓRICO</div>
+  <div style="position:absolute;left:100px;top:925px" class="ask">¿Cuántas aciertas? ⏱️</div>
+  <div style="position:absolute;right:90px;top:330px">${signs.replace('class="signs"', 'class="signs" style="flex-wrap:wrap;width:430px"')}</div>
+  <div style="position:absolute;right:120px;top:830px" class="stamp">3 SEGUNDOS CADA UNA</div>`;
+} else {
+  root.innerHTML = `
+  <div class="rays" style="right:-330px;top:-300px;width:1000px;height:1000px">${RAYS}</div>
+  <div style="position:absolute;left:70px;top:110px" class="logo"><img src="logo-marchas.svg">Marchas</div>
+  <div style="position:absolute;left:70px;top:290px" class="pill">TEST DGT 2026</div>
+  <div style="position:absolute;left:40px;top:420px" class="big">100</div>
+  <div style="position:absolute;left:70px;top:810px" class="word">PREGUNTAS<br>DEL TEÓRICO</div>
+  <div style="position:absolute;left:70px;top:1110px">${signs}</div>
+  <div style="position:absolute;left:70px;top:1395px" class="ask">¿Cuántas aciertas? ⏱️</div>
+  <div style="position:absolute;left:500px;top:282px;white-space:nowrap" class="stamp">3 s CADA UNA ⏱️</div>
+  <div class="band">Síguenos para aprobar el teórico</div>`;
+}
+</script>
+</body>
+</html>
