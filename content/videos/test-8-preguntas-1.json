@@ -1,0 +1,268 @@
+{
+ "id": "test-8-preguntas-1",
+ "title": "Test DGT · 8 preguntas, 3 segundos #1",
+ "format": "reto",
+ "theme": "light",
+ "scenes": [
+  {
+   "type": "hook",
+   "duration": 3,
+   "tag": "Test DGT 2026 · sin pausar",
+   "lines": [
+    {
+     "text": "8 preguntas"
+    },
+    {
+     "text": "3 segundos",
+     "hl": true
+    },
+    {
+     "text": "¿cuántas aciertas?",
+     "size": "s"
+    }
+   ],
+   "icon": "reloj",
+   "stamp": "¡YA!",
+   "footer": "Apunta tus aciertos",
+   "say": "Ocho preguntas del teórico DGT. Tres segundos cada una. ¡Ya!"
+  },
+  {
+   "type": "question",
+   "duration": 5,
+   "countdown": 3,
+   "tag": "1/8",
+   "text": "Calle con **un solo carril** por sentido. ¿Velocidad máxima?",
+   "options": [
+    "50 km/h",
+    "40 km/h",
+    "30 km/h"
+   ],
+   "prompt": "",
+   "say": "Calle con un solo carril por sentido. ¿Máximo?"
+  },
+  {
+   "type": "reveal",
+   "duration": 3,
+   "correct": 2,
+   "explain": "Vía urbana de **un carril por sentido**: **30 km/h**.",
+   "source": "Art. 50.1.b RGC",
+   "say": "Treinta."
+  },
+  {
+   "type": "question",
+   "duration": 5,
+   "countdown": 3,
+   "tag": "2/8",
+   "text": "Calle con **dos o más carriles** por sentido. ¿Máximo?",
+   "options": [
+    "50 km/h",
+    "30 km/h",
+    "40 km/h"
+   ],
+   "prompt": "",
+   "say": "¿Y con dos o más carriles por sentido?"
+  },
+  {
+   "type": "reveal",
+   "duration": 3,
+   "correct": 0,
+   "explain": "**Dos o más carriles** por sentido: **50 km/h**.",
+   "source": "Art. 50.1.c RGC",
+   "say": "Cincuenta."
+  },
+  {
+   "type": "question",
+   "duration": 5,
+   "countdown": 3,
+   "tag": "3/8",
+   "text": "Turismo en **carretera convencional**. ¿Velocidad máxima?",
+   "options": [
+    "100 km/h",
+    "90 km/h",
+    "80 km/h"
+   ],
+   "prompt": "",
+   "say": "Turismo en carretera convencional. ¿Máximo?"
+  },
+  {
+   "type": "reveal",
+   "duration": 3,
+   "correct": 1,
+   "explain": "Turismo en convencional: **90 km/h**.",
+   "source": "Art. 48.1.a RGC",
+   "say": "Noventa."
+  },
+  {
+   "type": "question",
+   "duration": 5,
+   "countdown": 3,
+   "tag": "4/8",
+   "text": "Turismo en **autovía**. ¿Velocidad máxima?",
+   "options": [
+    "110 km/h",
+    "130 km/h",
+    "120 km/h"
+   ],
+   "prompt": "",
+   "say": "Turismo en autovía. ¿Máximo?"
+  },
+  {
+   "type": "reveal",
+   "duration": 3,
+   "correct": 2,
+   "explain": "Turismo en autopista o autovía: **120 km/h**.",
+   "source": "Art. 48.1.a RGC",
+   "say": "Ciento veinte."
+  },
+  {
+   "type": "question",
+   "duration": 5,
+   "countdown": 3,
+   "tag": "5/8",
+   "text": "¿Hay **velocidad mínima** en autovía?",
+   "options": [
+    "Sí, 60 km/h",
+    "Sí, 50 km/h",
+    "No, no hay mínima"
+   ],
+   "prompt": "",
+   "say": "¿Hay velocidad mínima en autovía?"
+  },
+  {
+   "type": "reveal",
+   "duration": 3,
+   "correct": 0,
+   "explain": "Prohibido circular en autopista o autovía a menos de **60 km/h**.",
+   "source": "Art. 49.1 RGC",
+   "say": "Sí: sesenta."
+  },
+  {
+   "type": "question",
+   "duration": 5,
+   "countdown": 3,
+   "tag": "6/8",
+   "text": "**Glorieta** sin señales. ¿Quién pasa primero?",
+   "options": [
+    "El que entra por tu derecha",
+    "El que ya está dentro",
+    "El que vaya más rápido"
+   ],
+   "prompt": "",
+   "say": "Glorieta sin señales. ¿Quién pasa?"
+  },
+  {
+   "type": "reveal",
+   "duration": 3,
+   "correct": 1,
+   "explain": "Tiene preferencia quien ya está **dentro** de la glorieta.",
+   "source": "Art. 57.1.c RGC",
+   "say": "El que ya está dentro."
+  },
+  {
+   "type": "question",
+   "duration": 5,
+   "countdown": 3,
+   "tag": "7/8",
+   "text": "Marcha atrás para aparcar. ¿Recorrido **máximo**?",
+   "options": [
+    "15 metros",
+    "25 metros",
+    "50 metros"
+   ],
+   "prompt": "",
+   "say": "Marcha atrás. ¿Cuántos metros como máximo?"
+  },
+  {
+   "type": "reveal",
+   "duration": 3,
+   "correct": 0,
+   "explain": "Máximo **15 metros**, y sin invadir un cruce.",
+   "source": "Art. 80.2 RGC",
+   "say": "Quince metros."
+  },
+  {
+   "type": "question",
+   "duration": 5,
+   "countdown": 3,
+   "tag": "8/8",
+   "text": "Adelantas a un **ciclista** en carretera de un carril por sentido. ¿Separación mínima?",
+   "options": [
+    "1 metro",
+    "1,2 metros",
+    "1,5 metros"
+   ],
+   "prompt": "",
+   "say": "Adelantas a un ciclista. ¿Separación mínima?"
+  },
+  {
+   "type": "reveal",
+   "duration": 3,
+   "correct": 2,
+   "explain": "Al menos **1,5 m**, y fuera de poblado **20 km/h** por debajo del límite.",
+   "source": "Art. 85.4 RGC",
+   "say": "Metro y medio."
+  },
+  {
+   "type": "cta",
+   "duration": 4,
+   "text": "¿Cuántas ==acertaste==? Sígueme para la parte 2",
+   "next": "Comenta tu nota: **8/8, 6/8…**",
+   "say": "¿Cuántas acertaste? Comenta tu nota y sígueme para la parte dos."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Turismos: 120 km/h en autopista y autovía, 90 km/h en carretera convencional",
+   "ref": "RGC art. 48.1.a",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a48",
+   "checked": "2026-12-14"
+  },
+  {
+   "claim": "Prohibido circular en autopistas y autovías a menos de 60 km/h",
+   "ref": "RGC art. 49.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a49",
+   "checked": "2026-12-14"
+  },
+  {
+   "claim": "En las glorietas, los que se hallen dentro tienen preferencia sobre los que pretendan acceder",
+   "ref": "RGC art. 57.1.c",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a57",
+   "checked": "2026-12-14"
+  },
+  {
+   "claim": "Recorrido marcha atrás no superior a 15 metros ni invadir un cruce",
+   "ref": "RGC art. 80.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a80",
+   "checked": "2026-12-14"
+  },
+  {
+   "claim": "Adelantar a ciclistas: anchura de seguridad de al menos 1,5 m; fuera de poblado, reducir al menos 20 km/h respecto al límite",
+   "ref": "RGC art. 85.4",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a85",
+   "checked": "2026-12-14"
+  },
+  {
+   "claim": "Límites genéricos en vías urbanas: 30 km/h un carril por sentido, 50 km/h dos o más carriles",
+   "ref": "RGC art. 50.1.b–c",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50",
+   "checked": "2026-12-14"
+  }
+ ],
+ "kit": {
+  "title": "Test DGT 2026: 8 preguntas, 3 segundos cada una ⏱️ ¿Cuántas aciertas sin pausar? Comenta tu nota 👇",
+  "hashtags": [
+   "testdgt",
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir"
+  ],
+  "pinned_comment": "Respuestas: 1C 2A 3B 4C 5A 6B 7A 8C ✅ ¿Cuántas sacaste? La parte 2 llega pronto 🔥",
+  "post_time": "ver calendario de la semana"
+ },
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ }
+}

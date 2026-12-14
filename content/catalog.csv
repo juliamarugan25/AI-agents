@@ -109,3 +109,4 @@ cuanto-multan-4-calle-30,¿Cuánto te multan? #4,pregunta-trampa,4,radar a 61 en
 cuanto-multan-5-autovia-150,¿Cuánto te multan? #5,pregunta-trampa,5,radar a 150 en autovía de 120: 100 € sin puntos (LSV anexo IV),,draft,
 cuanto-multan-6-colilla,¿Cuánto te multan? #6,pregunta-trampa,6,"tirar una colilla: 500 € y 6 puntos (LSV 12.4, 77.x, anexo II)",,draft,
 practico-revisa-coche-1,Práctico · ¿Sabrías revisar el coche?,carrusel,1,"verificaciones del práctico B: presión, dibujo 1,6 mm, reposacabezas, líquidos, luces (RGCond anexo V; revista DGT)",,draft,
+test-8-preguntas-1,"Test DGT · 8 preguntas, 3 segundos #1",reto,1,"test rápido: velocidades (48.1, 49.1, 50.1), glorieta 57.1.c, marcha atrás 80.2, ciclista 85.4; respuestas C A B C A B A C",,draft,
