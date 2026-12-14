@@ -1,0 +1,1364 @@
+{
+ "id": "test-100-preguntas-1",
+ "title": "Test DGT · 100 preguntas del teórico (horizontal, sin voz)",
+ "format": "test-largo",
+ "timing": {
+  "intro": 4,
+  "read": 3,
+  "tick": 1,
+  "reveal": 3.5,
+  "check": 2.5,
+  "every": 25,
+  "outro": 7
+ },
+ "questions": [
+  {
+   "q": "¿Puedes estacionar en doble fila?",
+   "options": [
+    "Sí, 2 minutos",
+    "No",
+    "Sí, con los warning"
+   ],
+   "correct": 1,
+   "explain": "Prohibido estacionar en doble fila.",
+   "ref": "Art. 94.2.g RGC",
+   "emoji": "🅿️",
+   "cat": "Parar y aparcar"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Glorieta",
+    "Paso obligatorio",
+    "Sentido obligatorio en glorieta"
+   ],
+   "correct": 2,
+   "explain": "**R-402 · Sentido obligatorio en glorieta**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "R-402"
+  },
+  {
+   "q": "Con el permiso B, ¿cuántos pasajeros puedes llevar además de ti?",
+   "options": [
+    "9",
+    "8",
+    "6"
+   ],
+   "correct": 1,
+   "explain": "Hasta 8 pasajeros además del conductor.",
+   "ref": "Art. 4 RGCond",
+   "emoji": "🪪",
+   "cat": "Tu permiso"
+  },
+  {
+   "q": "Adelantar a un ciclista sin dejar 1,5 m. ¿Puntos?",
+   "options": [
+    "6",
+    "2",
+    "4"
+   ],
+   "correct": 0,
+   "explain": "Adelantar a ciclistas sin la separación mínima: 6 puntos.",
+   "ref": "LSV, anexo II",
+   "emoji": "⭐",
+   "cat": "Puntos y multas"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Camino reservado y obligatorio para peatones",
+    "Desmontar y continuar a pie",
+    "Entrada prohibida a ciclos"
+   ],
+   "correct": 1,
+   "explain": "**R-422 · Desmontar y continuar a pie**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "R-422"
+  },
+  {
+   "q": "Te pasas la salida de la autovía. ¿Marcha atrás por el arcén?",
+   "options": [
+    "Prohibido",
+    "Sí, con los warning",
+    "Sí, menos de 15 m"
+   ],
+   "correct": 0,
+   "explain": "Prohibida la marcha atrás en autovías y autopistas.",
+   "ref": "Art. 80.3 RGC",
+   "emoji": "↩️",
+   "cat": "Marcha atrás"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Zona de estacionamiento limitado",
+    "Parada y estacionamiento prohibido",
+    "Estacionamiento prohibido"
+   ],
+   "correct": 2,
+   "explain": "**R-308 · Estacionamiento prohibido**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "R-308"
+  },
+  {
+   "q": "¿Puedes adelantar justo en un paso para peatones señalizado?",
+   "options": [
+    "Sí, si no hay nadie",
+    "Sí, despacio",
+    "No"
+   ],
+   "correct": 2,
+   "explain": "Prohibido en pasos de peatones y sus proximidades.",
+   "ref": "Art. 87.1.b RGC",
+   "emoji": "↔️",
+   "cat": "Adelantar"
+  },
+  {
+   "q": "Travesía. ¿Límite genérico?",
+   "options": [
+    "40 km/h",
+    "50 km/h",
+    "30 km/h"
+   ],
+   "correct": 1,
+   "explain": "Travesías: 50 km/h para todos.",
+   "ref": "Art. 50.5 RGC",
+   "emoji": "🚗",
+   "cat": "Velocidad"
+  },
+  {
+   "q": "Sin cinturón. ¿Puntos?",
+   "options": [
+    "4",
+    "6",
+    "3"
+   ],
+   "correct": 0,
+   "explain": "No usar el cinturón: 4 puntos.",
+   "ref": "LSV, anexo II",
+   "emoji": "⭐",
+   "cat": "Puntos y multas"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Zona de estacionamiento limitado",
+    "Estacionamiento prohibido",
+    "Fin de prohibiciones"
+   ],
+   "correct": 0,
+   "explain": "**R-309 · Zona de estacionamiento limitado**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "R-309"
+  },
+  {
+   "q": "¿Puedes estacionar delante de un vado señalizado?",
+   "options": [
+    "Sí, de noche",
+    "Sí, si te quedas dentro",
+    "No"
+   ],
+   "correct": 2,
+   "explain": "Prohibido estacionar delante de vados señalizados.",
+   "ref": "Art. 94.2.f RGC",
+   "emoji": "🅿️",
+   "cat": "Parar y aparcar"
+  },
+  {
+   "q": "En una intersección, ¿puedes adelantar a una moto?",
+   "options": [
+    "Sí, a vehículos de dos ruedas",
+    "No, nunca",
+    "Solo en glorietas"
+   ],
+   "correct": 0,
+   "explain": "Excepción: se puede adelantar a vehículos de dos ruedas.",
+   "ref": "Art. 87.1.c RGC",
+   "emoji": "↔️",
+   "cat": "Adelantar"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Parada y estacionamiento prohibido",
+    "Circulación prohibida",
+    "Entrada prohibida"
+   ],
+   "correct": 1,
+   "explain": "**R-100 · Circulación prohibida**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "R-100"
+  },
+  {
+   "q": "Semáforo en amarillo intermitente. ¿Qué significa?",
+   "options": [
+    "Paso libre",
+    "Detenerse siempre",
+    "Precaución y, si toca, ceder el paso"
+   ],
+   "correct": 2,
+   "explain": "Extremar la precaución y, en su caso, ceder el paso.",
+   "ref": "Anexo I RGC",
+   "emoji": "🚦",
+   "cat": "Prioridad y agentes"
+  },
+  {
+   "q": "Túnel con doble sentido y un carril para ti. ¿Puedes adelantar?",
+   "options": [
+    "Solo a motos",
+    "No",
+    "Sí, con cuidado"
+   ],
+   "correct": 1,
+   "explain": "Prohibido adelantar si solo tienes un carril en tu sentido.",
+   "ref": "Art. 95 RGC",
+   "emoji": "🚇",
+   "cat": "Túneles y distancias"
+  },
+  {
+   "q": "Niño de 1,30 m en el coche. ¿Qué necesita?",
+   "options": [
+    "Ir delante",
+    "Solo el cinturón",
+    "Sistema de retención infantil"
+   ],
+   "correct": 2,
+   "explain": "Hasta 135 cm: sistema de retención infantil.",
+   "ref": "Art. 117 RGC",
+   "emoji": "🧒",
+   "cat": "Protección"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Vía reservada para automóviles",
+    "Autopista",
+    "Autovía"
+   ],
+   "correct": 0,
+   "explain": "**S-3 · Vía reservada para automóviles**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "S-3"
+  },
+  {
+   "q": "Calle con dos o más carriles por sentido. ¿Máximo?",
+   "options": [
+    "50 km/h",
+    "30 km/h",
+    "60 km/h"
+   ],
+   "correct": 0,
+   "explain": "Dos o más carriles por sentido: 50 km/h.",
+   "ref": "Art. 50.1.c RGC",
+   "emoji": "🚗",
+   "cat": "Velocidad"
+  },
+  {
+   "q": "Tirar una colilla encendida por la ventanilla. ¿Puntos?",
+   "options": [
+    "2",
+    "0",
+    "6"
+   ],
+   "correct": 2,
+   "explain": "Arrojar objetos que puedan producir incendios: 6 puntos.",
+   "ref": "LSV, anexo II",
+   "emoji": "⭐",
+   "cat": "Puntos y multas"
+  },
+  {
+   "q": "Ciclomotor fuera de poblado. ¿Velocidad máxima?",
+   "options": [
+    "45 km/h",
+    "50 km/h",
+    "40 km/h"
+   ],
+   "correct": 0,
+   "explain": "Ciclos, ciclomotores y cuadriciclos ligeros: 45 km/h.",
+   "ref": "Art. 48.1.e RGC",
+   "emoji": "🚗",
+   "cat": "Velocidad"
+  },
+  {
+   "q": "¿Puedes llevar un detector de radares?",
+   "options": [
+    "Sí",
+    "No",
+    "Solo en autovía"
+   ],
+   "correct": 1,
+   "explain": "Prohibido llevar mecanismos de detección de radares.",
+   "ref": "Art. 18.3 RGC",
+   "emoji": "📵",
+   "cat": "Atención y luces"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Velocidad mínima",
+    "Limitación de longitud",
+    "Separación mínima"
+   ],
+   "correct": 2,
+   "explain": "**R-300 · Separación mínima**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "R-300"
+  },
+  {
+   "q": "Vía sin pavimentar. ¿Máximo?",
+   "options": [
+    "40 km/h",
+    "20 km/h",
+    "30 km/h"
+   ],
+   "correct": 2,
+   "explain": "En vías sin pavimentar, 30 km/h.",
+   "ref": "Art. 48.1.f RGC",
+   "emoji": "🚗",
+   "cat": "Velocidad"
+  },
+  {
+   "q": "Adelantas a un ciclista fuera de poblado. ¿Qué haces con la velocidad?",
+   "options": [
+    "Nada",
+    "Bajar 20 km/h del límite",
+    "Subir 20 km/h"
+   ],
+   "correct": 1,
+   "explain": "Reducir al menos 20 km/h respecto al límite.",
+   "ref": "Art. 85.4 RGC",
+   "emoji": "↔️",
+   "cat": "Adelantar"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Intersección con prioridad de la derecha",
+    "Glorieta",
+    "Intersección con prioridad"
+   ],
+   "correct": 2,
+   "explain": "**P-1 · Intersección con prioridad**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "P-1"
+  },
+  {
+   "q": "Conductor veterano. ¿Saldo inicial de puntos?",
+   "options": [
+    "10",
+    "15",
+    "12"
+   ],
+   "correct": 2,
+   "explain": "Crédito inicial general: 12 puntos.",
+   "ref": "Art. 63.1 LSV",
+   "emoji": "⭐",
+   "cat": "Puntos y multas"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Separación mínima",
+    "Velocidad mínima",
+    "Velocidad máxima"
+   ],
+   "correct": 1,
+   "explain": "**R-411 · Velocidad mínima**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "R-411"
+  },
+  {
+   "q": "Ciclista de 16 años en el arcén de una autovía. ¿Puede?",
+   "options": [
+    "Solo con casco y chaleco",
+    "No, nunca",
+    "Sí, salvo señal que lo prohíba"
+   ],
+   "correct": 2,
+   "explain": "Mayores de 14 años, por el arcén de las autovías, salvo prohibición.",
+   "ref": "Art. 38.1 RGC",
+   "emoji": "🛣️",
+   "cat": "Autopistas"
+  },
+  {
+   "q": "En moto o ciclomotor, ¿qué calzado debes llevar?",
+   "options": [
+    "Cerrado, que cubra todo el pie",
+    "Botas solo en autovía",
+    "El que quieras"
+   ],
+   "correct": 0,
+   "explain": "Calzado cerrado que cubra todo el pie, en todo tipo de vías.",
+   "ref": "Art. 118.1.c RGC",
+   "emoji": "🧒",
+   "cat": "Protección"
+  },
+  {
+   "q": "Varias infracciones el mismo día (no muy graves de las de la lista). ¿Máximo que pierdes?",
+   "options": [
+    "6 puntos",
+    "12 puntos",
+    "8 puntos"
+   ],
+   "correct": 2,
+   "explain": "No más de 8 puntos en un solo día, salvo ciertas muy graves.",
+   "ref": "Art. 64.4 LSV",
+   "emoji": "⭐",
+   "cat": "Puntos y multas"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Trenzado",
+    "Circulación en los dos sentidos",
+    "Congestión"
+   ],
+   "correct": 0,
+   "explain": "**P-35 · Trenzado**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "P-35"
+  },
+  {
+   "q": "Permiso B con menos de 65 años. ¿Cada cuánto se renueva?",
+   "options": [
+    "15 años",
+    "5 años",
+    "10 años"
+   ],
+   "correct": 2,
+   "explain": "10 años hasta los 65; después, 5.",
+   "ref": "Art. 12 RGCond",
+   "emoji": "🪪",
+   "cat": "Tu permiso"
+  },
+  {
+   "q": "Conducir con auriculares. ¿Puntos?",
+   "options": [
+    "3",
+    "4",
+    "6"
+   ],
+   "correct": 0,
+   "explain": "Auriculares: 3 puntos.",
+   "ref": "LSV, anexo II",
+   "emoji": "⭐",
+   "cat": "Puntos y multas"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Parada y estacionamiento prohibido",
+    "Estacionamiento prohibido",
+    "Circulación prohibida"
+   ],
+   "correct": 0,
+   "explain": "**R-307 · Parada y estacionamiento prohibido**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "R-307"
+  },
+  {
+   "q": "Camión en carretera convencional. ¿Máximo?",
+   "options": [
+    "90 km/h",
+    "80 km/h",
+    "70 km/h"
+   ],
+   "correct": 1,
+   "explain": "Camiones en convencional: 80 km/h.",
+   "ref": "Art. 48.1.a RGC",
+   "emoji": "🚗",
+   "cat": "Velocidad"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Entrada prohibida",
+    "Entrada prohibida a vehículos de motor",
+    "Circulación prohibida"
+   ],
+   "correct": 0,
+   "explain": "**R-101 · Entrada prohibida**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "R-101"
+  },
+  {
+   "q": "En ciudad, calle de dos carriles por sentido. ¿Puedes adelantar por la derecha?",
+   "options": [
+    "Solo a bicis",
+    "Sí, con precaución",
+    "No, nunca"
+   ],
+   "correct": 1,
+   "explain": "En poblado, con dos carriles en tu sentido, se permite.",
+   "ref": "Art. 82.3 RGC",
+   "emoji": "↔️",
+   "cat": "Adelantar"
+  },
+  {
+   "q": "Ciclista adulto en carretera interurbana. ¿Casco?",
+   "options": [
+    "Solo de noche",
+    "Recomendado",
+    "Obligatorio"
+   ],
+   "correct": 2,
+   "explain": "En vías interurbanas, casco obligatorio.",
+   "ref": "Art. 118.2 RGC",
+   "emoji": "🧒",
+   "cat": "Protección"
+  },
+  {
+   "q": "Calle de plataforma única (acera y calzada al mismo nivel). ¿Máximo?",
+   "options": [
+    "10 km/h",
+    "20 km/h",
+    "30 km/h"
+   ],
+   "correct": 1,
+   "explain": "Plataforma única: 20 km/h.",
+   "ref": "Art. 50.1.a RGC",
+   "emoji": "🚗",
+   "cat": "Velocidad"
+  },
+  {
+   "q": "Hay conos de obra que contradicen la señal vertical. ¿Qué manda?",
+   "options": [
+    "Los conos (señalización circunstancial)",
+    "La señal vertical",
+    "Las marcas viales"
+   ],
+   "correct": 0,
+   "explain": "La señalización circunstancial va antes que semáforos y señales.",
+   "ref": "Art. 133 RGC",
+   "emoji": "🚦",
+   "cat": "Prioridad y agentes"
+  },
+  {
+   "q": "Con el permiso B, ¿qué remolque puedes llevar sin más?",
+   "options": [
+    "Hasta 1.500 kg",
+    "Hasta 750 kg",
+    "Cualquiera"
+   ],
+   "correct": 1,
+   "explain": "Remolque de hasta 750 kg de masa máxima autorizada.",
+   "ref": "Art. 4 RGCond",
+   "emoji": "🪪",
+   "cat": "Tu permiso"
+  },
+  {
+   "q": "¿Puedes estacionar en una zona de carga y descarga?",
+   "options": [
+    "No",
+    "Sí, 10 minutos",
+    "Sí, de noche"
+   ],
+   "correct": 0,
+   "explain": "Prohibido estacionar en zonas señalizadas para carga y descarga.",
+   "ref": "Art. 94.2.c RGC",
+   "emoji": "🅿️",
+   "cat": "Parar y aparcar"
+  },
+  {
+   "q": "Glorieta sin señales. ¿Quién tiene preferencia?",
+   "options": [
+    "El que entra",
+    "El de la derecha",
+    "El que ya está dentro"
+   ],
+   "correct": 2,
+   "explain": "Los que están dentro sobre los que quieren entrar.",
+   "ref": "Art. 57.1.c RGC",
+   "emoji": "🚦",
+   "cat": "Prioridad y agentes"
+  },
+  {
+   "q": "Calle con un solo carril por sentido. ¿Máximo?",
+   "options": [
+    "30 km/h",
+    "40 km/h",
+    "50 km/h"
+   ],
+   "correct": 0,
+   "explain": "Un carril por sentido: 30 km/h.",
+   "ref": "Art. 50.1.b RGC",
+   "emoji": "🚗",
+   "cat": "Velocidad"
+  },
+  {
+   "q": "Un coche de policía detrás pone luz roja intermitente hacia delante. ¿Qué haces?",
+   "options": [
+    "Paras a la derecha, delante de él",
+    "Le dejas pasar",
+    "Sigues hasta tu destino"
+   ],
+   "correct": 0,
+   "explain": "Detenerte en el lado derecho, delante del vehículo policial, y quedarte dentro.",
+   "ref": "Art. 69 RGC",
+   "emoji": "🚦",
+   "cat": "Prioridad y agentes"
+  },
+  {
+   "q": "Infracción grave. ¿Multa?",
+   "options": [
+    "100 €",
+    "200 €",
+    "500 €"
+   ],
+   "correct": 1,
+   "explain": "Graves: 200 €.",
+   "ref": "Art. 80.1 LSV",
+   "emoji": "⭐",
+   "cat": "Puntos y multas"
+  },
+  {
+   "q": "Moto por carretera interurbana. ¿Guantes?",
+   "options": [
+    "Recomendados",
+    "Solo en invierno",
+    "Obligatorios"
+   ],
+   "correct": 2,
+   "explain": "Guantes de protección en vías interurbanas.",
+   "ref": "Art. 118.1.b RGC",
+   "emoji": "🧒",
+   "cat": "Protección"
+  },
+  {
+   "q": "Adelantas a un ciclista. ¿Separación lateral mínima?",
+   "options": [
+    "2 metros",
+    "1,5 metros",
+    "1 metro"
+   ],
+   "correct": 1,
+   "explain": "Al menos 1,5 metros.",
+   "ref": "Art. 85.4 RGC",
+   "emoji": "↔️",
+   "cat": "Adelantar"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Detención obligatoria o stop",
+    "Prohibición de pasar sin detenerse",
+    "Circulación prohibida"
+   ],
+   "correct": 1,
+   "explain": "**R-200 · Prohibición de pasar sin detenerse**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "R-200"
+  },
+  {
+   "q": "Un agente te ordena una cosa y el semáforo otra. ¿A quién haces caso?",
+   "options": [
+    "Al agente",
+    "A la señal vertical",
+    "Al semáforo"
+   ],
+   "correct": 0,
+   "explain": "Orden de preferencia: primero los agentes.",
+   "ref": "Art. 133 RGC",
+   "emoji": "🚦",
+   "cat": "Prioridad y agentes"
+  },
+  {
+   "q": "El de delante señaliza que gira a la izquierda. ¿Puedes adelantarle por la derecha?",
+   "options": [
+    "Sí, si hay espacio",
+    "Solo en autovía",
+    "No, nunca"
+   ],
+   "correct": 0,
+   "explain": "Por excepción, por la derecha si indica giro a la izquierda y hay espacio.",
+   "ref": "Art. 82.2 RGC",
+   "emoji": "↔️",
+   "cat": "Adelantar"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Trenzado",
+    "Prioridad del sentido contrario",
+    "Circulación en los dos sentidos"
+   ],
+   "correct": 2,
+   "explain": "**P-25 · Circulación en los dos sentidos**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "P-25"
+  },
+  {
+   "q": "¿Puede circular una bicicleta por la autopista?",
+   "options": [
+    "Sí, con chaleco",
+    "No",
+    "Sí, por el arcén"
+   ],
+   "correct": 1,
+   "explain": "Bicicletas prohibidas en autopistas y autovías.",
+   "ref": "Art. 38.1 RGC",
+   "emoji": "🛣️",
+   "cat": "Autopistas"
+  },
+  {
+   "q": "Saltarte un STOP. ¿Puntos?",
+   "options": [
+    "6",
+    "2",
+    "4"
+   ],
+   "correct": 2,
+   "explain": "No detenerse en un STOP: 4 puntos.",
+   "ref": "LSV, anexo II",
+   "emoji": "⭐",
+   "cat": "Puntos y multas"
+  },
+  {
+   "q": "Marcha atrás para aparcar. ¿Recorrido máximo?",
+   "options": [
+    "50 metros",
+    "25 metros",
+    "15 metros"
+   ],
+   "correct": 2,
+   "explain": "No más de 15 metros ni invadir un cruce.",
+   "ref": "Art. 80.2 RGC",
+   "emoji": "↩️",
+   "cat": "Marcha atrás"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Calzada con prioridad",
+    "Prioridad del sentido contrario",
+    "Fin de prioridad"
+   ],
+   "correct": 0,
+   "explain": "**R-3 · Calzada con prioridad**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "R-3"
+  },
+  {
+   "q": "Negarte a soplar en un control. ¿Puntos?",
+   "options": [
+    "4",
+    "0",
+    "6"
+   ],
+   "correct": 2,
+   "explain": "Negarse a las pruebas de alcohol o drogas: 6 puntos.",
+   "ref": "LSV, anexo II",
+   "emoji": "⭐",
+   "cat": "Puntos y multas"
+  },
+  {
+   "q": "¿Puedes conducir con auriculares conectados a la música?",
+   "options": [
+    "Sí, a bajo volumen",
+    "Sí, con uno solo",
+    "No"
+   ],
+   "correct": 2,
+   "explain": "Prohibido conducir con cascos o auriculares de sonido.",
+   "ref": "Art. 18.2 RGC",
+   "emoji": "📵",
+   "cat": "Atención y luces"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Intersección con prioridad de la derecha",
+    "Circulación en los dos sentidos",
+    "Intersección con prioridad"
+   ],
+   "correct": 0,
+   "explain": "**P-2 · Intersección con prioridad de la derecha**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "P-2"
+  },
+  {
+   "q": "Como norma general, ¿por dónde se adelanta?",
+   "options": [
+    "Por donde haya hueco",
+    "Por la izquierda",
+    "Por la derecha"
+   ],
+   "correct": 1,
+   "explain": "Norma general: por la izquierda.",
+   "ref": "Art. 82.1 RGC",
+   "emoji": "↔️",
+   "cat": "Adelantar"
+  },
+  {
+   "q": "¿Cuánto dura como máximo una parada?",
+   "options": [
+    "Menos de 5 minutos",
+    "Menos de 2 minutos",
+    "Menos de 10 minutos"
+   ],
+   "correct": 1,
+   "explain": "Parada: menos de dos minutos y sin abandonar el vehículo.",
+   "ref": "LSV, anexo I, 81",
+   "emoji": "🅿️",
+   "cat": "Parar y aparcar"
+  },
+  {
+   "q": "Sacas el carnet por primera vez. ¿Con cuántos puntos empiezas?",
+   "options": [
+    "12",
+    "15",
+    "8"
+   ],
+   "correct": 2,
+   "explain": "Con menos de 3 años de antigüedad: 8 puntos.",
+   "ref": "Art. 63.2 LSV",
+   "emoji": "⭐",
+   "cat": "Puntos y multas"
+  },
+  {
+   "q": "Conductor general. ¿Tasa máxima en aire espirado?",
+   "options": [
+    "0,15 mg/l",
+    "0,50 mg/l",
+    "0,25 mg/l"
+   ],
+   "correct": 2,
+   "explain": "General: 0,25 mg/l en aire (0,5 g/l en sangre).",
+   "ref": "Art. 20 RGC",
+   "emoji": "🍷",
+   "cat": "Alcohol"
+  },
+  {
+   "q": "¿Cuándo enciendes la antiniebla trasera?",
+   "options": [
+    "Niebla espesa o lluvia muy intensa",
+    "De noche",
+    "Siempre que llueva"
+   ],
+   "correct": 0,
+   "explain": "Solo con condiciones especialmente desfavorables.",
+   "ref": "Art. 106 RGC",
+   "emoji": "📵",
+   "cat": "Atención y luces"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Badén",
+    "Escalón lateral",
+    "Resalte"
+   ],
+   "correct": 0,
+   "explain": "**P-15b · Badén**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "P-15b"
+  },
+  {
+   "q": "Semáforo en amarillo fijo y puedes parar con seguridad. ¿Qué haces?",
+   "options": [
+    "Aceleras",
+    "Te detienes",
+    "Pasas con precaución"
+   ],
+   "correct": 1,
+   "explain": "El amarillo fijo obliga a detenerse como en rojo, salvo que no puedas con seguridad.",
+   "ref": "Anexo I RGC",
+   "emoji": "🚦",
+   "cat": "Prioridad y agentes"
+  },
+  {
+   "q": "Taxi en ciudad con un niño de menos de 135 cm sin sillita. ¿Puede ir?",
+   "options": [
+    "Sí, delante",
+    "No, nunca",
+    "Sí, en un asiento trasero"
+   ],
+   "correct": 2,
+   "explain": "Excepción en taxis urbanos: sin sillita, en asiento trasero.",
+   "ref": "Art. 119 RGC",
+   "emoji": "🧒",
+   "cat": "Protección"
+  },
+  {
+   "q": "¿Puedes hablar por el móvil sin usar las manos y sin auriculares?",
+   "options": [
+    "Solo parado en un semáforo",
+    "Sí",
+    "No, nunca"
+   ],
+   "correct": 1,
+   "explain": "Permitido si la comunicación es sin manos ni cascos.",
+   "ref": "Art. 18.2 RGC",
+   "emoji": "📵",
+   "cat": "Atención y luces"
+  },
+  {
+   "q": "Agente con los brazos extendidos en horizontal. ¿Quién para?",
+   "options": [
+    "Quien venga de direcciones que corten la de sus brazos",
+    "Nadie",
+    "Todos"
+   ],
+   "correct": 0,
+   "explain": "Paran quienes vengan de direcciones que corten la de los brazos.",
+   "ref": "Anexo I RGC",
+   "emoji": "🚦",
+   "cat": "Prioridad y agentes"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Alumbrado de corto alcance",
+    "Túnel",
+    "Uso obligatorio del cinturón de seguridad"
+   ],
+   "correct": 0,
+   "explain": "**R-413 · Alumbrado de corto alcance**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "R-413"
+  },
+  {
+   "q": "Ciclista de 14 años en ciudad. ¿Casco?",
+   "options": [
+    "No hace falta",
+    "Obligatorio",
+    "Solo en carril bici"
+   ],
+   "correct": 1,
+   "explain": "Menores de 16: obligatorio en todo tipo de vías.",
+   "ref": "Art. 118.2 RGC",
+   "emoji": "🧒",
+   "cat": "Protección"
+  },
+  {
+   "q": "Oyes la sirena de una ambulancia detrás. ¿Qué haces?",
+   "options": [
+    "Frenar en seco donde estés",
+    "Apartarte a la derecha o parar",
+    "Acelerar"
+   ],
+   "correct": 1,
+   "explain": "Facilitar el paso apartándote a la derecha o deteniéndote si hace falta.",
+   "ref": "Art. 69 RGC",
+   "emoji": "🚦",
+   "cat": "Prioridad y agentes"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Fin de prohibiciones",
+    "Fin de la limitación de velocidad",
+    "Fin de prioridad"
+   ],
+   "correct": 0,
+   "explain": "**R-500 · Fin de prohibiciones**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "R-500"
+  },
+  {
+   "q": "Vas por la autovía muy lento por una avería. ¿Qué haces?",
+   "options": [
+    "Seguir por el arcén",
+    "Salir por la primera salida",
+    "Parar en el carril"
+   ],
+   "correct": 1,
+   "explain": "Abandonar la autopista o autovía por la primera salida.",
+   "ref": "Art. 38.2 RGC",
+   "emoji": "🛣️",
+   "cat": "Autopistas"
+  },
+  {
+   "q": "Turismo en autopista o autovía. ¿Máximo?",
+   "options": [
+    "110 km/h",
+    "120 km/h",
+    "130 km/h"
+   ],
+   "correct": 1,
+   "explain": "Turismo en autopista y autovía: 120 km/h.",
+   "ref": "Art. 48.1.a RGC",
+   "emoji": "🚗",
+   "cat": "Velocidad"
+  },
+  {
+   "q": "¿Puedes parar en un paso para peatones?",
+   "options": [
+    "Sí, menos de 2 minutos",
+    "Sí, con los warning",
+    "No"
+   ],
+   "correct": 2,
+   "explain": "Prohibido parar en pasos para peatones.",
+   "ref": "Art. 94.1.b RGC",
+   "emoji": "🅿️",
+   "cat": "Parar y aparcar"
+  },
+  {
+   "q": "Novel con el carnet recién sacado. ¿Tasa máxima en aire?",
+   "options": [
+    "0,15 mg/l",
+    "0,25 mg/l",
+    "0,00 mg/l"
+   ],
+   "correct": 0,
+   "explain": "Los dos primeros años: 0,15 mg/l en aire.",
+   "ref": "Art. 20 RGC",
+   "emoji": "🍷",
+   "cat": "Alcohol"
+  },
+  {
+   "q": "¿Puedes parar en el arcén de una autopista?",
+   "options": [
+    "No, salvo zonas habilitadas",
+    "Sí, siempre",
+    "Sí, de día"
+   ],
+   "correct": 0,
+   "explain": "Prohibido parar en autopistas y autovías salvo zonas habilitadas.",
+   "ref": "Art. 94.1.g RGC",
+   "emoji": "🅿️",
+   "cat": "Parar y aparcar"
+  },
+  {
+   "q": "¿El límite de alcohol también se aplica a los ciclistas?",
+   "options": [
+    "No, solo a coches",
+    "Solo en autovía",
+    "Sí, el mismo"
+   ],
+   "correct": 2,
+   "explain": "Conductores de vehículos y de bicicletas: mismo límite.",
+   "ref": "Art. 20 RGC",
+   "emoji": "🍷",
+   "cat": "Alcohol"
+  },
+  {
+   "q": "¿Velocidad mínima en autopista o autovía?",
+   "options": [
+    "No hay",
+    "60 km/h",
+    "50 km/h"
+   ],
+   "correct": 1,
+   "explain": "Prohibido circular a menos de 60 km/h.",
+   "ref": "Art. 49.1 RGC",
+   "emoji": "🚗",
+   "cat": "Velocidad"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Intersección con prioridad",
+    "Glorieta",
+    "Sentido obligatorio en glorieta"
+   ],
+   "correct": 1,
+   "explain": "**P-4 · Glorieta**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "P-4"
+  },
+  {
+   "q": "Turismo en carretera convencional. ¿Velocidad máxima?",
+   "options": [
+    "80 km/h",
+    "100 km/h",
+    "90 km/h"
+   ],
+   "correct": 2,
+   "explain": "Turismo en convencional: 90 km/h.",
+   "ref": "Art. 48.1.a RGC",
+   "emoji": "🚗",
+   "cat": "Velocidad"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Fin de prioridad",
+    "Fin de prohibiciones",
+    "Calzada con prioridad"
+   ],
+   "correct": 0,
+   "explain": "**R-4 · Fin de prioridad**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "R-4"
+  },
+  {
+   "q": "¿Puede circular un patinete eléctrico por una travesía?",
+   "options": [
+    "Solo de día",
+    "No",
+    "Sí"
+   ],
+   "correct": 1,
+   "explain": "VMP prohibidos en autopistas, autovías y travesías.",
+   "ref": "Art. 38.4 RGC",
+   "emoji": "🛣️",
+   "cat": "Autopistas"
+  },
+  {
+   "q": "Con el B, ¿cuántos años de antigüedad para llevar una moto de 125 (A1) en España?",
+   "options": [
+    "No se puede",
+    "Más de 3 años",
+    "Más de 1 año"
+   ],
+   "correct": 1,
+   "explain": "Con el B de más de 3 años, motos de la clase A1 en España.",
+   "ref": "Art. 4 RGCond",
+   "emoji": "🪪",
+   "cat": "Tu permiso"
+  },
+  {
+   "q": "Móvil en la mano mientras conduces. ¿Puntos?",
+   "options": [
+    "3",
+    "4",
+    "6"
+   ],
+   "correct": 2,
+   "explain": "Usar el móvil sujetándolo con la mano: 6 puntos.",
+   "ref": "LSV, anexo II",
+   "emoji": "⭐",
+   "cat": "Puntos y multas"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Prioridad del sentido contrario",
+    "Circulación en los dos sentidos",
+    "Calzada con prioridad"
+   ],
+   "correct": 0,
+   "explain": "**R-5 · Prioridad del sentido contrario**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "R-5"
+  },
+  {
+   "q": "¿Hasta cuántos puntos puedes llegar a acumular?",
+   "options": [
+    "12",
+    "15",
+    "20"
+   ],
+   "correct": 1,
+   "explain": "Máximo 15 puntos.",
+   "ref": "Art. 63 LSV",
+   "emoji": "⭐",
+   "cat": "Puntos y multas"
+  },
+  {
+   "q": "Pasajero de moto sin ser familiar. ¿Edad mínima?",
+   "options": [
+    "Más de 16 años",
+    "Más de 12 años",
+    "Más de 7 años"
+   ],
+   "correct": 1,
+   "explain": "Mayores de 12 años (de 7 si va con padre, madre o tutor).",
+   "ref": "Art. 12.1 RGC",
+   "emoji": "🧒",
+   "cat": "Protección"
+  },
+  {
+   "q": "Infracción muy grave. ¿Multa?",
+   "options": [
+    "500 €",
+    "1.000 €",
+    "300 €"
+   ],
+   "correct": 0,
+   "explain": "Muy graves: 500 €.",
+   "ref": "Art. 80.1 LSV",
+   "emoji": "⭐",
+   "cat": "Puntos y multas"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Resalte",
+    "Perfil irregular",
+    "Badén"
+   ],
+   "correct": 0,
+   "explain": "**P-15a · Resalte**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "P-15a"
+  },
+  {
+   "q": "Autovía que pasa por dentro de una ciudad. ¿Límite genérico?",
+   "options": [
+    "120 km/h",
+    "80 km/h",
+    "100 km/h"
+   ],
+   "correct": 1,
+   "explain": "Autopistas y autovías dentro de poblado: 80 km/h.",
+   "ref": "Art. 50.6 RGC",
+   "emoji": "🚗",
+   "cat": "Velocidad"
+  },
+  {
+   "q": "Agente con el brazo levantado verticalmente. ¿Qué significa?",
+   "options": [
+    "Todos deben detenerse",
+    "Puedes girar",
+    "Solo los de frente paran"
+   ],
+   "correct": 0,
+   "explain": "Obliga a detenerse a todos los que se acerquen.",
+   "ref": "Anexo I RGC",
+   "emoji": "🚦",
+   "cat": "Prioridad y agentes"
+  },
+  {
+   "q": "¿Cuántos años dura la tasa reducida de alcohol para noveles?",
+   "options": [
+    "1 año",
+    "3 años",
+    "2 años"
+   ],
+   "correct": 2,
+   "explain": "Durante los dos años siguientes a obtener el permiso.",
+   "ref": "Art. 20 RGC",
+   "emoji": "🍷",
+   "cat": "Alcohol"
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Visibilidad reducida",
+    "Obstrucción en la calzada",
+    "Congestión"
+   ],
+   "correct": 2,
+   "explain": "**P-31 · Congestión**",
+   "ref": "Catálogo de señales (RD 465/2025)",
+   "emoji": "",
+   "cat": "Señales",
+   "sign": "P-31"
+  },
+  {
+   "q": "Llevar un detector de radares. ¿Puntos?",
+   "options": [
+    "3",
+    "2",
+    "6"
+   ],
+   "correct": 0,
+   "explain": "Detector de radares: 3 puntos.",
+   "ref": "LSV, anexo II",
+   "emoji": "⭐",
+   "cat": "Puntos y multas"
+  },
+  {
+   "q": "En un túnel, sin intención de adelantar. ¿Distancia mínima con el de delante?",
+   "options": [
+    "150 m o 6 segundos",
+    "50 m o 2 segundos",
+    "100 m o 4 segundos"
+   ],
+   "correct": 2,
+   "explain": "Túneles: al menos 100 metros o 4 segundos.",
+   "ref": "Art. 95 RGC",
+   "emoji": "🚇",
+   "cat": "Túneles y distancias"
+  },
+  {
+   "q": "¿Puedes parar en un túnel?",
+   "options": [
+    "Sí, en el arcén",
+    "Sí, con los warning",
+    "No"
+   ],
+   "correct": 2,
+   "explain": "Prohibido parar en túneles y pasos inferiores.",
+   "ref": "Art. 94.1.a RGC",
+   "emoji": "🅿️",
+   "cat": "Parar y aparcar"
+  },
+  {
+   "q": "Conductor de autobús escolar. ¿Tasa máxima en aire?",
+   "options": [
+    "0,30 mg/l",
+    "0,15 mg/l",
+    "0,25 mg/l"
+   ],
+   "correct": 1,
+   "explain": "Transporte escolar, viajeros y mercancías pesadas: 0,15 mg/l.",
+   "ref": "Art. 20 RGC",
+   "emoji": "🍷",
+   "cat": "Alcohol"
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Normas de las preguntas 1–100 (cada pregunta lleva su artículo en pantalla)",
+   "ref": "RGC (RD 1428/2003, consolidado 26/06/2026), LSV (RDL 6/2015), RGCond (RD 818/2009)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-14"
+  },
+  {
+   "claim": "Nombres y definiciones de las señales",
+   "ref": "Catálogo oficial de señales, RD 465/2025 (renderer/signs/es/catalog.json)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-14"
+  }
+ ],
+ "kit": {
+  "title": "Test DGT 2026: 100 preguntas del teórico ⏱️ 3 segundos cada una. Apunta tus aciertos y comenta tu nota 👇",
+  "hashtags": [
+   "testdgt",
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir"
+  ]
+ }
+}
