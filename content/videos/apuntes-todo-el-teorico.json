@@ -1,0 +1,496 @@
+{
+ "id": "apuntes-todo-el-teorico",
+ "title": "Apuntes · TODO el teórico en 12 slides (carrusel libreta)",
+ "format": "carrusel",
+ "theme": "libreta",
+ "slides": [
+  {
+   "kicker": "examen teórico DGT 2026",
+   "title": "TODO EL TEÓRICO",
+   "sub": "en ((11 apuntes)) que caen sí o sí",
+   "items": [
+    {
+     "emoji": "🚗",
+     "text": "Velocidades y alcohol"
+    },
+    {
+     "emoji": "🚦",
+     "text": "Prioridad, agentes y semáforos"
+    },
+    {
+     "emoji": "🅿️",
+     "text": "Adelantar, parar y aparcar"
+    },
+    {
+     "emoji": "⭐",
+     "text": "Puntos, multas y tu permiso"
+    }
+   ],
+   "note": {
+    "head": "¡GUÁRDALO!",
+    "text": "Repásalo la noche antes del examen",
+    "x": 300,
+    "y": 1420
+   }
+  },
+  {
+   "kicker": "turismos · límites genéricos",
+   "title": "Velocidades",
+   "items": [
+    {
+     "emoji": "🛣️",
+     "text": "Autopista y autovía: ==120 km/h=="
+    },
+    {
+     "emoji": "🌲",
+     "text": "Carretera convencional: ==90 km/h=="
+    },
+    {
+     "emoji": "🏘️",
+     "text": "Travesía: ==50 km/h=="
+    },
+    {
+     "emoji": "🏙️",
+     "text": "Ciudad, 1 carril por sentido: ==30 km/h=="
+    },
+    {
+     "emoji": "🏙️",
+     "text": "Ciudad, 2 o más carriles: ==50 km/h==",
+     "small": "el carril bus no cuenta como carril"
+    },
+    {
+     "emoji": "🚶",
+     "text": "Plataforma única: ==20 km/h==",
+     "small": "acera y calzada al mismo nivel"
+    }
+   ]
+  },
+  {
+   "kicker": "las que se olvidan",
+   "title": "Más velocidades",
+   "items": [
+    {
+     "emoji": "🐢",
+     "text": "Mínima en autovía: ==60 km/h=="
+    },
+    {
+     "emoji": "½",
+     "text": "Mínima en otras vías: ==la mitad== de la genérica"
+    },
+    {
+     "emoji": "🛵",
+     "text": "Ciclomotor: ==45 km/h=="
+    },
+    {
+     "emoji": "🪨",
+     "text": "Vía sin pavimentar: ==30 km/h=="
+    },
+    {
+     "emoji": "🌆",
+     "text": "Autovía dentro de ciudad: ==80 km/h=="
+    }
+   ]
+  },
+  {
+   "kicker": "tasas máximas",
+   "title": "Alcohol",
+   "items": [
+    {
+     "emoji": "🍷",
+     "text": "General: ==0,25 mg/l== en aire · 0,5 g/l en sangre"
+    },
+    {
+     "emoji": "🔰",
+     "text": "Noveles (2 primeros años): ==0,15 mg/l== en aire",
+     "small": "0,3 g/l en sangre"
+    },
+    {
+     "emoji": "🚌",
+     "text": "Profesionales: también ==0,15 mg/l=="
+    },
+    {
+     "emoji": "🚲",
+     "text": "Ciclistas: ((mismo límite)) que los coches"
+    },
+    {
+     "emoji": "🚫",
+     "text": "Negarte a soplar: ==6 puntos=="
+    }
+   ]
+  },
+  {
+   "kicker": "quién pasa primero",
+   "title": "Prioridad",
+   "items": [
+    {
+     "n": 1,
+     "text": "==Agentes=="
+    },
+    {
+     "n": 2,
+     "text": "Señalización ==circunstancial==",
+     "small": "conos, paneles de obra"
+    },
+    {
+     "n": 3,
+     "text": "==Semáforos=="
+    },
+    {
+     "n": 4,
+     "text": "Señales ==verticales=="
+    },
+    {
+     "n": 5,
+     "text": "==Marcas viales=="
+    }
+   ],
+   "note": {
+    "text": "Sin señales: cede a la ((derecha)). En glorieta pasa el que ya está ((dentro))",
+    "x": 330,
+    "y": 1380
+   }
+  },
+  {
+   "kicker": "lo que significa cada gesto",
+   "title": "Agentes y semáforos",
+   "items": [
+    {
+     "emoji": "🙋",
+     "text": "Brazo arriba: ==paran todos=="
+    },
+    {
+     "emoji": "🙆",
+     "text": "Brazos en horizontal: paran los que ==cortan== su dirección"
+    },
+    {
+     "emoji": "🟡",
+     "text": "Amarillo fijo: ==para==, salvo que no puedas con seguridad"
+    },
+    {
+     "emoji": "⚠️",
+     "text": "Amarillo intermitente: ==precaución== y cede si toca"
+    },
+    {
+     "emoji": "🚑",
+     "text": "Sirena: apártate a la ==derecha== o para"
+    }
+   ]
+  },
+  {
+   "kicker": "cómo y dónde",
+   "title": "Adelantar",
+   "items": [
+    {
+     "emoji": "⬅️",
+     "text": "Siempre por la ==izquierda=="
+    },
+    {
+     "emoji": "➡️",
+     "text": "Por la derecha: si el de delante ==gira a la izquierda==",
+     "small": "o en ciudad con 2 carriles en tu sentido"
+    },
+    {
+     "emoji": "🚴",
+     "text": "Ciclista: ==1,5 m== y, fuera de poblado, ==20 km/h menos=="
+    },
+    {
+     "emoji": "🚷",
+     "text": "Prohibido en pasos de peatones y pasos a nivel"
+    },
+    {
+     "emoji": "🚇",
+     "text": "Túnel con un carril para ti: ==prohibido=="
+    }
+   ]
+  },
+  {
+   "kicker": "menos de 2 minutos = parada",
+   "title": "Parar y aparcar",
+   "items": [
+    {
+     "emoji": "⏱️",
+     "text": "Parada: ==menos de 2 min== y sin bajarte"
+    },
+    {
+     "emoji": "🚫",
+     "text": "No pares: paso de peatones, túnel, carril bus o bici"
+    },
+    {
+     "emoji": "🛣️",
+     "text": "Autovía: ==ni parar==, salvo zonas habilitadas"
+    },
+    {
+     "emoji": "🅿️",
+     "text": "No aparques: ==doble fila==, carga y descarga, vado"
+    }
+   ]
+  },
+  {
+   "kicker": "números que caen",
+   "title": "Distancias y marcha atrás",
+   "items": [
+    {
+     "emoji": "🚇",
+     "text": "Túnel: ==100 m o 4 s==",
+     "small": "más de 3.500 kg: 150 m o 6 s"
+    },
+    {
+     "emoji": "🚛",
+     "text": "Más de 3.500 kg, fuera de poblado: ==50 m== con el de delante"
+    },
+    {
+     "emoji": "↩️",
+     "text": "Marcha atrás: ==máx. 15 m== y sin invadir un cruce"
+    },
+    {
+     "emoji": "⛔",
+     "text": "Marcha atrás en autovía: ==prohibida== (4 puntos)"
+    }
+   ]
+  },
+  {
+   "kicker": "protección",
+   "title": "Seguridad",
+   "items": [
+    {
+     "emoji": "🧒",
+     "text": "Hasta ==135 cm==: sistema de retención infantil"
+    },
+    {
+     "emoji": "🚲",
+     "text": "Casco bici: en interurbanas; ==menores de 16==, siempre"
+    },
+    {
+     "emoji": "🏍️",
+     "text": "Moto: casco, ==guantes== en interurbanas y calzado cerrado"
+    },
+    {
+     "emoji": "👦",
+     "text": "Pasajero de moto: ==más de 12 años==",
+     "small": "más de 7 con padre, madre o tutor"
+    },
+    {
+     "emoji": "📵",
+     "text": "Móvil solo ==sin manos y sin auriculares=="
+    }
+   ]
+  },
+  {
+   "kicker": "carnet por puntos",
+   "title": "Puntos y multas",
+   "items": [
+    {
+     "emoji": "🔰",
+     "text": "Noveles: ==8 puntos== · resto: ==12== · máximo ==15=="
+    },
+    {
+     "emoji": "📱",
+     "text": "Móvil en la mano: ==6 puntos=="
+    },
+    {
+     "emoji": "🔒",
+     "text": "Sin cinturón: ==4== · saltarte un STOP: ==4=="
+    },
+    {
+     "emoji": "🎧",
+     "text": "Auriculares: ==3 puntos=="
+    },
+    {
+     "emoji": "📆",
+     "text": "En un día pierdes ==máx. 8 puntos==",
+     "small": "salvo algunas muy graves"
+    },
+    {
+     "emoji": "💶",
+     "text": "Multas: leve hasta ==100 €==, grave ==200 €==, muy grave ==500 €=="
+    }
+   ]
+  },
+  {
+   "kicker": "qué te permite el B",
+   "title": "Tu permiso B",
+   "items": [
+    {
+     "emoji": "👨‍👩‍👧‍👦",
+     "text": "Hasta ==8 pasajeros== además de ti"
+    },
+    {
+     "emoji": "🚚",
+     "text": "Remolque de hasta ==750 kg=="
+    },
+    {
+     "emoji": "🏍️",
+     "text": "Con ==más de 3 años==: motos A1 en España"
+    },
+    {
+     "emoji": "🪪",
+     "text": "Se renueva cada ==10 años== (5 desde los 65)"
+    }
+   ],
+   "note": {
+    "head": "Síguenos",
+    "text": "para aprobar el teórico ‼️",
+    "x": 330,
+    "y": 1300
+   }
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Velocidades máximas fuera de poblado; ciclomotores 45; sin pavimentar 30",
+   "ref": "RGC art. 48.1 a), e), f)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a48",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Velocidad mínima: 60 km/h en autopista y autovía; mitad de la genérica en el resto",
+   "ref": "RGC art. 49.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a49",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Límites urbanos 20/30/50; carriles reservados no cuentan; travesía 50; autovía urbana 80",
+   "ref": "RGC art. 50.1, 50.5, 50.6",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Tasas de alcohol: 0,5 g/l y 0,25 mg/l; 0,3 y 0,15 para profesionales y dos primeros años; también ciclistas",
+   "ref": "RGC art. 20",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a20",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Ceder a la derecha sin señales; glorieta: preferencia de los que están dentro",
+   "ref": "RGC art. 57.1 y 57.1.c",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a57",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Vehículos prioritarios: apartarse a la derecha o detenerse",
+   "ref": "RGC art. 69",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a69",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Orden de preferencia de las señales",
+   "ref": "RGC art. 133",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a133",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Señales de los agentes y semáforos (amarillo fijo e intermitente)",
+   "ref": "RGC anexo I, 1 y 4.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Adelantar por la izquierda; por la derecha si indica giro a la izquierda; en poblado con dos carriles",
+   "ref": "RGC art. 82",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a82",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Ciclistas: 1,5 m y 20 km/h menos fuera de poblado",
+   "ref": "RGC art. 85.4",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a85",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Prohibido adelantar en pasos de peatones y pasos a nivel",
+   "ref": "RGC art. 87.1.b",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a87",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Túneles: 100 m o 4 s (150 m o 6 s, más de 3.500 kg); no adelantar con un carril por sentido",
+   "ref": "RGC art. 95",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a95",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Separación de 50 m para vehículos de más de 3.500 kg o 10 m",
+   "ref": "RGC art. 54.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a54",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Marcha atrás máx. 15 m y sin invadir cruce; prohibida en autopistas y autovías",
+   "ref": "RGC art. 80.2 y 80.3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a80",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Lugares prohibidos para parar y estacionar",
+   "ref": "RGC art. 94",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a94",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Parada: menos de dos minutos sin abandonar el vehículo",
+   "ref": "LSV anexo I, 81",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Móvil solo sin manos ni cascos; prohibidos auriculares",
+   "ref": "RGC art. 18.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a18",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Retención infantil hasta 135 cm",
+   "ref": "RGC art. 117",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a117",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Casco bici, guantes y calzado en moto",
+   "ref": "RGC art. 118",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a118",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Pasajero de moto mayor de 12 (7 con padres o tutor)",
+   "ref": "RGC art. 12",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a12",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Puntos: 12 inicial, 8 noveles (menos de 3 años), máximo 15; máx. 8 por día",
+   "ref": "LSV arts. 63 y 64.4",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a63",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Puntos: móvil 6, negarse a soplar 6, cinturón 4, STOP 4, marcha atrás autovía 4, auriculares 3",
+   "ref": "LSV anexo II",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Multas: leves hasta 100 €, graves 200 €, muy graves 500 €",
+   "ref": "LSV art. 80.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a80",
+   "checked": "2026-12-15"
+  },
+  {
+   "claim": "Permiso B: 8 pasajeros, remolque 750 kg, A1 con más de 3 años, vigencia 10 años (5 desde 65)",
+   "ref": "RGCond arts. 4 y 12",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481",
+   "checked": "2026-12-15"
+  }
+ ],
+ "kit": {
+  "title": "TODO el teórico DGT 2026 en 12 slides 📒 Velocidades, alcohol, prioridad, puntos y multas en una chuleta. Guárdalo para el examen 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "¿Qué tema te cuesta más? Dímelo y hago un carrusel solo de eso 👇",
+  "post_time": "ver calendario de la semana"
+ }
+}
