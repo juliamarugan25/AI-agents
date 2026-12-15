@@ -1,0 +1,71 @@
+{
+ "voice": "eleven:tPj27q4aRdkqwcZ2tKGY",
+ "speed": 1.15,
+ "fallback": "es_ES-sharvard-medium#1",
+ "beats": [
+  {
+   "say": "Si entras a la autovía así... esto pasa.",
+   "pad": 0.08
+  },
+  {
+   "say": "Primero, la norma: el que va por la autovía tiene prioridad.",
+   "pad": 0.08
+  },
+  {
+   "say": "Tú te incorporas... y cedes.",
+   "pad": 0.08
+  },
+  {
+   "say": "Paso uno, al empezar el carril: intermitente izquierdo,",
+   "pad": 0.08
+  },
+  {
+   "say": "mira el espejo... y por encima del hombro.",
+   "pad": 0.08
+  },
+  {
+   "say": "Ahí, en el ángulo muerto, se esconden coches.",
+   "pad": 0.08
+  },
+  {
+   "say": "Paso dos: acelera hasta ir a la velocidad de la vía.",
+   "pad": 0.08
+  },
+  {
+   "say": "Para eso está el carril.",
+   "pad": 0.08
+  },
+  {
+   "say": "Paso tres: elige tu hueco... y entra poco a poco, sin volantazo.",
+   "pad": 0.08
+  },
+  {
+   "say": "¿Y si no hay hueco? No te lances.",
+   "pad": 0.08
+  },
+  {
+   "say": "Mejor esperar un poco que un golpe.",
+   "pad": 0.08
+  },
+  {
+   "say": "Y si tú ya vas por la autovía: facilita la entrada si puedes.",
+   "pad": 0.08
+  },
+  {
+   "say": "En el práctico, no hacerlo también es falta.",
+   "pad": 0.08
+  },
+  {
+   "say": "Y si dudas... acuérdate del camión.",
+   "pad": 0.08
+  },
+  {
+   "say": "¿Te da miedo incorporarte? Comenta sí o no.",
+   "pad": 0.08
+  },
+  {
+   "say": "Y sigue a Marchas Teórico para aprobarlo gratis.",
+   "pad": 0.08
+  }
+ ]
+}
