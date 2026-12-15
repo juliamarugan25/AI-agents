@@ -35,6 +35,10 @@ mark { background: linear-gradient(100deg, transparent 2%, var(--hl) 4%, var(--h
 mark.p { background: linear-gradient(100deg, transparent 2%, var(--hlp) 4%, var(--hlp) 96%, transparent 98%); }
 .circ { position: relative; display: inline-block; padding: 0 8px; }
 .circ::after { content: ""; position: absolute; left: -14px; right: -14px; top: -8px; bottom: -10px; border: 6px solid var(--red); border-radius: 50%; transform: rotate(-4deg); }
+.logo-tile { align-self: center; margin-top: 70px; width: 470px; height: 470px; background: #fff; border-radius: 96px; box-shadow: 0 22px 40px rgba(0,0,0,.18), 0 0 0 3px rgba(0,0,0,.06); display: flex; align-items: center; justify-content: center; transform: rotate(-2deg); }
+.logo-tile img { width: 380px; height: 380px; }
+.handle-big { align-self: center; margin-top: 64px; font-family: "Brush"; font-size: 112px; color: var(--ink); }
+.handle-big mark { padding: 0 18px; }
 .note { position: absolute; width: 640px; background: #FFE873; padding: 46px 44px 40px; font-size: 56px; line-height: 1.08; transform: rotate(-3deg); box-shadow: 0 14px 22px rgba(0,0,0,.18); }
 .note::before { content: ""; position: absolute; top: -26px; left: 50%; width: 200px; height: 52px; margin-left: -100px; background: rgba(255,255,255,.55); transform: rotate(4deg); box-shadow: 0 2px 4px rgba(0,0,0,.08); }
 .note .nh { font-family: "Brush"; color: var(--red); font-size: 66px; margin-bottom: 8px; }
@@ -72,6 +76,7 @@ function build(spec, brand) {
     if (s.kicker) h += `<div class="kicker">${md(s.kicker)}</div>`;
     if (s.title) h += `<div class="title" style="${s.title_size ? `font-size:${s.title_size}px` : ''}">${md(s.title)}</div>`;
     if (s.sub) h += `<div class="sub">${md(s.sub)}</div>`;
+    if (s.logo) h += `<div class="logo-tile"><img src="logo-marchas.svg" alt=""></div><div class="handle-big"><mark>@${esc(brand.handle)}</mark></div>`;
     if (s.items) h += `<div class="items" style="${s.gap ? `gap:${s.gap}px` : ''}">${s.items.map(it => `<div class="it" style="${it.size ? `font-size:${it.size}px` : ''}">${lead(it)}<div class="t">${md(it.text)}${it.small ? `<span class="small">${md(it.small)}</span>` : ''}</div></div>`).join('')}</div>`;
     if (s.quiz) h += `<div class="qa">${s.quiz.map((q, k) => `<div class="q"><b>${k + 1}.</b>${md(q.q)}${q.hint ? `<span class="ans">${md(q.hint)}</span>` : '<span class="line"></span>'}</div>`).join('')}</div>`;
     h += `</div>`;

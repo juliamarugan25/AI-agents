@@ -1,6 +1,6 @@
 {
  "id": "apuntes-todo-el-teorico",
- "title": "Apuntes · TODO el teórico en 12 slides (carrusel libreta)",
+ "title": "Apuntes · TODO el teórico (carrusel libreta, 13 slides)",
  "format": "carrusel",
  "theme": "libreta",
  "slides": [
@@ -326,12 +326,19 @@
      "emoji": "🪪",
      "text": "Se renueva cada ==10 años== (5 desde los 65)"
     }
-   ],
+   ]
+  },
+  {
+   "kicker": "¿te ha servido?",
+   "title": "Síguenos",
+   "sub": "para aprobar el teórico ((a la primera))",
+   "logo": true,
    "note": {
-    "head": "Síguenos",
-    "text": "para aprobar el teórico ‼️",
-    "x": 330,
-    "y": 1300
+    "head": "Cada día",
+    "text": "una pregunta trampa nueva ‼️",
+    "x": 300,
+    "y": 1420,
+    "rot": -3
    }
   }
  ],
@@ -482,7 +489,7 @@
   }
  ],
  "kit": {
-  "title": "TODO el teórico DGT 2026 en 12 slides 📒 Velocidades, alcohol, prioridad, puntos y multas en una chuleta. Guárdalo para el examen 👇",
+  "title": "TODO el teórico DGT 2026 en un carrusel 📒 Velocidades, alcohol, prioridad, puntos y multas en una chuleta. Guárdalo para el examen 👇",
   "hashtags": [
    "teoricodgt",
    "examenteorico",
