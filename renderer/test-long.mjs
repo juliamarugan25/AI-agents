@@ -1,4 +1,5 @@
-// Long horizontal test video (1920x1080), no voice: one screenshot per state, joined with ffmpeg,
+// Long test video, no voice: horizontal 1920x1080 (test16x9.html) or, with spec.layout = "card",
+// the vertical 1080x1920 "test con fotos" card (quizcard.html): one screenshot per state, joined with ffmpeg,
 // plus a music bed and ticks/dings. Usage: node renderer/test-long.mjs content/long/<id>.json [--preview N]
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
@@ -26,9 +27,10 @@ for (let i = 0; i < nq; i++) {
 tl.push([{ kind: 'outro' }, T.outro]);
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+const CARD = spec.layout === 'card';
+const page = await browser.newPage({ viewport: CARD ? { width: 1080, height: 1920 } : { width: 1920, height: 1080 } });
 page.on('pageerror', e => console.error('page error:', e.message));
-await page.goto(pathToFileURL(join(HERE, 'test16x9.html')).href);
+await page.goto(pathToFileURL(join(HERE, CARD ? 'quizcard.html' : 'test16x9.html')).href);
 await page.evaluate(s => window.setup(s), spec);
 await page.evaluate(() => document.fonts.ready);
 const list = []; const ev = []; let t = 0;

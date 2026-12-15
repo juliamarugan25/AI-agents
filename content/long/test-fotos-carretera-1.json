@@ -1,0 +1,187 @@
+{
+ "id": "test-fotos-carretera-1",
+ "title": "Test DGT con fotos · Carretera",
+ "format": "test-tarjeta",
+ "layout": "card",
+ "theme": "Carretera",
+ "timing": {
+  "intro": 2.5,
+  "read": 2.5,
+  "tick": 1,
+  "reveal": 3.2,
+  "check": 0,
+  "every": 999,
+  "outro": 4.5
+ },
+ "questions": [
+  {
+   "q": "Una señal lleva debajo un panel con una distancia. ¿Para qué sirve ese panel?",
+   "options": [
+    "Para indicar una velocidad mínima",
+    "Para anular la señal de arriba",
+    "Distancia a la que empieza el peligro o la prescripción"
+   ],
+   "correct": 2,
+   "explain": "**S-800** · Distancia desde la señal hasta donde empieza el peligro o la prescripción.",
+   "ref": "Catálogo de señales (RGC)",
+   "scene": {
+    "road": "carretera",
+    "sign": "P-1",
+    "panel": "150 m",
+    "dash": true
+   }
+  },
+  {
+   "q": "Turismo en carretera convencional. ¿Velocidad máxima?",
+   "options": [
+    "90 km/h",
+    "100 km/h",
+    "80 km/h"
+   ],
+   "correct": 0,
+   "explain": "Turismo en convencional: 90 km/h.",
+   "ref": "Art. 48.1.a RGC",
+   "scene": {
+    "road": "carretera",
+    "dash": true
+   }
+  },
+  {
+   "q": "Adelantas a un ciclista. ¿Separación lateral mínima?",
+   "options": [
+    "1 metro",
+    "1,5 metros",
+    "2 metros"
+   ],
+   "correct": 1,
+   "explain": "Al menos 1,5 metros.",
+   "ref": "Art. 85.4 RGC",
+   "scene": {
+    "road": "carretera",
+    "bike": [
+     1.0,
+     9
+    ]
+   }
+  },
+  {
+   "q": "Camión de más de 3.500 kg que no va a adelantar. ¿Separación mínima con el de delante?",
+   "options": [
+    "50 metros",
+    "100 metros",
+    "25 metros"
+   ],
+   "correct": 0,
+   "explain": "Debe dejar al menos 50 m para que le puedan adelantar con seguridad.",
+   "ref": "Art. 54.2 RGC",
+   "scene": {
+    "road": "carretera",
+    "truck": [
+     0,
+     19
+    ],
+    "hills": true
+   }
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Prioridad del sentido contrario",
+    "Trenzado",
+    "Circulación en los dos sentidos"
+   ],
+   "correct": 2,
+   "explain": "**P-25** · Peligro: tramo con circulación en ambos sentidos.",
+   "ref": "Catálogo de señales (RGC)",
+   "scene": {
+    "road": "carretera",
+    "sign": "P-25"
+   }
+  },
+  {
+   "q": "El de delante señaliza que gira a la izquierda. ¿Puedes adelantarle por la derecha?",
+   "options": [
+    "No, nunca",
+    "Solo en autovía",
+    "Sí, si hay espacio"
+   ],
+   "correct": 2,
+   "explain": "Por excepción, por la derecha si indica giro a la izquierda y hay espacio.",
+   "ref": "Art. 82.2 RGC",
+   "scene": {
+    "road": "carretera",
+    "car": [
+     0,
+     12
+    ],
+    "blink": "izq"
+   }
+  },
+  {
+   "q": "¿Cuándo enciendes la antiniebla trasera?",
+   "options": [
+    "Niebla espesa o lluvia muy intensa",
+    "De noche",
+    "Siempre que llueva"
+   ],
+   "correct": 0,
+   "explain": "Solo con condiciones especialmente desfavorables.",
+   "ref": "Art. 106 RGC",
+   "scene": {
+    "road": "carretera",
+    "weather": "niebla",
+    "car": [
+     0,
+     15
+    ]
+   }
+  },
+  {
+   "q": "Travesía. ¿Límite genérico?",
+   "options": [
+    "50 km/h",
+    "30 km/h",
+    "40 km/h"
+   ],
+   "correct": 0,
+   "explain": "Travesías: 50 km/h para todos.",
+   "ref": "Art. 50.5 RGC",
+   "scene": {
+    "road": "travesia",
+    "car": [
+     0,
+     18
+    ]
+   }
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Calzada con prioridad",
+    "Prioridad del sentido contrario",
+    "Circulación en los dos sentidos"
+   ],
+   "correct": 1,
+   "explain": "**R-5** · No entres en el paso estrecho si obligas a parar a los que vienen de frente.",
+   "ref": "Catálogo de señales (RGC)",
+   "scene": {
+    "road": "carretera",
+    "sign": "R-5"
+   }
+  },
+  {
+   "q": "Glorieta sin señales. ¿Quién tiene preferencia?",
+   "options": [
+    "El de la derecha",
+    "El que ya está dentro",
+    "El que entra"
+   ],
+   "correct": 1,
+   "explain": "Los que están dentro sobre los que quieren entrar.",
+   "ref": "Art. 57.1.c RGC",
+   "scene": {
+    "road": "glorieta"
+   }
+  }
+ ]
+}

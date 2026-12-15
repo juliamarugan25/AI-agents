@@ -1,0 +1,194 @@
+{
+ "id": "test-fotos-ciudad-1",
+ "title": "Test DGT con fotos · Ciudad y semáforos",
+ "format": "test-tarjeta",
+ "layout": "card",
+ "theme": "Ciudad y semáforos",
+ "timing": {
+  "intro": 2.5,
+  "read": 2.5,
+  "tick": 1,
+  "reveal": 3.2,
+  "check": 0,
+  "every": 999,
+  "outro": 4.5
+ },
+ "questions": [
+  {
+   "q": "Un semáforo de carril muestra un aspa roja. ¿Puedes circular por ese carril?",
+   "options": [
+    "No, está prohibido ocuparlo",
+    "Sí, si no viene nadie",
+    "Sí, solo para adelantar"
+   ],
+   "correct": 0,
+   "explain": "Aspa roja: prohibido ocupar ese carril. Si vas por él, abandónalo cuanto antes.",
+   "ref": "Anexo I RGC (semáforos de carril)",
+   "scene": {
+    "road": "autovia",
+    "gantry": [
+     "x",
+     "down",
+     "down"
+    ],
+    "car": [
+     0,
+     24
+    ]
+   }
+  },
+  {
+   "q": "¿Puedes adelantar justo en un paso para peatones señalizado?",
+   "options": [
+    "No",
+    "Sí, despacio",
+    "Sí, si no hay nadie"
+   ],
+   "correct": 0,
+   "explain": "Prohibido en pasos de peatones y sus proximidades.",
+   "ref": "Art. 87.1.b RGC",
+   "scene": {
+    "road": "ciudad",
+    "crosswalk": true,
+    "car": [
+     0,
+     22
+    ]
+   }
+  },
+  {
+   "q": "Semáforo en amarillo fijo y puedes parar con seguridad. ¿Qué haces?",
+   "options": [
+    "Aceleras",
+    "Pasas con precaución",
+    "Te detienes"
+   ],
+   "correct": 2,
+   "explain": "El amarillo fijo obliga a detenerse como en rojo, salvo que no puedas con seguridad.",
+   "ref": "Anexo I RGC",
+   "scene": {
+    "road": "ciudad",
+    "light": "ambar"
+   }
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Estacionamiento prohibido",
+    "Zona de estacionamiento limitado",
+    "Parada y estacionamiento prohibido"
+   ],
+   "correct": 0,
+   "explain": "**R-308** · Prohibido estacionar en el lado de la calzada donde está la señal.",
+   "ref": "Catálogo de señales (RGC)",
+   "scene": {
+    "road": "ciudad",
+    "sign": "R-308",
+    "parked": true
+   }
+  },
+  {
+   "q": "Calle con un solo carril por sentido. ¿Máximo?",
+   "options": [
+    "50 km/h",
+    "40 km/h",
+    "30 km/h"
+   ],
+   "correct": 2,
+   "explain": "Un carril por sentido: 30 km/h.",
+   "ref": "Art. 50.1.b RGC",
+   "scene": {
+    "road": "ciudad",
+    "lanes": 1,
+    "car": [
+     0,
+     17
+    ]
+   }
+  },
+  {
+   "q": "Oyes la sirena de una ambulancia detrás. ¿Qué haces?",
+   "options": [
+    "Acelerar",
+    "Apartarte a la derecha o parar",
+    "Frenar en seco donde estés"
+   ],
+   "correct": 1,
+   "explain": "Facilitar el paso apartándote a la derecha o deteniéndote si hace falta.",
+   "ref": "Art. 69 RGC",
+   "scene": {
+    "road": "ciudad",
+    "dash": true,
+    "mirror": "ambulancia"
+   }
+  },
+  {
+   "q": "¿Puedes estacionar en doble fila?",
+   "options": [
+    "Sí, con los warning",
+    "No",
+    "Sí, 2 minutos"
+   ],
+   "correct": 1,
+   "explain": "Prohibido estacionar en doble fila.",
+   "ref": "Art. 94.2.g RGC",
+   "scene": {
+    "road": "ciudad",
+    "parked": true,
+    "car": [
+     0,
+     15
+    ]
+   }
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Resalte",
+    "Perfil irregular",
+    "Badén"
+   ],
+   "correct": 0,
+   "explain": "**P-15a** · Peligro: se acerca un resalte en la vía.",
+   "ref": "Catálogo de señales (RGC)",
+   "scene": {
+    "road": "ciudad",
+    "sign": "P-15a"
+   }
+  },
+  {
+   "q": "Semáforo en amarillo intermitente. ¿Qué significa?",
+   "options": [
+    "Detenerse siempre",
+    "Paso libre",
+    "Precaución y, si toca, ceder el paso"
+   ],
+   "correct": 2,
+   "explain": "Extremar la precaución y, en su caso, ceder el paso.",
+   "ref": "Anexo I RGC",
+   "scene": {
+    "road": "ciudad",
+    "light": "ambar-int"
+   }
+  },
+  {
+   "q": "En ciudad, calle de dos carriles por sentido. ¿Puedes adelantar por la derecha?",
+   "options": [
+    "Solo a bicis",
+    "Sí, con precaución",
+    "No, nunca"
+   ],
+   "correct": 1,
+   "explain": "En poblado, con dos carriles en tu sentido, se permite.",
+   "ref": "Art. 82.3 RGC",
+   "scene": {
+    "road": "ciudad",
+    "lanes": 2,
+    "car": [
+     0,
+     15
+    ]
+   }
+  }
+ ]
+}

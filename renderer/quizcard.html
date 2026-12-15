@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Vertical "test con fotos" quiz (Julia, 2026-12-15): white quiz card like a web test
+     (Pregunta X de 10, orange progress bar, picture, 3 options), driven by test-long.mjs (spec.layout = "card").
+     The picture is a driver's-eye road scene drawn in SVG from the question's `scene` object. -->
+<style>
+@font-face { font-family: "Grotesk"; src: url("fonts/SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Medium.otf"); font-weight: 500; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Bold.otf"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-ExtraBold.otf"); font-weight: 800; }
+:root { --ink: #161B2B; --orange: #F28A30; --line: #D9DCE3; --muted: #8A90A0; --green: #1E9E57; --bg: #F3F4F8; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: "Inter", sans-serif; position: relative; }
+#top { position: absolute; top: 70px; left: 64px; right: 64px; height: 110px; display: flex; align-items: center; gap: 22px; }
+#top .tile { width: 104px; height: 104px; background: #fff; border-radius: 28px; border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center; }
+#top .tile img { width: 86px; }
+#top .h { font: 700 46px "Grotesk"; letter-spacing: -1px; line-height: 1.05; }
+#top .h small { display: block; font: 500 30px "Inter"; color: var(--muted); letter-spacing: 0; }
+#top .pill { margin-left: auto; background: var(--ink); color: #fff; font: 700 30px "Grotesk"; padding: 14px 26px; border-radius: 999px; white-space: nowrap; }
+.card { position: absolute; left: 56px; right: 56px; top: 220px; background: #fff; border: 3px solid var(--ink); border-radius: 46px; box-shadow: 0 16px 0 var(--ink); padding: 44px 46px 46px; }
+.hdr { display: flex; align-items: center; font: 700 40px "Grotesk"; }
+.hdr .r { margin-left: auto; display: flex; align-items: center; gap: 10px; font: 700 40px "Grotesk"; }
+.hdr .t { min-width: 92px; height: 64px; border-radius: 999px; background: var(--orange); color: #fff; display: flex; align-items: center; justify-content: center; padding: 0 20px; }
+.hdr .t.last { background: #E0394B; }
+.hdr .t.ok { background: var(--green); }
+.prog { margin-top: 26px; height: 18px; border-radius: 99px; background: #ECEEF3; overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--orange); border-radius: 99px; }
+.pic { margin: 36px auto 0; width: 820px; height: 492px; border-radius: 30px; overflow: hidden; display: block; }
+.pic svg { width: 100%; height: 100%; display: block; }
+.q { margin-top: 36px; font: 700 50px/1.22 "Grotesk"; letter-spacing: -0.5px; }
+.q.long { font-size: 44px; }
+.opts { margin-top: 32px; display: flex; flex-direction: column; gap: 20px; }
+.opt { border: 3px solid var(--line); border-radius: 30px; padding: 26px 32px; font: 500 38px/1.25 "Inter"; display: flex; align-items: center; gap: 20px; min-height: 104px; }
+.opt.ok { border-color: var(--green); background: #E7F7EE; font-weight: 700; }
+.opt.ok::after { content: "✓"; margin-left: auto; flex: none; width: 58px; height: 58px; border-radius: 50%; background: var(--green); color: #fff; font: 800 36px "Inter"; display: flex; align-items: center; justify-content: center; }
+.opt.dim { color: #B4B8C3; border-color: #ECEEF3; }
+.exp { margin-top: 26px; background: #FFF4D6; border-radius: 26px; padding: 24px 30px; font: 500 34px/1.32 "Inter"; }
+.exp b { font-weight: 800; }
+.exp .src { margin-top: 10px; font: 700 26px "Inter"; color: #9A7A2A; letter-spacing: 0.5px; text-transform: uppercase; }
+.big { text-align: center; padding: 40px 10px 20px; }
+.big .k { display: inline-block; background: var(--orange); color: #fff; font: 700 36px "Grotesk"; padding: 12px 30px; border-radius: 999px; transform: rotate(-2deg); }
+.big h1 { margin-top: 40px; font: 700 128px/0.98 "Grotesk"; letter-spacing: -4px; }
+.big h1 b { color: var(--orange); }
+.big p { margin-top: 34px; font: 500 40px/1.35 "Inter"; color: #4A5060; }
+.big .rows { margin: 40px auto 0; display: inline-flex; flex-direction: column; gap: 18px; text-align: left; font: 700 42px "Inter"; }
+.big .cta { margin-top: 46px; display: inline-flex; align-items: center; gap: 24px; background: var(--ink); color: #fff; border-radius: 34px; padding: 22px 36px 22px 22px; font: 700 40px "Grotesk"; text-align: left; }
+.big .cta .tile { width: 110px; height: 110px; background: #fff; border-radius: 26px; display: flex; align-items: center; justify-content: center; flex: none; }
+.big .cta img { width: 92px; }
+#foot { position: absolute; left: 0; right: 0; top: 1690px; text-align: center; font: 700 40px "Grotesk"; }
+#foot b { color: var(--orange); }
+</style>
+</head>
+<body>
+<div id="top"><div class="tile"><img src="logo-marchas.svg" alt=""></div><div class="h">Test DGT con fotos<small>@marchasteorico</small></div><div class="pill" id="theme"></div></div>
+<div id="stage"></div>
+<div id="foot">Síguenos para <b>aprobar el teórico</b></div>
+<script>
+let SPEC;
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+
+// ---------- driver's-eye scene ----------
+const W = 900, HH = 540, HOR = 222, F = 560, CAM = 1.3;
+const P = (X, Z, Y = 0) => [W / 2 + F * X / Z, HOR + F * (CAM - Y) / Z];
+const pts = a => a.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
+const quad = (x1, x2, z1, z2, fill, y = 0) => `<polygon points="${pts([P(x1, z1, y), P(x2, z1, y), P(x2, z2, y), P(x1, z2, y)])}" fill="${fill}"/>`;
+const wall = (x, z1, z2, y1, y2, fill) => `<polygon points="${pts([P(x, z1, y1), P(x, z2, y1), P(x, z2, y2), P(x, z1, y2)])}" fill="${fill}"/>`;
+const ZN = 1.6, ZF = 900;
+const line = (x, w = 0.15, c = '#fff') => quad(x - w / 2, x + w / 2, ZN, ZF, c);
+const dashed = (x, dash = 3, gap = 9, w = 0.15) => { let h = ''; for (let z = 2; z < 260; z += dash + gap) h += quad(x - w / 2, x + w / 2, z, z + dash, '#fff'); return h; };
+// objects drawn in metres around their bottom-centre, scaled by distance
+const at = (X, Z, body, Y = 0) => { const [x, y] = P(X, Z, Y), s = F / Z; return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})">${body}</g>`; };
+const CAR_COLORS = ['#3C4A63', '#B8BEC8', '#9E1B22', '#F2F2F0', '#2C5E9E'];
+const carRear = (c = '#3C4A63', blink = '') => `
+  <ellipse cx="0" cy="0" rx="1.05" ry="0.12" fill="rgba(0,0,0,.35)"/>
+  <rect x="-0.86" y="-0.36" width="0.26" height="0.36" rx="0.06" fill="#111"/><rect x="0.6" y="-0.36" width="0.26" height="0.36" rx="0.06" fill="#111"/>
+  <path d="M-0.9 -0.25 L-0.92 -0.8 Q-0.9 -0.95 -0.7 -0.98 L0.7 -0.98 Q0.9 -0.95 0.92 -0.8 L0.9 -0.25 Z" fill="${c}"/>
+  <path d="M-0.68 -0.98 L-0.56 -1.38 Q-0.5 -1.45 -0.4 -1.45 L0.4 -1.45 Q0.5 -1.45 0.56 -1.38 L0.68 -0.98 Z" fill="${c}"/>
+  <path d="M-0.6 -1.02 L-0.5 -1.36 L0.5 -1.36 L0.6 -1.02 Z" fill="#1E2633"/><path d="M-0.5 -1.36 L0.1 -1.36 L-0.2 -1.02 L-0.6 -1.02 Z" fill="rgba(255,255,255,.12)"/>
+  <rect x="-0.84" y="-0.86" width="0.36" height="0.14" rx="0.04" fill="#C4161C"/><rect x="0.48" y="-0.86" width="0.36" height="0.14" rx="0.04" fill="#C4161C"/>
+  ${blink === 'izq' ? '<circle cx="-0.72" cy="-0.79" r="0.2" fill="rgba(255,170,0,.45)"/><rect x="-0.84" y="-0.86" width="0.18" height="0.14" rx="0.04" fill="#FFB000"/>' : ''}
+  <rect x="-0.26" y="-0.62" width="0.52" height="0.12" fill="#fff"/><rect x="-0.26" y="-0.62" width="0.07" height="0.12" fill="#1F4DB8"/>
+  <rect x="-0.9" y="-0.34" width="1.8" height="0.1" fill="rgba(0,0,0,.25)"/>`;
+const truckRear = () => `
+  <ellipse cx="0" cy="0" rx="1.4" ry="0.14" fill="rgba(0,0,0,.35)"/>
+  <rect x="-1.05" y="-0.55" width="0.4" height="0.55" fill="#111"/><rect x="0.65" y="-0.55" width="0.4" height="0.55" fill="#111"/>
+  <rect x="-1.27" y="-3.9" width="2.54" height="3.3" rx="0.06" fill="#ECEDEF"/><rect x="-1.27" y="-3.9" width="2.54" height="3.3" fill="none" stroke="#B9BDC4" stroke-width="0.05"/>
+  <line x1="0" y1="-3.85" x2="0" y2="-0.65" stroke="#B9BDC4" stroke-width="0.05"/>
+  <rect x="-0.2" y="-2.4" width="0.06" height="0.9" fill="#9AA0A8"/><rect x="0.14" y="-2.4" width="0.06" height="0.9" fill="#9AA0A8"/>
+  <rect x="-1.27" y="-0.7" width="2.54" height="0.18" fill="#C9302C"/><rect x="-1.2" y="-0.66" width="0.36" height="0.1" fill="#FF3B30"/><rect x="0.84" y="-0.66" width="0.36" height="0.1" fill="#FF3B30"/>
+  <rect x="-0.26" y="-0.5" width="0.52" height="0.12" fill="#FFD21F"/>`;
+const bikeRear = () => `
+  <ellipse cx="0" cy="0" rx="0.35" ry="0.06" fill="rgba(0,0,0,.3)"/>
+  <rect x="-0.03" y="-0.7" width="0.06" height="0.7" rx="0.03" fill="#111"/>
+  <path d="M-0.18 -1.0 L-0.12 -0.55 L0.12 -0.55 L0.18 -1.0 Z" fill="#1D3D7A"/>
+  <path d="M-0.24 -1.55 Q-0.26 -1.0 -0.2 -0.95 L0.2 -0.95 Q0.26 -1.0 0.24 -1.55 Q0 -1.66 -0.24 -1.55 Z" fill="#F2C200"/>
+  <path d="M-0.24 -1.5 L-0.36 -1.18 M0.24 -1.5 L0.36 -1.18" stroke="#E9B48F" stroke-width="0.08" stroke-linecap="round"/>
+  <circle cx="0" cy="-1.72" r="0.12" fill="#3a2a1f"/><path d="M-0.15 -1.75 Q0 -1.95 0.15 -1.75 Z" fill="#E0394B"/>
+  <rect x="-0.05" y="-0.62" width="0.1" height="0.06" fill="#FF3B30"/>`;
+const tree = () => `<rect x="-0.15" y="-2.2" width="0.3" height="2.2" fill="#6B4A2E"/><circle cx="0" cy="-3" r="1.3" fill="#3E8E41"/><circle cx="-0.6" cy="-2.6" r="0.9" fill="#4CA24F"/><circle cx="0.6" cy="-2.7" r="0.9" fill="#367E39"/>`;
+const signPost = (code, panel, sz = 1.5, post = 2.3) => `
+  <rect x="-0.05" y="-${post}" width="0.1" height="${post}" fill="#8D939C"/>
+  <image href="signs/es/${code}.png" x="${-sz / 2}" y="${-post - sz}" width="${sz}" height="${sz}" preserveAspectRatio="xMidYMid meet"/>
+  ${panel ? `<rect x="-0.62" y="-2.28" width="1.24" height="0.5" rx="0.05" fill="#fff" stroke="#222" stroke-width="0.04"/><text x="0" y="-1.9" text-anchor="middle" font-family="Inter" font-weight="800" font-size="0.34" fill="#111">${panel}</text>` : ''}`;
+const trafficLight = st => {
+  const on = k => (st === 'ambar' || st === 'ambar-int') ? (k === 1 ? '#FFB300' : '#2A2D33') : st === 'rojo' ? (k === 0 ? '#FF3B30' : '#2A2D33') : (k === 2 ? '#2BD46B' : '#2A2D33');
+  return `<rect x="-0.06" y="-3.2" width="0.12" height="3.2" fill="#3B4048"/><rect x="-0.22" y="-4.25" width="0.44" height="1.15" rx="0.08" fill="#1B1E23"/>
+    ${[0, 1, 2].map(k => `<circle cx="0" cy="${-4.06 + k * 0.38}" r="0.14" fill="${on(k)}"/>`).join('')}
+    ${st.startsWith('ambar') ? `<circle cx="0" cy="-3.68" r="${st === 'ambar-int' ? 0.34 : 0.24}" fill="rgba(255,179,0,.35)"/>` : ''}
+    ${st === 'ambar-int' ? [[-0.55, -3.68, -0.4, -3.68], [0.4, -3.68, 0.55, -3.68], [-0.42, -4.05, -0.3, -3.95], [0.42, -4.05, 0.3, -3.95], [-0.42, -3.31, -0.3, -3.41], [0.42, -3.31, 0.3, -3.41]].map(([a, b, c, d]) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#FFB300" stroke-width="0.07" stroke-linecap="round"/>`).join('') : ''}`;
+};
+const laneSig = k => {
+  const box = '<rect x="-0.5" y="-1" width="1" height="1" rx="0.06" fill="#111"/>';
+  if (k === 'x') return box + '<path d="M-0.3 -0.8 L0.3 -0.2 M0.3 -0.8 L-0.3 -0.2" stroke="#FF3B30" stroke-width="0.13" stroke-linecap="round"/>';
+  if (k === 'down') return box + '<path d="M0 -0.82 L0 -0.25 M-0.22 -0.45 L0 -0.22 L0.22 -0.45" stroke="#2BD46B" stroke-width="0.12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+  return box + '<path d="M0.24 -0.8 L-0.2 -0.3 M-0.2 -0.58 L-0.22 -0.28 L0.08 -0.28" stroke="#FFB300" stroke-width="0.12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+};
+const mirror = kind => {
+  const veh = kind === 'policia'
+    ? `<rect x="-58" y="18" width="116" height="52" rx="12" fill="#F4F6F8"/><rect x="-58" y="44" width="116" height="12" fill="#1F4DB8"/><rect x="-40" y="4" width="80" height="16" rx="4" fill="#20242c"/><rect x="-38" y="6" width="36" height="12" fill="#2F6BFF"/><rect x="2" y="6" width="36" height="12" fill="#FF3B30"/><circle cx="-60" cy="12" r="22" fill="rgba(47,107,255,.35)"/><circle cx="60" cy="12" r="22" fill="rgba(255,59,48,.35)"/>`
+    : `<rect x="-60" y="8" width="120" height="66" rx="12" fill="#F7E34A"/><rect x="-60" y="44" width="120" height="10" fill="#1E9E57"/><rect x="-44" y="-4" width="88" height="14" rx="4" fill="#20242c"/><rect x="-42" y="-2" width="40" height="10" fill="#2F6BFF"/><rect x="2" y="-2" width="40" height="10" fill="#2F6BFF"/><circle cx="-62" cy="2" r="24" fill="rgba(47,107,255,.35)"/><circle cx="62" cy="2" r="24" fill="rgba(47,107,255,.35)"/><rect x="-46" y="18" width="92" height="22" rx="6" fill="#1E2633"/>`;
+  return `<g transform="translate(450 18)"><rect x="-190" y="0" width="380" height="118" rx="40" fill="#14171c"/>
+    <clipPath id="mc"><rect x="-176" y="12" width="352" height="94" rx="32"/></clipPath>
+    <g clip-path="url(#mc)"><rect x="-176" y="12" width="352" height="50" fill="#9CC7EE"/><rect x="-176" y="58" width="352" height="50" fill="#5E8F3E"/>
+      <polygon points="-20,58 20,58 150,110 -150,110" fill="#4A4E57"/><g transform="translate(0 22) scale(0.75)">${veh}</g></g>
+    <rect x="-8" y="-20" width="16" height="22" fill="#14171c"/></g>`;
+};
+const dash = () => `<path d="M0 ${HH} L0 470 Q450 430 900 470 L900 ${HH} Z" fill="#15181D"/>
+  <path d="M0 470 Q450 430 900 470" stroke="#2A2F37" stroke-width="5" fill="none"/>
+  <path d="M170 ${HH} Q190 448 330 440 Q450 433 570 440 Q710 448 730 ${HH}" stroke="#0B0D10" stroke-width="34" fill="none"/>`;
+
+function scene(sc) {
+  const road = sc.road || 'carretera';
+  let sky = ['#8EC3F0', '#DCEBF8'], h = '', above = '';
+  if (sc.weather === 'niebla') sky = ['#C9CFD6', '#E4E7EB'];
+  h += `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>
+    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8EBEE" stop-opacity=".97"/><stop offset=".55" stop-color="#E8EBEE" stop-opacity=".85"/><stop offset="1" stop-color="#E8EBEE" stop-opacity=".25"/></linearGradient></defs>
+    <rect width="${W}" height="${HOR + 2}" fill="url(#sky)"/>`;
+  h += `<ellipse cx="160" cy="70" rx="70" ry="18" fill="#fff" opacity=".8"/><ellipse cx="210" cy="60" rx="50" ry="20" fill="#fff" opacity=".8"/><ellipse cx="700" cy="95" rx="80" ry="16" fill="#fff" opacity=".7"/>`;
+  const objs = []; // [Z, svg] painted far to near
+  if (road === 'tunel') {
+    const L = -6.3, R = 2.8, TOP = 6;
+    h += `<rect width="${W}" height="${HH}" fill="#2B2620"/>`;
+    h += quad(L, R, ZN, ZF, '#3A3B3F');
+    h += wall(L, ZN, ZF, 0, TOP, '#6E655A') + wall(R, ZN, ZF, 0, TOP, '#5F574C');
+    h += `<polygon points="${pts([P(L, ZN, TOP), P(R, ZN, TOP), P(R, ZF, TOP), P(L, ZF, TOP)])}" fill="#3E3730"/>`;
+    for (let z = 4; z < 300; z += 10) objs.push([z, `<polygon points="${pts([P(L + 0.1, z, 4.8), P(L + 0.1, z + 4, 4.8), P(L + 0.1, z + 4, 5.1), P(L + 0.1, z, 5.1)])}" fill="#FFD27A"/><polygon points="${pts([P(R - 0.1, z, 4.8), P(R - 0.1, z + 4, 4.8), P(R - 0.1, z + 4, 5.1), P(R - 0.1, z, 5.1)])}" fill="#FFD27A"/>`]);
+    h += line(L + 0.3) + line(R - 0.3) + dashed(-1.75);
+    const [ex, ey] = P((L + R) / 2, 320, 0), [, ty] = P(0, 320, TOP);
+    h += `<ellipse cx="${ex}" cy="${(ey + ty) / 2}" rx="${(P(R, 320)[0] - P(L, 320)[0]) / 2}" ry="${(ey - ty) / 2}" fill="#FFF6DD"/>`;
+  } else {
+    // ground + scenery
+    const urban = road === 'ciudad' || road === 'travesia';
+    if (!urban) {
+      h += `<path d="M0 ${HOR} L0 150 Q120 110 230 160 Q330 120 430 170 Q560 110 700 150 Q800 120 900 160 L900 ${HOR} Z" fill="#7FA7C8" opacity=".55"/>`;
+      h += `<path d="M0 ${HOR} L0 185 Q150 160 300 195 Q420 170 560 200 Q700 175 900 190 L900 ${HOR} Z" fill="#6E9A55"/>`;
+    }
+    h += `<rect y="${HOR}" width="${W}" height="${HH - HOR}" fill="${urban ? '#B9B4AA' : '#79A955'}"/>`;
+    let roadL, roadR, lines = '';
+    if (road === 'autovia') {
+      roadL = -6.25; roadR = 7.75;
+      lines += line(-5.25 - 0.1, 0.2) + dashed(-1.75, 4, 9) + dashed(1.75, 4, 9) + line(5.25 + 0.1, 0.25);
+      h += quad(-30, -7.2, ZN, ZF, '#6E9A55');
+      h += quad(roadL, roadR, ZN, ZF, '#4E525A');
+      h += wall(-6.8, ZN, ZF, 0, 0.8, '#C9CCD1') + wall(-6.8, ZN, ZF, 0.75, 0.8, '#AEB2B8');
+      h += wall(8.5, ZN, ZF, 0.5, 0.8, '#B7BCC3');
+      for (let z = 3; z < 200; z += 4) objs.push([z, at(8.5, z, '<rect x="-0.05" y="-0.8" width="0.1" height="0.8" fill="#8D939C"/>')]);
+    } else if (road === 'glorieta') {
+      roadL = -5.25; roadR = 2.75;
+      h += quad(roadL, roadR, ZN, 20, '#4E525A');
+      const ring = (r, cz) => Array.from({ length: 64 }, (_, i) => { const a = i / 64 * 2 * Math.PI; return P(-1.75 + r * Math.cos(a), cz + r * Math.sin(a)); });
+      h += `<polygon points="${pts(ring(15, 34))}" fill="#4E525A"/><polygon points="${pts(ring(8, 34))}" fill="#7DB85A"/><polygon points="${pts(ring(8.6, 34))}" fill="none" stroke="#E9E6E0" stroke-width="3"/>`;
+      h += quad(-5.25, 1.75, 44, ZF, '#4E525A') + quad(-30, -12, 30, 40, '#4E525A') + quad(9, 30, 30, 40, '#4E525A');
+      lines += quad(-1.85, -1.65, ZN, 19, '#fff') + quad(-5.35, -5.15, ZN, 20, '#fff') + quad(1.65, 1.85, ZN, 20, '#fff');
+      objs.push([34, at(-1.75, 34, tree() + `<g transform="translate(2.5 0)">${tree()}</g><g transform="translate(-2.4 0) scale(.8)">${tree()}</g>`)]);
+      objs.push([30, at(4.5, 30, carRear('#9E1B22'))], [40, at(-8, 40, carRear('#F2F2F0'))]);
+    } else {
+      const two = road === 'ciudad' && sc.lanes === 2;
+      roadL = two ? -8.75 : -5.25; roadR = two ? 5.25 : 1.75;
+      h += quad(roadL - (urban ? 0 : 1), roadR + (urban ? 0 : 1), ZN, ZF, '#4E525A');
+      if (two) lines += line(-1.85, 0.12) + line(-1.6, 0.12) + dashed(3.5 - 1.75, 3, 6) + dashed(-5.25, 3, 6);
+      else if (road === 'carretera' && !sc.weather && !sc.bike) lines += dashed(-1.75, 4, 9);
+      else lines += line(-1.75, 0.15);
+      if (!urban) lines += line(roadL - 0.1) + line(roadR + 0.1);
+    }
+    h += lines;
+    if (urban) {
+      const SW = 3.2;
+      h += quad(roadR, roadR + SW, ZN, ZF, '#D5D0C6') + quad(roadL - SW, roadL, ZN, ZF, '#D5D0C6');
+      h += wall(roadR, ZN, ZF, 0, 0.15, '#A9A398') + wall(roadL, ZN, ZF, 0, 0.15, '#A9A398');
+      const pal = road === 'travesia' ? ['#F4F1EA', '#EFE6D3', '#F7F3EC', '#EDE3CF'] : ['#E8D7B9', '#C98C6B', '#F1E6CF', '#D9B98F', '#BFA58A'];
+      const hts = road === 'travesia' ? [5.5, 6.5, 5, 7] : [17, 21, 15, 19, 23];
+      [[roadR + SW, 1], [roadL - SW, -1]].forEach(([x, side], si) => {
+        let z = 3, k = si;
+        while (z < 260) {
+          const len = road === 'travesia' ? 9 : 14, top = hts[k % hts.length], c = pal[k % pal.length];
+          let b = wall(x, z, z + len, 0, top, c);
+          if (road === 'travesia') b += `<polygon points="${pts([P(x, z, top), P(x, z + len, top), P(x - side * 0.6, z + len, top + 1.4), P(x - side * 0.6, z, top + 1.4)])}" fill="#C8643B"/>`;
+          for (let y = road === 'travesia' ? 1.2 : 3.2; y < top - 1.4; y += road === 'travesia' ? 2.6 : 3) for (let wz = z + 1.2; wz < z + len - 1.2; wz += 2.6)
+            b += wall(x - side * 0.02, wz, wz + 1.1, y, y + 1.6, road === 'travesia' ? '#5C7A99' : '#6C87A6');
+          if (road !== 'travesia') for (let y = 6.2; y < top - 1; y += 3) b += wall(x - side * 0.6, z + 1, z + len - 1, y - 0.1, y + 0.1, '#5A4A3C');
+          objs.push([z + len, b]); z += len; k++;
+        }
+      });
+      for (let z = 7; z < 120; z += 14) { if (!((sc.sign || sc.light) && z < 20)) objs.push([z, at(roadR + 1.4, z, tree())]); objs.push([z + 7, at(roadL - 1.4, z + 7, tree())]); }
+    } else if (road !== 'autovia') {
+      for (let z = 12; z < 200; z += 22) objs.push([z, at(roadR + 5, z, tree())], [z + 11, at(roadL - 6, z + 11, tree())]);
+    }
+    if (sc.crosswalk) for (let x = -5.0; x < 1.7; x += 1.0) h += quad(x, x + 0.5, 9, 13, '#F2F2F2');
+    if (sc.parked) [[8, 0], [15.5, 1], [23, 3], [31, 4], [40, 2]].forEach(([z, c]) => objs.push([z, at((sc.lanes === 2 ? 5.25 : 1.75) - 1.05, z, carRear(CAR_COLORS[c]))]));
+    if (sc.gantry) {
+      const lanesX = [-3.5, 0, 3.5], GZ = 22;
+      let g = wall(0, 0, 0, 0, 0, 'none');
+      g = `<polygon points="${pts([P(-7, GZ, 6.2), P(9, GZ, 6.2), P(9, GZ, 6.8), P(-7, GZ, 6.8)])}" fill="#59606B"/>` +
+          at(-7, GZ, '<rect x="-0.18" y="-6.8" width="0.36" height="6.8" fill="#59606B"/>') + at(9, GZ, '<rect x="-0.18" y="-6.8" width="0.36" height="6.8" fill="#59606B"/>') +
+          sc.gantry.map((k, i) => at(lanesX[i], GZ, `<g transform="scale(1.7)">${laneSig(k)}</g>`, 6.15)).join('');
+      objs.push([GZ, g]);
+    }
+    if (sc.light) objs.push([9, at(roadR + 0.9, 9, `<rect x="-0.08" y="-2.6" width="0.16" height="2.6" fill="#3B4048"/><g transform="translate(0 1.6) scale(1.35)">${trafficLight(sc.light).replace('<rect x="-0.06" y="-3.2" width="0.12" height="3.2" fill="#3B4048"/>', '')}</g>`)]);
+    if (sc.sign) objs.push(road === 'autovia' ? [14, at(9, 14, signPost(sc.sign, sc.panel, 2.4, 2.6))] : [8, at(roadR + 1.6, 8, signPost(sc.sign, sc.panel))]);
+  }
+  if (sc.car) objs.push([sc.car[1], at(sc.car[0], sc.car[1], carRear(sc.weather === 'niebla' ? '#5B6372' : '#3C4A63', sc.blink))]);
+  if (sc.truck) objs.push([sc.truck[1], at(sc.truck[0], sc.truck[1], truckRear())]);
+  if (sc.bike) objs.push([sc.bike[1], at(sc.bike[0], sc.bike[1], bikeRear())]);
+  objs.sort((a, b) => b[0] - a[0]).forEach(o => h += o[1]);
+  if (sc.weather === 'niebla') {
+    h += `<rect width="${W}" height="${HH}" fill="url(#fog)"/>`;
+    if (sc.car) { const [x, y] = P(sc.car[0], sc.car[1]); const s = F / sc.car[1]; h += `<circle cx="${x - 0.66 * s}" cy="${y - 0.8 * s}" r="${0.35 * s}" fill="rgba(255,40,40,.55)"/><circle cx="${x + 0.66 * s}" cy="${y - 0.8 * s}" r="${0.35 * s}" fill="rgba(255,40,40,.55)"/>`; }
+  }
+  if (sc.dash || sc.mirror) h += dash();
+  if (sc.mirror) h += mirror(sc.mirror);
+  return `<svg viewBox="0 0 ${W} ${HH}" preserveAspectRatio="xMidYMid slice">${h}${above}</svg>`;
+}
+
+window.setup = spec => { SPEC = spec; document.getElementById('theme').textContent = spec.theme || 'DGT'; return { n: spec.questions.length }; };
+window.state = st => {
+  const n = SPEC.questions.length; let h;
+  if (st.kind === 'intro') {
+    h = `<div class="card"><div class="big"><div class="k">${esc(SPEC.theme)}</div><h1><b>${n}</b> preguntas<br>con fotos</h1><p>Como en el examen: 3 opciones,<br>solo una es correcta.<br><b>3 segundos</b> para cada una.</p><div class="rows"><div>✍️ Apunta tus aciertos</div><div>💬 Comenta tu nota al final</div></div></div></div>`;
+  } else if (st.kind === 'outro') {
+    h = `<div class="card"><div class="big"><div class="k">${esc(SPEC.theme)}</div><h1 style="font-size:104px">¿Cuántas <b>acertaste</b>?</h1><div class="rows"><div>🔥 ${n}/${n} → listo para el examen</div><div>👍 ${n - 2}–${n - 1} → casi, repasa las falladas</div><div>📚 menos → guárdalo y repite</div></div><br><div class="cta"><div class="tile"><img src="logo-marchas.svg" alt=""></div><div>Síguenos para aprobar<br>el teórico · @marchasteorico</div></div></div></div>`;
+  } else {
+    const q = SPEC.questions[st.i], rev = st.kind === 'reveal';
+    const t = rev ? `<div class="t ok">✓</div>` : `<div class="t${st.n === 1 ? ' last' : ''}">⏱ ${st.n}</div>`;
+    h = `<div class="card"><div class="hdr">Pregunta ${st.i + 1} de ${n}<div class="r">${t}</div></div>
+      <div class="prog"><i style="width:${((st.i + (rev ? 1 : 0.35)) / n * 100).toFixed(1)}%"></i></div>
+      <div class="pic">${scene(q.scene || {})}</div>
+      <div class="q${q.q.length > 82 ? ' long' : ''}">${fmt(q.q)}</div>
+      <div class="opts">${q.options.map((o, k) => `<div class="opt${rev ? (k === q.correct ? ' ok' : ' dim') : ''}">${fmt(o)}</div>`).join('')}</div>
+      ${rev ? `<div class="exp">${fmt(q.explain)}<div class="src">${esc(q.ref)}</div></div>` : ''}</div>`;
+  }
+  document.getElementById('stage').innerHTML = h;
+  document.getElementById('foot').style.display = st.kind === 'reveal' ? 'none' : '';
+};
+window.sceneSVG = scene; // used by the preview sheet
+</script>
+</body>
+</html>
