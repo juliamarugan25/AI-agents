@@ -1,0 +1,94 @@
+{
+ "id": "mini-reto-peatones-carretera",
+ "title": "Mini reto · 3 preguntas trampa · Peatones en carretera",
+ "format": "test-tarjeta",
+ "layout": "card",
+ "reto": true,
+ "letters": true,
+ "theme": "Peatones en carretera",
+ "timing": {
+  "intro": 2.5,
+  "read": 3,
+  "tick": 1,
+  "reveal": 3.8,
+  "check": 0,
+  "every": 999,
+  "outro": 4
+ },
+ "questions": [
+  {
+   "q": "Carretera sin acera. ¿Por dónde tiene que ir un peatón?",
+   "options": [
+    "Por el centro de la calzada",
+    "Por el arcén derecho",
+    "Por el arcén izquierdo"
+   ],
+   "correct": 2,
+   "explain": "Por el **arcén izquierdo** en su sentido de marcha (o la calzada si no hay arcén), lo más lejos posible de los coches.",
+   "ref": "Art. 122.1 RGC",
+   "scene": {
+    "road": "carretera",
+    "walkers": [
+     [
+      -5.6,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "q": "Un grupo de peatones dirigido por una persona. ¿Por qué lado van?",
+   "options": [
+    "Por la derecha",
+    "Por la izquierda",
+    "Por donde quieran"
+   ],
+   "correct": 0,
+   "explain": "Los grupos dirigidos por una persona van **siempre por la derecha**.",
+   "ref": "Art. 122.2 RGC",
+   "scene": {
+    "road": "carretera",
+    "walkers": [
+     [
+      5.0,
+      9
+     ],
+     [
+      5.0,
+      11
+     ],
+     [
+      5.0,
+      13
+     ],
+     [
+      5.0,
+      15
+     ]
+    ]
+   }
+  },
+  {
+   "q": "De noche o con niebla, un peatón por el arcén de una carretera. ¿Qué debe llevar?",
+   "options": [
+    "Solo ropa clara",
+    "Un elemento luminoso o reflectante",
+    "Nada, si va por el arcén"
+   ],
+   "correct": 1,
+   "explain": "Un **elemento luminoso o reflectante** visible a 150 metros como mínimo.",
+   "ref": "Art. 123.1 RGC",
+   "scene": {
+    "road": "carretera",
+    "weather": "niebla",
+    "walkers": [
+     [
+      -4.6,
+      5.5,
+      true
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "id": "mini-reto-cuando-te-adelantan",
+ "title": "Mini reto · 3 preguntas trampa · Cuando te adelantan",
+ "format": "test-tarjeta",
+ "layout": "card",
+ "reto": true,
+ "letters": true,
+ "theme": "Cuando te adelantan",
+ "timing": {
+  "intro": 2.5,
+  "read": 3,
+  "tick": 1,
+  "reveal": 3.8,
+  "check": 0,
+  "every": 999,
+  "outro": 4
+ },
+ "questions": [
+  {
+   "q": "Ves que el de detrás quiere adelantarte. ¿Qué tienes que hacer?",
+   "options": [
+    "Ceñirte al borde derecho",
+    "Acelerar un poco",
+    "Irte al centro del carril"
+   ],
+   "correct": 0,
+   "explain": "Te **ciñes al borde derecho** de la calzada (salvo que vayas a girar o parar a la izquierda).",
+   "ref": "Art. 86.1 RGC",
+   "scene": {
+    "road": "carretera",
+    "car": [
+     -3.5,
+     14
+    ],
+    "blink": "izq"
+   }
+  },
+  {
+   "q": "Ya te están adelantando y aparece un peligro. ¿Qué haces?",
+   "options": [
+    "Mantenerla, no es tu problema",
+    "Acelerar para dejarle hueco detrás",
+    "Reducir la velocidad"
+   ],
+   "correct": 2,
+   "explain": "Si surge peligro durante el adelantamiento, el adelantado está obligado a **disminuir la velocidad**.",
+   "ref": "Art. 86.2 RGC",
+   "scene": {
+    "road": "carretera",
+    "car": [
+     -3.5,
+     8
+    ],
+    "truck": [
+     -3.5,
+     34
+    ]
+   }
+  },
+  {
+   "q": "El que te adelantaba desiste y frena. ¿Qué haces tú?",
+   "options": [
+    "Mantener el hueco cerrado",
+    "Facilitarle que vuelva a su carril",
+    "Frenar siempre a la vez"
+   ],
+   "correct": 1,
+   "explain": "No tienes que frenar si eso es peligroso, pero sí **facilitarle volver a su carril**.",
+   "ref": "Art. 86.2 RGC",
+   "scene": {
+    "road": "carretera",
+    "car": [
+     -3.5,
+     10
+    ]
+   }
+  }
+ ]
+}

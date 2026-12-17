@@ -1,0 +1,37 @@
+{
+ "id": "trampa-1-pasajeros-50",
+ "title": "Pregunta trampa · Pasajeros",
+ "format": "test-tarjeta",
+ "layout": "card",
+ "reto": true,
+ "letters": true,
+ "theme": "Pasajeros",
+ "timing": {
+  "intro": 1.6,
+  "read": 3.5,
+  "tick": 1,
+  "reveal": 4.6,
+  "check": 0,
+  "every": 999,
+  "outro": 3.2
+ },
+ "questions": [
+  {
+   "q": "Llevas un 50 % más de pasajeros de las plazas autorizadas. ¿Qué infracción es?",
+   "options": [
+    "Leve",
+    "Muy grave",
+    "Grave"
+   ],
+   "correct": 2,
+   "explain": "Es **grave**: superar en un 50 % las plazas autorizadas, sin contar al conductor.",
+   "ref": "Art. 76.u) LSV",
+   "scene": {
+    "road": "ciudad",
+    "lanes": 1,
+    "dash": true
+   }
+  }
+ ],
+ "hook": "¿Cabe<br><b>uno más</b>?"
+}

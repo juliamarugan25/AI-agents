@@ -1,0 +1,40 @@
+{
+ "id": "trampa-1-te-adelantan-acelerar",
+ "title": "Pregunta trampa · Adelantamientos",
+ "format": "test-tarjeta",
+ "layout": "card",
+ "reto": true,
+ "letters": true,
+ "theme": "Adelantamientos",
+ "timing": {
+  "intro": 1.6,
+  "read": 3.5,
+  "tick": 1,
+  "reveal": 4.6,
+  "check": 0,
+  "every": 999,
+  "outro": 3.2
+ },
+ "questions": [
+  {
+   "q": "Te está adelantando otro coche. ¿Puedes acelerar?",
+   "options": [
+    "No, está prohibido",
+    "Sí, para que acabe antes",
+    "Sí, si no pasas del límite"
+   ],
+   "correct": 0,
+   "explain": "Al que van a adelantar le está **prohibido aumentar la velocidad** o hacer maniobras que dificulten el adelantamiento.",
+   "ref": "Art. 86.2 RGC",
+   "scene": {
+    "road": "carretera",
+    "car": [
+     -3.5,
+     6
+    ],
+    "blink": "izq"
+   }
+  }
+ ],
+ "hook": "Te están<br><b>adelantando</b>"
+}

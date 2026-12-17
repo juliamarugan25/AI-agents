@@ -1,0 +1,40 @@
+{
+ "id": "trampa-1-obras-cola",
+ "title": "Pregunta trampa · Obras",
+ "format": "test-tarjeta",
+ "layout": "card",
+ "reto": true,
+ "letters": true,
+ "theme": "Obras",
+ "timing": {
+  "intro": 1.6,
+  "read": 3.5,
+  "tick": 1,
+  "reveal": 4.6,
+  "check": 0,
+  "every": 999,
+  "outro": 3.2
+ },
+ "questions": [
+  {
+   "q": "Obras con paso alternativo y un coche esperando delante. ¿Qué haces?",
+   "options": [
+    "Te pones detrás y lo sigues",
+    "Lo adelantas si cabes",
+    "Te pones a su lado"
+   ],
+   "correct": 0,
+   "explain": "Te colocas **detrás**, arrimado a la derecha, y solo pasas siguiendo al que tienes delante.",
+   "ref": "Art. 60.4 RGC",
+   "scene": {
+    "road": "carretera",
+    "sign": "P-18",
+    "car": [
+     0,
+     11
+    ]
+   }
+  }
+ ],
+ "hook": "Paso<br><b>alternativo</b>"
+}

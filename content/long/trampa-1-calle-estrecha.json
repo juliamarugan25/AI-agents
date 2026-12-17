@@ -1,0 +1,37 @@
+{
+ "id": "trampa-1-calle-estrecha",
+ "title": "Pregunta trampa · Calles estrechas",
+ "format": "test-tarjeta",
+ "layout": "card",
+ "reto": true,
+ "letters": true,
+ "theme": "Calles estrechas",
+ "timing": {
+  "intro": 1.6,
+  "read": 3.5,
+  "tick": 1,
+  "reveal": 4.6,
+  "check": 0,
+  "every": 999,
+  "outro": 3.2
+ },
+ "questions": [
+  {
+   "q": "Dos turismos frente a frente, no caben los dos y no hay señales. ¿Quién pasa primero?",
+   "options": [
+    "El que va más rápido",
+    "El que ha llegado antes",
+    "El que tendría que retroceder más"
+   ],
+   "correct": 2,
+   "explain": "Si son del mismo tipo, pasa **el que tendría que dar marcha atrás mayor distancia**: retrocede el otro.",
+   "ref": "Art. 62.1 RGC",
+   "scene": {
+    "road": "travesia",
+    "lanes": 1,
+    "parked": true
+   }
+  }
+ ],
+ "hook": "Calle<br><b>estrecha</b>"
+}
