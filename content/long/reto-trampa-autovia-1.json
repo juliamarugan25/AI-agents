@@ -1,0 +1,188 @@
+{
+ "id": "reto-trampa-autovia-1",
+ "title": "Reto · preguntas trampa · Autovía y túnel",
+ "format": "test-tarjeta",
+ "layout": "card",
+ "reto": true,
+ "theme": "Autovía y túnel",
+ "timing": {
+  "intro": 2.5,
+  "read": 2.5,
+  "tick": 1,
+  "reveal": 3.4,
+  "check": 0,
+  "every": 999,
+  "outro": 4.5
+ },
+ "questions": [
+  {
+   "q": "Atasco dentro de un túnel: llevas más de 2 minutos parado. ¿Qué haces?",
+   "options": [
+    "Apagas el motor y dejas las de posición",
+    "Apagas todas las luces",
+    "Nada, esperas con el motor"
+   ],
+   "correct": 0,
+   "explain": "Más de dos minutos parado en un túnel: motor apagado y luces de posición encendidas.",
+   "ref": "Art. 115.2 RGC",
+   "scene": {
+    "road": "tunel",
+    "car": [
+     0,
+     11
+    ]
+   }
+  },
+  {
+   "q": "El semáforo de la boca del túnel está en rojo y no ves ningún peligro. ¿Entras?",
+   "options": [
+    "Sí, con las largas",
+    "No",
+    "Sí, despacio"
+   ],
+   "correct": 1,
+   "explain": "Prohibido entrar si el semáforo de la boca no permite el paso.",
+   "ref": "Art. 96.3 RGC",
+   "scene": {
+    "road": "tunel",
+    "car": [
+     0,
+     25
+    ]
+   }
+  },
+  {
+   "q": "¿Puedes cambiar de sentido por la mediana de la autovía?",
+   "options": [
+    "Sí, si no viene nadie",
+    "Sí, de noche",
+    "No, salvo en lugares habilitados"
+   ],
+   "correct": 2,
+   "explain": "Prohibido en autopistas y autovías, salvo en los lugares habilitados.",
+   "ref": "Art. 79.1 RGC",
+   "scene": {
+    "road": "autovia",
+    "car": [
+     -3.5,
+     24
+    ]
+   }
+  },
+  {
+   "q": "Vas a salir de la autovía. ¿Cuándo te pones en el carril derecho?",
+   "options": [
+    "Justo en la salida",
+    "Con antelación",
+    "Da igual el carril"
+   ],
+   "correct": 1,
+   "explain": "Con suficiente antelación, y entras lo antes posible en el carril de deceleración.",
+   "ref": "Art. 77 RGC",
+   "scene": {
+    "road": "autovia",
+    "truck": [
+     3.5,
+     26
+    ]
+   }
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Zona de frenado de emergencia",
+    "Calzada sin salida",
+    "Estacionamiento"
+   ],
+   "correct": 0,
+   "explain": "**S-16** · Zona de escape para detener un vehículo si le fallan los frenos.",
+   "ref": "Catálogo de señales (RGC)",
+   "scene": {
+    "road": "autovia",
+    "sign": "S-16"
+   }
+  },
+  {
+   "q": "Una ambulancia en servicio urgente por la autovía. ¿Puede dar media vuelta?",
+   "options": [
+    "Sí, si no pone en peligro a nadie",
+    "No, nunca",
+    "Solo con la policía delante"
+   ],
+   "correct": 0,
+   "explain": "Excepcionalmente puede dar media vuelta o marcha atrás si no compromete la seguridad de nadie.",
+   "ref": "Art. 68 RGC",
+   "scene": {
+    "road": "autovia",
+    "dash": true,
+    "mirror": "ambulancia"
+   }
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Detención obligatoria o stop",
+    "Entrada prohibida",
+    "Prohibición de pasar sin detenerse"
+   ],
+   "correct": 2,
+   "explain": "**R-200** · Tienes que parar (peaje, aduana, policía…) y no seguir hasta cumplir lo que indica.",
+   "ref": "Catálogo de señales (RGC)",
+   "scene": {
+    "road": "autovia",
+    "sign": "R-200"
+   }
+  },
+  {
+   "q": "Paras en el túnel solo un momento por el tráfico. ¿Tienes que apagar el motor?",
+   "options": [
+    "Sí, si estás detenido",
+    "Solo si eres camión",
+    "No, nunca en túnel"
+   ],
+   "correct": 0,
+   "explain": "Detenido en el interior de un túnel o lugar cerrado, el motor se para aunque no te bajes.",
+   "ref": "Art. 115.1 RGC",
+   "scene": {
+    "road": "tunel",
+    "car": [
+     0,
+     9
+    ]
+   }
+  },
+  {
+   "q": "¿Para quién es obligatoria esta calzada?",
+   "options": [
+    "Solo autobuses y camiones",
+    "Vehículos con mercancías explosivas o inflamables",
+    "Vehículos de más de 3.500 kg"
+   ],
+   "correct": 1,
+   "explain": "**R-416** · Calzada obligatoria para vehículos con mercancías explosivas o inflamables.",
+   "ref": "Catálogo de señales (RGC)",
+   "scene": {
+    "road": "autovia",
+    "sign": "R-416"
+   }
+  },
+  {
+   "q": "Una ambulancia urgente circula por el arcén de la autovía en sentido contrario. ¿Puede?",
+   "options": [
+    "No, es kamikaze",
+    "Solo de noche",
+    "Sí, si no pone en peligro a nadie"
+   ],
+   "correct": 2,
+   "explain": "En servicio urgente, excepcionalmente, puede ir en sentido contrario por el arcén.",
+   "ref": "Art. 68 RGC",
+   "scene": {
+    "road": "autovia",
+    "car": [
+     3.5,
+     22
+    ]
+   }
+  }
+ ]
+}

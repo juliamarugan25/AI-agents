@@ -1,0 +1,193 @@
+{
+ "id": "reto-trampa-ciudad-1",
+ "title": "Reto · preguntas trampa · En ciudad",
+ "format": "test-tarjeta",
+ "layout": "card",
+ "reto": true,
+ "theme": "En ciudad",
+ "timing": {
+  "intro": 2.5,
+  "read": 2.5,
+  "tick": 1,
+  "reveal": 3.4,
+  "check": 0,
+  "every": 999,
+  "outro": 4.5
+ },
+ "questions": [
+  {
+   "q": "Semáforo en verde, pero el cruce está atascado. ¿Entras?",
+   "options": [
+    "No, si vas a quedarte parado dentro",
+    "Sí, tienes prioridad",
+    "Sí, con el claxon"
+   ],
+   "correct": 0,
+   "explain": "Aunque tengas prioridad, no entres si puedes quedarte parado bloqueando el cruce.",
+   "ref": "Art. 59.1 RGC",
+   "scene": {
+    "road": "ciudad",
+    "light": "verde",
+    "car": [
+     0,
+     13
+    ]
+   }
+  },
+  {
+   "q": "Entras en esta zona. ¿Velocidad máxima?",
+   "options": [
+    "20 km/h",
+    "30 km/h",
+    "10 km/h"
+   ],
+   "correct": 2,
+   "explain": "**S-28** · Zona de estancia y juego: máximo 10 km/h y prioridad para los peatones.",
+   "ref": "Catálogo de señales (RGC)",
+   "scene": {
+    "road": "ciudad",
+    "sign": "S-28",
+    "lanes": 1
+   }
+  },
+  {
+   "q": "Un autobús quiere salir de su parada en la ciudad. ¿Qué haces?",
+   "options": [
+    "Pitas y sigues",
+    "Te apartas o frenas, incluso paras",
+    "Aceleras para pasar antes"
+   ],
+   "correct": 1,
+   "explain": "En poblado, apártate o reduce, llegando a detenerte si hace falta, para que salga de la parada.",
+   "ref": "Art. 73.2 RGC",
+   "scene": {
+    "road": "ciudad",
+    "truck": [
+     1.2,
+     14
+    ],
+    "lanes": 1
+   }
+  },
+  {
+   "q": "Has aparcado y vas a abrir la puerta. ¿Qué tienes que hacer antes?",
+   "options": [
+    "Nada, ya estás parado",
+    "Poner los warning",
+    "Comprobar que no viene nadie, sobre todo bicis"
+   ],
+   "correct": 2,
+   "explain": "Prohibido abrir sin asegurarte de que no hay peligro, especialmente para ciclistas.",
+   "ref": "Art. 114.1 RGC",
+   "scene": {
+    "road": "ciudad",
+    "parked": true,
+    "bike": [
+     1.0,
+     11
+    ],
+    "lanes": 1
+   }
+  },
+  {
+   "q": "Como norma general, ¿por qué lado sales del coche?",
+   "options": [
+    "Por el más cercano al borde de la vía",
+    "Por el del conductor siempre",
+    "Por el que quieras"
+   ],
+   "correct": 0,
+   "explain": "Se entra y se sale por el lado más próximo al borde de la vía, y solo con el coche parado.",
+   "ref": "Art. 114.2 RGC",
+   "scene": {
+    "road": "ciudad",
+    "parked": true,
+    "lanes": 1
+   }
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Situación de un paso para peatones",
+    "Camino reservado y obligatorio para peatones",
+    "Entrada prohibida a peatones"
+   ],
+   "correct": 2,
+   "explain": "**R-116** · Prohibido el acceso a peatones.",
+   "ref": "Catálogo de señales (RGC)",
+   "scene": {
+    "road": "ciudad",
+    "sign": "R-116"
+   }
+  },
+  {
+   "q": "¿Puedes cambiar de sentido donde está prohibido adelantar?",
+   "options": [
+    "No, salvo que esté autorizado",
+    "Sí, en poblado",
+    "Sí, si no viene nadie"
+   ],
+   "correct": 0,
+   "explain": "Prohibido en todos los tramos donde no se puede adelantar, salvo que el cambio de sentido esté autorizado.",
+   "ref": "Art. 79.1 RGC",
+   "scene": {
+    "road": "ciudad",
+    "lanes": 1,
+    "car": [
+     -3.5,
+     20
+    ]
+   }
+  },
+  {
+   "q": "Vas a echar gasolina. ¿Cómo tiene que estar el coche?",
+   "options": [
+    "Solo con el contacto quitado de noche",
+    "Motor parado, luces y radio apagadas",
+    "Con el motor en marcha, si es poco rato"
+   ],
+   "correct": 1,
+   "explain": "Motor parado y luces, radio y móviles apagados para cargar combustible.",
+   "ref": "Art. 115.3 RGC",
+   "scene": {
+    "road": "ciudad",
+    "lanes": 1
+   }
+  },
+  {
+   "q": "Llevas en el turismo una carga que sobresale por detrás. ¿Cuánto como máximo?",
+   "options": [
+    "No puede sobresalir nada",
+    "10 % de su longitud",
+    "1 metro siempre"
+   ],
+   "correct": 1,
+   "explain": "Hasta un 10 % de la longitud del vehículo (15 % si la carga es indivisible).",
+   "ref": "Art. 15.3 RGC",
+   "scene": {
+    "road": "ciudad",
+    "car": [
+     0,
+     10
+    ],
+    "lanes": 1
+   }
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Calzada sin salida",
+    "Zona de estancia y juego",
+    "Calzada con prioridad"
+   ],
+   "correct": 0,
+   "explain": "**S-15a** · La calzada marcada con el recuadro rojo no tiene salida.",
+   "ref": "Catálogo de señales (RGC)",
+   "scene": {
+    "road": "ciudad",
+    "sign": "S-15a",
+    "lanes": 1
+   }
+  }
+ ]
+}

@@ -53,7 +53,7 @@ body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); c
 </style>
 </head>
 <body>
-<div id="top"><div class="tile"><img src="logo-marchas.svg" alt=""></div><div class="h">Test DGT con fotos<small>@marchasteorico</small></div><div class="pill" id="theme"></div></div>
+<div id="top"><div class="tile"><img src="logo-marchas.svg" alt=""></div><div class="h" id="hname">Test DGT con fotos<small>@marchasteorico</small></div><div class="pill" id="theme"></div></div>
 <div id="stage"></div>
 <div id="foot">Síguenos para <b>aprobar el teórico</b></div>
 <script>
@@ -234,11 +234,12 @@ function scene(sc) {
   return `<svg viewBox="0 0 ${W} ${HH}" preserveAspectRatio="xMidYMid slice">${h}${above}</svg>`;
 }
 
-window.setup = spec => { SPEC = spec; document.getElementById('theme').textContent = spec.theme || 'DGT'; return { n: spec.questions.length }; };
+window.setup = spec => { SPEC = spec; document.getElementById('theme').textContent = spec.theme || 'DGT';
+  if (spec.reto) document.getElementById('hname').firstChild.textContent = 'Reto DGT con fotos'; return { n: spec.questions.length }; };
 window.state = st => {
   const n = SPEC.questions.length; let h;
   if (st.kind === 'intro') {
-    h = `<div class="card"><div class="big"><div class="k">${esc(SPEC.theme)}</div><h1><b>${n}</b> preguntas<br>con fotos</h1><p>Como en el examen: 3 opciones,<br>solo una es correcta.<br><b>3 segundos</b> para cada una.</p><div class="rows"><div>✍️ Apunta tus aciertos</div><div>💬 Comenta tu nota al final</div></div></div></div>`;
+    h = `<div class="card"><div class="big"><div class="k">${esc(SPEC.theme)}</div>${SPEC.reto ? `<h1>Reto:<br><b>${n}</b> preguntas<br>trampa</h1><p>¿Eres capaz de sacar <b>${n}/${n}</b>?<br><b>3 segundos</b> para cada una.</p>` : `<h1><b>${n}</b> preguntas<br>con fotos</h1><p>Como en el examen: 3 opciones,<br>solo una es correcta.<br><b>3 segundos</b> para cada una.</p>`}<div class="rows"><div>✍️ Apunta tus aciertos</div><div>💬 Comenta tu nota al final</div></div></div></div>`;
   } else if (st.kind === 'outro') {
     h = `<div class="card"><div class="big"><div class="k">${esc(SPEC.theme)}</div><h1 style="font-size:104px">¿Cuántas <b>acertaste</b>?</h1><div class="rows"><div>🔥 ${n}/${n} → listo para el examen</div><div>👍 ${n - 2}–${n - 1} → casi, repasa las falladas</div><div>📚 menos → guárdalo y repite</div></div><br><div class="cta"><div class="tile"><img src="logo-marchas.svg" alt=""></div><div>Síguenos para aprobar<br>el teórico · @marchasteorico</div></div></div></div>`;
   } else {

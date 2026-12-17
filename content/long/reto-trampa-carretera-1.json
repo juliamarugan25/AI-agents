@@ -1,0 +1,186 @@
+{
+ "id": "reto-trampa-carretera-1",
+ "title": "Reto · preguntas trampa · En carretera",
+ "format": "test-tarjeta",
+ "layout": "card",
+ "reto": true,
+ "theme": "En carretera",
+ "timing": {
+  "intro": 2.5,
+  "read": 2.5,
+  "tick": 1,
+  "reveal": 3.4,
+  "check": 0,
+  "every": 999,
+  "outro": 4.5
+ },
+ "questions": [
+  {
+   "q": "Ciclistas en grupo por el arcén. ¿Pueden ir de dos en dos?",
+   "options": [
+    "Solo en poblado",
+    "No, siempre en fila",
+    "Sí, en columna de a dos"
+   ],
+   "correct": 2,
+   "explain": "Pueden ir en columna de a dos por el arcén.",
+   "ref": "Art. 36.2 RGC",
+   "scene": {
+    "road": "carretera",
+    "bike": [
+     1.1,
+     10
+    ]
+   }
+  },
+  {
+   "q": "¿Cuándo tienen que ponerse en fila los ciclistas?",
+   "options": [
+    "Solo si hay más de diez",
+    "Nunca",
+    "Sin visibilidad o de noche"
+   ],
+   "correct": 2,
+   "explain": "En hilera en tramos sin visibilidad, si afectan a la fluidez, de noche o con poca visibilidad.",
+   "ref": "Art. 36.2 RGC",
+   "scene": {
+    "road": "carretera",
+    "bike": [
+     1.0,
+     9
+    ],
+    "weather": "niebla"
+   }
+  },
+  {
+   "q": "Paso a nivel sin barreras ni semáforo. ¿Qué haces?",
+   "options": [
+    "Cruzar solo si no viene ningún tren",
+    "Pasar rápido sin parar",
+    "Pitar y cruzar"
+   ],
+   "correct": 0,
+   "explain": "No entres sin asegurarte antes de que no se acerca ningún tren.",
+   "ref": "Art. 96.2 RGC",
+   "scene": {
+    "road": "carretera",
+    "sign": "P-8"
+   }
+  },
+  {
+   "q": "Las semibarreras del paso a nivel están subiendo. ¿Puedes pasar ya?",
+   "options": [
+    "Sí, ya ha pasado el tren",
+    "No, hasta que acaben de subir",
+    "Sí, si vas despacio"
+   ],
+   "correct": 1,
+   "explain": "Prohibido entrar con las barreras atravesadas o en movimiento.",
+   "ref": "Art. 96.1 RGC",
+   "scene": {
+    "road": "carretera",
+    "sign": "P-7"
+   }
+  },
+  {
+   "q": "¿A quién prohíbe adelantar esta señal?",
+   "options": [
+    "A camiones de más de 3.500 kg",
+    "A turismos con remolque",
+    "A todos los vehículos"
+   ],
+   "correct": 0,
+   "explain": "**R-306** · Prohibido adelantar a los camiones de más de 3.500 kg.",
+   "ref": "Catálogo de señales (RGC)",
+   "scene": {
+    "road": "carretera",
+    "sign": "R-306",
+    "truck": [
+     0,
+     22
+    ]
+   }
+  },
+  {
+   "q": "Te quedas parado dentro de un paso a nivel. ¿Qué es lo primero?",
+   "options": [
+    "Buscar el triángulo",
+    "Sacar a todos y dejar el paso libre",
+    "Esperar dentro con el cinturón"
+   ],
+   "correct": 1,
+   "explain": "Desalojar rápido a los ocupantes y dejar el paso libre cuanto antes.",
+   "ref": "Art. 97.1 RGC",
+   "scene": {
+    "road": "carretera",
+    "dash": true
+   }
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Obras",
+    "Paso de animales en libertad",
+    "Aeropuerto"
+   ],
+   "correct": 2,
+   "explain": "**P-12** · Aviones a baja altura sobre la vía: pueden dar ruidos imprevistos.",
+   "ref": "Catálogo de señales (RGC)",
+   "scene": {
+    "road": "carretera",
+    "sign": "P-12",
+    "hills": true
+   }
+  },
+  {
+   "q": "¿Puedes cambiar de sentido en un paso a nivel?",
+   "options": [
+    "Sí, si no viene el tren",
+    "No, nunca",
+    "Sí, con las barreras subidas"
+   ],
+   "correct": 1,
+   "explain": "Prohibido cambiar de sentido en los pasos a nivel.",
+   "ref": "Art. 79.1 RGC",
+   "scene": {
+    "road": "carretera",
+    "sign": "P-7",
+    "dash": true
+   }
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Paso de animales domésticos o ganado",
+    "Aeropuerto",
+    "Paso de animales en libertad"
+   ],
+   "correct": 0,
+   "explain": "**P-23** · Cerca hay un lugar donde suelen cruzar animales domésticos o ganado.",
+   "ref": "Catálogo de señales (RGC)",
+   "scene": {
+    "road": "carretera",
+    "sign": "P-23",
+    "hills": true
+   }
+  },
+  {
+   "q": "Ciclistas en columna de a dos y no hay arcén. ¿Pueden ir por la calzada?",
+   "options": [
+    "Sí, por la parte imprescindible",
+    "No, deben bajarse",
+    "Sí, ocupando todo el carril"
+   ],
+   "correct": 0,
+   "explain": "Si no hay arcén suficiente, en columna de a dos por la parte imprescindible de la calzada.",
+   "ref": "Art. 36.2 RGC",
+   "scene": {
+    "road": "carretera",
+    "bike": [
+     0.8,
+     8
+    ]
+   }
+  }
+ ]
+}
