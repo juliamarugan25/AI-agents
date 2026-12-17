@@ -48,9 +48,11 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .icon svg { width: 110px; height: 110px; }
 .foot { position: absolute; left: 60px; right: 60px; bottom: 110px; display: flex; color: #9AA3B5; font: 700 32px "Inter"; z-index: 3; }
 .foot b { margin-left: auto; color: #fff; }
-.cover h1 { position: absolute; left: 60px; right: 60px; top: 230px; color: #fff; font: 700 150px/0.95 "Grotesk"; letter-spacing: -6px; z-index: 3; }
+.cover .hd { position: absolute; left: 60px; right: 60px; top: 220px; z-index: 3; }
+.cover h1 { color: #fff; font: 700 128px/0.96 "Grotesk"; letter-spacing: -5px; text-shadow: 0 6px 30px rgba(0,0,0,.5); }
+.cover .ill { top: 760px; height: 900px; }
 .cover h1 em { font-style: normal; color: var(--orange); }
-.cover .sub { position: absolute; left: 60px; right: 60px; top: 560px; color: #C9D0DD; font: 500 44px/1.3 "Inter"; z-index: 3; }
+.cover .sub { margin-top: 30px; color: #C9D0DD; font: 500 44px/1.3 "Inter"; }
 .cover .pill { position: absolute; left: 60px; bottom: 250px; z-index: 3; background: #fff; color: var(--ink); font: 800 44px "Inter"; padding: 26px 40px; border-radius: 999px; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
 .end .box { top: 300px; text-align: center; }
 .end h2 { font: 700 108px/1 "Grotesk"; letter-spacing: -4px; color: var(--ink); }
@@ -65,6 +67,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 </head>
 <body>
 <div id="root"></div>
+<script src="scenes-foto.js"></script>
 <script>
 // ---------- scene kit (perspective night road) ----------
 const W = 1080, H = 800, HOR = 330, F = 700, CAM = 3.0;
@@ -151,14 +154,17 @@ window.setup = (spec, brand) => {
     const d = document.createElement('div'); d.className = 'slide';
     // gradient ids must be unique per slide: hidden slides' defs do not paint
     const uniq = svg => svg.replace(/id="(\w+)"/g, `id="$1_${si}"`).replace(/url\(#(\w+)\)/g, `url(#$1_${si})`);
-    const ill = sl.scene ? `<div class="ill"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${uniq(DEFS + SCENES[sl.scene]())}</svg></div>` : '';
+    const foto = sl.scene && sl.scene.startsWith('foto:') ? sl.scene.slice(5) : null;
+    // "foto:<name>" reuses a 1080x1920 scene from scenes-foto.js, cropped to the 800 px band at y = sl.crop
+    const ill = foto ? `<div class="ill"><svg viewBox="0 ${sl.crop ?? 560} 1080 ${H}" preserveAspectRatio="xMidYMid slice">${uniq(window.FOTO_SCENES[foto]())}</svg></div>`
+      : sl.scene ? `<div class="ill"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${uniq(DEFS + SCENES[sl.scene]())}</svg></div>` : '';
     let dots = '';
     if (sl.q) { qi++; dots = `<div class="dots">${Array.from({ length: qs }, (_, k) => `<i class="${k + 1 === qi ? 'on' : k + 1 < qi ? 'done' : ''}"></i>`).join('')}</div>`; }
     const top = `<div class="top"><div class="tile"><img src="logo-marchas.svg" alt=""></div><div class="kick">${esc(spec.kicker || 'Marchas')}<small>@marchasteorico</small></div>${dots}</div>`;
     let h = ill + top;
     if (sl.title) {
       d.classList.add('cover');
-      h += `<h1>${fmt(sl.title).replace(/<mark>(.+?)<\/mark>/g, '<em>$1</em>')}</h1><div class="sub">${fmt(sl.sub || '')}</div>${sl.pill ? `<div class="pill">${fmt(sl.pill)}</div>` : ''}`;
+      h += `<div class="hd"><h1>${fmt(sl.title).replace(/<mark>(.+?)<\/mark>/g, '<em>$1</em>')}</h1><div class="sub">${fmt(sl.sub || '')}</div></div>${sl.pill ? `<div class="pill">${fmt(sl.pill)}</div>` : ''}`;
     } else if (sl.end) {
       d.classList.add('end');
       h += `<div class="card box"><h2>¿Cuántas <em>sabías</em>?</h2><div class="rows">${(sl.rows || []).map(r => `<div>${esc(r)}</div>`).join('')}</div></div>

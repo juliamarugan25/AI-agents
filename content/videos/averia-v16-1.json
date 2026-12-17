@@ -1,49 +1,57 @@
 {
  "id": "averia-v16-1",
- "title": "¿Qué haces si tienes una avería? V-16 y chaleco · Pregunta/respuesta (carrusel foto)",
+ "title": "¿Qué haces si tienes una avería? V-16 y chaleco · Pregunta/respuesta (carrusel pro)",
  "format": "carrusel",
- "theme": "foto",
+ "theme": "pro",
  "slides": [
   {
-   "scene": "averia",
-   "box": "Se te ==avería el coche== en carretera. ¿Sabrías qué hacer?"
+   "scene": "foto:averia",
+   "crop": 520,
+   "title": "¿Qué haces si tienes una ==avería==?",
+   "sub": "V-16, chaleco y qué\nhacer al bajarte.",
+   "pill": "¿Cuántas sabes? 👀"
   },
   {
-   "scene": "baliza",
-   "n": "1/5",
+   "scene": "foto:baliza",
+   "crop": 640,
    "q": "¿Con qué señalizas el coche averiado?",
-   "a": "Con la baliza ==V-16 conectada==. Los triángulos ya no valen. No llevarla: ==80 €==."
+   "a": "Con la baliza ==V-16 conectada==. Los triángulos ya no valen. No llevarla: ==80 €==.",
+   "ref": "DGT · V-16 (nota de prensa 25/11/2025)"
   },
   {
-   "scene": "averia",
-   "n": "2/5",
+   "scene": "foto:averia",
+   "crop": 520,
    "q": "¿Dónde colocas la V-16?",
-   "a": "Encendida y puesta ==desde dentro==, en la parte ==más alta== del coche: el techo."
+   "a": "Encendida y puesta ==desde dentro==, en la parte ==más alta== del coche: el techo.",
+   "ref": "DGT · V-16 (nota de prensa 25/11/2025)"
   },
   {
-   "scene": "telefono",
-   "n": "3/5",
+   "scene": "foto:telefono",
+   "crop": 500,
    "q": "¿La V-16 avisa al 112 o a la grúa?",
-   "a": "==No==. Solo señaliza y envía la ubicación. Al 112 o a la grúa ==llamas tú==."
+   "a": "==No==. Solo señaliza y envía la ubicación. Al 112 o a la grúa ==llamas tú==.",
+   "ref": "DGT · dispositivos V-16"
   },
   {
-   "scene": "salir",
-   "n": "4/5",
+   "scene": "foto:salir",
+   "crop": 560,
    "q": "¿Sales del coche o te quedas dentro?",
-   "a": "Si hay un lugar seguro fuera de la vía, sales por el ==lado contrario al tráfico==. Si no, dentro con el ==cinturón abrochado==."
+   "a": "Si hay un lugar seguro fuera de la vía, sales por el ==lado contrario al tráfico==. Si no, dentro con el ==cinturón abrochado==.",
+   "ref": "RGC · art. 130.3"
   },
   {
-   "scene": "chaleco",
-   "n": "5/5",
+   "scene": "foto:chaleco",
+   "crop": 580,
    "q": "¿Cuándo tienes que ponerte el chaleco reflectante?",
-   "a": "Cuando sales del coche y ocupas la ==calzada o el arcén== de una vía interurbana."
+   "a": "Cuando sales del coche y ocupas la ==calzada o el arcén== de una vía interurbana.",
+   "ref": "RGC · art. 118.4"
   },
   {
-   "scene": "calle",
-   "lines": [
-    "¿Cuántas sabías? 🤔",
-    "Comenta tu nota\ndel 1 al 5 👇",
-    "Mándaselo a quien\nconduzca 🚗"
+   "end": true,
+   "rows": [
+    "🔥 5/5 → sabes qué hacer",
+    "👍 3–4 → casi",
+    "📚 menos → mándaselo a quien conduzca"
    ]
   }
  ],
@@ -84,5 +92,6 @@
   ],
   "pinned_comment": "¿Ya tienes la V-16 conectada en la guantera? 👀",
   "post_time": "ver calendario de la semana"
- }
+ },
+ "kicker": "Avería en carretera"
 }
