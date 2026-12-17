@@ -1,0 +1,102 @@
+{
+ "id": "luces-cual-pones-1",
+ "title": "¿Qué luces pones? 6 situaciones (carrusel pro)",
+ "format": "carrusel",
+ "theme": "pro",
+ "kicker": "Luces del coche",
+ "slides": [
+  {
+   "scene": "cover",
+   "title": "¿Qué ==luces== pones?",
+   "sub": "6 situaciones del teórico\ny del práctico",
+   "pill": "¿Cuántas sabes? 👀"
+  },
+  {
+   "scene": "largas",
+   "icon": "largas",
+   "q": "¿Cuándo tienes que llevar las largas?",
+   "a": "De noche, ==fuera de poblado==, en vía mal iluminada y a ==más de 40 km/h==, siempre que no deslumbres.",
+   "ref": "RGC · art. 100.1"
+  },
+  {
+   "scene": "cruce",
+   "icon": "cruce",
+   "q": "Viene un coche de frente con las largas puestas. ¿Qué haces?",
+   "a": "Pones las ==cortas== aunque él no lo haga, y no vuelves a las largas hasta ==haberlo rebasado==.",
+   "ref": "RGC · art. 102.1"
+  },
+  {
+   "scene": "parado",
+   "icon": "no-largas",
+   "q": "¿Puedes dejar las largas puestas con el coche parado?",
+   "a": "==No==. Están prohibidas con el coche parado o estacionado.",
+   "ref": "RGC · art. 100.2"
+  },
+  {
+   "scene": "niebladel",
+   "icon": "niebladel",
+   "q": "¿Cuándo puedes usar la antiniebla delantera?",
+   "a": "Con niebla, lluvia intensa, nevada, humo o polvo… y en ==vías estrechas con muchas curvas== señalizadas.",
+   "ref": "RGC · art. 106.2"
+  },
+  {
+   "scene": "nieblatras",
+   "icon": "nieblatras",
+   "q": "¿Y la antiniebla trasera?",
+   "a": "Solo si es ==especialmente desfavorable==: niebla espesa, lluvia muy intensa o fuerte nevada.",
+   "ref": "RGC · art. 106.2"
+  },
+  {
+   "scene": "tunel",
+   "q": "Entras en un túnel a las 12 del mediodía. ¿Luces?",
+   "a": "==Sí==, a cualquier hora. Túnel bien iluminado: ==cruce==. Mal iluminado y a más de 40 km/h: largas, si no deslumbras.",
+   "ref": "RGC · arts. 98.1, 100.1 y 101.1"
+  },
+  {
+   "end": true,
+   "rows": [
+    "🔥 6/6 → luces dominadas",
+    "👍 4–5 → casi, repasa",
+    "📚 menos → guárdalo"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Largas: a más de 40 km/h, entre el ocaso y la salida del sol, fuera de poblado, por vías insuficientemente iluminadas o en túneles insuficientemente iluminados, salvo cuando haya que usar la de cruce para evitar deslumbramientos; prohibidas con el vehículo parado o estacionado",
+   "ref": "RGC art. 100.1 y 100.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-17"
+  },
+  {
+   "claim": "Sustituir largas por cruce ante la posibilidad de deslumbrar, especialmente a quien circula en sentido contrario aunque éste no cumpla, y no restablecerlas hasta rebasar al vehículo cruzado",
+   "ref": "RGC art. 102.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-17"
+  },
+  {
+   "claim": "Antiniebla delantera: niebla, lluvia intensa, nevada, nubes de humo o polvo, o tramos de vías estrechas con muchas curvas (calzada de 6,50 m o menos señalizada con curvas sucesivas); antiniebla trasera solo con condiciones especialmente desfavorables: niebla espesa, lluvia muy intensa, fuerte nevada o nubes densas de polvo o humo",
+   "ref": "RGC art. 106.1 y 106.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-17"
+  },
+  {
+   "claim": "En túneles, pasos inferiores y tramos con señal S-5, alumbrado a cualquier hora del día; cruce si está suficientemente iluminado; largas a más de 40 km/h si está insuficientemente iluminado, salvo para evitar deslumbramientos",
+   "ref": "RGC arts. 98.1, 100.1 y 101.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-17"
+  }
+ ],
+ "kit": {
+  "title": "¿Qué luces pones en cada caso? 💡 6 situaciones que tienes que saber para el teórico y el práctico. Comenta tu nota del 1 al 6 👇",
+  "hashtags": [
+   "teoricodgt",
+   "permisob",
+   "autoescuela",
+   "carnetdeconducir",
+   "dgt2026"
+  ],
+  "pinned_comment": "¿Cuál te pilló? 👀 ¿Sabías lo del túnel a mediodía?",
+  "post_time": "ver calendario de la semana"
+ }
+}

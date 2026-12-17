@@ -155,7 +155,7 @@ async function renderCarousel(browser, spec, dir) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   page.on('pageerror', e => console.error('  page error:', e.message));
   // default = Julia's card template; 'libreta' = notebook look (only if she asks for it)
-  await page.goto(pathToFileURL(join(HERE, spec.theme === 'libreta' ? 'slides.html' : spec.theme === 'foto' ? 'photoqa.html' : 'cards.html')).href);
+  await page.goto(pathToFileURL(join(HERE, spec.theme === 'libreta' ? 'slides.html' : spec.theme === 'foto' ? 'photoqa.html' : spec.theme === 'pro' ? 'qapro.html' : 'cards.html')).href);
   await page.evaluate(() => document.fonts.ready);
   const { count } = await page.evaluate(([s, b]) => window.setup(s, b), [spec, brand]);
   const sdir = join(dir, 'slides'); rmSync(sdir, { recursive: true, force: true }); mkdirSync(sdir, { recursive: true });
