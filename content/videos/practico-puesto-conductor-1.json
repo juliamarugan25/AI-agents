@@ -1,0 +1,76 @@
+{
+ "id": "practico-puesto-conductor-1",
+ "title": "Práctico · ¿Sabrías colocarte al volante? Pregunta/respuesta (carrusel foto)",
+ "format": "carrusel",
+ "theme": "foto",
+ "slides": [
+  {
+   "scene": "autoescuela",
+   "box": "Antes de arrancar en el práctico tienes que ==ajustar tu puesto==. ¿Sabrías hacerlo bien?"
+  },
+  {
+   "scene": "volante",
+   "n": "1/5",
+   "q": "¿A qué distancia pones el asiento del volante y los pedales?",
+   "a": "Con los brazos ==ligeramente flexionados== y las piernas semiflexionadas: pisas el embrague a fondo moviendo solo el tobillo."
+  },
+  {
+   "scene": "parabrisas",
+   "n": "2/5",
+   "q": "¿A qué altura colocas el asiento?",
+   "a": "Con los ojos a ==media altura del parabrisas==, viendo todo su ancho."
+  },
+  {
+   "scene": "respaldo",
+   "n": "3/5",
+   "q": "¿Cómo de inclinado va el respaldo?",
+   "a": "==Casi vertical==. Muy inclinado puedes sufrir el «efecto submarino»: te deslizas por debajo del cinturón."
+  },
+  {
+   "scene": "retrovisor",
+   "n": "4/5",
+   "q": "¿Cómo ajustas los retrovisores?",
+   "a": "El interior, con la espalda apoyada, que cubra la ==luneta trasera==. Los laterales, ==lo más abiertos posible== para quitar ángulos muertos."
+  },
+  {
+   "scene": "cinturon",
+   "n": "5/5",
+   "q": "¿Por dónde tiene que ir el cinturón?",
+   "a": "Saliendo ==justo por encima del hombro== y siempre ==ceñido== al cuerpo."
+  },
+  {
+   "scene": "calle",
+   "lines": [
+    "¿Cuántas sabías? 🤔",
+    "Comenta tu nota\ndel 1 al 5 👇",
+    "Guárdalo para\ntu práctico 📌"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Antes de las maniobras, el aspirante al permiso B debe regular asiento, retrovisores, cinturón y reposacabezas",
+   "ref": "Reglamento General de Conductores (RD 818/2009), anexo V, B), punto 3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481",
+   "checked": "2026-12-17"
+  },
+  {
+   "claim": "Asiento: brazos ligeramente flexionados; piernas semiflexionadas para pisar el embrague a fondo con un movimiento de tobillo; ojos a media altura del parabrisas con visibilidad en toda su anchura; respaldo casi vertical, demasiado inclinado provoca el efecto submarino (el cuerpo se desliza por debajo del cinturón); espejo interior con la espalda apoyada, que cubra la luneta trasera; laterales lo más abiertos posible para eliminar ángulos muertos; cinturón justo por encima del hombro y siempre ceñido",
+   "ref": "Revista DGT, «Conductor, un puesto a medida» (29/10/2019)",
+   "url": "https://revista.dgt.es/es/educacion-formacion/conducir-mejor/2019/1001CM-Posicion-conductor.shtml",
+   "checked": "2026-12-17"
+  }
+ ],
+ "kit": {
+  "title": "En el práctico, antes de arrancar, tienes que ajustar tu puesto 🚗 ¿Sabrías hacerlo bien? Comenta tu nota del 1 al 5 y guárdalo para el examen 👇",
+  "hashtags": [
+   "examenpractico",
+   "carnetdeconducir",
+   "dgt2026",
+   "autoescuela",
+   "teoricodgt"
+  ],
+  "pinned_comment": "¿Cuál te pilló? 👀 La 3 (efecto submarino) casi nadie la sabe",
+  "post_time": "ver calendario de la semana"
+ }
+}

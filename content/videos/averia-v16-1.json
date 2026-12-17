@@ -1,0 +1,88 @@
+{
+ "id": "averia-v16-1",
+ "title": "¿Qué haces si tienes una avería? V-16 y chaleco · Pregunta/respuesta (carrusel foto)",
+ "format": "carrusel",
+ "theme": "foto",
+ "slides": [
+  {
+   "scene": "averia",
+   "box": "Se te ==avería el coche== en carretera. ¿Sabrías qué hacer?"
+  },
+  {
+   "scene": "baliza",
+   "n": "1/5",
+   "q": "¿Con qué señalizas el coche averiado?",
+   "a": "Con la baliza ==V-16 conectada==. Los triángulos ya no valen. No llevarla: ==80 €==."
+  },
+  {
+   "scene": "averia",
+   "n": "2/5",
+   "q": "¿Dónde colocas la V-16?",
+   "a": "Encendida y puesta ==desde dentro==, en la parte ==más alta== del coche: el techo."
+  },
+  {
+   "scene": "telefono",
+   "n": "3/5",
+   "q": "¿La V-16 avisa al 112 o a la grúa?",
+   "a": "==No==. Solo señaliza y envía la ubicación. Al 112 o a la grúa ==llamas tú==."
+  },
+  {
+   "scene": "salir",
+   "n": "4/5",
+   "q": "¿Sales del coche o te quedas dentro?",
+   "a": "Si hay un lugar seguro fuera de la vía, sales por el ==lado contrario al tráfico==. Si no, dentro con el ==cinturón abrochado==."
+  },
+  {
+   "scene": "chaleco",
+   "n": "5/5",
+   "q": "¿Cuándo tienes que ponerte el chaleco reflectante?",
+   "a": "Cuando sales del coche y ocupas la ==calzada o el arcén== de una vía interurbana."
+  },
+  {
+   "scene": "calle",
+   "lines": [
+    "¿Cuántas sabías? 🤔",
+    "Comenta tu nota\ndel 1 al 5 👇",
+    "Mándaselo a quien\nconduzca 🚗"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "claim": "La V-16 conectada es el único medio legal de señalización de vehículos inmovilizados desde el 1 de enero de 2026 y sustituye a los triángulos; no llevarla es infracción leve de 80 euros; se enciende y se coloca desde el interior en la parte más alta posible del vehículo (techo); no llama a emergencias ni a la grúa, solo señaliza y envía la posición, la llamada la hace el usuario",
+   "ref": "DGT, nota de prensa «DGT recuerda la obligación de disponer de la baliza V-16…» (25/11/2025)",
+   "url": "https://www.dgt.es/comunicacion/notas-de-prensa/20251125-dgt-recuerda-la-obligacion-de-disponer-de-la-baliza-v-16-para-senalizar-averias-y-accidentes-en-carretera/",
+   "checked": "2026-12-17"
+  },
+  {
+   "claim": "Colocarla preferiblemente en el techo; la baliza solo funciona si el usuario la activa y no activa a los servicios de emergencia",
+   "ref": "DGT, «Dispositivos de preseñalización V16»",
+   "url": "https://www.dgt.es/muevete-con-seguridad/tecnologia-e-innovacion-en-carretera/Dispositivos-de-presenalizacion-V16/",
+   "checked": "2026-12-17"
+  },
+  {
+   "claim": "Inmovilizado sin poder reemprender la marcha: abandonar el vehículo si hay lugar seguro fuera de la plataforma, saliendo por el lado contrario al flujo de tráfico; si no es posible, permanecer en el habitáculo con el cinturón abrochado; emplear el dispositivo de preseñalización reglamentario",
+   "ref": "Reglamento General de Circulación, art. 130.3 y 130.4",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-17"
+  },
+  {
+   "claim": "Chaleco reflectante de alta visibilidad, de la dotación obligatoria, cuando salgan del vehículo y ocupen la calzada o el arcén de las vías interurbanas",
+   "ref": "Reglamento General de Circulación, art. 118.4",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-17"
+  }
+ ],
+ "kit": {
+  "title": "Se te avería el coche en carretera 🚨 ¿Sabrías qué hacer con la V-16, el chaleco y si salir o no? Comenta tu nota del 1 al 5 👇",
+  "hashtags": [
+   "v16",
+   "dgt2026",
+   "carnetdeconducir",
+   "teoricodgt",
+   "autoescuela"
+  ],
+  "pinned_comment": "¿Ya tienes la V-16 conectada en la guantera? 👀",
+  "post_time": "ver calendario de la semana"
+ }
+}
