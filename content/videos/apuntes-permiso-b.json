@@ -1,0 +1,174 @@
+{
+ "id": "apuntes-permiso-b",
+ "title": "Apuntes · Permiso B: qué puedes conducir",
+ "format": "carrusel",
+ "theme": "apuntes",
+ "kit": {
+  "title": "¿Qué puedes conducir con el permiso B? 📒 Coches, remolques, B+E y la moto de 125 en una página de apuntes. Guárdalo y haz el mini test 👇",
+  "hashtags": [
+   "teoricodgt",
+   "permisob",
+   "apuntes",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuestas: 1) No: hasta 8 pasajeros además del conductor · 2) Sí, si el conjunto no pasa de 4.250 kg · 3) Con más de 3 años de B, solo en España. ¿Cuántas? 🔥",
+  "post_time": "ver calendario de la semana"
+ },
+ "slides": [
+  {
+   "kicker": "examen teórico · resumen",
+   "title": "PERMISO ==B==",
+   "sub": "¿qué puedes ((conducir)) con él?",
+   "items": [
+    {
+     "badge": "3.500",
+     "text": "kg de MMA como máximo"
+    },
+    {
+     "badge": "8+1",
+     "text": "plazas: 8 pasajeros + tú"
+    },
+    {
+     "badge": "750",
+     "text": "kg de remolque… y más"
+    }
+   ],
+   "note": {
+    "head": "¡GUÁRDALO!",
+    "text": "Lo que cae en el examen sobre el carnet B",
+    "x": 90,
+    "y": 1330,
+    "rot": -3,
+    "w": 540
+   },
+   "sketch": "remolque",
+   "sketch_top": true
+  },
+  {
+   "kicker": "1 · coches",
+   "title": "Automóviles",
+   "items": [
+    {
+     "badge": "3.500 kg",
+     "text": "MMA de hasta ==3.500 kg==",
+     "small": "MMA = masa máxima autorizada, no lo que pesa vacío"
+    },
+    {
+     "badge": "8 + 1",
+     "text": "Hasta ==8 pasajeros== además del conductor"
+    },
+    {
+     "badge": "18",
+     "red": true,
+     "text": "Edad mínima: ==18 años=="
+    }
+   ],
+   "sketch": "coche"
+  },
+  {
+   "kicker": "2 · remolques",
+   "title": "Remolques",
+   "items": [
+    {
+     "badge": "750 kg",
+     "text": "Remolque de hasta ==750 kg== de MMA: ((siempre))"
+    },
+    {
+     "badge": "4.250",
+     "text": "Remolque de más de 750 kg: solo si el ==conjunto== no pasa de ==4.250 kg==",
+     "small": "coche + remolque, sumando las MMA"
+    },
+    {
+     "badge": "B+E",
+     "red": true,
+     "text": "Más que eso → permiso ==B+E==",
+     "small": "remolque de hasta 3.500 kg de MMA"
+    }
+   ],
+   "sketch": "remolque"
+  },
+  {
+   "kicker": "3 · también puedes",
+   "title": "Y además…",
+   "items": [
+    {
+     "badge": "AM",
+     "text": "==Ciclomotores=="
+    },
+    {
+     "badge": "3 · 4",
+     "text": "Triciclos y cuatriciclos de motor",
+     "small": "triciclos de más de 15 kW: no hasta los 21 años"
+    },
+    {
+     "badge": "PMR",
+     "text": "Vehículos para personas de ==movilidad reducida=="
+    }
+   ]
+  },
+  {
+   "kicker": "4 · ¿y la moto?",
+   "title": "La moto de 125",
+   "items": [
+    {
+     "badge": "+3 años",
+     "red": true,
+     "text": "Con ==más de 3 años== de B: motos de la clase A1"
+    },
+    {
+     "badge": "125 cc",
+     "text": "A1: hasta ==125 cc== y ==11 kW==",
+     "small": "y relación potencia/peso de 0,1 kW/kg como máximo"
+    },
+    {
+     "badge": "🇪🇸",
+     "text": "Solo ((dentro de España))"
+    }
+   ],
+   "sketch": "moto"
+  },
+  {
+   "kicker": "a ver si te lo sabes",
+   "title": "Mini test",
+   "sub": "respuestas en el ==comentario fijado== 👇",
+   "quiz": [
+    {
+     "q": "¿Puedes llevar una furgoneta con 9 pasajeros además de ti?"
+    },
+    {
+     "q": "Coche de 3.000 kg y remolque de 1.000 kg. ¿Te vale el B?"
+    },
+    {
+     "q": "¿Cuándo puedes llevar una moto de 125 con el B?"
+    }
+   ]
+  },
+  {
+   "kicker": "¿te ha servido?",
+   "title": "Síguenos",
+   "sub": "apuntes y trampas ((cada día))",
+   "logo": true
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Permiso B: automóviles de MMA hasta 3.500 kg para no más de ocho pasajeros además del conductor, con remolque de MMA hasta 750 kg; conjuntos con remolque de más de 750 kg si la MMA del conjunto no excede de 4.250 kg; triciclos y cuatriciclos de motor; ciclomotores; vehículos para personas de movilidad reducida; edad 18; hasta 21 años no triciclos de más de 15 kW",
+   "ref": "RGCond art. 4.2 (B)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#a4",
+   "checked": "2026-12-18"
+  },
+  {
+   "claim": "Con permiso B de antigüedad superior a tres años, dentro del territorio nacional, motocicletas que autoriza el A1 (125 cm3, 11 kW, 0,1 kW/kg)",
+   "ref": "RGCond art. 4.2 (A1 y B)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#a4",
+   "checked": "2026-12-18"
+  },
+  {
+   "claim": "B+E: conjuntos con tractor de clase B y remolque o semirremolque de MMA no superior a 3.500 kg",
+   "ref": "RGCond art. 4.2 (B+E)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#a4",
+   "checked": "2026-12-18"
+  }
+ ]
+}

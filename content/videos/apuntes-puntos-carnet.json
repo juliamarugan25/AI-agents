@@ -1,0 +1,286 @@
+{
+ "id": "apuntes-puntos-carnet",
+ "title": "Apuntes · Puntos del carnet: la chuleta",
+ "format": "carrusel",
+ "theme": "apuntes",
+ "kit": {
+  "title": "Puntos del carnet en una página de apuntes 📒 Cuántos tienes, cuántos te quitan y cómo los recuperas. Guárdalo y haz el mini test 👇",
+  "hashtags": [
+   "teoricodgt",
+   "puntosdelcarnet",
+   "apuntes",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuestas: 1) 8 puntos · 2) 6 puntos · 3) 6 meses (3 si eres profesional). ¿Cuántas? 🔥",
+  "post_time": "ver calendario de la semana"
+ },
+ "slides": [
+  {
+   "kicker": "examen teórico · resumen",
+   "title": "PUNTOS ==del carnet==",
+   "sub": "la chuleta que ((siempre)) cae",
+   "items": [
+    {
+     "badge": "8",
+     "red": true,
+     "text": "cuando empiezas"
+    },
+    {
+     "badge": "12",
+     "red": true,
+     "text": "lo normal"
+    },
+    {
+     "badge": "15",
+     "red": true,
+     "text": "el máximo"
+    }
+   ],
+   "note": {
+    "head": "¡GUÁRDALO!",
+    "text": "Qué te quita puntos y cómo recuperarlos",
+    "x": 90,
+    "y": 1420,
+    "rot": -3,
+    "w": 540
+   },
+   "sketch": "carnet",
+   "sketch_top": true
+  },
+  {
+   "kicker": "1 · ¿cuántos tienes?",
+   "title": "Tu saldo",
+   "items": [
+    {
+     "badge": "8",
+     "red": true,
+     "text": "Permiso con ==3 años o menos==: empiezas con 8",
+     "small": "salvo que ya tuvieras otro permiso con esa antigüedad"
+    },
+    {
+     "badge": "12",
+     "red": true,
+     "text": "==2 años sin perder puntos== → pasas a 12"
+    },
+    {
+     "badge": "15",
+     "red": true,
+     "text": "Sin sanciones: +2 a los 3 años y +1 a los 3 siguientes → ==máximo 15=="
+    }
+   ],
+   "sketch": "calendario:máx. 15|+2 a los 3 años y +1 a los 3 siguientes"
+  },
+  {
+   "kicker": "2 · te quitan 6",
+   "title": "−6 puntos",
+   "items": [
+    {
+     "badge": "−6",
+     "red": true,
+     "text": "Alcohol: más de ==0,50 mg/l== en aire",
+     "small": "noveles y profesionales: más de 0,30"
+    },
+    {
+     "badge": "−6",
+     "red": true,
+     "text": "==Drogas== o ==negarte== a las pruebas"
+    },
+    {
+     "badge": "−6",
+     "red": true,
+     "text": "==Móvil en la mano== mientras conduces"
+    },
+    {
+     "badge": "−6",
+     "red": true,
+     "text": "Temeraria, sentido contrario o carreras"
+    },
+    {
+     "badge": "−6",
+     "red": true,
+     "text": "Adelantar a un ciclista sin dejar ==1,5 m=="
+    },
+    {
+     "badge": "−6",
+     "red": true,
+     "text": "Tirar objetos que puedan causar ==incendios o accidentes==",
+     "small": "por ejemplo, una colilla"
+    }
+   ]
+  },
+  {
+   "kicker": "3 · te quitan 4",
+   "title": "−4 puntos",
+   "items": [
+    {
+     "badge": "−4",
+     "red": true,
+     "text": "Alcohol: más de ==0,25 y hasta 0,50 mg/l==",
+     "small": "noveles y profesionales: más de 0,15 y hasta 0,30"
+    },
+    {
+     "badge": "−4",
+     "red": true,
+     "text": "Saltarte un ==stop==, un ==ceda== o un ==semáforo en rojo=="
+    },
+    {
+     "badge": "−4",
+     "red": true,
+     "text": "Sin ==cinturón==, silla infantil o ==casco=="
+    },
+    {
+     "badge": "−4",
+     "red": true,
+     "text": "No guardar la ==distancia de seguridad=="
+    },
+    {
+     "badge": "−4",
+     "red": true,
+     "text": "No hacer caso a las señales o a los ==agentes=="
+    },
+    {
+     "badge": "−4",
+     "red": true,
+     "text": "==Marcha atrás== en autopista o autovía"
+    }
+   ]
+  },
+  {
+   "kicker": "4 · te quitan 3",
+   "title": "−3 puntos",
+   "items": [
+    {
+     "badge": "−3",
+     "red": true,
+     "text": "Cambio de sentido ==mal hecho=="
+    },
+    {
+     "badge": "−3",
+     "red": true,
+     "text": "Conducir con ==auriculares== o cascos de audio"
+    },
+    {
+     "badge": "−3",
+     "red": true,
+     "text": "Llevar un ==detector de radar==",
+     "small": "un inhibidor de radar son −6"
+    }
+   ],
+   "note": {
+    "text": "Velocidad: los puntos dependen de ==cuánto te pases== (anexo IV)",
+    "x": 330,
+    "y": 1330,
+    "rot": 2,
+    "color": "blue"
+   }
+  },
+  {
+   "kicker": "5 · recuperarlos",
+   "title": "Recuperar puntos",
+   "items": [
+    {
+     "badge": "2 años",
+     "text": "==2 años sin sanciones== de puntos → vuelves a ==12=="
+    },
+    {
+     "badge": "curso",
+     "text": "Curso de sensibilización: hasta ==6 puntos==",
+     "small": "una vez cada 2 años (profesionales, cada año)"
+    },
+    {
+     "badge": "máx 8",
+     "red": true,
+     "text": "En un mismo día pierdes ==8 como máximo==",
+     "small": "salvo algunas infracciones muy graves"
+    }
+   ],
+   "sketch": "calendario:2 años|sin sanciones → vuelves a 12"
+  },
+  {
+   "kicker": "6 · si llegas a 0",
+   "title": "Sin puntos",
+   "items": [
+    {
+     "badge": "0",
+     "red": true,
+     "text": "Pierdes la ==vigencia== del permiso"
+    },
+    {
+     "badge": "6 meses",
+     "text": "No puedes sacarlo hasta ==6 meses== después",
+     "small": "profesionales: 3 meses"
+    },
+    {
+     "badge": "12 meses",
+     "text": "Si vuelve a pasar en 3 años: ==12 meses=="
+    },
+    {
+     "badge": "curso",
+     "text": "Para volver: ==curso== y ((examen))"
+    }
+   ],
+   "sketch": "calendario:6 meses|sin poder sacar el permiso"
+  },
+  {
+   "kicker": "a ver si te lo sabes",
+   "title": "Mini test",
+   "sub": "respuestas en el ==comentario fijado== 👇",
+   "quiz": [
+    {
+     "q": "Te acabas de sacar el carnet. ¿Con cuántos puntos empiezas?"
+    },
+    {
+     "q": "¿Cuántos puntos te quitan por el móvil en la mano?"
+    },
+    {
+     "q": "Te quedas sin puntos. ¿Cuánto tiempo sin poder sacarlo?"
+    }
+   ]
+  },
+  {
+   "kicker": "¿te ha servido?",
+   "title": "Síguenos",
+   "sub": "apuntes y trampas ((cada día))",
+   "logo": true
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Crédito inicial de 12 puntos; 8 puntos para permisos con antigüedad no superior a tres años salvo titulares de otro permiso con esa antigüedad; bonificación de 2 puntos durante los tres primeros años y 1 por los tres siguientes, hasta un máximo de 15",
+   "ref": "LSV art. 63",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a63",
+   "checked": "2026-12-18"
+  },
+  {
+   "claim": "No más de 8 puntos por acumulación de infracciones en un solo día, salvo infracciones muy graves del art. 77 a), c), d), e), f), g), h) e i)",
+   "ref": "LSV art. 64.4",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a64",
+   "checked": "2026-12-18"
+  },
+  {
+   "claim": "Dos años sin sanciones con pérdida de puntos: se recupera el crédito de 12 (y los de 8 pasan a 12); curso de sensibilización y reeducación vial: hasta 6 puntos una vez cada dos años (profesionales, anual)",
+   "ref": "LSV art. 65",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a65",
+   "checked": "2026-12-18"
+  },
+  {
+   "claim": "Pérdida de todos los puntos: pérdida de vigencia; nuevo permiso tras 6 meses (3 profesionales), 12 meses si se repite en los tres años siguientes (6 profesionales); curso de sensibilización y pruebas",
+   "ref": "LSV art. 71",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a71",
+   "checked": "2026-12-18"
+  },
+  {
+   "claim": "6 puntos: alcohol más de 0,50 mg/l (profesionales y noveles más de 0,30), drogas, negarse a las pruebas, temeraria / sentido contrario / carreras, inhibidores de radar, móvil sujeto con la mano, arrojar objetos que puedan producir incendios o accidentes, adelantar a ciclistas poniéndolos en peligro o sin 1,5 m",
+   "ref": "LSV anexo II (1–5, 8, 9, 12)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#anii",
+   "checked": "2026-12-18"
+  },
+  {
+   "claim": "4 puntos: alcohol 0,25–0,50 (noveles y profesionales 0,15–0,30), preferencia / stop / ceda / semáforo rojo, señales u órdenes de los agentes, distancia de seguridad, cinturón / SRI / casco, marcha atrás en autopistas y autovías. 3 puntos: cambio de sentido, auriculares o cascos de audio, detectores de radar. Velocidad según anexo IV",
+   "ref": "LSV anexo II (1, 10, 13–15, 18–21)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#anii",
+   "checked": "2026-12-18"
+  }
+ ]
+}

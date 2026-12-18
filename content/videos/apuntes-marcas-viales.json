@@ -1,0 +1,268 @@
+{
+ "id": "apuntes-marcas-viales",
+ "title": "Apuntes · Marcas viales: qué significa cada línea",
+ "format": "carrusel",
+ "theme": "apuntes",
+ "kit": {
+  "title": "Marcas viales del teórico DGT en una página de apuntes 📒✍️ Continua, discontinua, amarillas, zigzag, cebreado… Guárdalo y haz el mini test 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "apuntes",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuestas: 1) Sí, si la línea de tu lado es discontinua · 2) Prohibido parar y estacionar · 3) No, salvo los obligados a ir por el arcén. ¿Cuántas? 🔥",
+  "post_time": "ver calendario de la semana"
+ },
+ "slides": [
+  {
+   "kicker": "examen teórico · resumen",
+   "title": "MARCAS ==VIALES==",
+   "sub": "lo que significa ((cada línea)) del suelo",
+   "diagrams": [
+    {
+     "mark": "continua",
+     "x": 150,
+     "y": 760,
+     "rot": -5
+    },
+    {
+     "mark": "zigzag",
+     "x": 560,
+     "y": 700,
+     "rot": 6
+    },
+    {
+     "mark": "cebreado",
+     "x": 200,
+     "y": 1080,
+     "rot": 3
+    },
+    {
+     "mark": "peatones",
+     "x": 600,
+     "y": 1040,
+     "rot": -4
+    }
+   ],
+   "note": {
+    "head": "¡GUÁRDALO!",
+    "text": "Todas las marcas en una página para repasar",
+    "x": 90,
+    "y": 1330,
+    "rot": -3,
+    "w": 540
+   }
+  },
+  {
+   "kicker": "1 · a lo largo de la vía",
+   "title": "Líneas longitudinales",
+   "items": [
+    {
+     "mark": "discontinua",
+     "text": "Discontinua: puedes ==cruzarla== para maniobras permitidas",
+     "small": "adelantar, girar, cambiar de carril… respetando al del otro carril"
+    },
+    {
+     "mark": "continua",
+     "text": "Continua: ((no la cruces)) ni circules encima"
+    },
+    {
+     "mark": "doble-continua",
+     "text": "Doble continua = ==lo mismo== que una"
+    },
+    {
+     "mark": "mixta",
+     "text": "Continua + discontinua: solo cuenta la de ==tu lado=="
+    }
+   ]
+  },
+  {
+   "kicker": "2 · a lo ancho del carril",
+   "title": "Líneas transversales",
+   "items": [
+    {
+     "mark": "detencion",
+     "text": "Continua: línea de ==detención==",
+     "small": "stop, semáforo, agente, paso a nivel, paso de peatones"
+    },
+    {
+     "mark": "ceda",
+     "text": "Discontinua (+ triángulo): ==ceda el paso=="
+    },
+    {
+     "mark": "peatones",
+     "text": "Paso de peatones: ==les dejas pasar=="
+    },
+    {
+     "mark": "ciclistas",
+     "text": "Dos discontinuas paralelas: paso para ==ciclistas=="
+    }
+   ]
+  },
+  {
+   "kicker": "3 · flechas que caen",
+   "title": "Flechas",
+   "items": [
+    {
+     "mark": "seleccion",
+     "text": "Flechas en el carril: movimientos ==permitidos u obligados=="
+    },
+    {
+     "mark": "retorno",
+     "text": "Flecha de ==retorno==: viene una continua",
+     "small": "no empieces a adelantar, o termina cuanto antes"
+    },
+    {
+     "mark": "fin-carril",
+     "text": "Fin de carril: ==cámbiate== respetando al otro carril"
+    },
+    {
+     "mark": "discontinua",
+     "text": "Flecha de frente: ((sí)) puedes cambiar de carril",
+     "small": "si las líneas lo permiten"
+    }
+   ],
+   "note": {
+    "head": "¡OJO!",
+    "text": "La flecha de retorno es el aviso de que se acaba la discontinua",
+    "x": 330,
+    "y": 1380,
+    "rot": -2
+   }
+  },
+  {
+   "kicker": "4 · ojo con las amarillas",
+   "title": "Las ==amarillas==",
+   "items": [
+    {
+     "mark": "amarilla-disc",
+     "text": "Discontinua: prohibido ==estacionar=="
+    },
+    {
+     "mark": "amarilla-cont",
+     "text": "Continua: prohibido ((parar)) y estacionar"
+    },
+    {
+     "mark": "zigzag",
+     "text": "Zigzag: prohibido ==estacionar==",
+     "small": "zona reservada: parada de bus, carga y descarga…"
+    },
+    {
+     "mark": "cuadricula",
+     "text": "Cuadrícula: no entres en el cruce si te vas a ==quedar parado==",
+     "small": "aunque el semáforo esté en verde o tengas prioridad"
+    }
+   ]
+  },
+  {
+   "kicker": "5 · las que más se olvidan",
+   "title": "Otras marcas",
+   "items": [
+    {
+     "mark": "cebreado",
+     "text": "Cebreado: ((no entres))",
+     "small": "salvo los obligados a ir por el arcén"
+    },
+    {
+     "mark": "dientes",
+     "text": "Dientes de dragón: ==reduce==, llegas a travesía o zona urbana"
+    },
+    {
+     "mark": "damero",
+     "text": "Damero rojo y blanco: entrada a una ==zona de frenado de emergencia==",
+     "small": "prohibido parar o estacionar"
+    },
+    {
+     "mark": "borde",
+     "text": "Borde de calzada: continua o discontinua, ==da igual== para usar el arcén"
+    }
+   ]
+  },
+  {
+   "kicker": "a ver si te lo sabes",
+   "title": "Mini test",
+   "sub": "respuestas en el ==comentario fijado== 👇",
+   "quiz": [
+    {
+     "q": "Continua + discontinua: vas por el lado de la discontinua. ¿Puedes adelantar?"
+    },
+    {
+     "q": "Línea amarilla continua junto al bordillo. ¿Qué está prohibido?"
+    },
+    {
+     "q": "¿Puedes meterte en el cebreado para adelantar?"
+    }
+   ]
+  },
+  {
+   "kicker": "¿te ha servido?",
+   "title": "Síguenos",
+   "sub": "apuntes y trampas ((cada día))",
+   "logo": true
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Discontinua: delimita carriles; se puede atravesar para maniobras permitidas (giros, cambios de carril) respetando la prioridad del que circula por el carril que se pretende ocupar",
+   "ref": "RGC anexo I, apdo. 5 (marcas viales, RD 465/2025) 4.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-18"
+  },
+  {
+   "claim": "Continua: no atravesarla ni circular sobre ella; dos continuas paralelas = una continua",
+   "ref": "RGC anexo I, apdo. 5 (marcas viales, RD 465/2025) 4.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-18"
+  },
+  {
+   "claim": "Continua adosada a discontinua: solo se tiene en cuenta la línea del lado por el que se circula",
+   "ref": "RGC anexo I, apdo. 5 (marcas viales, RD 465/2025) 4.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-18"
+  },
+  {
+   "claim": "Líneas de borde de calzada: continuas o discontinuas no suponen diferencia en el uso del arcén",
+   "ref": "RGC anexo I, apdo. 5 (marcas viales, RD 465/2025) 4.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-18"
+  },
+  {
+   "claim": "Transversal continua = línea de detención (R-2, STOP, R-200, paso de peatones, semáforo, agente, paso a nivel o puente móvil); transversal discontinua = ceda el paso (R-1, M-6.5, flecha verde/ámbar intermitente, normas de prioridad)",
+   "ref": "RGC anexo I, apdo. 5 (marcas viales, RD 465/2025) 4.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-18"
+  },
+  {
+   "claim": "Paso de peatones: los conductores deben dejarles paso; dos líneas transversales discontinuas paralelas = paso para ciclistas",
+   "ref": "RGC anexo I, apdo. 5 (marcas viales, RD 465/2025) 4.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-18"
+  },
+  {
+   "claim": "Flechas de sentido o selección de carril: movimientos permitidos u obligados en ese carril; las que incluyen la dirección de frente no impiden el cambio de carril si las marcas longitudinales lo permiten. Flecha de retorno: anuncia línea continua; desistir de iniciar el adelantamiento o finalizarlo lo antes posible. Fin de carril: abandonarlo respetando la prioridad",
+   "ref": "RGC anexo I, apdo. 5 (marcas viales, RD 465/2025) 4.3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-18"
+  },
+  {
+   "claim": "Cebreado: ningún conductor debe entrar, excepto los obligados a circular por el arcén",
+   "ref": "RGC anexo I, apdo. 5 (marcas viales, RD 465/2025) 4.6",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-18"
+  },
+  {
+   "claim": "Amarillas: discontinua = prohibido estacionar; continua = prohibida parada y estacionamiento; zigzag = estacionamiento prohibido (reservado, p. ej. paradas de bus o carga y descarga); cuadrícula = no penetrar en la intersección aun con semáforo o prioridad si se puede quedar detenido",
+   "ref": "RGC anexo I, apdo. 5 (marcas viales, RD 465/2025) 4.7",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-18"
+  },
+  {
+   "claim": "Damero rojo y blanco: acceso a lecho de frenado, prohibida la parada y el estacionamiento; dientes de dragón: aproximación a travesía o vía urbana, reducir la velocidad",
+   "ref": "RGC anexo I, apdo. 5 (marcas viales, RD 465/2025) 4.7",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+   "checked": "2026-12-18"
+  }
+ ]
+}

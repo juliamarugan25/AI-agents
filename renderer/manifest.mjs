@@ -1,13 +1,12 @@
 // "Trata este vídeo como quieres que te trate el teórico" style videos: one full-bleed realistic photo with a slow zoom
-// and TikTok-native text boxes on top. Writes <id>.mp4 (soft music) and <id>-mudo.mp4 (silent, to add a trending sound in TikTok).
+// and TikTok-native text boxes on top. Writes a silent, still <id>.mp4 (no audio track: the sound is added in TikTok) and <id>.png (the same image as a photo).
 // Usage: node renderer/manifest.mjs content/long/<id>.json
 // Spec: { id, image (path from repo root), focus: [x 0..1, y 0..1], duration, lines: ["text", ...], small?: "text", credit?: "..." }
 import { chromium } from 'playwright';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { synthMusic } from './music.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = join(HERE, '..');
 const spec = JSON.parse(readFileSync(process.argv[2], 'utf8'));
@@ -29,17 +28,20 @@ const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080
 await p.setContent(html); await p.evaluate(() => document.fonts.ready);
 const txt = join(out, 'text.png'); await p.screenshot({ path: txt, omitBackground: true }); await b.close();
 
-// photo: cover-crop to 1350x2400 around the focus point, then a slow 1.0 → 1.08 zoom down to 1080x1920
-const img = resolve(ROOT, spec.image), n = D * FPS;
+// photo: cover-crop to 1080x1920 around the focus point. Still by default (Julia: "no muevas la imagen");
+// "zoom": 0.08 gives the old slow push-in.
+const img = resolve(ROOT, spec.image), n = D * FPS, Z = spec.zoom ?? 0;
 const vf = [
-  `[0:v]scale=1350:2400:force_original_aspect_ratio=increase,crop=1350:2400:(iw-1350)*${fx}:(ih-2400)*${fy},` +
-  `eq=saturation=1.05:contrast=1.03,zoompan=z='1+0.08*on/${n}':x='(iw-iw/zoom)*${fx}':y='(ih-ih/zoom)*${fy}':d=${n}:s=1080x1920:fps=${FPS}[bg]`,
+  Z ? `[0:v]scale=1350:2400:force_original_aspect_ratio=increase,crop=1350:2400:(iw-1350)*${fx}:(ih-2400)*${fy},` +
+      `eq=saturation=1.05:contrast=1.03,zoompan=z='1+${Z}*on/${n}':x='(iw-iw/zoom)*${fx}':y='(ih-ih/zoom)*${fy}':d=${n}:s=1080x1920:fps=${FPS}[bg]`
+    : `[0:v]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920:(iw-1080)*${fx}:(ih-1920)*${fy},fps=${FPS}[bg]`,
   `[bg][1:v]overlay=0:0,format=yuv420p[v]`].join(';');
-const mus = join(out, 'music.wav'); writeFileSync(mus, synthMusic(D, { bpm: 84, seed: 7 }));
 const base = ['-y', '-v', 'error', '-loop', '1', '-i', img, '-loop', '1', '-i', txt];
 const enc = ['-map', '[v]', '-t', String(D), '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-r', String(FPS), '-movflags', '+faststart'];
-execFileSync('ffmpeg', [...base, '-filter_complex', vf, ...enc, '-an', join(out, `${spec.id}-mudo.mp4`)]);
-execFileSync('ffmpeg', [...base, '-i', mus, '-filter_complex', vf + `;[2:a]afade=t=in:d=0.6,afade=t=out:st=${D - 1.2}:d=1.2,loudnorm=I=-16[a]`,
-  ...enc, '-map', '[a]', '-c:a', 'aac', '-b:a', '192k', join(out, `${spec.id}.mp4`)]);
-execFileSync('ffmpeg', ['-y', '-v', 'error', '-ss', '1', '-i', join(out, `${spec.id}-mudo.mp4`), '-frames:v', '1', '-q:v', '2', join(out, 'cover.jpg')]);
+for (const f of ['music.wav', `${spec.id}-mudo.mp4`]) rmSync(join(out, f), { force: true }); // older outputs
+execFileSync('ffmpeg', [...base, '-filter_complex', vf, ...enc, '-an', join(out, `${spec.id}.mp4`)]);
+// the same frame as a photo (TikTok photo mode / cover)
+execFileSync('ffmpeg', ['-y', '-v', 'error', '-ss', '1', '-i', join(out, `${spec.id}.mp4`), '-frames:v', '1', '-q:v', '2', join(out, 'cover.jpg')]);
+const still = `[0:v]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920:(iw-1080)*${fx}:(ih-1920)*${fy}[bg];[bg][1:v]overlay=0:0,format=rgb24[v]`;
+execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', img, '-i', txt, '-filter_complex', still, '-map', '[v]', '-frames:v', '1', join(out, `${spec.id}.png`)]);
 console.log('wrote', out);

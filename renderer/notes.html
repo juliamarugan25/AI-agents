@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Marchas apuntes</title>
+<!-- "apuntes" carousel theme (spec.theme = "apuntes"): a photographed spiral notebook page (cuadrícula) on a desk,
+     blue ballpoint ink, marker titles, real highlighter strokes, hand-drawn boxes/circles/arrows (rough.js),
+     post-its with tape, sign stickers and hand-drawn road-marking diagrams. Same setup(spec, brand) / show(i) contract as slides.html. -->
+<script src="node_modules/roughjs/bundled/rough.js"></script>
+<style>
+@font-face { font-family: "Pen"; src: url("fonts/Kalam-Regular.ttf"); }
+@font-face { font-family: "Pen"; src: url("fonts/Kalam-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Marker"; src: url("fonts/PermanentMarker-Regular.ttf"); }
+@font-face { font-family: "Gochi"; src: url("fonts/GochiHand-Regular.ttf"); }
+:root { --ink: #1E3A8C; --black: #17181C; --red: #C9252C; --green: #19804A; --pencil: #545A66; --grid: rgba(70, 110, 160, .26); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #3b2a1e; }
+.slide { position: absolute; inset: 0; display: none; overflow: hidden;
+  background: radial-gradient(120% 80% at 20% 0%, #8a6544 0%, #6a4b32 45%, #4a3322 100%); }
+.slide.on { display: block; }
+/* wood grain */
+.slide::before { content: ""; position: absolute; inset: 0; opacity: .35;
+  background: repeating-linear-gradient(92deg, rgba(0,0,0,.18) 0 2px, transparent 2px 9px, rgba(255,255,255,.05) 9px 11px, transparent 11px 23px); }
+.sheet { position: absolute; left: 26px; right: 22px; top: 30px; bottom: 34px; transform: rotate(var(--rot, .5deg)); border-radius: 6px 10px 10px 6px;
+  background-color: #FBF9F3;
+  background-image: linear-gradient(var(--grid) 1.5px, transparent 1.5px), linear-gradient(90deg, var(--grid) 1.5px, transparent 1.5px);
+  background-size: 40px 40px; background-position: -1px 18px;
+  box-shadow: 0 30px 60px rgba(0,0,0,.45), 0 6px 14px rgba(0,0,0,.3), inset 0 0 0 1px rgba(0,0,0,.06); }
+/* paper fibres + photographed light falloff */
+.sheet::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 9;
+  background: radial-gradient(130% 90% at 15% 5%, rgba(255,248,230,.0) 0%, rgba(255,240,215,.05) 40%, rgba(60,40,20,.16) 100%); mix-blend-mode: multiply; }
+.grain { position: absolute; inset: 0; z-index: 10; pointer-events: none; opacity: .5; mix-blend-mode: multiply; }
+.holes { position: absolute; left: 22px; top: 0; bottom: 0; width: 60px; z-index: 3; }
+.coil { position: absolute; left: -8px; top: 0; z-index: 11; pointer-events: none; }
+.content { position: absolute; left: 132px; right: 64px; top: 104px; bottom: 150px; z-index: 4; display: flex; flex-direction: column; }
+.hl, .marks { position: absolute; inset: 0; pointer-events: none; }
+.hl { z-index: 3; mix-blend-mode: multiply; } .marks { z-index: 6; }
+.ink { filter: url(#inkf); }
+.kicker { font: 700 46px/1.1 "Pen"; color: var(--red); transform: rotate(-1.5deg); align-self: flex-start; }
+.title { font: 400 118px/1.0 "Marker"; color: var(--black); margin-top: 18px; letter-spacing: 1px; }
+.sub { font: 400 58px/1.15 "Pen"; color: var(--ink); margin-top: 22px; }
+.items { margin-top: 54px; display: flex; flex-direction: column; gap: 44px; font-size: 54px; }
+.it { display: flex; align-items: center; gap: 34px; font: 400 1em/1.2 "Pen"; color: var(--ink); position: relative; }
+.it .t { flex: 1; }
+.it .small { display: block; font: 400 .74em/1.2 "Gochi"; color: var(--pencil); margin-top: 6px; }
+.lead { flex: none; display: flex; align-items: center; justify-content: center; position: relative; }
+.sticker { width: 150px; height: 150px; object-fit: contain; transform: rotate(var(--r, -4deg));
+  filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 8px 8px rgba(0,0,0,.28)); }
+.badge { min-width: 150px; height: 112px; padding: 0 18px; font: 400 50px/1 "Marker"; color: var(--black); display: flex; align-items: center; justify-content: center; transform: rotate(var(--r, -3deg)); }
+.badge.red { color: var(--red); font-size: 64px; }
+.num { width: 92px; height: 92px; font: 400 56px/1 "Marker"; color: var(--red); display: flex; align-items: center; justify-content: center; }
+.tick { width: 96px; height: 96px; }
+.diag { width: 230px; height: 158px; transform: rotate(var(--r, -2deg)); filter: drop-shadow(0 6px 6px rgba(0,0,0,.22)); }
+.emoji { font-size: 96px; width: 140px; text-align: center; }
+b.red { color: var(--red); font-weight: 700; } b.grn { color: var(--green); font-weight: 700; }
+.mk { position: relative; }
+.note { position: absolute; z-index: 7; width: 600px; padding: 54px 46px 46px; font: 400 50px/1.18 "Pen"; color: #24252b;
+  background: linear-gradient(170deg, #FFF39A 0%, #FFE76A 60%, #F7DC55 100%); transform: rotate(var(--r, -3deg));
+  box-shadow: 0 2px 2px rgba(0,0,0,.08), 0 18px 26px -10px rgba(0,0,0,.35); clip-path: polygon(0 0, 100% 0, 100% 96%, 96% 100%, 0 100%); }
+.note.pink { background: linear-gradient(170deg, #FFC6DD 0%, #FFB0CF 100%); } .note.blue { background: linear-gradient(170deg, #CFEAFF 0%, #B5DEFF 100%); }
+.note .nh { font: 400 54px/1 "Marker"; color: var(--red); margin-bottom: 14px; }
+.tape { position: absolute; z-index: 8; width: 210px; height: 58px; background: repeating-linear-gradient(45deg, rgba(255,255,255,.55) 0 12px, rgba(230,215,190,.5) 12px 24px);
+  box-shadow: 0 2px 4px rgba(0,0,0,.12); opacity: .92; clip-path: polygon(3% 0, 97% 4%, 100% 50%, 97% 100%, 2% 96%, 0 50%); }
+.quiz { margin-top: 56px; display: flex; flex-direction: column; gap: 50px; font-size: 54px; }
+.q { font: 400 1em/1.2 "Pen"; color: var(--ink); }
+.q .qn { font: 400 58px "Marker"; color: var(--red); margin-right: 14px; }
+.q .line { display: block; height: 64px; }
+.page { position: absolute; right: 74px; bottom: 74px; z-index: 5; font: 400 46px "Gochi"; color: var(--pencil); transform: rotate(-3deg); }
+.brand { position: absolute; left: 134px; bottom: 78px; z-index: 5; font: 400 38px "Gochi"; color: var(--pencil); }
+.swipe { position: absolute; right: 80px; bottom: 150px; z-index: 6; font: 400 60px "Marker"; color: var(--red); transform: rotate(-5deg); }
+.logo { align-self: center; margin-top: 70px; width: 420px; height: 420px; background: #fff; border-radius: 90px; display: flex; align-items: center; justify-content: center;
+  transform: rotate(-4deg); box-shadow: 0 0 0 10px #fff, 0 20px 30px rgba(0,0,0,.3); }
+.logo img { width: 330px; height: 330px; }
+.sketch { width: 820px; height: 430px; margin-top: auto; margin-bottom: 40px; align-self: center; transform: rotate(-1.2deg); flex: none; }
+.sketch.top { margin-top: 50px; width: 700px; height: 367px; }
+.handle { align-self: center; margin-top: 70px; font: 400 90px "Marker"; color: var(--black); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- ballpoint: tiny wobble on every glyph edge -->
+    <filter id="inkf" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.2"/></filter>
+    <!-- highlighter edge: uneven, slightly streaky -->
+    <filter id="hlf" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035 .6" numOctaves="2" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="10"/></filter>
+    <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#6d7178"/><stop offset=".45" stop-color="#e8eaee"/><stop offset=".7" stop-color="#9aa0a8"/><stop offset="1" stop-color="#565a60"/></linearGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .34  0 0 0 .22 0"/></filter>
+  </defs>
+</svg>
+<div id="deck"></div>
+<script>
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// markup: ==yellow==  ++pink++  %%green%%  ((red circle))  __red underline__  **red ink**  !!green ink!!
+const md = s => esc(s)
+  .replace(/==(.+?)==/g, '<span class="mk" data-hl="y">$1</span>').replace(/\+\+(.+?)\+\+/g, '<span class="mk" data-hl="p">$1</span>')
+  .replace(/%%(.+?)%%/g, '<span class="mk" data-hl="g">$1</span>').replace(/\(\((.+?)\)\)/g, '<span class="mk" data-circ="1">$1</span>')
+  .replace(/__(.+?)__/g, '<span class="mk" data-ul="1">$1</span>').replace(/\*\*(.+?)\*\*/g, '<b class="red">$1</b>').replace(/!!(.+?)!!/g, '<b class="grn">$1</b>');
+let seed = 1; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+const jit = (a) => (rnd() - .5) * 2 * a;
+const HL = { y: 'rgba(255, 236, 40, .78)', p: 'rgba(255, 120, 185, .55)', g: 'rgba(120, 240, 120, .6)' };
+
+// ---- hand-drawn road-marking diagrams (top view), drawn with rough.js into an <svg>
+function diagram(svg, kind) {
+  const rc = rough.svg(svg), W = 230, H = 158, add = n => svg.appendChild(n);
+  const o = { roughness: 1.1, bowing: .8, seed: Math.floor(rnd() * 1e6) };
+  const road = (x, y, w, h) => add(rc.rectangle(x, y, w, h, { ...o, fill: '#5A5D64', fillStyle: 'solid', stroke: '#2C2E33', strokeWidth: 2.4 }));
+  const paint = (x, y, w, h, c = '#FFFFFF') => add(rc.rectangle(x, y, w, h, { ...o, roughness: .6, fill: c, fillStyle: 'solid', stroke: c, strokeWidth: 1 }));
+  const poly = (pts, c = '#FFFFFF') => add(rc.polygon(pts, { ...o, roughness: .6, fill: c, fillStyle: 'solid', stroke: c, strokeWidth: 1 }));
+  const curb = () => { add(rc.rectangle(0, 0, W, 26, { ...o, fill: '#C9C2B4', fillStyle: 'hachure', hachureGap: 6, stroke: '#6b6458', strokeWidth: 2 })); road(0, 26, W, H - 26); };
+  const Y = '#F2C200';
+  switch (kind) {
+    case 'discontinua': road(0, 0, W, H); for (let x = 8; x < W; x += 56) paint(x, H / 2 - 5, 30, 10); break;
+    case 'continua': road(0, 0, W, H); paint(4, H / 2 - 5, W - 8, 10); break;
+    case 'doble-continua': road(0, 0, W, H); paint(4, H / 2 - 13, W - 8, 8); paint(4, H / 2 + 5, W - 8, 8); break;
+    case 'mixta': road(0, 0, W, H); paint(4, H / 2 - 14, W - 8, 9); for (let x = 8; x < W; x += 56) paint(x, H / 2 + 5, 30, 9);
+      add(rc.rectangle(150, 104, 54, 30, { ...o, fill: '#F28A30', fillStyle: 'solid', stroke: '#8a4a10', strokeWidth: 2 })); break;
+    case 'detencion': road(0, 0, W, H); paint(60, 6, 12, H - 12); paint(150, 6, 6, 40); paint(150, 112, 6, 40);
+      add(rc.rectangle(88, 50, 38, 58, { ...o, fill: '#F28A30', fillStyle: 'solid', stroke: '#8a4a10', strokeWidth: 2 })); break;
+    case 'ceda': road(0, 0, W, H); for (let y = 8; y < H; y += 34) paint(62, y, 12, 20); poly([[110, 30], [110, 128], [190, 79]]); poly([[124, 56], [124, 102], [164, 79]], '#5A5D64'); break;
+    case 'peatones': road(0, 0, W, H); for (let y = 8; y < H; y += 30) paint(70, y, 90, 16); break;
+    case 'ciclistas': road(0, 0, W, H); for (let y = 8; y < H; y += 26) { paint(80, y, 14, 14); paint(136, y, 14, 14); } break;
+    case 'retorno': road(0, 0, W, H); for (let x = 8; x < 110; x += 50) paint(x, 30, 26, 8); paint(120, 30, W - 124, 8);
+      add(rc.path('M 30 118 C 90 118, 120 112, 150 80', { ...o, stroke: '#FFFFFF', strokeWidth: 9 })); poly([[136, 64], [172, 62], [160, 96]]); break;
+    case 'fin-carril': road(0, 0, W, H); for (let x = 8; x < W; x += 56) paint(x, H / 2 - 4, 30, 8);
+      add(rc.path('M 20 120 L 120 120 C 150 120, 160 110, 180 92', { ...o, stroke: '#FFFFFF', strokeWidth: 9 })); poly([[166, 76], [200, 72], [190, 106]]); break;
+    case 'seleccion': road(0, 0, W, H); for (let x = 8; x < W; x += 56) paint(x, H / 2 - 4, 30, 8);
+      add(rc.line(30, 40, 150, 40, { ...o, stroke: '#FFFFFF', strokeWidth: 8 })); poly([[146, 26], [182, 40], [146, 54]]);
+      add(rc.path('M 30 118 L 120 118 C 140 118, 150 112, 158 98', { ...o, stroke: '#FFFFFF', strokeWidth: 8 })); poly([[146, 92], [170, 80], [172, 106]]);
+      add(rc.line(110, 118, 160, 118, { ...o, stroke: '#FFFFFF', strokeWidth: 8 })); poly([[156, 104], [192, 118], [156, 132]]); break;
+    case 'amarilla-disc': curb(); for (let x = 6; x < W; x += 44) paint(x, 28, 26, 9, Y); break;
+    case 'amarilla-cont': curb(); paint(4, 28, W - 8, 9, Y); break;
+    case 'zigzag': curb(); add(rc.linearPath([[6, 34], [40, 70], [74, 34], [108, 70], [142, 34], [176, 70], [210, 34]], { ...o, stroke: Y, strokeWidth: 8 })); break;
+    case 'cuadricula': road(0, 0, W, H); add(rc.rectangle(40, 14, 150, 130, { ...o, stroke: Y, strokeWidth: 7 }));
+      for (let k = 1; k < 4; k++) { add(rc.line(40 + k * 37.5, 14, 40 + k * 37.5, 144, { ...o, stroke: Y, strokeWidth: 5 })); add(rc.line(40, 14 + k * 32.5, 190, 14 + k * 32.5, { ...o, stroke: Y, strokeWidth: 5 })); }
+      for (let k = -3; k < 4; k++) add(rc.line(40 + k * 37.5, 14, 190 + k * 37.5, 144, { ...o, stroke: Y, strokeWidth: 0 })); break;
+    case 'cebreado': road(0, 0, W, H); add(rc.polygon([[20, 79], [200, 30], [200, 128]], { ...o, stroke: '#FFFFFF', strokeWidth: 7, fill: '#FFFFFF', fillStyle: 'hachure', hachureAngle: 60, hachureGap: 18, fillWeight: 7 })); break;
+    case 'dientes': road(0, 0, W, H); for (let x = 10; x < W - 20; x += 44) { poly([[x, 6], [x + 32, 6], [x + 16, 40]]); poly([[x, H - 6], [x + 32, H - 6], [x + 16, H - 40]]); } break;
+    case 'damero': road(0, 0, W, H); for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) paint(28 + i * 29, 22 + j * 29, 29, 29, (i + j) % 2 ? '#D8272F' : '#FFFFFF'); break;
+    case 'borde': road(0, 0, W, H); paint(4, 22, W - 8, 8); for (let x = 8; x < W; x += 56) paint(x, 128, 30, 8); break;
+    default: road(0, 0, W, H);
+  }
+}
+
+// ---- bigger pencil/marker sketches for the empty part of a page (viewBox 0 0 820 430)
+function sketch(svg, kind) {
+  const rc = rough.svg(svg), add = n => svg.appendChild(n), NS = 'http://www.w3.org/2000/svg';
+  const o = { roughness: 1.3, bowing: 1, seed: Math.floor(rnd() * 1e6), stroke: '#17181C', strokeWidth: 3.4 };
+  const txt = (x, y, t, size = 44, color = '#1E3A8C', anchor = 'middle', font = 'Pen') => { const e = document.createElementNS(NS, 'text');
+    e.setAttribute('x', x); e.setAttribute('y', y); e.setAttribute('text-anchor', anchor); e.setAttribute('font-family', font); e.setAttribute('font-size', size); e.setAttribute('fill', color); e.textContent = t; add(e); };
+  const arrow = (x1, y1, x2, y2, c = '#C9252C') => { add(rc.line(x1, y1, x2, y2, { ...o, stroke: c, strokeWidth: 3 })); const a = Math.atan2(y2 - y1, x2 - x1);
+    add(rc.linearPath([[x2 - 22 * Math.cos(a - .5), y2 - 22 * Math.sin(a - .5)], [x2, y2], [x2 - 22 * Math.cos(a + .5), y2 - 22 * Math.sin(a + .5)]], { ...o, stroke: c, strokeWidth: 3 })); };
+  const car = (dx, dy, k = 1, fill = '#F28A30') => {
+    const P = pts => pts.map(([x, y]) => [dx + x * k, dy + y * k]);
+    add(rc.polygon(P([[10, 150], [40, 100], [140, 82], [210, 30], [380, 30], [450, 92], [530, 104], [545, 150]]), { ...o, fill, fillStyle: 'hachure', hachureGap: 9, fillWeight: 2.2 }));
+    add(rc.polygon(P([[160, 86], [222, 42], [290, 42], [290, 86]]), { ...o, fill: '#BFD8F2', fillStyle: 'solid', strokeWidth: 2.6 }));
+    add(rc.polygon(P([[305, 86], [305, 42], [372, 42], [425, 88]]), { ...o, fill: '#BFD8F2', fillStyle: 'solid', strokeWidth: 2.6 }));
+    [[130, 152], [430, 152]].forEach(([x, y]) => { add(rc.circle(dx + x * k, dy + y * k, 92 * k, { ...o, fill: '#2B2D33', fillStyle: 'cross-hatch', hachureGap: 6 })); add(rc.circle(dx + x * k, dy + y * k, 36 * k, { ...o, fill: '#d9d9d9', fillStyle: 'solid', strokeWidth: 2 })); });
+  };
+  const trailer = (dx, dy, k = 1) => { add(rc.line(dx - 40 * k, dy + 120 * k, dx, dy + 120 * k, { ...o }));
+    add(rc.rectangle(dx, dy + 40 * k, 200 * k, 100 * k, { ...o, fill: '#9BC27A', fillStyle: 'hachure', hachureGap: 9, fillWeight: 2 }));
+    add(rc.circle(dx + 100 * k, dy + 150 * k, 70 * k, { ...o, fill: '#2B2D33', fillStyle: 'cross-hatch', hachureGap: 6 })); };
+  const ground = y => add(rc.line(20, y, 800, y + 4, { ...o, stroke: '#545A66', strokeWidth: 2.4 }));
+  switch (kind) {
+    case 'coche': car(130, 120, 1); ground(320); txt(410, 70, 'MMA ≤ 3.500 kg', 54, '#C9252C', 'middle', 'Marker'); arrow(410, 84, 400, 140); txt(410, 400, '8 pasajeros + el conductor', 46); break;
+    case 'remolque': car(20, 150, .78); trailer(470, 150, 1.05); ground(330);
+      txt(220, 110, 'coche', 44); txt(580, 110, 'remolque', 44); arrow(580, 126, 580, 190);
+      add(rc.path('M 30 345 Q 40 365 200 365 L 380 365 Q 400 365 410 385 Q 420 365 440 365 L 620 365 Q 780 365 790 345', { ...o, stroke: '#C9252C', strokeWidth: 3 }));
+      txt(580, 50, 'más de 750 kg', 46, '#C9252C', 'middle', 'Marker'); txt(410, 425, 'coche + remolque: máx. 4.250 kg', 48, '#C9252C', 'middle', 'Marker'); break;
+    case 'moto': { const W2 = (x) => { add(rc.circle(x, 300, 150, { ...o, strokeWidth: 4 })); add(rc.circle(x, 300, 40, { ...o, fill: '#d9d9d9', fillStyle: 'solid' })); };
+      W2(230); W2(590); add(rc.linearPath([[230, 300], [330, 190], [470, 190], [590, 300]], { ...o, strokeWidth: 5 }));
+      add(rc.polygon([[300, 180], [340, 140], [470, 150], [500, 190]], { ...o, fill: '#C9252C', fillStyle: 'hachure', hachureGap: 8 }));
+      add(rc.linearPath([[540, 200], [560, 110], [610, 96]], { ...o, strokeWidth: 5 })); add(rc.rectangle(360, 205, 90, 60, { ...o, fill: '#9aa0a8', fillStyle: 'cross-hatch', hachureGap: 7 }));
+      txt(410, 70, 'A1: 125 cc · 11 kW', 54, '#C9252C', 'middle', 'Marker'); break; }
+    case 'calendario': { const lab = (svg.dataset.label || '').split('|');
+      add(rc.rectangle(250, 50, 320, 330, { ...o, fill: '#FFFFFF', fillStyle: 'solid' })); add(rc.rectangle(250, 50, 320, 80, { ...o, fill: '#C9252C', fillStyle: 'hachure', hachureGap: 7 }));
+      [310, 410, 510].forEach(x => add(rc.line(x, 30, x, 70, { ...o, strokeWidth: 5 })));
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) add(rc.rectangle(272 + c * 57, 150 + r * 72, 44, 52, { ...o, stroke: '#9aa0a8', strokeWidth: 1.8 }));
+      txt(410, 290, lab[0] || '', 92, '#17181C', 'middle', 'Marker'); if (lab[1]) txt(410, 420, lab[1], 44, '#1E3A8C'); break; }
+    case 'carnet': add(rc.rectangle(170, 60, 480, 300, { ...o, fill: '#F6D3E2', fillStyle: 'hachure', hachureGap: 10, fillWeight: 1.6 }));
+      add(rc.rectangle(200, 120, 120, 150, { ...o, fill: '#BFD8F2', fillStyle: 'solid' })); add(rc.circle(260, 175, 54, { ...o })); add(rc.path('M 214 262 Q 260 200 306 262', { ...o }));
+      [130, 175, 220, 265].forEach(y => add(rc.line(350, y, 610, y, { ...o, stroke: '#545A66', strokeWidth: 2.4 }))); txt(600, 115, 'B', 64, '#17181C', 'middle', 'Marker');
+      add(rc.circle(700, 300, 140, { ...o, stroke: '#C9252C', strokeWidth: 5 })); txt(700, 322, '12', 70, '#C9252C', 'middle', 'Marker'); txt(170, 418, 'saldo inicial: 8 si eres novel', 44, '#1E3A8C', 'start'); break;
+  }
+}
+
+function lead(it) {
+  const r = `--r:${(jit(4) - 1).toFixed(1)}deg`;
+  if (it.sign) return `<div class="lead"><img class="sticker" style="${r}" src="signs/es/${esc(it.sign)}.png"></div>`;
+  if (it.mark) return `<div class="lead"><svg class="diag" data-diag="${esc(it.mark)}" viewBox="0 0 230 158" style="${r}"></svg></div>`;
+  if (it.badge != null) return `<div class="lead"><div class="badge${it.red ? ' red' : ''}" data-box="${it.red ? 'c' : 'r'}" style="${r}">${esc(it.badge)}</div></div>`;
+  if (it.tick) return `<div class="lead"><div class="tick" data-tick="1"></div></div>`;
+  if (it.n != null) return `<div class="lead"><div class="num" data-box="c">${esc(it.n)}</div></div>`;
+  if (it.emoji) return `<div class="lead emoji">${esc(it.emoji)}</div>`;
+  return '';
+}
+
+function build(spec, brand) {
+  const deck = document.getElementById('deck'), n = spec.slides.length;
+  spec.slides.forEach((s, i) => {
+    seed = 1000 + i * 97 + (spec.id || '').length;
+    const el = document.createElement('div'); el.className = 'slide';
+    let c = '';
+    if (s.kicker) c += `<div class="kicker ink" data-ul2="1">${md(s.kicker)}</div>`;
+    if (s.title) c += `<div class="title ink" style="${s.title_size ? `font-size:${s.title_size}px` : ''}">${md(s.title)}</div>`;
+    if (s.sub) c += `<div class="sub ink">${md(s.sub)}</div>`;
+    if (s.items) c += `<div class="items" style="${s.gap ? `gap:${s.gap}px` : ''}">${s.items.map(it => `<div class="it"${it.box ? ' data-box="r"' : ''} style="${it.size ? `font-size:${it.size}px` : ''}">${lead(it)}<div class="t ink">${md(it.text)}${it.small ? `<span class="small">${md(it.small)}</span>` : ''}</div></div>`).join('')}</div>`;
+    if (s.quiz) c += `<div class="quiz">${s.quiz.map((q, k) => `<div class="q ink"><span class="qn">${k + 1}.</span>${md(q.q)}<span class="line" data-dots="1"></span></div>`).join('')}</div>`;
+    if (s.sketch) { const [kind, label] = s.sketch.split(':'); c += `<svg class="sketch${s.sketch_top ? ' top' : ''}" data-sketch="${esc(kind)}" data-label="${esc(label || '')}" viewBox="0 0 820 430"></svg>`; }
+    if (s.logo) c += `<div class="logo"><img src="logo-marchas.svg" alt=""></div><div class="handle ink"><span class="mk" data-hl="y">@${esc(brand.handle)}</span></div>`;
+    let h = `<div class="sheet" style="--rot:${(jit(.5) + .3).toFixed(2)}deg"><svg class="grain" width="100%" height="100%"><rect width="100%" height="100%" filter="url(#paper)"/></svg>
+      <svg class="hl" width="1032" height="1856"></svg><svg class="marks" width="1032" height="1856"></svg>
+      <div class="content">${c}</div>`;
+    if (s.note) { const nt = s.note; h += `<div class="note ${nt.color || ''}" style="${nt.w ? `width:${nt.w}px;` : ''}left:${nt.x ?? 330}px; top:${nt.y ?? 1250}px; --r:${nt.rot ?? -3}deg">${nt.head ? `<div class="nh">${md(nt.head)}</div>` : ''}<div class="ink">${md(nt.text)}</div></div>`;
+      h += `<div class="tape" style="left:${(nt.x ?? 330) + 200}px; top:${(nt.y ?? 1250) - 26}px; transform:rotate(${(nt.rot ?? -3) + 4}deg)"></div>`; }
+    (s.stickers || []).forEach(d => { h += `<img class="sticker" src="signs/es/${esc(d.sign)}.png" style="position:absolute; z-index:7; left:${d.x}px; top:${d.y}px; width:${d.size || 170}px; height:${d.size || 170}px; --r:${d.rot ?? 8}deg">`; });
+    (s.diagrams || []).forEach(d => { h += `<svg class="diag" data-diag="${esc(d.mark)}" viewBox="0 0 230 158" style="position:absolute; z-index:7; left:${d.x}px; top:${d.y}px; width:${d.w || 260}px; height:${(d.w || 260) * 158 / 230}px; --r:${d.rot ?? 4}deg"></svg>`; });
+    if (i === 0 && n > 1) h += `<div class="swipe">desliza →</div>`;
+    h += `<div class="brand">@${esc(brand.handle)}</div>${n > 1 ? `<div class="page">${i + 1}/${n}</div>` : ''}</div>`;
+    h += `<svg class="coil" width="110" height="1920">${Array.from({ length: 23 }, (_, k) => { const y = 90 + k * 78; return `<ellipse cx="62" cy="${y + 4}" rx="12" ry="9" fill="#2a1d14" opacity=".55"/><path d="M 30 ${y - 18} C 6 ${y - 10}, 8 ${y + 18}, 34 ${y + 22} L 70 ${y + 8}" fill="none" stroke="url(#metal)" stroke-width="9" stroke-linecap="round"/>`; }).join('')}</svg>`;
+    el.innerHTML = h; deck.append(el);
+  });
+}
+
+// after layout: highlighter strokes, circles, underlines, boxes, dotted answer lines, diagrams
+function decorate(sl, i) {
+  seed = 5000 + i * 131;
+  const sheet = sl.querySelector('.sheet'), hl = sl.querySelector('svg.hl'), mk = sl.querySelector('svg.marks');
+  const base = sheet.getBoundingClientRect(), rcm = rough.svg(mk);
+  // the sheet is rotated a little: measure in its own (unrotated) frame
+  const ang = parseFloat(getComputedStyle(sheet).getPropertyValue('--rot')) * Math.PI / 180, cx = base.left + base.width / 2, cy = base.top + base.height / 2;
+  const local = r => { const pts = [[r.left, r.top], [r.right, r.top], [r.right, r.bottom], [r.left, r.bottom]].map(([x, y]) => {
+      const dx = x - cx, dy = y - cy; return [dx * Math.cos(-ang) - dy * Math.sin(-ang) + 516, dx * Math.sin(-ang) + dy * Math.cos(-ang) + 928]; });
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) }; };
+  const NS = 'http://www.w3.org/2000/svg';
+  sl.querySelectorAll('[data-hl]').forEach(e => {
+    [...e.getClientRects()].forEach(cr => { const r = local(cr); const t = r.h * .2, x0 = r.x - 10 + jit(4), x1 = r.x + r.w + 10 + jit(4), y0 = r.y + t * .9 + jit(2), y1 = r.y + r.h - t * .4 + jit(2);
+      const p = document.createElementNS(NS, 'path'); const sk = jit(3);
+      p.setAttribute('d', `M ${x0 + 6} ${y0 + sk} L ${x1} ${y0 - sk} Q ${x1 + 8} ${(y0 + y1) / 2} ${x1 - 2} ${y1 - sk} L ${x0} ${y1 + sk} Q ${x0 - 6} ${(y0 + y1) / 2} ${x0 + 6} ${y0 + sk} Z`);
+      p.setAttribute('fill', HL[e.dataset.hl]); p.setAttribute('filter', 'url(#hlf)'); hl.appendChild(p); });
+  });
+  sl.querySelectorAll('[data-circ]').forEach(e => [...e.getClientRects()].forEach(cr => { const r = local(cr);
+    mk.appendChild(rcm.ellipse(r.x + r.w / 2, r.y + r.h / 2 + 2, r.w + 34, r.h + 10, { stroke: '#C9252C', strokeWidth: 4, roughness: 1.4, bowing: 1.5, seed: Math.floor(rnd() * 1e6) })); }));
+  sl.querySelectorAll('[data-ul]').forEach(e => { [...e.getClientRects()].forEach(cr => { const r = local(cr);
+    mk.appendChild(rcm.line(r.x - 4, r.y + r.h - 4, r.x + r.w + 6, r.y + r.h - 6 + jit(3), { stroke: '#C9252C', strokeWidth: 4, roughness: 1.4, seed: Math.floor(rnd() * 1e6) })); }); });
+  sl.querySelectorAll('[data-ul2]').forEach(e => { const r = local(e.getBoundingClientRect());
+    mk.appendChild(rcm.line(r.x, r.y + r.h + 4, r.x + r.w + 10, r.y + r.h + 1, { stroke: '#C9252C', strokeWidth: 3, roughness: 1.2, seed: 7 })); });
+  sl.querySelectorAll('[data-box]').forEach(e => { const r = local(e.getBoundingClientRect()); const o = { stroke: e.classList.contains('red') || e.classList.contains('num') ? '#C9252C' : '#17181C', strokeWidth: 3.6, roughness: 1.3, bowing: 1.5, seed: Math.floor(rnd() * 1e6) };
+    if (e.dataset.box === 'c') mk.appendChild(rcm.ellipse(r.x + r.w / 2, r.y + r.h / 2, r.w + 18, r.h + 18, o));
+    else if (e.classList.contains('it')) mk.appendChild(rcm.rectangle(r.x - 22, r.y - 18, r.w + 40, r.h + 36, { ...o, stroke: '#C9252C' }));
+    else mk.appendChild(rcm.rectangle(r.x, r.y + 6, r.w, r.h - 12, o)); });
+  sl.querySelectorAll('[data-tick]').forEach(e => { const r = local(e.getBoundingClientRect()); const o = { roughness: 1.2, bowing: 1.2, seed: Math.floor(rnd() * 1e6) };
+    mk.appendChild(rcm.rectangle(r.x + 8, r.y + 14, r.w - 16, r.h - 16, { ...o, stroke: '#17181C', strokeWidth: 3.4 }));
+    mk.appendChild(rcm.linearPath([[r.x + 16, r.y + r.h * .5], [r.x + r.w * .42, r.y + r.h * .86], [r.x + r.w + 18, r.y - 14]], { ...o, stroke: '#C9252C', strokeWidth: 7, roughness: 1.6 })); });
+  sl.querySelectorAll('[data-dots]').forEach(e => { const r = local(e.getBoundingClientRect());
+    mk.appendChild(rcm.line(r.x + 4, r.y + r.h - 8, r.x + 620, r.y + r.h - 10, { stroke: '#7c8390', strokeWidth: 2.4, roughness: .8, strokeLineDash: [6, 12], seed: 3 })); });
+  sl.querySelectorAll('svg[data-diag]').forEach(svg => diagram(svg, svg.dataset.diag));
+  sl.querySelectorAll('svg[data-sketch]').forEach(svg => sketch(svg, svg.dataset.sketch));
+}
+
+async function setup(spec, brand) {
+  build(spec, brand);
+  // hidden slides never request their fonts: load them all before measuring anything
+  await Promise.all(['400 54px Pen', '700 54px Pen', '400 54px Marker', '400 40px Gochi'].map(f => document.fonts.load(f, 'áéíóúñ¿¡ Aa')));
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+  const broken = [...document.images].filter(im => !im.naturalWidth).map(im => im.getAttribute('src'));
+  if (broken.length) throw new Error('Missing images: ' + broken.join(', '));
+  [...document.querySelectorAll('.slide')].forEach((sl, i) => { sl.classList.add('on');
+    const w = sl.querySelector('.content'); let k = 1;   // shrink a slide whose writing overflows the page
+    while (w.scrollHeight > w.clientHeight + 2 && k > .62) { k -= .04;
+      w.querySelectorAll('.items, .quiz').forEach(e => { e.style.fontSize = (54 * k) + 'px'; e.style.gap = (44 * k) + 'px'; });
+      w.querySelectorAll('.diag, .sticker').forEach(e => { e.style.width = (e.classList.contains('diag') ? 230 : 150) * Math.max(k, .8) + 'px'; e.style.height = (e.classList.contains('diag') ? 158 : 150) * Math.max(k, .8) + 'px'; }); }
+    decorate(sl, i); sl.classList.remove('on'); });
+  return { count: spec.slides.length };
+}
+function show(i) { document.querySelectorAll('.slide').forEach((s, k) => s.classList.toggle('on', k === i)); }
+window.setup = setup; window.show = show;
+</script>
+</body>
+</html>
