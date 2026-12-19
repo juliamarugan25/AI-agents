@@ -1,0 +1,90 @@
+{
+ "id": "pt36-adelantar-cruce-bici",
+ "title": "Pregunta trampa #36 · ¿Adelantar en un cruce?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 36,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Adelantar en un ==cruce==?",
+   "tag": "Pregunta trampa #36 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Llegas a una **intersección** sin prioridad señalizada. Delante va un **ciclista**. ¿Puedes adelantarlo ahí?",
+   "options": [
+    "Sí, a dos ruedas se puede",
+    "No, nunca en un cruce",
+    "Solo si va por el arcén"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Llegas a un cruce sin prioridad señalizada y delante va un ciclista. ¿Puedes adelantarlo ahí? Comenta solo la letra.",
+   "icon": "ciclista"
+  },
+  {
+   "type": "reveal",
+   "correct": 0,
+   "verdict": "¡Sí se puede!",
+   "explain": "En cruces está prohibido adelantar, **salvo** a vehículos de **dos ruedas** (y en glorietas, por la derecha o con prioridad señalizada).",
+   "source": "Art. 87.1.c RGC",
+   "say": "La A. En los cruces no se adelanta, salvo a vehículos de dos ruedas, como una bici o una moto."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "En un cruce…",
+   "items": [
+    {
+     "text": "Adelantar a un **coche**: **no**",
+     "mark": "x"
+    },
+    {
+     "text": "A una **bici o moto**: **sí**, con **1,5 m** de separación",
+     "mark": "ok"
+    },
+    {
+     "text": "En una **glorieta**: **sí**",
+     "mark": "ok"
+    }
+   ],
+   "source": "Art. 87.1.c RGC",
+   "say": "A un coche no. A una bici o una moto sí, dejando metro y medio. Y en las glorietas también se puede."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #37**",
+   "say": "Mañana, la pregunta trampa 37. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Prohibido adelantar en las intersecciones y sus proximidades, salvo: glorieta; adelantamiento por la derecha según el art. 82.2; calzada con prioridad y señal expresa; adelantamiento a vehículos de dos ruedas",
+   "ref": "RGC art. 87.1.c",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a87",
+   "checked": "2026-12-19"
+  },
+  {
+   "claim": "Adelantar poniendo en peligro o entorpeciendo a ciclistas o sin dejar la separación mínima de 1,5 metros: 6 puntos",
+   "ref": "LSV anexo II.12",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+   "checked": "2026-12-19"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #36 del examen teórico DGT 2026: Llegas a una intersección sin prioridad señalizada. Delante va un ciclista. ¿Puedes adelantarlo ahí? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: A) Sí, a dos ruedas se puede ✅ En cruces está prohibido adelantar, salvo a vehículos de dos ruedas (y en glorietas, por la derecha o con prioridad señalizada). (Art. 87.1.c RGC). Mañana, la pregunta #37. Sigue para no perderla 🔔"
+ }
+}

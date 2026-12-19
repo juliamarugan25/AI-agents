@@ -1,0 +1,90 @@
+{
+ "id": "pt38-pantalla-gps",
+ "title": "Pregunta trampa #38 · ¿Qué puedes ver en la pantalla?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 38,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Qué puedes ver en la ==pantalla==?",
+   "tag": "Pregunta trampa #38 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Vas conduciendo. En la **pantalla del coche**, ¿qué **sí** puedes llevar puesto?",
+   "options": [
+    "El GPS",
+    "Una serie, sin mirarla",
+    "Nada con el coche en marcha"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Vas conduciendo. En la pantalla del coche, ¿qué sí puedes llevar puesto? Comenta solo la letra.",
+   "icon": "📺"
+  },
+  {
+   "type": "reveal",
+   "correct": 0,
+   "verdict": "¡El GPS!",
+   "explain": "En marcha no puedes usar pantallas con **internet**, **televisión** o **vídeo**. Sí el **GPS** y la **cámara de marcha atrás**.",
+   "source": "Art. 18.1 RGC",
+   "say": "La A, el GPS. Series, vídeos o internet, nunca con el coche en marcha."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Sí, pero ==sin tocar==",
+   "items": [
+    {
+     "text": "**GPS** y **cámara trasera**: **sí**",
+     "mark": "ok"
+    },
+    {
+     "text": "Vídeo, tele o internet: **no**",
+     "mark": "x"
+    },
+    {
+     "text": "Manejar el GPS **con la mano** en marcha: **no**",
+     "mark": "x"
+    }
+   ],
+   "source": "Art. 18.1 RGC",
+   "say": "Eso sí, nada de manejar el navegador con la mano mientras conduces."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #39**",
+   "say": "Mañana, la pregunta trampa 39. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Se considera incompatible con la atención permanente a la conducción el uso con el vehículo en movimiento de pantallas con acceso a internet, monitores de televisión y reproductores de vídeo o DVD. Se exceptúan los monitores para la visión de acceso o bajada de peatones, la cámara de maniobras traseras y el dispositivo GPS",
+   "ref": "RGC art. 18.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a18",
+   "checked": "2026-12-19"
+  },
+  {
+   "claim": "Conducir utilizando manualmente navegadores: infracción grave",
+   "ref": "LSV art. 76.g",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+   "checked": "2026-12-19"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #38 del examen teórico DGT 2026: Vas conduciendo. En la pantalla del coche, ¿qué sí puedes llevar puesto? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: A) El GPS ✅ En marcha no puedes usar pantallas con internet, televisión o vídeo. Sí el GPS y la cámara de marcha atrás. (Art. 18.1 RGC). Mañana, la pregunta #39. Sigue para no perderla 🔔"
+ }
+}

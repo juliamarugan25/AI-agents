@@ -1,0 +1,86 @@
+{
+ "id": "pt37-detector-radares",
+ "title": "Pregunta trampa #37 · ¿Detector de radares apagado?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 37,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Detector de ==radares==?",
+   "tag": "Pregunta trampa #37 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Llevas un **detector de radares** en el coche, pero **apagado**. Te para la Guardia Civil. ¿Pasa algo?",
+   "options": [
+    "No, si está apagado",
+    "Sí: llevarlo ya es infracción",
+    "No, solo se prohíben inhibidores"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Llevas un detector de radares en el coche, pero apagado. Te para la Guardia Civil. ¿Pasa algo? Comenta solo la letra.",
+   "icon": "📡"
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡Infracción!",
+   "explain": "Está prohibido **llevar** en el vehículo detectores de radar. Es infracción **grave**: **3 puntos**.",
+   "source": "Art. 18.3 RGC · LSV anexo II",
+   "say": "La B. Solo con llevarlo ya es infracción grave, tres puntos."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Detector o ==inhibidor==",
+   "items": [
+    {
+     "text": "**Detector**: prohibido llevarlo · **3 puntos**",
+     "mark": "x"
+    },
+    {
+     "text": "**Inhibidor**: prohibido · **6 puntos**",
+     "mark": "x"
+    }
+   ],
+   "source": "Art. 18.3 RGC · LSV anexo II",
+   "say": "Y si es un inhibidor, que interfiere en el radar, son seis puntos."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #38**",
+   "say": "Mañana, la pregunta trampa 38. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Se prohíbe instalar o llevar en los vehículos inhibidores de radares o cinemómetros [...] Asimismo, se prohíbe llevar en el vehículo mecanismos de detección de radares o cinemómetros",
+   "ref": "RGC art. 18.3 y LSV art. 13.6",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a18",
+   "checked": "2026-12-19"
+  },
+  {
+   "claim": "Llevar en los vehículos mecanismos de detección de radares: infracción grave (LSV 76.g); 3 puntos (anexo II.21). Conducir con inhibidores instalados: muy grave (77.h), 6 puntos (anexo II.5)",
+   "ref": "LSV arts. 76.g, 77.h y anexo II",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+   "checked": "2026-12-19"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #37 del examen teórico DGT 2026: Llevas un detector de radares en el coche, pero apagado. Te para la Guardia Civil. ¿Pasa algo? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) Sí: llevarlo ya es infracción ✅ Está prohibido llevar en el vehículo detectores de radar. Es infracción grave: 3 puntos. (Art. 18.3 RGC · LSV anexo II). Mañana, la pregunta #38. Sigue para no perderla 🔔"
+ }
+}

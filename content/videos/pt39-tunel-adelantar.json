@@ -1,0 +1,80 @@
+{
+ "id": "pt39-tunel-adelantar",
+ "title": "Pregunta trampa #39 · ¿Adelantar en el túnel?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 39,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Adelantar en el ==túnel==?",
+   "tag": "Pregunta trampa #39 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Túnel con **un solo carril** para tu sentido. No viene nadie de frente y el de delante va despacio. ¿Adelantas?",
+   "options": [
+    "Sí, si no viene nadie",
+    "Solo si va a menos de 50",
+    "No, está prohibido"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Túnel con un solo carril para tu sentido. No viene nadie de frente y el de delante va despacio. ¿Lo adelantas? Comenta solo la letra.",
+   "icon": "sign:S-5"
+  },
+  {
+   "type": "reveal",
+   "correct": 2,
+   "verdict": "¡Prohibido!",
+   "explain": "En **túneles** y **pasos inferiores** con **un solo carril** para tu sentido está **prohibido adelantar**.",
+   "source": "Art. 87.1.d RGC",
+   "say": "La C. En un túnel con un solo carril para tu sentido no se adelanta nunca."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Depende de los ==carriles==",
+   "items": [
+    {
+     "text": "**1 carril** para tu sentido: **no**",
+     "mark": "x"
+    },
+    {
+     "text": "**2 o más** para tu sentido: **sí**, con precaución",
+     "mark": "ok"
+    }
+   ],
+   "source": "Art. 87.1.d RGC",
+   "say": "Si el túnel tiene dos o más carriles para tu sentido, sí puedes adelantar, con precaución."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #40**",
+   "say": "Mañana, la pregunta trampa 40. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Queda prohibido adelantar en los túneles, pasos inferiores y tramos de vía afectados por la señal «Túnel» (S-5) en los que sólo se disponga de un carril para el sentido de circulación del vehículo que pretende adelantar",
+   "ref": "RGC art. 87.1.d",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a87",
+   "checked": "2026-12-19"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #39 del examen teórico DGT 2026: Túnel con un solo carril para tu sentido. No viene nadie de frente y el de delante va despacio. ¿Adelantas? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: C) No, está prohibido ✅ En túneles y pasos inferiores con un solo carril para tu sentido está prohibido adelantar. (Art. 87.1.d RGC). Mañana, la pregunta #40. Sigue para no perderla 🔔"
+ }
+}

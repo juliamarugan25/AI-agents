@@ -1,0 +1,84 @@
+{
+ "id": "pt35-paso-peatones-adelantar",
+ "title": "Pregunta trampa #35 · ¿Adelantas en el paso de peatones?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 35,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Adelantas en el ==paso de peatones==?",
+   "tag": "Pregunta trampa #35 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Carretera. Llegas a un **paso de peatones** y **no hay nadie** cruzando. El de delante va lentísimo. ¿Adelantas?",
+   "options": [
+    "Sí, si no hay nadie",
+    "No, ni en él ni cerca",
+    "Sí, pitando antes"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Llegas a un paso de peatones, no hay nadie cruzando y el de delante va lentísimo. ¿Lo adelantas? Comenta solo la letra.",
+   "icon": "sign:S-13"
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡Ni cerca!",
+   "explain": "Prohibido adelantar en los **pasos para peatones** señalizados **y en sus proximidades**, aunque esté vacío.",
+   "source": "Art. 87.1.b RGC",
+   "say": "La B. Prohibido adelantar en el paso de peatones y en sus proximidades, aunque no haya nadie."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Tampoco adelantas en…",
+   "items": [
+    {
+     "text": "**Pasos para peatones** y cerca",
+     "mark": "x"
+    },
+    {
+     "text": "Cruces con **vías para ciclistas**",
+     "mark": "x"
+    },
+    {
+     "text": "**Pasos a nivel** y cerca",
+     "mark": "x"
+    }
+   ],
+   "source": "Art. 87.1.b RGC",
+   "say": "Y lo mismo en los cruces con vías para ciclistas y en los pasos a nivel."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #36**",
+   "say": "Mañana, la pregunta trampa 36. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Queda prohibido adelantar en los pasos para peatones señalizados como tales, en las intersecciones con vías para ciclistas y en los pasos a nivel, y en sus proximidades (redacción del RD 518/2026, en vigor desde el 1-10-2026)",
+   "ref": "RGC art. 87.1.b",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a87",
+   "checked": "2026-12-19"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #35 del examen teórico DGT 2026: Carretera. Llegas a un paso de peatones y no hay nadie cruzando. El de delante va lentísimo. ¿Adelantas? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) No, ni en él ni cerca ✅ Prohibido adelantar en los pasos para peatones señalizados y en sus proximidades, aunque esté vacío. (Art. 87.1.b RGC). Mañana, la pregunta #36. Sigue para no perderla 🔔"
+ }
+}
