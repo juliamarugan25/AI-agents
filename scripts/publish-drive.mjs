@@ -29,12 +29,28 @@ function titleOf(spec) {
   return raw.replace(/==|\*\*/g, '').replace(/\s+/g, ' ').trim();
 }
 
+// kit.md → {heading, caption, hashtags, pinned_comment}: "## Caption" sections or "**Descripción:**" lines.
+function kitFromMd(md) {
+  const sec = name => (md.match(new RegExp(`^## ${name}\\s*\\n([\\s\\S]*?)(?=\\n## |$)`, 'm')) || [])[1]?.trim();
+  const line = name => (md.match(new RegExp(`^\\*\\*${name}:\\*\\*\\s*(.+)$`, 'm')) || [])[1]?.trim();
+  return {
+    heading: (md.match(/^# (.+)$/m) || [])[1]?.trim(),
+    caption: sec('Caption') || line('Descripción') || '',
+    hashtags: (sec('Hashtags') || line('Hashtags') || '').split(/\s+/).filter(Boolean),
+    pinned_comment: sec('Pinned comment') || (line('Respuestas') ? 'Respuestas: ' + line('Respuestas') : ''),
+  };
+}
+
 let failed = 0;
 for (const id of ids) {
   const dir = join(OUT, id), mp4 = join(dir, `${id}.mp4`);
   const isCarousel = existsSync(join(dir, 'slides'));   // carousels are photos only, no MP4
   if (!existsSync(mp4) && !isCarousel) { console.error(`✗ ${id}: ${mp4} not found (render it first)`); failed++; continue; }
-  const spec = JSON.parse(readFileSync(join('content/videos', `${id}.json`), 'utf8'));
+  // content/videos specs carry spec.kit; content/long specs (no voice, rendered by render-long.yml) keep it in kit.md.
+  const sp = [join('content/videos', `${id}.json`), join('content/long', `${id}.json`)].find(existsSync);
+  const spec = JSON.parse(readFileSync(sp, 'utf8'));
+  if (!spec.kit && existsSync(join(dir, 'kit.md'))) spec.kit = kitFromMd(readFileSync(join(dir, 'kit.md'), 'utf8'));
+  spec.title ||= spec.kit?.heading;
   const files = [
     { role: 'video', name: `${id}.mp4`, mimeType: 'video/mp4', path: mp4 },
     { role: 'cover', name: `${id}-portada.jpg`, mimeType: 'image/jpeg', path: join(dir, 'cover.jpg') },

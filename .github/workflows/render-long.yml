@@ -1,0 +1,62 @@
+# Renders the no-voice videos in content/long/ (card quizzes with test-long.mjs, still photo
+# pieces with manifest.mjs), adds the kit from content/long/kits/<id>.md and uploads them to
+# Julia's Drive + the "Tiktok AI Agent" sheet. Runs on pushes that add or change a content/long spec,
+# or by hand with a list of ids.
+name: Render long videos
+
+on:
+  push:
+    branches: [main]
+    paths: ["content/long/*.json"]
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Ids to render, space-separated (content/long/<id>.json)"
+        required: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup-renderer
+      - name: Fonts for the photo pieces
+        run: sudo apt-get install -y -qq fonts-inter fonts-noto-color-emoji
+      - name: Pick ids
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            IDS="${{ inputs.ids }}"
+          else
+            IDS=$(git diff --name-only --diff-filter=AM "${{ github.event.before }}" HEAD -- 'content/long/*.json' 2>/dev/null | xargs -r -n1 basename | sed 's/\.json$//' | tr '\n' ' ' || true)
+          fi
+          echo "ids=$IDS" >> "$GITHUB_OUTPUT"
+          echo "Rendering: $IDS"
+      - name: Render
+        if: steps.pick.outputs.ids != ''
+        run: |
+          for id in ${{ steps.pick.outputs.ids }}; do
+            spec="content/long/$id.json"
+            if grep -q '"questions"' "$spec"; then node renderer/test-long.mjs "$spec"; else node renderer/manifest.mjs "$spec"; fi
+            [ -f "content/long/kits/$id.md" ] && cp "content/long/kits/$id.md" "out/$id/kit.md"
+            rm -rf "out/$id/frames"
+          done
+      - name: Upload to Google Drive and log in the sheet
+        if: steps.pick.outputs.ids != ''
+        env:
+          MARCHAS_DRIVE_WEBHOOK: ${{ secrets.MARCHAS_DRIVE_WEBHOOK }}
+          MARCHAS_DRIVE_TOKEN: ${{ secrets.MARCHAS_DRIVE_TOKEN }}
+        run: node scripts/publish-drive.mjs ${{ steps.pick.outputs.ids }} --out out
+      - uses: actions/upload-artifact@v4
+        if: steps.pick.outputs.ids != ''
+        with:
+          name: marchas-long-${{ github.run_number }}
+          path: |
+            out/*/*.mp4
+            out/*/*.png
+            out/*/cover.jpg
+            out/*/kit.md
+          retention-days: 30
