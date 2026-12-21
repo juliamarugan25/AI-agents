@@ -1,0 +1,102 @@
+{
+ "id": "glorieta-que-haces-1",
+ "title": "Glorietas · ¿Qué haces si…? Pregunta/respuesta (carrusel pro)",
+ "format": "carrusel",
+ "theme": "pro",
+ "slides": [
+  {
+   "scene": "foto:glorieta",
+   "crop": 520,
+   "title": "¿Te sabes las ==glorietas==?",
+   "sub": "5 preguntas que\ncaen en el teórico.",
+   "pill": "¿Cuántas sabes? 👀"
+  },
+  {
+   "scene": "foto:glorieta-prioridad",
+   "crop": 520,
+   "q": "Llegas a una glorieta y viene un coche por dentro. ¿Quién pasa primero?",
+   "a": "El de ==dentro==. Los que ya circulan por la glorieta tienen preferencia sobre los que quieren entrar.",
+   "ref": "RGC art. 57.1.c"
+  },
+  {
+   "scene": "foto:glorieta-sentido",
+   "crop": 520,
+   "q": "¿Hacia qué lado giras dentro de la glorieta?",
+   "a": "Dejando el ==centro a tu izquierda==: vas en sentido contrario a las agujas del reloj.",
+   "ref": "RGC art. 43.2"
+  },
+  {
+   "scene": "foto:glorieta-adelantar",
+   "crop": 520,
+   "q": "En los cruces está prohibido adelantar. ¿Y dentro de una glorieta?",
+   "a": "==Sí se puede==. La glorieta es una de las excepciones, siempre con precaución.",
+   "ref": "RGC art. 87.1.c"
+  },
+  {
+   "scene": "foto:glorieta-ciclistas",
+   "crop": 520,
+   "q": "Un grupo de ciclistas está entrando en la glorieta. ¿Te metes entre ellos?",
+   "a": "==No==. Si el primero ya ha entrado, el grupo entero tiene ==prioridad==: esperas a que pasen todos.",
+   "ref": "RGC art. 64.2.c"
+  },
+  {
+   "scene": "foto:glorieta-peaton",
+   "crop": 520,
+   "q": "¿Puede un peatón cruzar la glorieta por el medio para ir más rápido?",
+   "a": "==No==. Tiene que ==rodearla==, salvo que haya un paso de peatones habilitado.",
+   "ref": "RGC art. 124.4"
+  },
+  {
+   "end": true,
+   "rows": [
+    "🔥 5/5 → listo para el teórico",
+    "👍 3–4 → casi",
+    "📚 menos → guárdalo"
+   ]
+  }
+ ],
+ "kit": {
+  "title": "5 preguntas de glorietas que caen en el teórico DGT 🔄 Prioridad, sentido de giro, adelantar, ciclistas y peatones. ¿Cuántas aciertas? Comenta tu nota 👇",
+  "hashtags": [
+   "teoricodgt",
+   "glorietas",
+   "examenteorico",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "¿Sabías que dentro de una glorieta sí se puede adelantar? 👀 Cuéntanos cuál te ha pillado"
+ },
+ "sources": [
+  {
+   "claim": "En las glorietas, los que se hallen dentro de la vía circular tendrán preferencia de paso sobre los que pretendan acceder a ellas",
+   "ref": "RGC art. 57.1.c",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a57",
+   "checked": "2026-12-21"
+  },
+  {
+   "claim": "En las plazas, glorietas y encuentros de vías los vehículos circularán dejando a su izquierda el centro de aquéllas",
+   "ref": "RGC art. 43.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a43",
+   "checked": "2026-12-21"
+  },
+  {
+   "claim": "Prohibido adelantar en intersecciones y sus proximidades, salvo cuando se trate de una plaza de circulación giratoria o glorieta",
+   "ref": "RGC art. 87.1.c.1.º",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a87",
+   "checked": "2026-12-21"
+  },
+  {
+   "claim": "Los ciclistas tienen prioridad cuando, circulando en grupo, el primero haya iniciado ya el cruce o haya entrado en una glorieta",
+   "ref": "RGC art. 64.2.c",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a64",
+   "checked": "2026-12-21"
+  },
+  {
+   "claim": "Los peatones no podrán atravesar las plazas y glorietas por su calzada, debiendo rodearlas, a no ser que exista un paso para peatones habilitado",
+   "ref": "RGC art. 124.4",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a124",
+   "checked": "2026-12-21"
+  }
+ ],
+ "kicker": "Teórico · glorietas"
+}

@@ -155,5 +155,96 @@ const FOTO_SCENES = {
     tree(420, 1000, .9) + road(1280) + carRear(560, 1420, 1.0, '#2b4c7e', false),
 };
 
+// ---- Part 4: autovía and glorieta (perspective highway kit + top-view roundabout) ----
+const HZ = 700, FF = 1000, CH = 1.75;   // horizon, focal length, camera height (m)
+const PJ = (X, Z) => [540 + FF * X / Z, HZ + FF * CH / Z];
+const PQ = (x1, x2, z1, z2, fill, op = 1) => { const p = [PJ(x1, z1), PJ(x2, z1), PJ(x2, z2), PJ(x1, z2)].map(q => q.map(v => v.toFixed(1)).join(',')).join(' '); return `<polygon points="${p}" fill="${fill}" opacity="${op}"/>`; };
+const dashes = (x, w = .15, gap = 12, len = 4.5) => Array.from({ length: 30 }, (_, k) => PQ(x - w / 2, x + w / 2, 4.2 + k * gap, 4.2 + k * gap + len, '#F2F2EE')).join('');
+const carAt = (X, Z, col) => { const [x, y] = PJ(X, Z), k = FF / Z / 278; return carRear(x, y - 250 * k, k, col, false); };
+const signAt = (X, Z, code, size = 1.5, h = 2.4) => { const [x, y] = PJ(X, Z), k = FF / Z;
+  return `<rect x="${x - .05 * k}" y="${y - h * k}" width="${.1 * k}" height="${h * k}" fill="#8D939C"/><image href="signs/es/${code}.png" x="${x - size / 2 * k}" y="${y - (h + size) * k}" width="${size * k}" height="${size * k}"/>`; };
+const blueSign = (X, Z, lines) => { const [x, y] = PJ(X, Z), k = FF / Z, w = 5.2 * k, h = 2.4 * k;
+  return `<rect x="${x - .08 * k}" y="${y - 5 * k}" width="${.16 * k}" height="${5 * k}" fill="#8D939C"/><rect x="${x - w / 2}" y="${y - 5 * k - h}" width="${w}" height="${h}" rx="${.2 * k}" fill="#1F4DB8" stroke="#fff" stroke-width="${.08 * k}"/>` +
+    lines.map((t, i) => `<text x="${x}" y="${y - 5 * k - h + (i + 1) * h / (lines.length + .4)}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="${.62 * k}" fill="#fff">${t}</text>`).join(''); };
+const cyclist = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><circle cx="-1.1" cy="-.62" r=".62" fill="none" stroke="#111" stroke-width=".09"/><circle cx="1.1" cy="-.62" r=".62" fill="none" stroke="#111" stroke-width=".09"/>
+  <path d="M-1.1 -.62 L-.2 -.62 L.6 -1.3 L1.1 -.62 M-.2 -.62 L-.45 -1.35 M.6 -1.3 L.5 -1.55" stroke="#333" stroke-width=".1" fill="none"/>
+  <path d="M-.35 -1.4 L.3 -2.25" stroke="#E6F21C" stroke-width=".42" stroke-linecap="round"/><circle cx=".42" cy="-2.62" r=".3" fill="#e9b48f"/><path d="M.12 -2.72 Q.42 -3.05 .74 -2.72 Z" fill="#E0394B"/>
+  <path d="M-.2 -1.4 L-.1 -.9" stroke="#1f2937" stroke-width=".2"/></g>`;
+// day highway: lanes = number of lanes in our direction (3.5 m each), our view over lane `me`
+const HWY = (lanes = 3, opt = {}) => {
+  const L = -3.5 * (lanes - (opt.me ?? 1)) - 1.75, R = L + 3.5 * lanes, SH = R + 2.5;
+  let g = SKY('#4f93dc', '#cfe6f7') + cloud(170, 250, 1.1) + cloud(800, 360, .9) +
+    `<path d="M0 ${HZ} L0 640 Q200 590 380 640 Q560 580 760 630 Q930 590 1080 620 L1080 ${HZ} Z" fill="#7FA36A"/><rect y="${HZ}" width="1080" height="${1920 - HZ}" fill="#86B25E"/>`;
+  g += PQ(L - 1.2, SH + .4, 1.6, 900, '#4A4F58') + PQ(L - 3.5, L - 1.2, 1.6, 900, '#9AA0A8') ;   // road, median
+  g += PQ(L - .25, L - .1, 1.6, 900, '#F2F2EE') + PQ(R - .07, R + .08, 1.6, 900, '#F2F2EE');   // edge lines
+  for (let i = 1; i < lanes; i++) g += dashes(L + 3.5 * i);
+  if (opt.accel) g += PQ(R, R + 3.5, 1.6, opt.accel, '#4A4F58') + dashes(R + .05, .22, 5, 2.5).replace(/<polygon/g, '<polygon data-a="1"');
+  g += PQ(SH + .4, SH + .6, 1.6, 900, '#B7BCC3') + PQ(L - 3.6, L - 3.4, 1.6, 900, '#B7BCC3');   // guardrails
+  return g;
+};
+const topCar = (x, y, ang, col, k = 1) => `<g transform="translate(${x} ${y}) rotate(${ang}) scale(${k})"><rect x="-46" y="-26" width="92" height="52" rx="14" fill="#000" opacity=".25" transform="translate(4 5)"/>
+  <rect x="-46" y="-26" width="92" height="52" rx="14" fill="${col}"/><rect x="10" y="-20" width="20" height="40" rx="5" fill="#1B2433"/><rect x="-30" y="-19" width="16" height="38" rx="5" fill="#1B2433"/></g>`;
+const topBike = (x, y, ang) => `<g transform="translate(${x} ${y}) rotate(${ang}) scale(2.6)"><rect x="-26" y="-4" width="52" height="8" rx="4" fill="#222"/><circle cx="0" cy="0" r="11" fill="#E6F21C"/><circle cx="4" cy="0" r="7" fill="#E0394B"/></g>`;
+// top view roundabout centred at (540, 1060)
+const GLORIETA = (inner = 170, outer = 400) => {
+  const cx = 540, cy = 980;
+  let g = `<rect x="-1200" y="-600" width="3480" height="3200" fill="#86B25E"/>` +
+    [[cx - 110, -600, 220, cy + 600], [cx - 110, cy, 220, 2600 - cy], [-1200, cy - 110, cx + 1200, 220], [cx, cy - 110, 2280 - cx, 220]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#4A4F58"/>`).join('') +
+    `<circle cx="${cx}" cy="${cy}" r="${outer}" fill="#4A4F58"/><circle cx="${cx}" cy="${cy}" r="${outer - 6}" fill="none" stroke="#F2F2EE" stroke-width="6" opacity=".0"/>
+     <circle cx="${cx}" cy="${cy}" r="${(inner + outer) / 2}" fill="none" stroke="#F2F2EE" stroke-width="6" stroke-dasharray="34 30"/>
+     <circle cx="${cx}" cy="${cy}" r="${inner + 22}" fill="#E8E3D3"/><circle cx="${cx}" cy="${cy}" r="${inner}" fill="#6FA34F"/>` +
+    tree(cx - 50, cy - 40, .7) + tree(cx + 60, cy - 10, .6) +
+    [[0, -1], [0, 1], [-1, 0], [1, 0]].map(([dx, dy]) => `<line x1="${cx + dx * 1800}" y1="${cy + dy * 1800}" x2="${cx + dx * (outer + 40)}" y2="${cy + dy * (outer + 40)}" stroke="#F2F2EE" stroke-width="6" stroke-dasharray="40 34"/>`).join('');
+  // give-way (dashed) lines on each entry, on the right-hand lane
+  g += `<path d="M${cx + 8} ${cy - outer - 20} L${cx + 108} ${cy - outer - 20}" stroke="#fff" stroke-width="12" stroke-dasharray="18 12"/>
+        <path d="M${cx - 108} ${cy + outer + 20} L${cx - 8} ${cy + outer + 20}" stroke="#fff" stroke-width="12" stroke-dasharray="18 12"/>
+        <path d="M${cx - outer - 20} ${cy - 8} L${cx - outer - 20} ${cy - 108}" stroke="#fff" stroke-width="12" stroke-dasharray="18 12"/>
+        <path d="M${cx + outer + 20} ${cy + 8} L${cx + outer + 20} ${cy + 108}" stroke="#fff" stroke-width="12" stroke-dasharray="18 12"/>`;
+  return g;
+};
+// position on the ring (angle in degrees, 0 = right, counter-clockwise travel as seen from above)
+const onRing = (deg, r, col) => { const a = deg * Math.PI / 180, x = 540 + r * Math.cos(a), y = 980 - r * Math.sin(a); return topCar(x, y, -deg - 90, col, 1.7); };
+const arrowRing = r => `<path d="M${540 + r} 980 A${r} ${r} 0 0 0 ${540} ${980 - r}" fill="none" stroke="#FFD84A" stroke-width="22" stroke-linecap="round"/><polygon points="${540 - 6},${980 - r - 36} ${540 - 60},${980 - r} ${540 - 6},${980 - r + 36}" fill="#FFD84A"/>`;
+const crossX = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="70" fill="#E0394B"/><path d="M-32 -32 L32 32 M32 -32 L-32 32" stroke="#fff" stroke-width="18" stroke-linecap="round"/></g>`;
+const okTick = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="70" fill="#22A55A"/><path d="M-32 2 L-8 26 L34 -24" stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const walker = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-24" r="14" fill="#e9b48f"/><rect x="-14" y="-10" width="28" height="40" rx="10" fill="#2563eb"/><path d="M-8 30 L-16 56 M8 30 L16 56" stroke="#1f2937" stroke-width="10" stroke-linecap="round"/></g>`;
+
+const GZ = f => () => `<rect width="1080" height="1920" fill="#86B25E"/><g transform="translate(540 980) scale(.7) translate(-540 -980)">${f()}</g>`;
+Object.assign(FOTO_SCENES, {
+  // autovía cover: three lanes, blue A-6 style sign, traffic
+  autovia: () => HWY(3, { me: 1 }) + blueSign(8.5, 34, ['AUTOVÍA', 'A-6 · Madrid']) + carAt(-5.25, 16, '#E0394B') + carAt(-1.75, 26, '#2b4c7e') + carAt(1.75, 6.5, '#f4f6f8'),
+  // joining from the acceleration lane
+  incorporacion: () => HWY(2, { me: 2, accel: 40 }) + carAt(-1.75, 13, '#2b4c7e') + carAt(-5.25, 24, '#9aa0a8') + carAt(1.75, 6, '#E0394B') + signAt(7.5, 14, 'R-1', 1.4),
+  // keep right: car in the right lane, others for overtaking
+  'carril-derecho': () => HWY(3, { me: 1 }) + carAt(1.75, 6, '#f4f6f8') + carAt(-1.75, 16, '#2b4c7e') + carAt(-5.25, 30, '#E0394B') +
+    `<path d="M832 1240 L832 1130" stroke="#22A55A" stroke-width="26" stroke-linecap="round"/><polygon points="782,1150 832,1070 882,1150" fill="#22A55A"/>`,
+  // missed the exit: reversing is forbidden
+  'marcha-atras': () => HWY(2, { me: 1 }) + blueSign(7.5, 22, ['SALIDA 23', 'Toledo']) + carAt(4.3, 11, '#f4f6f8') +
+    `<path d="M930 1000 L930 1220" stroke="#E0394B" stroke-width="26" stroke-linecap="round"/><polygon points="880,1200 930,1280 980,1200" fill="#E0394B"/>` + crossX(930, 1110, 1.1),
+  // stopping on the hard shoulder to look at the phone
+  'arcen-movil': () => HWY(2, { me: 1 }) + carAt(4.3, 11, '#2b4c7e') + carAt(-1.75, 9, '#E0394B') +
+    `<g transform="translate(250 1020) rotate(-8)"><rect x="-90" y="-160" width="180" height="320" rx="30" fill="#111"/><rect x="-78" y="-144" width="156" height="288" rx="20" fill="#cfe6f7"/>
+     <rect x="-56" y="-110" width="112" height="22" rx="8" fill="#1F4DB8"/><rect x="-56" y="-70" width="80" height="18" rx="8" fill="#9aa0a8"/><rect x="-56" y="-40" width="100" height="18" rx="8" fill="#9aa0a8"/></g>` + crossX(340, 900, .9),
+  // cyclist on the hard shoulder of an autovía
+  'bici-arcen': () => HWY(2, { me: 1 }) + blueSign(-8.5, 40, ['AUTOVÍA']) + (() => { const [x, y] = PJ(3.7, 10); return cyclist(x, y, FF / 10); })() + carAt(-1.75, 8, '#f4f6f8') + carAt(1.75, 26, '#E0394B'),
+  // roundabout cover
+  glorieta: GZ(() => GLORIETA() + onRing(200, 330, '#E0394B') + onRing(320, 240, '#2b4c7e') + onRing(70, 330, '#f4f6f8') + topCar(598, 500, 90, '#F28A30', 1.7)),
+  // who goes first: the one already inside
+  'glorieta-prioridad': GZ(() => GLORIETA() + onRing(78, 335, '#2b4c7e') + topCar(598, 500, 90, '#F28A30', 1.7) + okTick(720, 700) + crossX(440, 500, .9)),
+  // direction: leave the centre on your left (counter-clockwise from above)
+  'glorieta-sentido': GZ(() => GLORIETA() + arrowRing(285) + onRing(300, 285, '#F28A30') + onRing(140, 285, '#2b4c7e')),
+  // overtaking inside a roundabout
+  'glorieta-adelantar': GZ(() => GLORIETA() + onRing(240, 340, '#2b4c7e') + onRing(262, 240, '#F28A30') + okTick(830, 1250, .9)),
+  // group of cyclists already in the roundabout
+  'glorieta-ciclistas': GZ(() => GLORIETA() + [0, 1, 2, 3].map(i => { const a = (52 + i * 14) * Math.PI / 180; return topBike(540 + 340 * Math.cos(a), 980 - 340 * Math.sin(a), -(52 + i * 14) - 90); }).join('') +
+    topCar(598, 500, 90, '#F28A30', 1.7) + crossX(740, 500, .9)),
+  // pedestrians walk round, never across the island
+  'glorieta-peaton': GZ(() => GLORIETA() + [0, 1, 2, 3, 4, 5].map(i => `<rect x="${440 + i * 36}" y="470" width="20" height="100" fill="#F2F2EE"/>`).join('') +
+    walker(320, 560, 2.2) + `<path d="M350 660 L500 860" stroke="#E0394B" stroke-width="14" stroke-dasharray="28 20"/>` + crossX(440, 780, .9) +
+    `<path d="M370 520 L420 520" stroke="#22A55A" stroke-width="14" stroke-linecap="round"/><polygon points="420,498 460,520 420,542" fill="#22A55A"/>`),
+  // closing slide
+  'glorieta-fin': GZ(() => GLORIETA() + onRing(200, 330, '#E0394B') + onRing(20, 235, '#2b4c7e') + onRing(110, 330, '#f4f6f8')),
+});
+
 window.FOTO_SCENES = FOTO_SCENES;
 })();

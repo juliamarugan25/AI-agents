@@ -1,0 +1,102 @@
+{
+ "id": "autovia-que-haces-1",
+ "title": "Autovía · ¿Qué haces si…? Pregunta/respuesta (carrusel pro)",
+ "format": "carrusel",
+ "theme": "pro",
+ "slides": [
+  {
+   "scene": "foto:autovia",
+   "crop": 500,
+   "title": "¿Sabrías qué hacer en la ==autovía==?",
+   "sub": "5 preguntas que\ncaen en el teórico.",
+   "pill": "¿Cuántas sabes? 👀"
+  },
+  {
+   "scene": "foto:incorporacion",
+   "crop": 500,
+   "q": "Vas por el carril de aceleración para entrar en la autovía. ¿Cómo te incorporas?",
+   "a": "Al principio del carril miras si puedes ==sin peligro== (incluso parando) y aceleras hasta la velocidad adecuada.",
+   "ref": "RGC art. 72.4"
+  },
+  {
+   "scene": "foto:carril-derecho",
+   "crop": 500,
+   "q": "Autovía de 3 carriles y poco tráfico. ¿Por qué carril circulas?",
+   "a": "Por el de ==la derecha==. Los demás, cuando el tráfico lo aconseje y sin entorpecer al que viene detrás.",
+   "ref": "RGC art. 31.1"
+  },
+  {
+   "scene": "foto:marcha-atras",
+   "crop": 500,
+   "q": "Te has pasado tu salida. ¿Puedes dar marcha atrás por el arcén?",
+   "a": "==No==. La marcha atrás está prohibida en autovías y autopistas: ==4 puntos==. Sigue hasta la próxima salida.",
+   "ref": "RGC art. 80.3 · LSV anexo II"
+  },
+  {
+   "scene": "foto:arcen-movil",
+   "crop": 500,
+   "q": "¿Puedes parar un momento en el arcén para mirar el móvil?",
+   "a": "==No==. En autovías y autopistas está prohibido parar, salvo en las ==zonas habilitadas==. El arcén, solo por emergencia.",
+   "ref": "RGC arts. 94.1.g y 90.1"
+  },
+  {
+   "scene": "foto:bici-arcen",
+   "crop": 500,
+   "q": "¿Puede ir una bicicleta por la autovía?",
+   "a": "Sí, por el ==arcén==, con ==más de 14 años== y si no hay señal que lo prohíba. Por la autopista, nunca.",
+   "ref": "RGC art. 38.1"
+  },
+  {
+   "end": true,
+   "rows": [
+    "🔥 5/5 → listo para el teórico",
+    "👍 3–4 → casi",
+    "📚 menos → guárdalo"
+   ]
+  }
+ ],
+ "kit": {
+  "title": "5 preguntas de autovía que caen en el teórico DGT 🛣️ Incorporación, carriles, marcha atrás, parar en el arcén y bicis. ¿Cuántas sabes? Comenta tu nota 👇",
+  "hashtags": [
+   "teoricodgt",
+   "autovia",
+   "examenteorico",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "¿Cuál te ha pillado? 👀 La de la bici en la autovía es la que más falla 😅"
+ },
+ "sources": [
+  {
+   "claim": "En vías con carril de aceleración, cerciorarse al principio del carril de que puede hacerlo sin peligro, incluso deteniéndose, y acelerar hasta la velocidad adecuada al final del carril",
+   "ref": "RGC art. 72.4",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a72",
+   "checked": "2026-12-21"
+  },
+  {
+   "claim": "Fuera de poblado, en calzadas con más de un carril para su sentido, circular normalmente por el situado más a la derecha; podrá utilizar el resto cuando las circunstancias lo aconsejen sin entorpecer a quien le siga",
+   "ref": "RGC art. 31.1 (RD 518/2026)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a31",
+   "checked": "2026-12-21"
+  },
+  {
+   "claim": "Se prohíbe la maniobra de marcha atrás en autovías y autopistas; 4 puntos",
+   "ref": "RGC art. 80.3 y LSV anexo II.18",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a80",
+   "checked": "2026-12-21"
+  },
+  {
+   "claim": "Queda prohibido parar en autopistas y autovías, salvo en las zonas habilitadas; en vías interurbanas la parada fuera de la calzada y dejando libre el arcén; por emergencia, normas del art. 130",
+   "ref": "RGC arts. 94.1.g y 90.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a94",
+   "checked": "2026-12-21"
+  },
+  {
+   "claim": "Prohibido circular por autopistas y autovías en bicicleta; los ciclistas mayores de 14 años pueden circular por los arcenes de las autovías salvo prohibición señalizada",
+   "ref": "RGC art. 38.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a38",
+   "checked": "2026-12-21"
+  }
+ ],
+ "kicker": "Teórico · autovía"
+}
