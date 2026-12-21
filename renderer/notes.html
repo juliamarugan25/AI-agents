@@ -180,6 +180,22 @@ function sketch(svg, kind) {
       add(rc.rectangle(200, 120, 120, 150, { ...o, fill: '#BFD8F2', fillStyle: 'solid' })); add(rc.circle(260, 175, 54, { ...o })); add(rc.path('M 214 262 Q 260 200 306 262', { ...o }));
       [130, 175, 220, 265].forEach(y => add(rc.line(350, y, 610, y, { ...o, stroke: '#545A66', strokeWidth: 2.4 }))); txt(600, 115, 'B', 64, '#17181C', 'middle', 'Marker');
       add(rc.circle(700, 300, 140, { ...o, stroke: '#C9252C', strokeWidth: 5 })); txt(700, 322, '12', 70, '#C9252C', 'middle', 'Marker'); txt(170, 418, 'saldo inicial: 8 si eres novel', 44, '#1E3A8C', 'start'); break;
+    case 'adelanta-bici': {   // top view: car overtaking a cyclist with 1,5 m
+      add(rc.rectangle(20, 60, 780, 300, { ...o, fill: '#8D9099', fillStyle: 'hachure', hachureGap: 14, fillWeight: 1.2, strokeWidth: 2.6 }));
+      for (let x = 34; x < 790; x += 90) add(rc.line(x, 208, x + 50, 208, { ...o, stroke: '#FFFFFF', strokeWidth: 7, roughness: .6 }));
+      add(rc.line(20, 348, 800, 348, { ...o, stroke: '#FFFFFF', strokeWidth: 5, roughness: .6 }));
+      // cyclist (right lane, near the edge)
+      add(rc.line(470, 305, 560, 305, { ...o, strokeWidth: 5 })); add(rc.ellipse(470, 305, 34, 14, { ...o, fill: '#17181C', fillStyle: 'solid' })); add(rc.ellipse(560, 305, 34, 14, { ...o, fill: '#17181C', fillStyle: 'solid' }));
+      add(rc.circle(515, 300, 30, { ...o, fill: '#F2C200', fillStyle: 'solid' }));
+      // car, top view (left lane)
+      add(rc.rectangle(330, 90, 230, 104, { ...o, fill: '#F28A30', fillStyle: 'hachure', hachureGap: 9, fillWeight: 2.2 }));
+      add(rc.rectangle(470, 104, 46, 76, { ...o, fill: '#BFD8F2', fillStyle: 'solid', strokeWidth: 2.4 })); add(rc.rectangle(364, 108, 40, 68, { ...o, fill: '#BFD8F2', fillStyle: 'solid', strokeWidth: 2.4 }));
+      arrow(580, 142, 720, 142, '#17181C');
+      // 1,5 m dimension
+      add(rc.line(515, 200, 515, 282, { ...o, stroke: '#C9252C', strokeWidth: 3.4 }));
+      add(rc.linearPath([[503, 216], [515, 198], [527, 216]], { ...o, stroke: '#C9252C', strokeWidth: 3.4 })); add(rc.linearPath([[503, 266], [515, 284], [527, 266]], { ...o, stroke: '#C9252C', strokeWidth: 3.4 }));
+      txt(640, 262, '1,5 m', 62, '#C9252C', 'middle', 'Marker');
+      txt(410, 42, 'mínimo 1,5 m de lado', 46, '#1E3A8C'); txt(410, 412, 'fuera de poblado: −20 km/h', 48, '#C9252C', 'middle', 'Marker'); break; }
   }
 }
 

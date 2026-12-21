@@ -1,0 +1,294 @@
+{
+ "id": "apuntes-adelantamientos",
+ "title": "Apuntes · Adelantamientos: todo lo que cae",
+ "format": "carrusel",
+ "theme": "apuntes",
+ "kit": {
+  "title": "Adelantamientos del teórico DGT en apuntes 📒✍️ Antes, durante, si te adelantan, por la derecha y dónde está prohibido. Guárdalo y haz el mini test 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "apuntes",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuestas: 1) No: prohibido aumentar la velocidad cuando te adelantan · 2) A 70 km/h (20 menos que el límite) y con 1,5 m · 3) Sí, si va tan despacio que puedes hacerlo sin riesgo. ¿Cuántas? 🔥"
+ },
+ "slides": [
+  {
+   "kicker": "examen teórico · resumen",
+   "title": "ADELANTAR ==sin fallos==",
+   "sub": "lo que ((siempre)) cae en el teórico",
+   "stickers": [
+    {
+     "sign": "R-305",
+     "x": 700,
+     "y": 1010,
+     "rot": 9,
+     "size": 210
+    },
+    {
+     "sign": "R-502",
+     "x": 420,
+     "y": 1060,
+     "rot": -7,
+     "size": 170
+    }
+   ],
+   "sketch": "adelanta-bici",
+   "sketch_top": true,
+   "note": {
+    "head": "¡GUÁRDALO!",
+    "text": "Antes, durante, si te adelantan y dónde está prohibido",
+    "x": 90,
+    "y": 1330,
+    "rot": -3,
+    "w": 560
+   }
+  },
+  {
+   "kicker": "1 · antes de empezar",
+   "title": "Antes de adelantar",
+   "items": [
+    {
+     "n": "1",
+     "text": "Pon el ==intermitente== con antelación"
+    },
+    {
+     "n": "2",
+     "text": "Comprueba que el carril que vas a usar está ==libre== y hay espacio de sobra",
+     "small": "si no, ((no adelantes))"
+    },
+    {
+     "n": "3",
+     "text": "Que el de delante ==no== haya señalizado lo mismo",
+     "small": "si lo ha hecho, pasa él primero"
+    },
+    {
+     "n": "4",
+     "text": "Que ==nadie== te esté adelantando a ti"
+    }
+   ]
+  },
+  {
+   "kicker": "2 · durante",
+   "title": "Mientras adelantas",
+   "items": [
+    {
+     "tick": true,
+     "text": "Velocidad ==notoriamente superior== a la del otro"
+    },
+    {
+     "tick": true,
+     "text": "Deja una separación lateral ==suficiente=="
+    },
+    {
+     "tick": true,
+     "text": "Si se complica: ((frena)) y vuelve a tu carril"
+    },
+    {
+     "tick": true,
+     "text": "Vuelve ==cuanto antes==, poco a poco y con intermitente"
+    }
+   ]
+  },
+  {
+   "kicker": "3 · bicis, peatones, motos…",
+   "title": "Usuarios vulnerables",
+   "items": [
+    {
+     "badge": "1,5 m",
+     "red": true,
+     "text": "Al menos ==1,5 m== de separación lateral",
+     "small": "peatones, animales, ciclistas, ciclomotores, patinetes…"
+    },
+    {
+     "badge": "2+",
+     "text": "Más de un carril por sentido: cambio ==completo== de carril"
+    },
+    {
+     "badge": "−20",
+     "red": true,
+     "text": "Fuera de poblado: ==20 km/h menos== que el límite",
+     "small": "antes y durante toda la maniobra"
+    },
+    {
+     "badge": "👥",
+     "text": "Un grupo de ciclistas cuenta como ==uno solo=="
+    }
+   ],
+   "note": {
+    "text": "Sin dejar 1,5 m al ciclista: ==6 puntos==",
+    "x": 120,
+    "y": 1400,
+    "rot": 2,
+    "color": "pink"
+   }
+  },
+  {
+   "kicker": "4 · si te adelantan a ti",
+   "title": "Si te adelantan",
+   "items": [
+    {
+     "emoji": "➡️",
+     "text": "Cíñete a la ==derecha=="
+    },
+    {
+     "emoji": "🚫",
+     "text": "((Prohibido acelerar)) o ponérselo difícil"
+    },
+    {
+     "emoji": "🦶",
+     "text": "Si surge peligro: ==reduce== tu velocidad"
+    },
+    {
+     "emoji": "↩️",
+     "text": "Si desiste, facilítale ==volver a su carril=="
+    }
+   ]
+  },
+  {
+   "kicker": "5 · ¿por la derecha?",
+   "title": "¿Por la derecha?",
+   "sub": "la norma: por la ==izquierda==",
+   "items": [
+    {
+     "tick": true,
+     "text": "Si el de delante va a ==girar a la izquierda== o parar en ese lado"
+    },
+    {
+     "tick": true,
+     "text": "En poblado, con ==2 carriles marcados== en tu sentido"
+    },
+    {
+     "tick": true,
+     "text": "A un ==tranvía== que va por el centro"
+    }
+   ]
+  },
+  {
+   "kicker": "6 · prohibido",
+   "title": "Prohibido adelantar",
+   "stickers": [
+    {
+     "sign": "R-305",
+     "x": 760,
+     "y": 160,
+     "rot": 10,
+     "size": 150
+    }
+   ],
+   "items": [
+    {
+     "emoji": "⛰️",
+     "text": "Curvas y cambios de rasante ==sin visibilidad=="
+    },
+    {
+     "emoji": "🚶",
+     "text": "En ==pasos de peatones==, pasos a nivel y cruces con vía ciclista ((y cerca))"
+    },
+    {
+     "emoji": "✚",
+     "text": "En ==intersecciones==",
+     "small": "salvo glorietas, por la derecha, con prioridad señalizada o a 2 ruedas"
+    },
+    {
+     "emoji": "🚇",
+     "text": "Túneles con ==un solo carril== para tu sentido"
+    },
+    {
+     "emoji": "🚗",
+     "text": "Al que ya adelanta, si tienes que ==invadir el contrario=="
+    }
+   ]
+  },
+  {
+   "kicker": "7 · la trampa",
+   "title": "Con línea continua…",
+   "sub": "sí puedes ==rebasar== si es seguro:",
+   "items": [
+    {
+     "badge": "🚧",
+     "text": "Un vehículo ==inmovilizado== en tu carril",
+     "small": "avería, accidente… salvo que pare por el tráfico"
+    },
+    {
+     "badge": "🚲",
+     "text": "Bicis, ciclomotores, patinetes, peatones, animales y ==tractores agrícolas==",
+     "small": "si van tan despacio que se puede sin riesgo"
+    },
+    {
+     "badge": "1,5 m",
+     "red": true,
+     "text": "Al pasar un vehículo parado: ==1,5 m== de separación"
+    }
+   ]
+  },
+  {
+   "kicker": "a ver si te lo sabes",
+   "title": "Mini test",
+   "sub": "respuestas en el ==comentario fijado== 👇",
+   "quiz": [
+    {
+     "q": "Te están adelantando y aceleras un poco para no quedarte atrás. ¿Puedes?"
+    },
+    {
+     "q": "Carretera limitada a 90. Adelantas a un ciclista: ¿a cuánto como máximo?"
+    },
+    {
+     "q": "Línea continua y un tractor agrícola muy lento delante. ¿Puedes adelantarlo?"
+    }
+   ]
+  },
+  {
+   "kicker": "¿te ha servido?",
+   "title": "Síguenos",
+   "sub": "apuntes y trampas ((cada día))",
+   "logo": true
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Antes de adelantar: advertirlo con antelación con las señales preceptivas y comprobar espacio libre suficiente; respetar la preferencia del que precede si ha indicado desplazarse al mismo lado; asegurarse de que nadie le está adelantando; prohibido adelantar a quien ya adelanta si hay que invadir el sentido contrario",
+   "ref": "RGC art. 84",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a84",
+   "checked": "2026-12-21"
+  },
+  {
+   "claim": "Durante: velocidad notoriamente superior y separación lateral suficiente; si se complica, reducir y regresar al carril; reintegrarse cuanto antes, de modo gradual y con señales. Vulnerables (peatones, animales, ciclomotores, VMP, ciclistas): al menos 1,5 m, cambio completo de carril si hay más de un carril por sentido; fuera de poblado reducir al menos 20 km/h respecto al límite; un grupo de ciclistas es una única unidad",
+   "ref": "RGC art. 85 (RD 518/2026)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a85",
+   "checked": "2026-12-21"
+  },
+  {
+   "claim": "El adelantado debe ceñirse al borde derecho; prohibido aumentar la velocidad o dificultar el adelantamiento; disminuir si surge peligro; si el adelantante desiste, facilitarle la vuelta a su carril",
+   "ref": "RGC art. 86",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a86",
+   "checked": "2026-12-21"
+  },
+  {
+   "claim": "Adelantamiento por la izquierda como norma; por la derecha si el de delante indica girar a la izquierda o parar en ese lado, a tranvías por la zona central y en poblado con al menos dos carriles en el mismo sentido delimitados por marcas",
+   "ref": "RGC art. 82",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a82",
+   "checked": "2026-12-21"
+  },
+  {
+   "claim": "Prohibido adelantar en curvas y cambios de rasante de visibilidad reducida; en pasos para peatones, intersecciones con vías ciclistas y pasos a nivel y sus proximidades; en intersecciones salvo glorietas, por la derecha, con prioridad señalizada o a vehículos de dos ruedas; en túneles con un solo carril para su sentido",
+   "ref": "RGC art. 87.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a87",
+   "checked": "2026-12-21"
+  },
+  {
+   "claim": "Vehículo inmovilizado en el carril: 1,5 m de separación aunque se ocupe el sentido contrario; en tramo con adelantamiento prohibido puede rebasarse (salvo inmovilización por necesidades del tráfico) si no hay peligro; con idénticos requisitos se puede adelantar a bicicletas, ciclomotores, VMP, peatones, animales, vehículos de tracción animal y vehículos especiales agrícolas cuando por su velocidad pueda hacerse sin riesgo",
+   "ref": "RGC art. 88 (RD 518/2026)",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a88",
+   "checked": "2026-12-21"
+  },
+  {
+   "claim": "Adelantar poniendo en peligro o entorpeciendo a ciclistas o sin dejar la separación mínima de 1,5 metros: 6 puntos",
+   "ref": "LSV anexo II.12",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+   "checked": "2026-12-21"
+  }
+ ]
+}
