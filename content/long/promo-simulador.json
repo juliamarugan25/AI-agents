@@ -1,0 +1,122 @@
+{
+ "id": "promo-simulador",
+ "title": "Promo web · Simulador 3D",
+ "promo": {
+  "url": "https://marchas-practico.lovable.app",
+  "steps": [
+   {
+    "goto": "/simulador"
+   },
+   {
+    "cap": {
+     "kicker": "¿Nervios por el práctico?",
+     "text": "Ponte ==al volante== antes de tu primera clase"
+    }
+   },
+   {
+    "wait": 1600
+   },
+   {
+    "scroll": 600,
+    "by": true,
+    "ms": 2000
+   },
+   {
+    "wait": 600
+   },
+   {
+    "goto": "/simulador/jugar?leccion=1"
+   },
+   {
+    "cut": "begin"
+   },
+   {
+    "wait": 1500
+   },
+   {
+    "cut": "end"
+   },
+   {
+    "cap": {
+     "text": "Simulador **3D** desde el asiento del conductor"
+    }
+   },
+   {
+    "wait": 600
+   },
+   {
+    "tap": [
+     195,
+     738
+    ],
+    "wait": 2600
+   },
+   {
+    "scroll": 290,
+    "ms": 800
+   },
+   {
+    "cap": {
+     "text": "Mira ==retrovisores== y ==ángulo muerto==…"
+    }
+   },
+   {
+    "wait": 500
+   },
+   {
+    "tap": [
+     167,
+     560
+    ],
+    "wait": 800
+   },
+   {
+    "tap": [
+     111,
+     560
+    ],
+    "wait": 800
+   },
+   {
+    "tap": [
+     56,
+     560
+    ],
+    "wait": 1000
+   },
+   {
+    "cap": {
+     "text": "…y ==arranca== 🚗"
+    }
+   },
+   {
+    "hold": [
+     330,
+     638
+    ],
+    "ms": 3800
+   },
+   {
+    "wait": 300
+   },
+   {
+    "cap": {
+     "text": "Y el examinador te marca ==cada falta== 👀"
+    }
+   },
+   {
+    "wait": 2600
+   }
+  ],
+  "end": {
+   "kicker": "Lección 1 y aparcamientos gratis",
+   "title": "Entrena el ==práctico== en 3D",
+   "chips": [
+    "Retrovisores",
+    "Examinador por voz",
+    "Aparcamientos"
+   ],
+   "sub": "Simulador didáctico, no oficial: no sustituye a tus clases"
+  }
+ }
+}

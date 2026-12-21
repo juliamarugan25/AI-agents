@@ -1,5 +1,5 @@
 # Renders the no-voice videos in content/long/ (card quizzes with test-long.mjs, still photo
-# pieces with manifest.mjs), adds the kit from content/long/kits/<id>.md and uploads them to
+# pieces with manifest.mjs, website promos with promo.mjs), adds the kit from content/long/kits/<id>.md and uploads them to
 # Julia's Drive + the "Tiktok AI Agent" sheet. Runs on pushes that add or change a content/long spec,
 # or by hand with a list of ids.
 name: Render long videos
@@ -40,7 +40,9 @@ jobs:
         run: |
           for id in ${{ steps.pick.outputs.ids }}; do
             spec="content/long/$id.json"
-            if grep -q '"questions"' "$spec"; then node renderer/test-long.mjs "$spec"; else node renderer/manifest.mjs "$spec"; fi
+            if grep -q '"promo"' "$spec"; then node renderer/promo.mjs "$spec"
+            elif grep -q '"questions"' "$spec"; then node renderer/test-long.mjs "$spec"
+            else node renderer/manifest.mjs "$spec"; fi
             [ -f "content/long/kits/$id.md" ] && cp "content/long/kits/$id.md" "out/$id/kit.md"
             rm -rf "out/$id/frames"
           done

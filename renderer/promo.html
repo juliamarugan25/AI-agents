@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Layers for promo.mjs: the background with the phone, caption bubbles and the end card (1080x1920). -->
+<style>
+@font-face { font-family: "Grotesk"; src: url("fonts/SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-SemiBold.otf"); font-weight: 600; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Bold.otf"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-ExtraBold.otf"); font-weight: 800; }
+:root { --navy: #121725; --orange: #F7882F; --cream: #FFF1DF; --hl: #FFD84A; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: transparent; font-family: Inter, sans-serif; }
+.layer { position: absolute; inset: 0; display: none; }
+.on { display: block; }
+/* background */
+#bg { background: radial-gradient(900px 700px at 85% 10%, rgba(247,136,47,.45), transparent 70%), radial-gradient(800px 800px at 0% 100%, rgba(247,136,47,.25), transparent 70%), var(--navy); }
+#bg .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 2px, transparent 2px); background-size: 36px 36px; }
+#bg .phone { position: absolute; border-radius: 74px; background: linear-gradient(145deg, #3a4152, #0b0e16 60%); box-shadow: 0 40px 90px rgba(0,0,0,.55), inset 0 0 0 3px rgba(255,255,255,.12); }
+#bg .url { position: absolute; left: 0; right: 0; bottom: 46px; text-align: center; }
+#bg .url span { display: inline-flex; gap: 14px; align-items: center; background: #fff; color: var(--navy); font: 800 38px Inter; padding: 18px 34px; border-radius: 60px; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+#bg .url b { color: var(--orange); }
+#bg .brand { position: absolute; top: 40px; right: 48px; display: flex; align-items: center; gap: 12px; color: #fff; font: 700 34px Grotesk; opacity: .9; }
+#bg .brand i { width: 14px; height: 14px; border-radius: 50%; background: var(--orange); display: inline-block; margin-left: -8px; margin-top: 16px; }
+/* caption */
+#cap .box { position: absolute; left: 60px; right: 60px; top: 110px; height: 330px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+#cap .kicker { display: inline-block; background: var(--orange); color: #fff; font: 800 30px Inter; letter-spacing: .04em; text-transform: uppercase; padding: 8px 20px; border-radius: 12px; transform: rotate(-2deg); margin-bottom: 18px; }
+#cap .t { color: #fff; font: 700 70px/1.12 Grotesk; text-shadow: 0 4px 20px rgba(0,0,0,.4); }
+#cap .t .h { background: var(--hl); color: var(--navy); padding: 0 12px; border-radius: 10px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+#cap .t .o { color: var(--orange); }
+/* tap/sticker labels placed over the phone */
+#cap .sticker { position: absolute; background: #fff; color: var(--navy); font: 800 40px Inter; padding: 16px 26px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.4); transform: rotate(-4deg); border: 4px solid var(--orange); }
+/* end card */
+#end { background: radial-gradient(900px 900px at 50% 30%, rgba(247,136,47,.5), transparent 70%), var(--navy); color: #fff; text-align: center; }
+#end .wrap { position: absolute; left: 70px; right: 70px; top: 300px; }
+#end .logo { width: 210px; height: 210px; margin: 0 auto 50px; border-radius: 52px; background: var(--cream); display: grid; place-items: center; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+#end .k { font: 800 34px Inter; letter-spacing: .06em; text-transform: uppercase; color: var(--orange); margin-bottom: 26px; }
+#end h1 { margin: 0 0 40px; font: 700 92px/1.06 Grotesk; }
+#end h1 .h { background: var(--hl); color: var(--navy); padding: 0 14px; border-radius: 12px; }
+#end .url { display: inline-block; background: #fff; color: var(--navy); font: 800 50px Inter; padding: 26px 40px; border-radius: 30px; box-shadow: 0 14px 40px rgba(0,0,0,.4); }
+#end .url b { color: var(--orange); }
+#end .free { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin: 56px 0 0; }
+#end .free span { font: 700 34px Inter; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.25); border-radius: 40px; padding: 12px 24px; }
+#end .sub { margin-top: 60px; font: 600 36px/1.35 Inter; color: rgba(255,255,255,.85); }
+#end .handle { position: absolute; bottom: 90px; left: 0; right: 0; font: 700 36px Inter; color: rgba(255,255,255,.7); }
+</style></head>
+<body>
+<div id="bg" class="layer"><div class="dots"></div><div class="phone"></div><div class="brand"></div><div class="url"></div></div>
+<div id="cap" class="layer"><div class="box"></div></div>
+<div id="end" class="layer"><div class="wrap"></div><div class="handle"></div></div>
+<script>
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// ==yellow highlight==, **orange**
+const md = s => esc(s).replace(/==(.+?)==/g, '<span class="h">$1</span>').replace(/\*\*(.+?)\*\*/g, '<span class="o">$1</span>');
+const LOGO = '<svg viewBox="0 0 100 100" width="150" height="150"><g fill="#F7882F">' + Array.from({ length: 12 }, (_, i) => `<rect x="46" y="4" width="8" height="18" rx="4" transform="rotate(${i * 30} 50 50)"/>`).join('') + '</g><circle cx="50" cy="50" r="22" fill="#F7882F"/><circle cx="50" cy="50" r="10" fill="#FFF1DF"/></svg>';
+const url = u => { const [a, ...b] = u.split('.'); return `<b>${esc(a)}</b>.${esc(b.join('.'))}`; };
+function show(kind, d) {
+  document.querySelectorAll('.layer').forEach(l => l.classList.toggle('on', l.id === kind));
+  if (kind === 'bg') {
+    const s = d.screen, ph = document.querySelector('#bg .phone'), pad = 22;
+    Object.assign(ph.style, { left: s.x - pad + 'px', top: s.y - pad + 'px', width: s.w + 2 * pad + 'px', height: s.h + 2 * pad + 'px' });
+    document.querySelector('#bg .url').innerHTML = `<span>🔗 ${url(d.url)}</span>`;
+    document.querySelector('#bg .brand').innerHTML = `@${esc(d.handle)}`;
+  }
+  if (kind === 'cap') {
+    document.querySelector('#cap .box').innerHTML = (d.kicker ? `<div class="kicker">${esc(d.kicker)}</div>` : '') + `<div class="t">${md(d.text || '')}</div>`;
+    document.querySelectorAll('#cap .sticker').forEach(e => e.remove());
+    if (d.sticker) { const e = document.createElement('div'); e.className = 'sticker'; e.innerHTML = md(d.sticker.text); Object.assign(e.style, { left: (d.sticker.x ?? 560) + 'px', top: (d.sticker.y ?? 1500) + 'px', transform: `rotate(${d.sticker.rot ?? -4}deg)` }); document.getElementById('cap').append(e); }
+  }
+  if (kind === 'end') {
+    document.querySelector('#end .wrap').innerHTML = `<div class="logo">${LOGO}</div>${d.kicker ? `<div class="k">${esc(d.kicker)}</div>` : ''}<h1>${md(d.title)}</h1><div class="url">${url(d.url)}</div>` +
+      (d.chips ? `<div class="free">${d.chips.map(c => `<span>${esc(c)}</span>`).join('')}</div>` : '') + (d.sub ? `<div class="sub">${md(d.sub)}</div>` : '');
+    document.querySelector('#end .handle').textContent = '@' + d.handle;
+  }
+  return document.fonts.ready.then(() => true);
+}
+</script>
+</body></html>

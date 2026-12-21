@@ -1,0 +1,88 @@
+{
+ "id": "promo-reto-diario",
+ "title": "Promo web · Reto diario",
+ "promo": {
+  "url": "https://marchas-practico.lovable.app",
+  "steps": [
+   {
+    "goto": "/reto-diario"
+   },
+   {
+    "cap": {
+     "kicker": "Reto diario",
+     "text": "¿Te atreves con el ==reto de hoy==?"
+    }
+   },
+   {
+    "wait": 1800
+   },
+   {
+    "cap": {
+     "text": "10 preguntas nuevas ==cada día=="
+    }
+   },
+   {
+    "wait": 2000,
+    "tapCorrect": "button.daily-option"
+   },
+   {
+    "cap": {
+     "text": "Ves si aciertas ==al momento=="
+    }
+   },
+   {
+    "tap": "text=Siguiente",
+    "wait": 900
+   },
+   {
+    "wait": 2000,
+    "tapCorrect": "button.daily-option"
+   },
+   {
+    "goto": "/progreso"
+   },
+   {
+    "cap": {
+     "text": "Gana **XP**, sube de nivel y mantén tu ==racha== 🔥"
+    }
+   },
+   {
+    "wait": 1000
+   },
+   {
+    "scroll": "text=Tu garaje",
+    "ms": 2200,
+    "offset": 120
+   },
+   {
+    "wait": 800
+   },
+   {
+    "cap": {
+     "text": "¿Quién de tus amigos ==aguanta más días==?"
+    }
+   },
+   {
+    "scroll": "text=Vitrina de logros",
+    "ms": 1800,
+    "offset": 120
+   },
+   {
+    "wait": 2000
+   }
+  ],
+  "end": {
+   "kicker": "Gratis · nuevo cada día",
+   "title": "¿Cuántas aciertas ==hoy==?",
+   "chips": [
+    "10 preguntas",
+    "XP y rachas",
+    "Logros"
+   ],
+   "sub": "Reta a tus amigos 🔥"
+  },
+  "hide": [
+   "estudiantes con cuenta"
+  ]
+ }
+}

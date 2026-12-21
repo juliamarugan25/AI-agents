@@ -1,0 +1,129 @@
+{
+ "id": "promo-web-todo",
+ "title": "Promo web · Teórico y práctico en una web",
+ "promo": {
+  "url": "https://marchas-practico.lovable.app",
+  "steps": [
+   {
+    "goto": "/"
+   },
+   {
+    "cap": {
+     "kicker": "Carnet B",
+     "text": "Teórico y práctico en ==una sola web=="
+    }
+   },
+   {
+    "wait": 1800
+   },
+   {
+    "goto": "/examenes"
+   },
+   {
+    "cap": {
+     "text": "**64 exámenes** tipo test"
+    }
+   },
+   {
+    "wait": 500
+   },
+   {
+    "scroll": 900,
+    "by": true,
+    "ms": 2200
+   },
+   {
+    "wait": 400
+   },
+   {
+    "goto": "/reto-diario"
+   },
+   {
+    "cap": {
+     "text": "Un ==reto diario== de 10 preguntas"
+    }
+   },
+   {
+    "wait": 700
+   },
+   {
+    "wait": 1700,
+    "tapCorrect": "button.daily-option"
+   },
+   {
+    "goto": "/practico"
+   },
+   {
+    "cap": {
+     "text": "Entrenador del **práctico**, paso a paso"
+    }
+   },
+   {
+    "wait": 1500
+   },
+   {
+    "scroll": 520,
+    "by": true,
+    "ms": 1800
+   },
+   {
+    "wait": 800
+   },
+   {
+    "goto": "/simulador/jugar?leccion=1"
+   },
+   {
+    "cut": "begin"
+   },
+   {
+    "wait": 1500
+   },
+   {
+    "cut": "end"
+   },
+   {
+    "cap": {
+     "text": "Y un ==simulador 3D== 🚗"
+    }
+   },
+   {
+    "wait": 900
+   },
+   {
+    "tap": [
+     195,
+     738
+    ],
+    "wait": 2400
+   },
+   {
+    "scroll": 290,
+    "ms": 700
+   },
+   {
+    "hold": [
+     330,
+     638
+    ],
+    "ms": 3000
+   },
+   {
+    "wait": 500
+   }
+  ],
+  "end": {
+   "kicker": "Teórico y entrenador gratis",
+   "title": "Todo para tu carnet en ==una web==",
+   "chips": [
+    "Teórico",
+    "Reto diario",
+    "Práctico",
+    "Simulador 3D"
+   ],
+   "sub": "Sin instalar nada, desde el móvil"
+  },
+  "hide": [
+   "estudiantes con cuenta"
+  ]
+ }
+}

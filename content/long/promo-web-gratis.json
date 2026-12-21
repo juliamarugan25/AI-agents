@@ -1,0 +1,83 @@
+{
+ "id": "promo-web-gratis",
+ "title": "Promo web · Practica el teórico gratis",
+ "promo": {
+  "url": "https://marchas-practico.lovable.app",
+  "steps": [
+   {
+    "goto": "/"
+   },
+   {
+    "cap": {
+     "kicker": "¿Te examinas pronto?",
+     "text": "¿Quieres practicar el teórico DGT ==completamente gratis==?"
+    }
+   },
+   {
+    "wait": 2200
+   },
+   {
+    "scroll": "text=Todo lo que necesitas",
+    "ms": 2200,
+    "offset": 60
+   },
+   {
+    "cap": {
+     "text": "**64 exámenes** con la corrección ==explicada=="
+    }
+   },
+   {
+    "wait": 2200
+   },
+   {
+    "goto": "/examen/exam-01"
+   },
+   {
+    "cap": {
+     "text": "Sin registrarte y ==desde el móvil=="
+    }
+   },
+   {
+    "wait": 900
+   },
+   {
+    "tap": "text=Modo estudio",
+    "wait": 700
+   },
+   {
+    "tap": "button:has-text(\"Empezar\")",
+    "wait": 1500
+   },
+   {
+    "cap": {
+     "text": "Respondes y ves ==por qué== al momento"
+    }
+   },
+   {
+    "wait": 1300
+   },
+   {
+    "tap": "text=Ceder el paso a los vehículos",
+    "wait": 1600
+   },
+   {
+    "scroll": 260,
+    "by": true,
+    "ms": 900
+   },
+   {
+    "wait": 1800
+   }
+  ],
+  "end": {
+   "kicker": "Gratis · sin registro",
+   "title": "Practica el teórico ==gratis==",
+   "chips": [
+    "64 exámenes",
+    "Reto diario",
+    "Corrección explicada"
+   ],
+   "sub": "Escríbelo en tu navegador 👆"
+  }
+ }
+}
