@@ -1,0 +1,88 @@
+{
+ "id": "pt40-agente-semaforo-verde",
+ "title": "Pregunta trampa #40 · ¿Verde o agente?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 40,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Tienes ==verde==… y te mandan parar?",
+   "tag": "Pregunta trampa #40 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "El semáforo está en **verde**, pero un **agente** te hace la señal de **detenerte**. ¿Qué haces?",
+   "options": [
+    "Pasas: tienes verde",
+    "Te detienes",
+    "Pitas para avisarle"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. El semáforo está en verde, pero un agente te hace la señal de detenerte. ¿Qué haces? Comenta solo la letra.",
+   "icon": "agente"
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡Manda el agente!",
+   "explain": "Las **señales y órdenes de los agentes** van **por encima** de todo: semáforos, señales y marcas viales.",
+   "source": "Art. 133 RGC",
+   "say": "La B. Te detienes. Lo que diga el agente va por encima del semáforo."
+  },
+  {
+   "type": "explain",
+   "tag": "El orden",
+   "title": "¿Quién ==manda== más?",
+   "items": [
+    {
+     "text": "**1.** Agentes",
+     "mark": "ok"
+    },
+    {
+     "text": "**2.** Señalización circunstancial (obras, conos…)",
+     "mark": "ok"
+    },
+    {
+     "text": "**3.** Semáforos",
+     "mark": "ok"
+    },
+    {
+     "text": "**4.** Señales verticales · **5.** Marcas viales",
+     "mark": "ok"
+    }
+   ],
+   "source": "Art. 133 RGC",
+   "say": "Primero el agente, luego la señalización circunstancial, después el semáforo, las señales verticales y, por último, las marcas viales."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #41**",
+   "say": "Mañana, la pregunta trampa 41. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Orden de preferencia: a) señales y órdenes de los agentes; b) señalización y balizamiento circunstancial; c) semáforos; d) señales verticales; e) marcas viales. Si parecen contradecirse prevalece la preferente",
+   "ref": "RGC art. 133",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a133",
+   "checked": "2026-12-23"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #40 del examen teórico DGT 2026: El semáforo está en verde, pero un agente te hace la señal de detenerte. ¿Qué haces? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) Te detienes ✅ Las órdenes de los agentes van por encima de semáforos, señales y marcas viales (Art. 133 RGC). Mañana, la pregunta #41. Sigue para no perderla 🔔"
+ }
+}

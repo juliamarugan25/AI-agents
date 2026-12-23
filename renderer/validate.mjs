@@ -42,7 +42,7 @@ function validateCarousel(s, signs) {
   if (!/^[a-z0-9-]+$/.test(s.id || '')) p.push('id must be lowercase-kebab-case');
   if (!Array.isArray(s.slides) || s.slides.length < 3 || s.slides.length > 15) return [...p, 'slides: 3–15 (the sweet spot is 6–9; summaries can use up to 15)'];
   s.slides.forEach((sl, i) => {
-    if (!sl.title && !sl.items && !sl.quiz && !sl.lines && !sl.box && !sl.q && !sl.end) p.push(`slide ${i + 1}: needs lines, a box, items or a quiz`);
+    if (!sl.title && !sl.items && !sl.quiz && !sl.lines && !sl.box && !sl.q && !sl.end && !sl.msgs && !sl.cover) p.push(`slide ${i + 1}: needs lines, a box, items, a quiz, q or msgs`);
     [...(sl.items || []).map(x => x.sign), ...(sl.doodles || []).map(x => x.sign), ...(/^sign:/.test(sl.icon || '') ? [sl.icon.slice(5)] : [])].filter(Boolean).forEach(c => { if (!signs[c]) p.push(`slide ${i + 1}: unknown sign ${c}`); });
     if ((sl.items || []).length > 6) p.push(`slide ${i + 1}: max 6 items, split it`);
   });

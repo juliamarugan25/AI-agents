@@ -1,0 +1,84 @@
+{
+ "id": "pt42-claxon-ciudad",
+ "title": "Pregunta trampa #42 · ¿Puedes pitar?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 42,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Le ==pitas== si no arranca?",
+   "tag": "Pregunta trampa #42 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "En la ciudad, el semáforo se pone en **verde** y el coche de delante **no arranca**. ¿Puedes pitarle?",
+   "options": [
+    "Sí, para avisarle",
+    "Solo de día",
+    "No: solo para evitar un accidente"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. En la ciudad, el semáforo se pone en verde y el coche de delante no arranca. ¿Puedes pitarle? Comenta solo la letra.",
+   "icon": "📣"
+  },
+  {
+   "type": "reveal",
+   "correct": 2,
+   "verdict": "¡No se pita!",
+   "explain": "El claxon solo se usa **excepcionalmente**. Está **prohibido** pitar sin motivo o de forma exagerada.",
+   "source": "Art. 110 RGC",
+   "say": "La C. No puedes pitarle para meterle prisa. El claxon es solo para evitar un posible accidente."
+  },
+  {
+   "type": "explain",
+   "tag": "¿Cuándo sí?",
+   "title": "El claxon ==solo== para…",
+   "items": [
+    {
+     "text": "Evitar un posible **accidente**",
+     "mark": "ok"
+    },
+    {
+     "text": "Fuera de poblado: avisar de que vas a **adelantar**",
+     "mark": "ok"
+    },
+    {
+     "text": "Meter **prisa**, saludar o protestar",
+     "mark": "x"
+    }
+   ],
+   "source": "Art. 110 RGC",
+   "say": "Sí puedes usarlo para evitar un accidente y, fuera de poblado, para avisar de que vas a adelantar. Para meter prisa, nunca."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #43**",
+   "say": "Mañana, la pregunta trampa 43. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Prohibido el uso inmotivado o exagerado de las señales acústicas; solo se pueden hacer para evitar un posible accidente, para advertir fuera de poblado el propósito de adelantar, o para advertir la presencia conforme al art. 70",
+   "ref": "RGC art. 110",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a110",
+   "checked": "2026-12-23"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #42 del examen teórico DGT 2026: En la ciudad, el semáforo se pone en verde y el coche de delante no arranca. ¿Puedes pitarle? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: C) No: solo para evitar un accidente ✅ El claxon es solo para evitar un posible accidente o, fuera de poblado, para avisar de que vas a adelantar (Art. 110 RGC). Mañana, la pregunta #43. Sigue para no perderla 🔔"
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "id": "mitos-chat-1",
+ "title": "Mitos que te suspenden · conversaciones de chat (carrusel chat)",
+ "format": "carrusel",
+ "theme": "chat",
+ "kicker": "Mitos del teórico",
+ "slides": [
+  {
+   "cover": true,
+   "title": "Mitos que te\n==suspenden==",
+   "sub": "Cosas que te dicen tus amigos…\ny que el examen no perdona.",
+   "peek": [
+    {
+     "text": "Para adelantar te puedes pasar 20 km/h 😎"
+    },
+    {
+     "me": true,
+     "text": "Eso ya no existe 🙅"
+    }
+   ]
+  },
+  {
+   "who": "Mi amiga Lucía",
+   "avatar": "🙋‍♀️",
+   "msgs": [
+    {
+     "text": "Tranqui, para adelantar te puedes pasar ==20 km/h== del límite 😎"
+    },
+    {
+     "me": true,
+     "text": "Eso **ya no existe** 🙅 Se quitó en **marzo de 2022**. Ni para adelantar puedes pasar del límite."
+    },
+    {
+     "text": "¿En serio? 😳 Pues yo pensaba que sí"
+    }
+   ],
+   "verdict": "mito",
+   "ref": "RGC art. 51 (derogado)"
+  },
+  {
+   "who": "Mi primo Dani",
+   "avatar": "🧢",
+   "msgs": [
+    {
+     "text": "En bici puedo volver de fiesta, a las bicis no les hacen soplar 🍻🚲"
+    },
+    {
+     "me": true,
+     "text": "Falso. En bici también: máximo ==0,25 mg/l== en aire y estás **obligado** a hacer la prueba."
+    },
+    {
+     "text": "Vaya… menos mal que me lo dices 😅"
+    }
+   ],
+   "verdict": "mito",
+   "ref": "RGC arts. 20 y 21"
+  },
+  {
+   "who": "Mi amiga Lucía",
+   "avatar": "🙋‍♀️",
+   "msgs": [
+    {
+     "text": "El chaleco basta con llevarlo en el coche, no hace falta ponérselo 🦺"
+    },
+    {
+     "me": true,
+     "text": "No: si sales del coche y pisas la **calzada o el arcén** de una vía interurbana, te lo ==tienes que poner==."
+    },
+    {
+     "text": "Uy, pues yo nunca me lo pongo 🙈"
+    }
+   ],
+   "verdict": "mito",
+   "ref": "RGC art. 118.4"
+  },
+  {
+   "who": "Mi tío Paco",
+   "avatar": "👨‍🦳",
+   "msgs": [
+    {
+     "text": "Tirar la colilla por la ventanilla no es para tanto 🚬"
+    },
+    {
+     "me": true,
+     "text": "Es infracción **muy grave**: ==6 puntos==. Puede provocar un incendio o un accidente 🔥"
+    },
+    {
+     "text": "Pfff no tenía ni idea 😬"
+    }
+   ],
+   "verdict": "mito",
+   "ref": "LSV art. 77.x y anexo II.9"
+  },
+  {
+   "who": "Mi primo Dani",
+   "avatar": "🧢",
+   "msgs": [
+    {
+     "text": "Hablar con el móvil en la mano quita poco, ¿no? 📱"
+    },
+    {
+     "me": true,
+     "text": "Usar el móvil **sujetándolo con la mano** mientras conduces: ==6 puntos==."
+    },
+    {
+     "text": "¿¿6?? 😱 Vale, lo dejo en el soporte"
+    }
+   ],
+   "verdict": "mito",
+   "ref": "LSV anexo II.8"
+  },
+  {
+   "end": true,
+   "rows": [
+    "😇 0 → ya lo sabías todo",
+    "😬 1–2 → menos mal que lo has visto",
+    "🙈 3 o más → guárdalo YA"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Artículo 51 (velocidades máximas en adelantamientos) derogado por la Ley 18/2021, en vigor desde el 21 de marzo de 2022",
+   "ref": "RGC art. 51",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a51",
+   "checked": "2026-12-23"
+  },
+  {
+   "claim": "Ni conductores de vehículos ni de bicicletas con más de 0,5 g/l en sangre o 0,25 mg/l en aire; todos los conductores de vehículos y de bicicletas obligados a someterse a las pruebas",
+   "ref": "RGC arts. 20 y 21",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a20",
+   "checked": "2026-12-23"
+  },
+  {
+   "claim": "Conductores de turismos y otros deberán utilizar el chaleco reflectante de alta visibilidad cuando salgan del vehículo y ocupen la calzada o el arcén de las vías interurbanas",
+   "ref": "RGC art. 118.4",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a118",
+   "checked": "2026-12-23"
+  },
+  {
+   "claim": "Arrojar a la vía o sus inmediaciones objetos que puedan producir incendios o accidentes: infracción muy grave; 6 puntos",
+   "ref": "LSV art. 77.x y anexo II.9",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a77",
+   "checked": "2026-12-23"
+  },
+  {
+   "claim": "Utilizar, sujetando con la mano, dispositivos de telefonía móvil mientras se conduce: 6 puntos",
+   "ref": "LSV anexo II.8",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#anii",
+   "checked": "2026-12-23"
+  }
+ ],
+ "kit": {
+  "title": "Mitos que te dicen tus amigos y que el teórico DGT no perdona 🙅‍♀️📲 ¿Cuántos te creías? Mándaselo a quien te lo haya dicho 👇",
+  "hashtags": [
+   "teoricodgt",
+   "mitos",
+   "examenteorico",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "¿Qué mito te han contado a ti? 👀 Escríbelo y lo comprobamos en la próxima parte"
+ }
+}

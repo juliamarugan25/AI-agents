@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Marchas · ¿Cuál es cuál?</title>
+<style>
+/* "duelo" carousel theme: two look-alike signs, A or B. A question slide is followed by its answer slide
+   (same two signs, the right one ticked, both with their official name). Slide fields:
+   cover: {cover, title, sub, signs:[a,b]} · question: {q, a, b} · answer: {answer, q, a, b, ok:'a'|'b', note, names:{code:name}}
+   end: {end, rows}. names: official names copied from signs/es/catalog.json (DGT catalogue). */
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Medium.otf"); font-weight: 500; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Bold.otf"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-ExtraBold.otf"); font-weight: 800; }
+@font-face { font-family: "Grotesk"; src: url("fonts/SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; }
+:root { --y: #FFD43B; --ink: #111111; --green: #16A34A; --red: #E11D48; --paper: #FFFDF5; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--y); }
+.slide { position: absolute; inset: 0; display: none; overflow: hidden; font-family: "Inter", sans-serif; color: var(--ink);
+  background: var(--y) repeating-linear-gradient(-45deg, transparent 0 46px, rgba(0,0,0,.035) 46px 92px); }
+.slide.on { display: block; }
+.top { position: absolute; left: 64px; right: 64px; top: 70px; display: flex; align-items: center; gap: 22px; }
+.tile { width: 84px; height: 84px; border-radius: 22px; background: var(--ink); display: flex; align-items: center; justify-content: center; }
+.tile img { width: 64px; height: 64px; }
+.kick { font: 800 34px "Inter"; letter-spacing: 1px; text-transform: uppercase; }
+.kick small { display: block; font: 600 26px "Inter"; letter-spacing: 0; text-transform: none; opacity: .65; margin-top: 2px; }
+.cnt { margin-left: auto; font: 800 34px "Grotesk"; background: var(--ink); color: var(--y); padding: 12px 26px; border-radius: 999px; }
+.q { position: absolute; left: 64px; right: 64px; top: 230px; font: 700 84px/1.02 "Grotesk"; letter-spacing: -3px; }
+.q em { font-style: normal; background: var(--ink); color: var(--y); padding: 0 14px; border-radius: 12px; }
+.duo { position: absolute; left: 50px; right: 50px; top: 560px; display: flex; gap: 40px; }
+.c { flex: 1; background: var(--paper); border: 7px solid var(--ink); border-radius: 44px; box-shadow: 14px 16px 0 var(--ink);
+  padding: 40px 26px 36px; display: flex; flex-direction: column; align-items: center; position: relative; min-height: 690px; }
+.c .l { position: absolute; top: -48px; left: 50%; transform: translateX(-50%); width: 104px; height: 104px; border-radius: 50%;
+  background: var(--ink); color: var(--y); font: 800 62px/104px "Grotesk"; text-align: center; }
+.c img { width: 380px; height: 380px; object-fit: contain; margin-top: 40px; }
+.c .nm { margin-top: 30px; font: 800 40px/1.15 "Inter"; text-align: center; letter-spacing: -.5px; }
+.c .cd { margin-top: 10px; font: 700 28px "Inter"; opacity: .55; }
+.c.ok { border-color: var(--green); box-shadow: 14px 16px 0 var(--green); }
+.c.ok .l { background: var(--green); color: #fff; }
+.c.no { opacity: .62; }
+.badge { position: absolute; right: -26px; top: -30px; width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font: 800 70px "Inter"; color: #fff; border: 7px solid var(--ink); }
+.ok .badge { background: var(--green); } .no .badge { background: var(--red); }
+.hint { position: absolute; left: 64px; right: 64px; top: 1360px; text-align: center; font: 800 48px "Inter"; }
+.hint span { display: inline-block; background: var(--ink); color: var(--y); padding: 22px 40px; border-radius: 999px; transform: rotate(-2deg); }
+.note { position: absolute; left: 64px; right: 64px; top: 1350px; background: var(--ink); color: #fff; border-radius: 36px; padding: 36px 44px;
+  font: 600 42px/1.3 "Inter"; }
+.note b { color: var(--y); }
+.foot { position: absolute; left: 64px; right: 64px; bottom: 90px; display: flex; font: 800 32px "Inter"; }
+.foot b { margin-left: auto; }
+/* cover */
+.cover h1 { position: absolute; left: 60px; right: 60px; top: 250px; font: 700 196px/.86 "Grotesk"; letter-spacing: -10px; }
+.cover h1 em { font-style: normal; display: inline-block; background: var(--ink); color: var(--y); padding: 0 24px 10px; border-radius: 24px; transform: rotate(-2deg); }
+.cover .sub { position: absolute; left: 64px; right: 64px; top: 700px; font: 700 52px/1.2 "Inter"; }
+.cover .pair { position: absolute; left: 0; right: 0; top: 920px; height: 560px; }
+.cover .pair img { position: absolute; width: 440px; height: 440px; object-fit: contain; filter: drop-shadow(14px 18px 0 rgba(0,0,0,.85)); }
+.cover .vs { position: absolute; left: 50%; top: 1130px; transform: translateX(-50%) rotate(-6deg); background: var(--ink); color: var(--y); font: 800 90px "Grotesk"; padding: 6px 34px 16px; border-radius: 24px; }
+.cover .pill { position: absolute; left: 64px; bottom: 200px; background: var(--paper); border: 6px solid var(--ink); box-shadow: 10px 12px 0 var(--ink); font: 800 46px "Inter"; padding: 24px 40px; border-radius: 999px; }
+/* end */
+.end h2 { position: absolute; left: 64px; right: 64px; top: 260px; font: 700 150px/.92 "Grotesk"; letter-spacing: -7px; }
+.end h2 em { font-style: normal; background: var(--ink); color: var(--y); padding: 0 18px 8px; border-radius: 20px; }
+.end .rows { position: absolute; left: 64px; right: 64px; top: 720px; display: flex; flex-direction: column; gap: 28px; }
+.end .rows div { background: var(--paper); border: 6px solid var(--ink); box-shadow: 10px 12px 0 var(--ink); border-radius: 30px; padding: 28px 36px; font: 800 50px "Inter"; }
+.end .cta { position: absolute; left: 64px; right: 64px; top: 1330px; background: var(--ink); color: #fff; border-radius: 40px; padding: 40px; display: flex; align-items: center; gap: 30px; font: 800 50px/1.15 "Inter"; }
+.end .cta .tile { width: 130px; height: 130px; flex: 0 0 130px; background: var(--y); border-radius: 34px; }
+.end .cta .tile img { width: 100px; height: 100px; }
+.end .cta small { display: block; color: var(--y); font: 700 34px "Inter"; margin-top: 8px; }
+</style>
+</head>
+<body><div id="root"></div>
+<script>
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const fmt = s => esc(s).replace(/==(.+?)==/g, '<em>$1</em>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+let CAT = {};
+window.setup = async (spec, brand) => {
+  const root = document.getElementById('root'), total = spec.slides.filter(s => s.q && !s.answer).length;
+  let qi = 0;
+  const top = cnt => `<div class="top"><div class="tile"><img src="logo-marchas.svg" alt=""></div><div class="kick">${esc(spec.kicker || '¿Cuál es cuál?')}<small>@marchasteorico</small></div>${cnt ? `<div class="cnt">${cnt}</div>` : ''}</div>`;
+  const card = (code, letter, cls, sl) => `<div class="c ${cls}"><div class="l">${letter}</div>${cls ? `<div class="badge">${cls === 'ok' ? '✓' : '✗'}</div>` : ''}
+    <img src="signs/es/${code}.png" alt="">${sl.answer ? `<div class="nm">${esc((sl.names || {})[code] || (CAT[code] || {}).name || code)}</div><div class="cd">${esc(code)}</div>` : ''}</div>`;
+  for (const sl of spec.slides) {
+    const d = document.createElement('div'); d.className = 'slide';
+    let h = '';
+    if (sl.cover) {
+      d.classList.add('cover');
+      h = top('') + `<h1>${fmt(sl.title)}</h1><div class="sub">${fmt(sl.sub || '')}</div>
+        <div class="pair"><img src="signs/es/${sl.signs[0]}.png" style="left:70px;top:0;transform:rotate(-8deg)"><img src="signs/es/${sl.signs[1]}.png" style="right:70px;top:90px;transform:rotate(7deg)"></div>
+        <div class="vs">VS</div>${sl.pill ? `<div class="pill">${fmt(sl.pill)}</div>` : ''}`;
+    } else if (sl.end) {
+      d.classList.add('end');
+      h = top('') + `<h2>¿Cuántas <em>acertaste</em>?</h2><div class="rows">${(sl.rows || []).map(r => `<div>${esc(r)}</div>`).join('')}</div>
+        <div class="cta"><div class="tile"><img src="logo-marchas.svg" alt=""></div><div>Síguenos para aprobar el teórico<small>@marchasteorico · guárdalo 📌</small></div></div>`;
+    } else {
+      if (!sl.answer) qi++;
+      const ka = sl.answer ? (sl.ok === 'a' ? 'ok' : 'no') : '', kb = sl.answer ? (sl.ok === 'b' ? 'ok' : 'no') : '';
+      h = top(`${qi}/${total}`) + `<div class="q">${fmt(sl.q)}</div><div class="duo">${card(sl.a, 'A', ka, sl)}${card(sl.b, 'B', kb, sl)}</div>` +
+        (sl.answer ? `<div class="note">${fmt(sl.note || '')}</div>` : `<div class="hint"><span>¿A o B? Desliza para ver 👉</span></div>`);
+    }
+    h += `<div class="foot">@marchasteorico<b>${sl.end ? '' : 'Desliza →'}</b></div>`;
+    d.innerHTML = h; root.appendChild(d);
+  }
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  return { count: spec.slides.length };
+};
+window.show = k => document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('on', i === k));
+</script>
+</body>
+</html>

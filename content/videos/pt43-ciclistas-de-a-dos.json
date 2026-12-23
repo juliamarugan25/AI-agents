@@ -1,0 +1,84 @@
+{
+ "id": "pt43-ciclistas-de-a-dos",
+ "title": "Pregunta trampa #43 · ¿Ciclistas en paralelo?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 43,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Pueden ir ==de dos en dos==?",
+   "tag": "Pregunta trampa #43 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Dos **ciclistas** van **uno al lado del otro** por el arcén de una carretera, de día. ¿Es legal?",
+   "options": [
+    "No, siempre en fila de uno",
+    "Sí, en columna de a dos",
+    "Solo dentro de poblado"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Dos ciclistas van uno al lado del otro por el arcén de una carretera, de día. ¿Es legal? Comenta solo la letra.",
+   "icon": "ciclista"
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡Sí pueden!",
+   "explain": "Los ciclistas pueden circular **en columna de a dos** por el **arcén** o, si no hay arcén, por la parte imprescindible de la calzada.",
+   "source": "Art. 36.2 RGC",
+   "say": "La B. Pueden ir de dos en dos por el arcén. Pero ojo, hay casos en los que tienen que ponerse en fila."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Fila de ==uno== cuando…",
+   "items": [
+    {
+     "text": "Tramos **sin visibilidad**",
+     "mark": "x"
+    },
+    {
+     "text": "Si **entorpecen** el tráfico",
+     "mark": "x"
+    },
+    {
+     "text": "De **noche** o con **poca visibilidad** (niebla, lluvia…)",
+     "mark": "x"
+    }
+   ],
+   "source": "Art. 36.2 RGC",
+   "say": "En tramos sin visibilidad, cuando entorpecen el tráfico, de noche o con poca visibilidad, tienen que ir en fila de uno."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #44**",
+   "say": "Mañana, la pregunta trampa 44. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Los conductores de bicicletas podrán circular en columna de a dos por el arcén; si no existe o no es transitable, por la parte imprescindible de la calzada, colocándose en hilera en tramos sin visibilidad, cuando afecten a la fluidez, entre el ocaso y la salida del sol o con visibilidad sensiblemente disminuida",
+   "ref": "RGC art. 36.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a36",
+   "checked": "2026-12-23"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #43 del examen teórico DGT 2026: Dos ciclistas van uno al lado del otro por el arcén de una carretera, de día. ¿Es legal? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) Sí, en columna de a dos ✅ Pueden ir en columna de a dos, pero en hilera en tramos sin visibilidad, si entorpecen, de noche o con poca visibilidad (Art. 36.2 RGC). Mañana, la pregunta #44. Sigue para no perderla 🔔"
+ }
+}

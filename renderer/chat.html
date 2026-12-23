@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Marchas · mitos en chat</title>
+<style>
+/* "chat" carousel theme: a generic phone chat (own design, no real app's look) where a friend says a myth
+   and Marchas answers with the rule. Slide fields:
+   cover: {cover, title, sub, peek} · chat: {msgs:[{me?, text, time?}], verdict:'mito'|'verdad', ref} · end: {end, rows} */
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Medium.otf"); font-weight: 500; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Bold.otf"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-ExtraBold.otf"); font-weight: 800; }
+@font-face { font-family: "Grotesk"; src: url("fonts/SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; }
+:root { --bg1: #6D5DF6; --bg2: #B05CF0; --ink: #141625; --me: #F28A30; --them: #FFFFFF; --green: #16A34A; --red: #E11D48; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg1); }
+.slide { position: absolute; inset: 0; display: none; overflow: hidden; font-family: "Inter", sans-serif; color: var(--ink);
+  background: radial-gradient(circle at 15% 10%, rgba(255,255,255,.18) 0 160px, transparent 161px), radial-gradient(circle at 90% 92%, rgba(255,255,255,.14) 0 220px, transparent 221px), linear-gradient(160deg, var(--bg1), var(--bg2)); }
+.slide.on { display: block; }
+.brand { position: absolute; left: 70px; right: 70px; top: 70px; display: flex; align-items: center; gap: 20px; color: #fff; font: 800 34px "Inter"; }
+.brand .tile { width: 76px; height: 76px; border-radius: 20px; background: #0E1526; display: flex; align-items: center; justify-content: center; }
+.brand .tile img { width: 56px; height: 56px; }
+.brand small { display: block; font: 600 26px "Inter"; opacity: .8; }
+.brand .n { margin-left: auto; background: rgba(255,255,255,.22); padding: 12px 26px; border-radius: 999px; font: 800 32px "Grotesk"; }
+.phone { position: absolute; left: 70px; right: 70px; top: 200px; bottom: 170px; background: #F1EEE8; border-radius: 70px; overflow: hidden;
+  box-shadow: 0 40px 90px rgba(20,10,60,.45), inset 0 0 0 14px #141625; }
+.bar { height: 170px; background: #fff; display: flex; align-items: center; gap: 24px; padding: 40px 50px 0; border-bottom: 2px solid #E5E1DA; }
+.bar .av { width: 92px; height: 92px; border-radius: 50%; background: linear-gradient(135deg, #FFB86B, #F26B6B); display: flex; align-items: center; justify-content: center; font-size: 50px; }
+.bar b { font: 800 40px "Inter"; display: block; } .bar span { font: 500 28px "Inter"; color: #16A34A; }
+.msgs { padding: 50px 46px; display: flex; flex-direction: column; gap: 30px;
+  background-image: radial-gradient(rgba(0,0,0,.045) 2px, transparent 2.5px); background-size: 34px 34px; height: calc(100% - 170px); }
+.m { max-width: 82%; padding: 30px 36px 20px; border-radius: 40px; font: 600 52px/1.26 "Inter"; position: relative; box-shadow: 0 4px 0 rgba(0,0,0,.06); }
+.m .t { display: block; text-align: right; font: 600 24px "Inter"; opacity: .55; margin-top: 8px; }
+.m.them { background: var(--them); align-self: flex-start; border-bottom-left-radius: 10px; }
+.m.me { background: var(--me); color: #fff; align-self: flex-end; border-bottom-right-radius: 10px; }
+.m.me .t { opacity: .8; }
+.m mark { background: #FFE27A; color: var(--ink); padding: 0 6px; border-radius: 6px; }
+.m.me mark { background: #fff; color: #B4500C; }
+.m b { font-weight: 800; }
+.stamp { position: absolute; left: 50%; top: 1440px; transform: translateX(-50%) rotate(-8deg); font: 800 120px "Grotesk"; letter-spacing: 2px; color: var(--red);
+  border: 10px solid var(--red); border-radius: 26px; padding: 4px 30px 12px; background: rgba(255,255,255,.85); z-index: 5; }
+.stamp.verdad { color: var(--green); border-color: var(--green); }
+.ref { align-self: center; margin-top: auto; background: rgba(20,22,37,.08); color: #4B5163; font: 700 28px "Inter"; padding: 14px 28px; border-radius: 999px; }
+.foot { position: absolute; left: 70px; right: 70px; bottom: 80px; display: flex; color: #fff; font: 800 32px "Inter"; }
+.foot b { margin-left: auto; }
+/* cover */
+.cover h1 { position: absolute; left: 70px; right: 70px; top: 210px; color: #fff; font: 700 168px/.9 "Grotesk"; letter-spacing: -8px; }
+.cover h1 em { font-style: normal; color: #FFE27A; }
+.cover .sub { position: absolute; left: 70px; right: 70px; top: 620px; color: #fff; font: 700 50px/1.2 "Inter"; opacity: .95; }
+.cover .peek { position: absolute; left: 70px; right: 70px; top: 860px; display: flex; flex-direction: column; gap: 34px; }
+.cover .peek .m { font-size: 50px; max-width: 86%; transform: rotate(-1.5deg); box-shadow: 0 20px 40px rgba(20,10,60,.3); }
+.cover .peek .m.me { transform: rotate(1.5deg); }
+.cover .peek .stamp { position: relative; left: auto; top: auto; align-self: center; margin-top: 30px; transform: rotate(-6deg); }
+/* end */
+.end h2 { position: absolute; left: 70px; right: 70px; top: 250px; color: #fff; font: 700 140px/.92 "Grotesk"; letter-spacing: -6px; }
+.end h2 em { font-style: normal; color: #FFE27A; }
+.end .rows { position: absolute; left: 70px; right: 70px; top: 700px; display: flex; flex-direction: column; gap: 26px; }
+.end .rows div { background: #fff; border-radius: 34px; padding: 28px 36px; font: 800 48px "Inter"; box-shadow: 0 14px 30px rgba(20,10,60,.25); }
+.end .cta { position: absolute; left: 70px; right: 70px; top: 1300px; background: #0E1526; color: #fff; border-radius: 40px; padding: 40px; display: flex; align-items: center; gap: 30px; font: 800 50px/1.15 "Inter"; }
+.end .cta .tile { width: 130px; height: 130px; flex: 0 0 130px; border-radius: 34px; background: #1d2a48; display: flex; align-items: center; justify-content: center; }
+.end .cta .tile img { width: 100px; height: 100px; }
+.end .cta small { display: block; color: #FFE27A; font: 700 34px "Inter"; margin-top: 8px; }
+</style>
+</head>
+<body><div id="root"></div>
+<script>
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const fmt = s => esc(s).replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+const bubble = (m, i) => `<div class="m ${m.me ? 'me' : 'them'}">${fmt(m.text)}<span class="t">${esc(m.time || `21:${String(14 + i).padStart(2, '0')}`)}${m.me ? ' ✓✓' : ''}</span></div>`;
+window.setup = (spec, brand) => {
+  const root = document.getElementById('root'), total = spec.slides.filter(s => s.msgs).length;
+  let n = 0;
+  const top = cnt => `<div class="brand"><div class="tile"><img src="logo-marchas.svg" alt=""></div><div>${esc(spec.kicker || 'Mitos del teórico')}<small>@marchasteorico</small></div>${cnt ? `<div class="n">${cnt}</div>` : ''}</div>`;
+  for (const sl of spec.slides) {
+    const d = document.createElement('div'); d.className = 'slide';
+    let h;
+    if (sl.cover) {
+      d.classList.add('cover');
+      h = top('') + `<h1>${fmt(sl.title).replace(/<mark>(.+?)<\/mark>/g, '<em>$1</em>')}</h1><div class="sub">${fmt(sl.sub || '')}</div>
+        <div class="peek">${(sl.peek || []).map(bubble).join('')}<div class="stamp">¿MITO?</div></div>`;
+    } else if (sl.end) {
+      d.classList.add('end');
+      h = top('') + `<h2>¿Cuántos te <em>creías</em>?</h2><div class="rows">${(sl.rows || []).map(r => `<div>${esc(r)}</div>`).join('')}</div>
+        <div class="cta"><div class="tile"><img src="logo-marchas.svg" alt=""></div><div>Síguenos para aprobar el teórico<small>@marchasteorico · mándaselo a quien lo diga 📲</small></div></div>`;
+    } else {
+      n++;
+      h = top(`${n}/${total}`) + `<div class="phone"><div class="bar"><div class="av">${esc(sl.avatar || '🙋‍♀️')}</div><div><b>${esc(sl.who || 'Mi amiga')}</b><span>en línea</span></div></div>
+        <div class="msgs">${sl.msgs.map(bubble).join('')}${sl.ref ? `<div class="ref">📘 ${esc(sl.ref)}</div>` : ''}</div></div>
+        <div class="stamp ${sl.verdict === 'verdad' ? 'verdad' : ''}">${sl.verdict === 'verdad' ? 'VERDAD' : 'MITO'}</div>`;
+    }
+    h += `<div class="foot">@marchasteorico<b>${sl.end ? '' : 'Desliza →'}</b></div>`;
+    d.innerHTML = h; root.appendChild(d);
+  }
+  return { count: spec.slides.length };
+};
+window.show = k => document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('on', i === k));
+</script>
+</body>
+</html>

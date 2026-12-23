@@ -1,0 +1,84 @@
+{
+ "id": "pt41-tunel-atasco-motor",
+ "title": "Pregunta trampa #41 · ¿Atasco en el túnel?",
+ "format": "pregunta-trampa",
+ "theme": "light",
+ "series_no": 41,
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "scenes": [
+  {
+   "type": "question",
+   "instant": true,
+   "headline": "¿Atasco ==dentro== del túnel?",
+   "tag": "Pregunta trampa #41 · Teórico DGT 2026",
+   "countdown": 3,
+   "text": "Atasco en un **túnel**. Llevas **más de 2 minutos** parado. ¿Qué haces?",
+   "options": [
+    "Motor encendido y luces de cruce",
+    "Apagas el motor y dejas las luces de posición",
+    "Apagas el motor y todas las luces"
+   ],
+   "prompt": "💬 Comenta solo la letra: A, B o C",
+   "say": "Pregunta trampa del examen teórico DGT. Atasco dentro de un túnel. Llevas más de dos minutos parado. ¿Qué haces? Comenta solo la letra.",
+   "icon": "sign:S-5"
+  },
+  {
+   "type": "reveal",
+   "correct": 1,
+   "verdict": "¡Motor fuera!",
+   "explain": "Si te quedas detenido en un túnel **más de 2 minutos**, **apagas el motor** y dejas encendido el **alumbrado de posición**.",
+   "source": "Art. 115.2 RGC",
+   "say": "La B. Apagas el motor, pero dejas las luces de posición encendidas para que te vean."
+  },
+  {
+   "type": "explain",
+   "tag": "La trampa",
+   "title": "Motor ==no==, luces ==sí==",
+   "items": [
+    {
+     "text": "**Motor**: apagado (humos en un sitio cerrado)",
+     "mark": "x"
+    },
+    {
+     "text": "**Luces de posición**: encendidas, para que te vean",
+     "mark": "ok"
+    },
+    {
+     "text": "Lo mismo en cualquier **lugar cerrado**, como un garaje",
+     "mark": "ok"
+    }
+   ],
+   "source": "Art. 115.2 RGC",
+   "say": "Nada de dejar el motor en marcha, pero tampoco apagues todas las luces: las de posición se quedan encendidas."
+  },
+  {
+   "type": "cta",
+   "text": "Una pregunta trampa al día y ==apruebas el teórico==",
+   "next": "Mañana: **Pregunta trampa #42**",
+   "say": "Mañana, la pregunta trampa 42. Sígueme para no perderla."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Todo conductor que permanezca con su vehículo detenido en el interior de un túnel u otro lugar cerrado más de dos minutos deberá interrumpir el funcionamiento del motor, conservando encendido el alumbrado de posición",
+   "ref": "RGC art. 115.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a115",
+   "checked": "2026-12-23"
+  }
+ ],
+ "kit": {
+  "title": "Pregunta trampa #41 del examen teórico DGT 2026: Atasco en un túnel. Llevas más de 2 minutos parado. ¿Qué haces? ¿A, B o C? Comenta solo la letra 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2026",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: B) Apagas el motor y dejas las luces de posición ✅ Más de 2 minutos parado en un túnel: motor apagado y alumbrado de posición encendido (Art. 115.2 RGC). Mañana, la pregunta #42. Sigue para no perderla 🔔"
+ }
+}
