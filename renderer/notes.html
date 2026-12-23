@@ -180,6 +180,16 @@ function sketch(svg, kind) {
       add(rc.rectangle(200, 120, 120, 150, { ...o, fill: '#BFD8F2', fillStyle: 'solid' })); add(rc.circle(260, 175, 54, { ...o })); add(rc.path('M 214 262 Q 260 200 306 262', { ...o }));
       [130, 175, 220, 265].forEach(y => add(rc.line(350, y, 610, y, { ...o, stroke: '#545A66', strokeWidth: 2.4 }))); txt(600, 115, 'B', 64, '#17181C', 'middle', 'Marker');
       add(rc.circle(700, 300, 140, { ...o, stroke: '#C9252C', strokeWidth: 5 })); txt(700, 322, '12', 70, '#C9252C', 'middle', 'Marker'); txt(170, 418, 'saldo inicial: 8 si eres novel', 44, '#1E3A8C', 'start'); break;
+    case 'alcoholimetro': {   // hand-held breathalyser showing 0,25 mg/l
+      add(rc.rectangle(300, 40, 220, 340, { ...o, fill: '#9BC27A', fillStyle: 'hachure', hachureGap: 10, fillWeight: 1.8 }));
+      add(rc.rectangle(325, 80, 170, 100, { ...o, fill: '#E6F0D8', fillStyle: 'solid', strokeWidth: 2.6 }));
+      txt(410, 150, '0,25', 70, '#17181C', 'middle', 'Marker'); txt(410, 172, 'mg/l', 24, '#545A66');
+      add(rc.rectangle(390, 0, 40, 46, { ...o, fill: '#FFFFFF', fillStyle: 'solid' }));
+      [[360, 240], [460, 240]].forEach(([x, y]) => add(rc.circle(x, y, 44, { ...o, fill: '#C9252C', fillStyle: 'solid' })));
+      add(rc.rectangle(340, 290, 140, 60, { ...o, fill: '#2B2D33', fillStyle: 'cross-hatch', hachureGap: 6 }));
+      txt(150, 140, 'aire espirado', 42, '#1E3A8C'); arrow(240, 150, 320, 130);
+      txt(660, 260, 'novel: 0,15', 48, '#C9252C', 'middle', 'Marker'); txt(660, 320, 'resto: 0,25', 48, '#1E3A8C', 'middle', 'Marker');
+      txt(410, 425, '¿cuánto puedes dar?', 46, '#1E3A8C'); break; }
     case 'adelanta-bici': {   // top view: car overtaking a cyclist with 1,5 m
       add(rc.rectangle(20, 60, 780, 300, { ...o, fill: '#8D9099', fillStyle: 'hachure', hachureGap: 14, fillWeight: 1.2, strokeWidth: 2.6 }));
       for (let x = 34; x < 790; x += 90) add(rc.line(x, 208, x + 50, 208, { ...o, stroke: '#FFFFFF', strokeWidth: 7, roughness: .6 }));

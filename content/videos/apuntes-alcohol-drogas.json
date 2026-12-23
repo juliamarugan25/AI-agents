@@ -1,0 +1,239 @@
+{
+ "id": "apuntes-alcohol-drogas",
+ "title": "Apuntes · Alcohol y drogas: tasas, puntos y multas",
+ "format": "carrusel",
+ "theme": "apuntes",
+ "kit": {
+  "title": "Alcohol y drogas del teórico DGT en apuntes 📒🍺 Tasas, novel, puntos, multas y cuándo es delito. Guárdalo y haz el mini test 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "apuntes",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuestas: 1) No: el primer año y el segundo eres novel, máximo 0,15 mg/l en aire · 2) Sí: en bici también es 0,25 mg/l (0,5 g/l en sangre) · 3) 6 puntos y 1.000 € (y además es delito). ¿Cuántas? 🔥"
+ },
+ "slides": [
+  {
+   "kicker": "examen teórico · resumen",
+   "title": "ALCOHOL ==y drogas==",
+   "sub": "las tasas que ((siempre)) caen",
+   "sketch": "alcoholimetro",
+   "sketch_top": true,
+   "note": {
+    "head": "¡GUÁRDALO!",
+    "text": "Tasas, puntos, multas y cuándo es delito",
+    "x": 90,
+    "y": 1330,
+    "rot": -3,
+    "w": 560
+   }
+  },
+  {
+   "kicker": "1 · las tasas",
+   "title": "¿Cuánto puedes dar?",
+   "items": [
+    {
+     "badge": "0,25",
+     "text": "General: ==0,25 mg/l== en aire o ==0,5 g/l== en sangre",
+     "small": "coches, motos… y también ((bicicletas))"
+    },
+    {
+     "badge": "0,15",
+     "red": true,
+     "text": "==Noveles== (2 primeros años): ==0,15 mg/l== en aire o ==0,3 g/l== en sangre"
+    },
+    {
+     "badge": "0,15",
+     "red": true,
+     "text": "Profesionales: también ==0,15 mg/l==",
+     "small": "camiones >3.500 kg, autobuses >9 plazas, escolar, urgencias, mercancías peligrosas…"
+    },
+    {
+     "badge": "0",
+     "red": true,
+     "text": "==Menores de edad==: tasa ((0,0))"
+    }
+   ]
+  },
+  {
+   "kicker": "2 · aire vs sangre",
+   "title": "El truco para no liarte",
+   "sub": "la de sangre es el ==doble== que la de aire",
+   "items": [
+    {
+     "tick": true,
+     "text": "Aire ==0,25 mg/l== = sangre ==0,5 g/l=="
+    },
+    {
+     "tick": true,
+     "text": "Aire ==0,15 mg/l== = sangre ==0,3 g/l=="
+    },
+    {
+     "tick": true,
+     "text": "Aire ==0,60 mg/l== = sangre ==1,2 g/l==",
+     "small": "a partir de aquí ((siempre es delito))"
+    }
+   ]
+  },
+  {
+   "kicker": "3 · puntos",
+   "title": "¿Cuántos puntos pierdes?",
+   "items": [
+    {
+     "badge": "−4",
+     "text": "==Más de 0,25 y hasta 0,50 mg/l==",
+     "small": "novel/profesional: más de 0,15 y hasta 0,30"
+    },
+    {
+     "badge": "−6",
+     "red": true,
+     "text": "==Más de 0,50 mg/l==",
+     "small": "novel/profesional: más de 0,30"
+    },
+    {
+     "badge": "−6",
+     "red": true,
+     "text": "Conducir con ==drogas== en el organismo"
+    },
+    {
+     "badge": "−6",
+     "red": true,
+     "text": "==Negarte== a hacer la prueba"
+    }
+   ]
+  },
+  {
+   "kicker": "4 · multas",
+   "title": "¿Y la multa?",
+   "items": [
+    {
+     "badge": "500 €",
+     "text": "Pasarte de la tasa: infracción ==muy grave=="
+    },
+    {
+     "badge": "1.000 €",
+     "red": true,
+     "text": "Si ==duplicas== la tasa o ya te multaron por alcohol ==el año anterior=="
+    },
+    {
+     "badge": "1.000 €",
+     "red": true,
+     "text": "Drogas en el organismo o ==negarte== a la prueba"
+    }
+   ]
+  },
+  {
+   "kicker": "5 · cuándo es delito",
+   "title": "Código Penal",
+   "sub": "no es solo multa: ((es delito))",
+   "items": [
+    {
+     "emoji": "🚨",
+     "text": "Más de ==0,60 mg/l== en aire (==1,2 g/l== en sangre)"
+    },
+    {
+     "emoji": "💊",
+     "text": "Conducir ==bajo la influencia== de drogas o alcohol, aunque des menos"
+    },
+    {
+     "emoji": "⚖️",
+     "text": "Pena: ==prisión== de 3 a 6 meses, multa o trabajos, y ==sin carnet== de 1 a 4 años"
+    },
+    {
+     "emoji": "🙅",
+     "text": "==Negarte== a la prueba también es delito: ==prisión== de 6 meses a 1 año"
+    }
+   ]
+  },
+  {
+   "kicker": "6 · las pruebas",
+   "title": "Controles",
+   "items": [
+    {
+     "emoji": "🌬️",
+     "text": "Alcohol: ==aire espirado== con un etilómetro"
+    },
+    {
+     "emoji": "👅",
+     "text": "Drogas: prueba de ==saliva== y luego análisis de saliva"
+    },
+    {
+     "emoji": "🩸",
+     "text": "Si das positivo puedes pedir ==contraste==: normalmente ==análisis de sangre=="
+    },
+    {
+     "emoji": "🚲",
+     "text": "Obligados ((todos)) los conductores, también en ==bici=="
+    }
+   ]
+  },
+  {
+   "kicker": "a ver si te lo sabes",
+   "title": "Mini test",
+   "sub": "respuestas en el ==comentario fijado== 👇",
+   "quiz": [
+    {
+     "q": "Llevas 18 meses con el carnet y das 0,20 mg/l. ¿Puedes conducir?"
+    },
+    {
+     "q": "¿Te pueden multar por alcohol si vas en bicicleta?"
+    },
+    {
+     "q": "Te niegas a soplar en un control. ¿Cuántos puntos y qué multa?"
+    }
+   ]
+  },
+  {
+   "kicker": "¿te ha servido?",
+   "title": "Síguenos",
+   "sub": "apuntes y trampas ((cada día))",
+   "logo": true
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Tasa general 0,5 g/l sangre o 0,25 mg/l aire, también para ciclistas; 0,3 g/l / 0,15 mg/l para mercancías >3.500 kg, viajeros >9 plazas, servicio público, escolar y de menores, mercancías peligrosas, urgencias y transportes especiales, y para cualquier conductor durante los dos años siguientes a obtener el permiso",
+   "ref": "RGC art. 20",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a20",
+   "checked": "2026-12-22"
+  },
+  {
+   "claim": "Todos los conductores de vehículos y de bicicletas obligados a someterse a las pruebas de alcohol",
+   "ref": "RGC art. 21",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a21",
+   "checked": "2026-12-22"
+  },
+  {
+   "claim": "El conductor menor de edad no puede circular con tasa superior a 0 g/l en sangre ni 0 mg/l en aire; prohibido conducir con presencia de drogas; pruebas: aire espirado para alcohol, prueba salival y análisis de muestra salival para drogas; contraste preferentemente con análisis de sangre",
+   "ref": "LSV art. 14",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a14",
+   "checked": "2026-12-22"
+  },
+  {
+   "claim": "Conducir con tasas superiores o con drogas, y negarse a las pruebas, son infracciones muy graves; muy graves 500 €; 77.c y d con 1.000 €, en alcohol solo si reincidente en el año anterior o si supera el doble de la tasa",
+   "ref": "LSV arts. 77.c, 77.d y 80",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a80",
+   "checked": "2026-12-22"
+  },
+  {
+   "claim": "Puntos: más de 0,50 mg/l (profesionales y noveles más de 0,30) 6 puntos; más de 0,25 hasta 0,50 (más de 0,15 hasta 0,30) 4 puntos; drogas 6; negarse a las pruebas 6",
+   "ref": "LSV anexo II.1-3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#anii",
+   "checked": "2026-12-22"
+  },
+  {
+   "claim": "Delito: conducir bajo la influencia de drogas o bebidas alcohólicas; en todo caso con más de 0,60 mg/l en aire o 1,2 g/l en sangre; prisión de 3 a 6 meses o multa de 6 a 12 meses o trabajos de 31 a 90 días, y privación del derecho a conducir de 1 a 4 años",
+   "ref": "Código Penal art. 379.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a379",
+   "checked": "2026-12-22"
+  },
+  {
+   "claim": "Negarse a someterse a las pruebas de alcoholemia y drogas requerido por un agente: prisión de seis meses a un año y privación del derecho a conducir de uno a cuatro años",
+   "ref": "Código Penal art. 383",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a383",
+   "checked": "2026-12-22"
+  }
+ ]
+}
