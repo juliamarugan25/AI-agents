@@ -1,0 +1,330 @@
+{
+ "id": "apuntes-aprobar-2027",
+ "title": "Apuntes · Cómo aprobar el teórico en 2027",
+ "format": "carrusel",
+ "theme": "apuntes",
+ "kit": {
+  "title": "Cómo aprobar el teórico DGT en 2027 📒✍️ El examen, lo que cambió, el plan de estudio, las trampas y el día del examen. Guárdalo y empieza el año aprobando 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "apuntes",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuestas: 1) 3 fallos como máximo (el 10 %) · 2) 1 minuto por pregunta · 3) El agente: sus órdenes van por encima del semáforo. ¿Cuántas? 🔥 ¿Te examinas en 2027? Comenta el mes 👇"
+ },
+ "slides": [
+  {
+   "kicker": "apuntes del",
+   "title": "TEÓRICO ==2027==",
+   "sub": "cómo aprobar a la ((primera))",
+   "items": [
+    {
+     "text": "Paso 1: el examen",
+     "check": true,
+     "size": 56
+    },
+    {
+     "text": "Paso 2: lo que cambió",
+     "check": true,
+     "size": 56
+    },
+    {
+     "text": "Paso 3: tu plan",
+     "check": true,
+     "size": 56
+    },
+    {
+     "text": "Paso 4: las trampas",
+     "check": true,
+     "size": 56
+    },
+    {
+     "text": "Paso 5: tests y repaso",
+     "check": true,
+     "size": 56
+    },
+    {
+     "text": "Paso 6: el día D",
+     "check": true,
+     "size": 56
+    }
+   ],
+   "stickers": [
+    {
+     "sign": "R-2",
+     "x": 560,
+     "y": 1150,
+     "rot": -7,
+     "size": 150
+    },
+    {
+     "sign": "R-301",
+     "x": 730,
+     "y": 1120,
+     "rot": 6,
+     "size": 140
+    },
+    {
+     "sign": "P-50",
+     "x": 880,
+     "y": 1160,
+     "rot": -4,
+     "size": 140
+    }
+   ],
+   "note": {
+    "head": "¡GUÁRDALO!",
+    "text": "Todo lo que necesitas para aprobar en 2027",
+    "x": 90,
+    "y": 1330,
+    "rot": -3,
+    "w": 560
+   },
+   "gap": 18
+  },
+  {
+   "kicker": "paso 1 · el examen",
+   "title": "Así es el examen",
+   "items": [
+    {
+     "badge": "30",
+     "text": "Mínimo ==30 preguntas==",
+     "small": "la ley permite de 30 a 50"
+    },
+    {
+     "badge": "10 %",
+     "red": true,
+     "text": "Puedes fallar como mucho el ==10 %==",
+     "small": "con 30 preguntas: ((3 fallos))"
+    },
+    {
+     "badge": "1'",
+     "text": "==1 minuto== por pregunta"
+    },
+    {
+     "badge": "2",
+     "text": "Cada solicitud = ==2 convocatorias==",
+     "small": "entre una y otra, máximo 6 meses"
+    }
+   ]
+  },
+  {
+   "kicker": "paso 2 · lo que cambió",
+   "title": "Ojo con lo nuevo",
+   "sub": "muchos tests ((antiguos)) ya no valen",
+   "items": [
+    {
+     "emoji": "🚲",
+     "text": "Adelantar a bicis: ==1,5 m== y fuera de poblado ==20 km/h menos== que el límite",
+     "small": "RD 518/2026, desde el 1 de octubre de 2026"
+    },
+    {
+     "emoji": "🛣️",
+     "text": "En autovía: por el carril de la ==derecha==, los demás si el tráfico lo aconseja"
+    },
+    {
+     "emoji": "🚫",
+     "text": "Pasarte ==20 km/h== para adelantar: ((ya no existe)) desde 2022"
+    },
+    {
+     "emoji": "📱",
+     "text": "Móvil en la mano: ==6 puntos=="
+    }
+   ]
+  },
+  {
+   "kicker": "paso 3 · el plan",
+   "title": "Tu plan de estudio",
+   "items": [
+    {
+     "n": "1",
+     "text": "==Señales== y marcas viales",
+     "small": "lo que más se repite"
+    },
+    {
+     "n": "2",
+     "text": "==Velocidades== según vía y vehículo"
+    },
+    {
+     "n": "3",
+     "text": "==Prioridad==, adelantamientos y glorietas"
+    },
+    {
+     "n": "4",
+     "text": "Alcohol, ==puntos== y multas"
+    },
+    {
+     "n": "5",
+     "text": "Seguridad: cinturón, ==niños==, distancias"
+    },
+    {
+     "n": "6",
+     "text": "Tests y ((repaso de fallos))"
+    }
+   ]
+  },
+  {
+   "kicker": "paso 4 · las trampas",
+   "title": "Las que más lían",
+   "items": [
+    {
+     "emoji": "👮",
+     "text": "El ==agente== manda más que el semáforo"
+    },
+    {
+     "emoji": "🚇",
+     "text": "Parado en un túnel ==más de 2 min==: apaga el motor"
+    },
+    {
+     "emoji": "📣",
+     "text": "El claxon, ==solo== para evitar un accidente",
+     "small": "o fuera de poblado, para avisar de que adelantas"
+    },
+    {
+     "emoji": "🔄",
+     "text": "En la glorieta pasa ==el de dentro=="
+    },
+    {
+     "emoji": "🚬",
+     "text": "Tirar una colilla: ==6 puntos=="
+    }
+   ]
+  },
+  {
+   "kicker": "paso 5 · tests",
+   "title": "Cómo hacer tests",
+   "items": [
+    {
+     "tick": true,
+     "text": "Un ==test al día==, mejor que diez el domingo"
+    },
+    {
+     "tick": true,
+     "text": "Apunta cada ==fallo== y el porqué"
+    },
+    {
+     "tick": true,
+     "text": "Repasa ((solo)) lo que fallas"
+    },
+    {
+     "tick": true,
+     "text": "Cuando saques ==0–2 fallos== seguidos, pide fecha"
+    }
+   ]
+  },
+  {
+   "kicker": "paso 6 · el día",
+   "title": "El día del examen",
+   "items": [
+    {
+     "emoji": "👀",
+     "text": "Lee ==toda== la pregunta y las 3 respuestas"
+    },
+    {
+     "emoji": "⚠️",
+     "text": "Cuidado con ==«siempre»== y ==«nunca»=="
+    },
+    {
+     "emoji": "⏱️",
+     "text": "Tienes ==1 minuto== por pregunta: sin prisa"
+    },
+    {
+     "emoji": "📵",
+     "text": "Nada de móvil ni auriculares: te ((excluyen)) y pierdes la convocatoria"
+    }
+   ]
+  },
+  {
+   "kicker": "a ver si te lo sabes",
+   "title": "Mini test",
+   "sub": "respuestas en el ==comentario fijado== 👇",
+   "quiz": [
+    {
+     "q": "En un examen de 30 preguntas, ¿cuántos fallos puedes tener como máximo?"
+    },
+    {
+     "q": "¿Cuánto tiempo tienes por pregunta?"
+    },
+    {
+     "q": "Semáforo en verde y un agente te manda parar. ¿A quién haces caso?"
+    }
+   ]
+  },
+  {
+   "kicker": "¿te ha servido?",
+   "title": "Síguenos",
+   "sub": "apuntes y trampas ((cada día))",
+   "logo": true
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Prueba de control de conocimientos común: mínimo 30 y máximo 50 preguntas; 1 minuto por pregunta; apto si los errores no superan el 10 % (si es decimal, el entero inmediato superior)",
+   "ref": "RGCond anexo VI.B.1-3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#anvi",
+   "checked": "2026-12-25"
+  },
+  {
+   "claim": "Cada solicitud da derecho a dos convocatorias; como norma general entre ellas no más de seis meses",
+   "ref": "RGCond anexo VI.A.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#anvi",
+   "checked": "2026-12-25"
+  },
+  {
+   "claim": "El aspirante que use intercomunicadores u otros sistemas de captación, grabación, recepción o transmisión de datos durante la prueba de conocimientos será excluido con pérdida de la convocatoria",
+   "ref": "RGCond anexo VI.A.4",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#anvi",
+   "checked": "2026-12-25"
+  },
+  {
+   "claim": "Adelantar a usuarios vulnerables: al menos 1,5 m; fuera de poblado reducir al menos 20 km/h respecto al límite (redacción del RD 518/2026, en vigor el 1 de octubre de 2026)",
+   "ref": "RGC art. 85",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a85",
+   "checked": "2026-12-25"
+  },
+  {
+   "claim": "Fuera de poblado, con más de un carril por sentido, circular normalmente por el de la derecha; los demás cuando las circunstancias lo aconsejen (RD 518/2026)",
+   "ref": "RGC art. 31.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a31",
+   "checked": "2026-12-25"
+  },
+  {
+   "claim": "Artículo 51 (velocidades máximas en adelantamientos) derogado por la Ley 18/2021, desde el 21 de marzo de 2022",
+   "ref": "RGC art. 51",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a51",
+   "checked": "2026-12-25"
+  },
+  {
+   "claim": "Utilizar sujetando con la mano el móvil mientras se conduce: 6 puntos; arrojar objetos que puedan producir incendios o accidentes: 6 puntos",
+   "ref": "LSV anexo II.8 y II.9",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#anii",
+   "checked": "2026-12-25"
+  },
+  {
+   "claim": "Orden de preferencia: agentes por encima de semáforos, señales y marcas",
+   "ref": "RGC art. 133",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a133",
+   "checked": "2026-12-25"
+  },
+  {
+   "claim": "Detenido en un túnel más de dos minutos: interrumpir el motor y mantener el alumbrado de posición",
+   "ref": "RGC art. 115.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a115",
+   "checked": "2026-12-25"
+  },
+  {
+   "claim": "Advertencias acústicas solo para evitar un posible accidente, advertir fuera de poblado el propósito de adelantar o conforme al art. 70",
+   "ref": "RGC art. 110",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a110",
+   "checked": "2026-12-25"
+  },
+  {
+   "claim": "En las glorietas tienen preferencia los que se hallen dentro de la vía circular",
+   "ref": "RGC art. 57.1.c",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a57",
+   "checked": "2026-12-25"
+  }
+ ]
+}

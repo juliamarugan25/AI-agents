@@ -50,6 +50,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #3b2a1
 .badge.red { color: var(--red); font-size: 64px; }
 .num { width: 92px; height: 92px; font: 400 56px/1 "Marker"; color: var(--red); display: flex; align-items: center; justify-content: center; }
 .tick { width: 96px; height: 96px; }
+.chk { width: 58px; height: 58px; margin: 0 19px; }
 .diag { width: 230px; height: 158px; transform: rotate(var(--r, -2deg)); filter: drop-shadow(0 6px 6px rgba(0,0,0,.22)); }
 .emoji { font-size: 96px; width: 140px; text-align: center; }
 b.red { color: var(--red); font-weight: 700; } b.grn { color: var(--green); font-weight: 700; }
@@ -215,6 +216,7 @@ function lead(it) {
   if (it.mark) return `<div class="lead"><svg class="diag" data-diag="${esc(it.mark)}" viewBox="0 0 230 158" style="${r}"></svg></div>`;
   if (it.badge != null) return `<div class="lead"><div class="badge${it.red ? ' red' : ''}" data-box="${it.red ? 'c' : 'r'}" style="${r}">${esc(it.badge)}</div></div>`;
   if (it.tick) return `<div class="lead"><div class="tick" data-tick="1"></div></div>`;
+  if (it.check) return `<div class="lead"><div class="chk" data-box="r"></div></div>`;   // empty hand-drawn checkbox
   if (it.n != null) return `<div class="lead"><div class="num" data-box="c">${esc(it.n)}</div></div>`;
   if (it.emoji) return `<div class="lead emoji">${esc(it.emoji)}</div>`;
   return '';
