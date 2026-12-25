@@ -1,0 +1,83 @@
+{
+ "id": "senales-que-mas-lian-1",
+ "title": "Las 4 señales que más lían en el teórico",
+ "format": "test-tarjeta",
+ "layout": "card",
+ "reto": true,
+ "theme": "Las que más lían",
+ "timing": {
+  "intro": 2.5,
+  "read": 2.8,
+  "tick": 1,
+  "reveal": 3.6,
+  "check": 0,
+  "every": 999,
+  "outro": 4.5
+ },
+ "questions": [
+  {
+   "q": "¿Qué indica esta baliza?",
+   "options": [
+    "Salida de la autovía a 300 m",
+    "Paso a nivel, puente móvil o muelle a 200 m",
+    "Fin de la autovía"
+   ],
+   "correct": 1,
+   "explain": "**P-9a** · Paso a nivel, puente móvil o muelle a **200 m**. Con 2 franjas, 150 m; con 1, 100 m.",
+   "ref": "Catálogo de señales (RGC)",
+   "scene": {
+    "road": "carretera",
+    "sign": "P-9a"
+   }
+  },
+  {
+   "q": "¿Qué te obliga a hacer esta señal?",
+   "options": [
+    "Prohibido adelantar",
+    "Prohibido estacionar",
+    "Detenerte: aduana, policía, peaje…"
+   ],
+   "correct": 2,
+   "explain": "**R-200** · Prohibido pasar sin detenerse: aduana, policía, peaje u otro puesto.",
+   "ref": "Catálogo de señales (RGC)",
+   "scene": {
+    "road": "carretera",
+    "sign": "R-200"
+   }
+  },
+  {
+   "q": "¿Quién tiene que ir por esta calzada?",
+   "options": [
+    "Motocicletas de dos ruedas",
+    "Ciclomotores y bicicletas",
+    "Todos menos las motos"
+   ],
+   "correct": 0,
+   "explain": "**R-405** · Calzada obligatoria para motocicletas de dos ruedas (y las de tres ruedas asimiladas).",
+   "ref": "Catálogo de señales (RGC)",
+   "scene": {
+    "road": "ciudad",
+    "sign": "R-405",
+    "lanes": 1
+   }
+  },
+  {
+   "q": "¿Qué significa esta señal?",
+   "options": [
+    "Calle de sentido único",
+    "Sentido obligatorio",
+    "Dirección recomendada"
+   ],
+   "correct": 1,
+   "explain": "**R-400a** · Sentido obligatorio: tienes que seguir la dirección de la flecha.",
+   "ref": "Catálogo de señales (RGC)",
+   "scene": {
+    "road": "ciudad",
+    "sign": "R-400a",
+    "lanes": 1
+   }
+  }
+ ],
+ "intro_title": "Las <b>4</b> señales<br>que más<br>lían",
+ "intro_sub": "¿Eres capaz de sacar <b>4/4</b>?<br><b>3 segundos</b> para cada una."
+}
