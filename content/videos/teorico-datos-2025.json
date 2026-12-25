@@ -1,0 +1,177 @@
+{
+ "id": "teorico-datos-2025",
+ "title": "¿Aprobarás el teórico en 2027? Los datos reales de la DGT",
+ "format": "reto",
+ "theme": "light",
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "kit": {
+  "title": "Casi 1 de cada 2 exámenes teóricos acaba en suspenso 😳 Datos oficiales de la DGT (2025). ¿Dónde se aprueba más? Comenta tu provincia 👇",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Datos: Anuario Estadístico General 2025 de la DGT (tabla 110), todas las clases de permiso. 587.049 aptos y 572.491 no aptos. Soria 60 % · Jaén 59 % · Madrid 50 % · Barcelona 47 % · Melilla 39 %. ¿Y en tu provincia? 👇"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "duration": 3,
+   "tag": "DATOS OFICIALES DGT",
+   "tagHook": true,
+   "lines": [
+    {
+     "text": "Casi 1 de cada 2"
+    },
+    {
+     "text": "SUSPENDE",
+     "hl": true
+    },
+    {
+     "text": "el teórico",
+     "size": "s"
+    }
+   ],
+   "icon": "😳",
+   "footer": "Y en tu provincia puede ser peor…",
+   "say": "Casi uno de cada dos suspende el teórico. Y en tu provincia, puede ser peor."
+  },
+  {
+   "type": "hook",
+   "duration": 4,
+   "tag": "Año 2025",
+   "lines": [
+    {
+     "text": "1.159.540"
+    },
+    {
+     "text": "exámenes teóricos",
+     "hl": true
+    },
+    {
+     "text": "en un solo año",
+     "size": "s"
+    }
+   ],
+   "icon": "📝",
+   "say": "En 2025 se hicieron más de un millón ciento cincuenta mil exámenes teóricos."
+  },
+  {
+   "type": "explain",
+   "duration": 6,
+   "title": "El resultado",
+   "numbered": false,
+   "items": [
+    {
+     "text": "**587.049** aptos",
+     "mark": "ok"
+    },
+    {
+     "text": "**572.491** no aptos",
+     "mark": "x"
+    },
+    {
+     "text": "Solo aprueba el **51 %**"
+    }
+   ],
+   "say": "Quinientos ochenta y siete mil aptos. Quinientos setenta y dos mil suspensos. Solo aprueba el cincuenta y uno por ciento."
+  },
+  {
+   "type": "question",
+   "duration": 5,
+   "countdown": 3,
+   "tag": "Adivina",
+   "text": "¿En qué provincia se **aprueba más** el teórico?",
+   "options": [
+    "Madrid",
+    "Soria",
+    "Barcelona"
+   ],
+   "prompt": "",
+   "say": "¿En qué provincia se aprueba más el teórico?"
+  },
+  {
+   "type": "reveal",
+   "duration": 5,
+   "correct": 1,
+   "explain": "**Soria: 60 %** de aptos. Madrid se queda en el **50 %** y Barcelona en el **47 %**.",
+   "source": "DGT · Anuario 2025",
+   "say": "Soria. Sesenta por ciento. Madrid, cincuenta. Barcelona, cuarenta y siete."
+  },
+  {
+   "type": "question",
+   "duration": 5,
+   "countdown": 3,
+   "tag": "Adivina",
+   "text": "¿Y dónde se **suspende más**?",
+   "options": [
+    "Melilla",
+    "Sevilla",
+    "Valencia"
+   ],
+   "prompt": "",
+   "say": "¿Y dónde se suspende más?"
+  },
+  {
+   "type": "reveal",
+   "duration": 5,
+   "correct": 0,
+   "explain": "**Melilla: solo 39 %** de aptos. Le siguen **Las Palmas (41 %)** y **Baleares (41 %)**.",
+   "source": "DGT · Anuario 2025",
+   "say": "Melilla. Solo aprueba el treinta y nueve por ciento."
+  },
+  {
+   "type": "explain",
+   "duration": 6,
+   "title": "Para estar en el ==51 %==",
+   "numbered": false,
+   "items": [
+    {
+     "text": "**30 preguntas**: máximo **3 fallos**"
+    },
+    {
+     "text": "Repasa **solo lo que fallas**",
+     "mark": "ok"
+    },
+    {
+     "text": "Ojo con las **trampas** y lo nuevo de 2026",
+     "mark": "ok"
+    }
+   ],
+   "say": "Son treinta preguntas y puedes fallar tres. Repasa lo que fallas y cuidado con las trampas."
+  },
+  {
+   "type": "cta",
+   "duration": 4,
+   "text": "Sígueme y en 2027 estás en la ==mitad que aprueba==",
+   "next": "Comenta **tu provincia** 👇",
+   "say": "Sígueme y en 2027 estás en la mitad que aprueba. Comenta tu provincia."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Pruebas teóricas 2025 (todas las autorizaciones): 587.049 aptos, 572.491 no aptos, 51 % aptos",
+   "ref": "DGT, Anuario Estadístico General 2025, tabla 110 (P.5.1.1.1)",
+   "url": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/publicaciones/Anuario_Estadistico_General/Anuario-General-2025.pdf",
+   "checked": "2026-12-25"
+  },
+  {
+   "claim": "Teórico 2025 por provincia: Soria 1.145/759 (60 %), Jaén 59 %, Madrid 84.344/85.841 (50 %), Barcelona 71.323/79.305 (47 %), Melilla 1.093/1.729 (39 %), Las Palmas 41 %, Illes Balears 41 %, Sevilla 57 %, Valencia 54 %",
+   "ref": "DGT, Anuario Estadístico General 2025, tabla 110",
+   "url": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/publicaciones/Anuario_Estadistico_General/Anuario-General-2025.pdf",
+   "checked": "2026-12-25"
+  },
+  {
+   "claim": "Prueba común: mínimo 30 preguntas; apto si los errores no superan el 10 %",
+   "ref": "RGCond anexo VI.B.1 y 3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481",
+   "checked": "2026-12-25"
+  }
+ ]
+}

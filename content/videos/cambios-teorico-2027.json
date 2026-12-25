@@ -1,0 +1,202 @@
+{
+ "id": "cambios-teorico-2027",
+ "title": "Lo que cambia en el teórico si te examinas en 2027",
+ "format": "reto",
+ "theme": "light",
+ "voice": {
+  "model": "eleven:tPj27q4aRdkqwcZ2tKGY",
+  "speed": 1.1,
+  "fallback": "es_ES-sharvard-medium#1"
+ },
+ "kit": {
+  "title": "¿Te examinas en 2027? 🚨 Esto ya no es como lo estudió tu hermano mayor: vídeo de riesgo, carril de emergencia, bicis, motos y patinetes. Guárdalo 📌",
+  "hashtags": [
+   "teoricodgt",
+   "examenteorico",
+   "dgt2027",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "Respuesta: en el CENTRO, entre los dos carriles (art. 32.1 RGC). Con 3 o más carriles, entre el de la izquierda y el de al lado. Todo en vigor desde el 1 de octubre de 2026 (RD 518/2026). ¿Cuál no sabías? 👇"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "duration": 3,
+   "tag": "¿TE EXAMINAS EN 2027?",
+   "tagHook": true,
+   "lines": [
+    {
+     "text": "El teórico"
+    },
+    {
+     "text": "YA NO ES IGUAL",
+     "hl": true
+    },
+    {
+     "text": "5 cambios que te van a caer",
+     "size": "s"
+    }
+   ],
+   "icon": "🚨",
+   "footer": "Quédate hasta el 3 👀",
+   "say": "Si te examinas en 2027, el teórico ya no es igual. Cinco cambios que te van a caer."
+  },
+  {
+   "type": "explain",
+   "duration": 7,
+   "tag": "1 · El examen",
+   "title": "Un ==vídeo de riesgo==",
+   "numbered": false,
+   "items": [
+    {
+     "text": "La DGT anunció un **vídeo** con situaciones de riesgo"
+    },
+    {
+     "text": "Sigue siendo **30 preguntas** y **3 opciones**"
+    },
+    {
+     "text": "Y tendrás **más tiempo** por el vídeo",
+     "mark": "ok"
+    }
+   ],
+   "say": "Uno. La DGT anunció un vídeo de situaciones de riesgo dentro del examen. Siguen siendo treinta preguntas, pero con más tiempo."
+  },
+  {
+   "type": "explain",
+   "duration": 7,
+   "tag": "2 · Bicis",
+   "title": "Adelantar a una ==bici==",
+   "numbered": false,
+   "items": [
+    {
+     "text": "Deja **1,5 m** como mínimo",
+     "mark": "ok"
+    },
+    {
+     "text": "Fuera de poblado: **20 km/h menos** que el límite",
+     "mark": "ok"
+    },
+    {
+     "text": "Ya no puedes pasarte del límite para adelantar",
+     "mark": "x"
+    }
+   ],
+   "say": "Dos. Para adelantar a una bici, metro y medio y, fuera de poblado, veinte kilómetros por hora menos que el límite."
+  },
+  {
+   "type": "question",
+   "duration": 5,
+   "countdown": 3,
+   "tag": "3 · Atasco en autovía",
+   "text": "Autovía de **2 carriles**, atasco. ¿Dónde dejas el **hueco para la ambulancia**?",
+   "options": [
+    "Por el arcén",
+    "En el centro, entre los 2 carriles",
+    "Por la izquierda del todo"
+   ],
+   "prompt": "",
+   "say": "Tres. Atasco en autovía de dos carriles. ¿Dónde dejas el hueco para la ambulancia?"
+  },
+  {
+   "type": "reveal",
+   "duration": 6,
+   "correct": 1,
+   "explain": "Es el **carril de emergencia**: con 2 carriles, **en el centro**. Con 3 o más, entre el de la **izquierda** y el de al lado.",
+   "source": "Art. 32.1 RGC",
+   "say": "En el centro. Es el carril de emergencia."
+  },
+  {
+   "type": "explain",
+   "duration": 7,
+   "tag": "4 · Motos y patinetes",
+   "title": "Más ==protección==",
+   "numbered": false,
+   "items": [
+    {
+     "text": "Moto: **guantes** en vías interurbanas"
+    },
+    {
+     "text": "Moto: **calzado cerrado** siempre"
+    },
+    {
+     "text": "Patinete: **casco obligatorio**",
+     "mark": "ok"
+    }
+   ],
+   "say": "Cuatro. En moto, guantes fuera de ciudad y calzado cerrado siempre. Y en patinete, casco obligatorio."
+  },
+  {
+   "type": "explain",
+   "duration": 6,
+   "tag": "5 · Nieve en autovía",
+   "title": "Si hay ==nieve==",
+   "numbered": false,
+   "items": [
+    {
+     "text": "**Prohibido adelantar**",
+     "mark": "x"
+    },
+    {
+     "text": "Ve por el carril de la **derecha**",
+     "mark": "ok"
+    },
+    {
+     "text": "Deja libre el resto para **quitanieves** y emergencias"
+    }
+   ],
+   "say": "Cinco. Con nieve en autovía, prohibido adelantar y por el carril de la derecha."
+  },
+  {
+   "type": "cta",
+   "duration": 4,
+   "text": "Sígueme y que no te pille ==lo nuevo==",
+   "next": "¿Cuál **no sabías**? Comenta 👇",
+   "say": "Sígueme para que no te pille lo nuevo. ¿Cuál no sabías?"
+  }
+ ],
+ "sources": [
+  {
+   "claim": "La prueba teórica incorporará un vídeo sobre situaciones de riesgo; seguirá siendo un test de 30 preguntas con tres opciones y el tiempo se ampliará según la duración del vídeo",
+   "ref": "DGT, noticia 15-10-2025 'Examen teórico: la importancia de conocer el riesgo'",
+   "url": "https://www.dgt.es/comunicacion/noticias/20251020-examen-teorico-la-importancia-de-conocer-el-riesgo/",
+   "checked": "2026-12-25"
+  },
+  {
+   "claim": "Las preguntas podrán estar precedidas de vídeos; el tiempo (1 minuto por pregunta) podrá ampliarse proporcionalmente a la duración de los vídeos",
+   "ref": "RGCond anexo VI.B.1-2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481",
+   "checked": "2026-12-25"
+  },
+  {
+   "claim": "Adelantar a ciclistas y usuarios vulnerables: al menos 1,5 m y, fuera de poblado, reducir al menos 20 km/h respecto al límite (RD 518/2026, efectos 1-10-2026)",
+   "ref": "RGC art. 85",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a85",
+   "checked": "2026-12-25"
+  },
+  {
+   "claim": "Art. 51 (rebasar el límite en 20 km/h para adelantar) derogado por Ley 18/2021",
+   "ref": "RGC art. 51",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a51",
+   "checked": "2026-12-25"
+  },
+  {
+   "claim": "Carril de emergencia en autopistas y autovías con retención: con dos carriles en el centro; con tres o más, entre el de la izquierda y su contiguo (RD 518/2026, efectos 1-10-2026)",
+   "ref": "RGC art. 32.1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a32",
+   "checked": "2026-12-25"
+  },
+  {
+   "claim": "Con nieve en autopista/autovía: prohibido adelantar y obligatorio circular por el carril de la derecha, dejando libres los demás para emergencias y quitanieves",
+   "ref": "RGC art. 32.2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a32",
+   "checked": "2026-12-25"
+  },
+  {
+   "claim": "Motocicletas y ciclomotores: guantes en vías interurbanas y calzado cerrado en todo tipo de vías; VMP: casco obligatorio (RD 518/2026, efectos 1-10-2026)",
+   "ref": "RGC art. 118.1 y 118.3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a118",
+   "checked": "2026-12-25"
+  }
+ ]
+}
