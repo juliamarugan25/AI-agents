@@ -1,0 +1,144 @@
+{
+ "id": "senales-cual-es-cual-corto",
+ "title": "Señales: ¿cuál es cuál? (versión corta)",
+ "format": "carrusel",
+ "theme": "duelo",
+ "kicker": "¿Cuál es cuál?",
+ "slides": [
+  {
+   "cover": true,
+   "title": "¿Cuál es\n==cuál==?",
+   "sub": "3 parejas que casi todo\nel mundo confunde.",
+   "signs": [
+    "R-307",
+    "R-308"
+   ],
+   "pill": "¿Las aciertas las 3? 👀"
+  },
+  {
+   "q": "¿Cuál prohíbe ==entrar== en la calle?",
+   "a": "R-100",
+   "b": "R-101"
+  },
+  {
+   "answer": true,
+   "q": "¿Cuál prohíbe ==entrar== en la calle?",
+   "a": "R-100",
+   "b": "R-101",
+   "ok": "b",
+   "note": "**R-101**: entrada prohibida. La **R-100** prohíbe circular a todos los vehículos **en ambos sentidos**.",
+   "names": {
+    "R-100": "Circulación prohibida",
+    "R-101": "Entrada prohibida"
+   }
+  },
+  {
+   "q": "¿Con cuál puedes ==parar== un momento?",
+   "a": "R-307",
+   "b": "R-308"
+  },
+  {
+   "answer": true,
+   "q": "¿Con cuál puedes ==parar== un momento?",
+   "a": "R-307",
+   "b": "R-308",
+   "ok": "b",
+   "note": "**R-308**: solo prohíbe **estacionar**, así que parar sí. La **R-307** prohíbe **parar y estacionar**.",
+   "names": {
+    "R-307": "Parada y estacionamiento prohibido",
+    "R-308": "Estacionamiento prohibido"
+   }
+  },
+  {
+   "q": "¿Cuál quita también el ==no adelantar==?",
+   "a": "R-500",
+   "b": "R-501"
+  },
+  {
+   "answer": true,
+   "q": "¿Cuál quita también el ==no adelantar==?",
+   "a": "R-500",
+   "b": "R-501",
+   "ok": "a",
+   "note": "**R-500**: fin de **todas** las prohibiciones anteriores. La **R-501** solo acaba con la **limitación de velocidad**.",
+   "names": {
+    "R-500": "Fin de prohibiciones",
+    "R-501": "Fin de la limitación de velocidad"
+   }
+  },
+  {
+   "follow": true,
+   "title": "¿Cuántas\n==acertaste==?",
+   "score": [
+    "3/3 🔥",
+    "2 👍",
+    "0–1 😬"
+   ],
+   "why": [
+    [
+     "🚦 Una trampa nueva ==cada día==",
+     "en menos de 1 minuto"
+    ],
+    [
+     "📒 Apuntes y tests ==gratis==",
+     "lo que más cae, explicado fácil"
+    ],
+    [
+     "✅ Para aprobar ==a la primera==",
+     "sin tener que repetir examen"
+    ]
+   ],
+   "cta": "Sígueme y no te la cuelan en el examen",
+   "cta_sub": "@marchasteorico · guárdalo 📌"
+  }
+ ],
+ "sources": [
+  {
+   "claim": "R-100: Circulación prohibida. Prohibición de circulación de toda clase de vehículos en ambos sentidos.",
+   "ref": "Catálogo oficial de señales (RGC anexo I) · R-100",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#ani",
+   "checked": "2026-12-23"
+  },
+  {
+   "claim": "R-101: Entrada prohibida. Prohibición de acceso a toda clase de vehículos.",
+   "ref": "Catálogo oficial de señales (RGC anexo I) · R-101",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#ani",
+   "checked": "2026-12-23"
+  },
+  {
+   "claim": "R-307: Parada y estacionamiento prohibido. Prohibición de parada y estacionamiento en el lado de la calzada en que esté situada la señal. Salvo indicación en contrario, la prohibición comienza en la vertical de la señal y termina en la intersección más próxima en el sentido de la marcha.",
+   "ref": "Catálogo oficial de señales (RGC anexo I) · R-307",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#ani",
+   "checked": "2026-12-23"
+  },
+  {
+   "claim": "R-308: Estacionamiento prohibido. Prohibición de estacionamiento en el lado de la calzada en que esté situada la señal. Salvo indicación en contrario, la prohibición comienza en la vertical de la señal y termina en la intersección más próxima en el sentido de la marcha. No prohíbe la parada.",
+   "ref": "Catálogo oficial de señales (RGC anexo I) · R-308",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#ani",
+   "checked": "2026-12-23"
+  },
+  {
+   "claim": "R-500: Fin de prohibiciones. Señala el lugar desde el que todas las prohibiciones específicas indicadas por señales anteriores de prohibición para vehículos en movimiento dejan de tener aplicación.",
+   "ref": "Catálogo oficial de señales (RGC anexo I) · R-500",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#ani",
+   "checked": "2026-12-23"
+  },
+  {
+   "claim": "R-501: Fin de la limitación de velocidad. Señala el lugar desde donde deja de ser aplicable una señal anterior de velocidad máxima.",
+   "ref": "Catálogo oficial de señales (RGC anexo I) · R-501",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#ani",
+   "checked": "2026-12-23"
+  }
+ ],
+ "kit": {
+  "title": "¿Cuál es cuál? 🤯 3 parejas de señales que en el teórico DGT confunde casi todo el mundo. Responde A o B antes de deslizar 👇",
+  "hashtags": [
+   "teoricodgt",
+   "señalesdetrafico",
+   "examenteorico",
+   "carnetdeconducir",
+   "autoescuela"
+  ],
+  "pinned_comment": "¿Cuántas acertaste sin mirar? 👀 La de parar con la R-308 es la que más lía. Sígueme para una trampa nueva cada día 🚦"
+ }
+}

@@ -59,6 +59,17 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .end h2 { position: absolute; left: 64px; right: 64px; top: 260px; font: 700 150px/.92 "Grotesk"; letter-spacing: -7px; }
 .end h2 em { font-style: normal; background: var(--ink); color: var(--y); padding: 0 18px 8px; border-radius: 20px; }
 .end .rows { position: absolute; left: 64px; right: 64px; top: 720px; display: flex; flex-direction: column; gap: 28px; }
+/* follow end: score line + reasons to follow */
+.fol h2 { position: absolute; left: 64px; right: 64px; top: 230px; font: 700 128px/.95 "Grotesk"; letter-spacing: -6px; }
+.fol h2 em { font-style: normal; background: var(--ink); color: var(--y); padding: 0 18px 8px; border-radius: 20px; }
+.fol .score { position: absolute; left: 64px; right: 64px; top: 640px; display: flex; gap: 18px; }
+.fol .score div { flex: 1; text-align: center; background: var(--paper); border: 5px solid var(--ink); border-radius: 26px; padding: 18px 8px; font: 800 40px "Inter"; }
+.fol .why { position: absolute; left: 64px; right: 64px; top: 830px; background: var(--paper); border: 6px solid var(--ink); box-shadow: 12px 14px 0 var(--ink); border-radius: 34px; padding: 40px 44px; display: flex; flex-direction: column; gap: 26px; font: 800 50px/1.15 "Inter"; }
+.fol .why small { display: block; font: 600 34px "Inter"; color: #555; margin-top: 4px; }
+.fol .big { position: absolute; left: 64px; right: 64px; top: 1440px; background: var(--ink); color: #fff; border-radius: 44px; padding: 40px 44px; display: flex; align-items: center; gap: 32px; font: 800 62px/1.05 "Inter"; }
+.fol .big .tile { width: 150px; height: 150px; flex: 0 0 150px; background: var(--y); border-radius: 38px; display: grid; place-items: center; }
+.fol .big .tile img { width: 116px; height: 116px; }
+.fol .big small { display: block; color: var(--y); font: 700 38px "Inter"; margin-top: 10px; }
 .end .rows div { background: var(--paper); border: 6px solid var(--ink); box-shadow: 10px 12px 0 var(--ink); border-radius: 30px; padding: 28px 36px; font: 800 50px "Inter"; }
 .end .cta { position: absolute; left: 64px; right: 64px; top: 1330px; background: var(--ink); color: #fff; border-radius: 40px; padding: 40px; display: flex; align-items: center; gap: 30px; font: 800 50px/1.15 "Inter"; }
 .end .cta .tile { width: 130px; height: 130px; flex: 0 0 130px; background: var(--y); border-radius: 34px; }
@@ -85,6 +96,11 @@ window.setup = async (spec, brand) => {
       h = top('') + `<h1>${fmt(sl.title)}</h1><div class="sub">${fmt(sl.sub || '')}</div>
         <div class="pair"><img src="signs/es/${sl.signs[0]}.png" style="left:70px;top:0;transform:rotate(-8deg)"><img src="signs/es/${sl.signs[1]}.png" style="right:70px;top:90px;transform:rotate(7deg)"></div>
         <div class="vs">VS</div>${sl.pill ? `<div class="pill">${fmt(sl.pill)}</div>` : ''}`;
+    } else if (sl.follow) {
+      d.classList.add('fol');
+      h = top('') + `<h2>${fmt(sl.title)}</h2><div class="score">${(sl.score || []).map(r => `<div>${esc(r)}</div>`).join('')}</div>
+        <div class="why">${(sl.why || []).map(r => `<div>${fmt(r[0])}${r[1] ? `<small>${esc(r[1])}</small>` : ''}</div>`).join('')}</div>
+        <div class="big"><div class="tile"><img src="logo-marchas.svg" alt=""></div><div>${fmt(sl.cta)}<small>${esc(sl.cta_sub || '@marchasteorico')}</small></div></div>`;
     } else if (sl.end) {
       d.classList.add('end');
       h = top('') + `<h2>¿Cuántas <em>acertaste</em>?</h2><div class="rows">${(sl.rows || []).map(r => `<div>${esc(r)}</div>`).join('')}</div>
@@ -95,7 +111,7 @@ window.setup = async (spec, brand) => {
       h = top(`${qi}/${total}`) + `<div class="q">${fmt(sl.q)}</div><div class="duo">${card(sl.a, 'A', ka, sl)}${card(sl.b, 'B', kb, sl)}</div>` +
         (sl.answer ? `<div class="note">${fmt(sl.note || '')}</div>` : `<div class="hint"><span>¿A o B? Desliza para ver 👉</span></div>`);
     }
-    h += `<div class="foot">@marchasteorico<b>${sl.end ? '' : 'Desliza →'}</b></div>`;
+    h += `<div class="foot">@marchasteorico<b>${sl.end || sl.follow ? '' : 'Desliza →'}</b></div>`;
     d.innerHTML = h; root.appendChild(d);
   }
   await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
